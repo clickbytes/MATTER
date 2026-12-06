@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.4.0 (2026-12-06)
+
+- [for] Both limits found in 0.3 have a way round, each at a stated price, on the same pinned core (C-0007 to C-0009). A marker entity keeps an explicit null apart from a missing argument in all 121 tuples of arity 0 to 4 over A, B and null, and costs one tuple of room. A tree in which a tuple is a node holds all 31 tuples in 31 entities, where the direct encoding held 30, and each is found by a lookup run on the core. No encoding tried holds the 121 tuples at once, which is a bound by counting. Nothing was overturned; this tests part 2 again on one small domain and is not evidence for parts 1 or 3.
+
 ## 0.3.0 (2026-12-06)
 
 - [for] The smallest test of part 2 of the formulation passed: each of the 31 ordered tuples of arity 0 to 4 over two identities was written to the pinned core, read back from its final state and found equal to the reference, with the C and the assembly executor in agreement and nothing done outside the core between its first instruction and its last (C-0003). It is a case that could have failed, for one encoding, and is not evidence for parts 1 or 3. Nothing was overturned.

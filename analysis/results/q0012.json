@@ -1,0 +1,304 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-B, second and third encodings",
+ "checks": [
+  {
+   "check": "marker: round-trip failures",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "marker: distinct encodings",
+   "expected": 121,
+   "observed": 121,
+   "ok": true
+  },
+  {
+   "check": "marker: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "marker: executed in total",
+   "expected": 1031,
+   "observed": 1031,
+   "ok": true
+  },
+  {
+   "check": "marker: allocations in total",
+   "expected": 484,
+   "observed": 484,
+   "ok": true
+  },
+  {
+   "check": "marker: relation_writes in total",
+   "expected": 426,
+   "observed": 426,
+   "ok": true
+  },
+  {
+   "check": "marker: searches in total",
+   "expected": 426,
+   "observed": 426,
+   "ok": true
+  },
+  {
+   "check": "marker residency: status",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  },
+  {
+   "check": "marker residency: error",
+   "expected": "OOM",
+   "observed": "OOM",
+   "ok": true
+  },
+  {
+   "check": "marker residency: entity count at failure",
+   "expected": 32,
+   "observed": 32,
+   "ok": true
+  },
+  {
+   "check": "marker residency: tuples completely written",
+   "expected": 29,
+   "observed": 29,
+   "ok": true
+  },
+  {
+   "check": "marker residency: first tuple not allocated",
+   "expected": [
+    "B",
+    "B",
+    "B",
+    "A"
+   ],
+   "observed": [
+    "B",
+    "B",
+    "B",
+    "A"
+   ],
+   "ok": true
+  },
+  {
+   "check": "trie_31: status",
+   "expected": "HALTED",
+   "observed": "HALTED",
+   "ok": true
+  },
+  {
+   "check": "trie_31: error",
+   "expected": "none",
+   "observed": "none",
+   "ok": true
+  },
+  {
+   "check": "trie_31: final relation table equals the reference",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "trie_31: entity_count",
+   "expected": 31,
+   "observed": 31,
+   "ok": true
+  },
+  {
+   "check": "trie_31: executed",
+   "expected": 62,
+   "observed": 62,
+   "ok": true
+  },
+  {
+   "check": "trie_31: allocations",
+   "expected": 31,
+   "observed": 31,
+   "ok": true
+  },
+  {
+   "check": "trie_31: relation_writes",
+   "expected": 30,
+   "observed": 30,
+   "ok": true
+  },
+  {
+   "check": "trie_31: searches",
+   "expected": 30,
+   "observed": 30,
+   "ok": true
+  },
+  {
+   "check": "trie_31: distinct nodes",
+   "expected": 31,
+   "observed": 31,
+   "ok": true
+  },
+  {
+   "check": "trie_31: decoded set equals the domain",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "trie_31: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "trie_31: lookups run on the core",
+   "expected": 31,
+   "observed": 31,
+   "ok": true
+  },
+  {
+   "check": "trie_31: lookups that find the wrong node",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "trie_31: lookup instructions in total",
+   "expected": 2020,
+   "observed": 2020,
+   "ok": true
+  },
+  {
+   "check": "trie_31: lookup searches in total",
+   "expected": 1028,
+   "observed": 1028,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: status",
+   "expected": "HALTED",
+   "observed": "HALTED",
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: error",
+   "expected": "none",
+   "observed": "none",
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: final relation table equals the reference",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: entity_count",
+   "expected": 13,
+   "observed": 13,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: executed",
+   "expected": 26,
+   "observed": 26,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: allocations",
+   "expected": 13,
+   "observed": 13,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: relation_writes",
+   "expected": 12,
+   "observed": 12,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: searches",
+   "expected": 12,
+   "observed": 12,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: distinct nodes",
+   "expected": 13,
+   "observed": 13,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: decoded set equals the domain",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: lookups run on the core",
+   "expected": 13,
+   "observed": 13,
+   "ok": true
+  },
+  {
+   "check": "trie_13_with_null: lookups that find the wrong node",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "trie 121: status",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  },
+  {
+   "check": "trie 121: error",
+   "expected": "OOM",
+   "observed": "OOM",
+   "ok": true
+  },
+  {
+   "check": "trie 121: entity count at failure",
+   "expected": 32,
+   "observed": 32,
+   "ok": true
+  },
+  {
+   "check": "trie 121: tuples completely written",
+   "expected": 32,
+   "observed": 32,
+   "ok": true
+  },
+  {
+   "check": "trie 121: first tuple not allocated",
+   "expected": [
+    "A",
+    "N",
+    "A",
+    "N"
+   ],
+   "observed": [
+    "A",
+    "N",
+    "A",
+    "N"
+   ],
+   "ok": true
+  },
+  {
+   "check": "count encoding: tuples of arity 0 to 3 over A, B, N",
+   "expected": 40,
+   "observed": 40,
+   "ok": true
+  },
+  {
+   "check": "count encoding: arity 4 expressible",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "question": "Q-0012"
+}

@@ -86,14 +86,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective interaction and the published uncertainty, compared only within the same conventions and regime.
 
-## Q-0012 · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0012.md)
-
-**Blocks:** Q-0005
-
-**What would close it.** Two encodings tried on the manifest of Q-0002 and its null probe, predictions committed first: a marker entity for null, and a count of the arguments stored in the tuple. For each: the number of distinct vectors the 121 tuples give (121 is the aim), the number of tuples that fit at once, and the instructions and entities it spends. It is answered *yes* by the cheapest encoding that gives 121 distinct encodings and holds all 31 tuples, *in part* by one that gives either, and *no* by a bound on what a core of 32 entities and 4 labels can hold, with the counting that shows it. The chain of cells that arity 5 needs is the same experiment.
-
 ## Q-0013 · Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0013.md)
@@ -104,3 +96,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
 - [Q-0002](questions/Q-0002.md) · Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? · answered by I-0003, C-0003
+- [Q-0012](questions/Q-0012.md) · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · answered by I-0004, C-0008
