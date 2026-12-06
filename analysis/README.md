@@ -15,6 +15,10 @@ How a reader reproduces each number. Every calculation the records or the manusc
 
 One table row per calculation, with these columns: the claim, the script, its inputs, the command, and what a run verifies.
 
+| Claim | Script | Inputs | Command | What a run verifies |
+| --- | --- | --- | --- | --- |
+| C-0003, C-0004, C-0005, C-0006 | [`analysis/q0002/run.py`](q0002/run.py), with the driver [`tuple_driver.c`](q0002/tuple_driver.c) | the frozen case [`manifest.json`](q0002/manifest.json); the core at the pinned revision (`vendor/NOVA`, see [`data/inputs.tsv`](../data/inputs.tsv)); no seed | `python3 analysis/q0002/run.py` on Linux x86-64 with `gcc`; writes [`results/q0002.json`](results/q0002.json) | every expected value of the manifest against the final state of the core, run with its C and its assembly executor. `tests/test_q0002.py` regenerates the file, compares it with the saved one, and sees a broken encoder fail |
+
 
 ## Simulations
 

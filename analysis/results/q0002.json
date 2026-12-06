@@ -1,0 +1,180 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-B",
+ "checks": [
+  {
+   "check": "independent: runs that halt without error and equal the reference",
+   "expected": 31,
+   "observed": 31,
+   "ok": true
+  },
+  {
+   "check": "independent: round-trip failures",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "independent: distinct encodings",
+   "expected": 31,
+   "observed": 31,
+   "ok": true
+  },
+  {
+   "check": "independent: backend divergences (C against assembly)",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "independent: executed in total",
+   "expected": 222,
+   "observed": 222,
+   "ok": true
+  },
+  {
+   "check": "independent: allocations in total",
+   "expected": 93,
+   "observed": 93,
+   "ok": true
+  },
+  {
+   "check": "independent: relation_writes in total",
+   "expected": 98,
+   "observed": 98,
+   "ok": true
+  },
+  {
+   "check": "independent: searches in total",
+   "expected": 98,
+   "observed": 98,
+   "ok": true
+  },
+  {
+   "check": "residency: status",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  },
+  {
+   "check": "residency: error",
+   "expected": "OOM",
+   "observed": "OOM",
+   "ok": true
+  },
+  {
+   "check": "residency: entity count at failure",
+   "expected": 32,
+   "observed": 32,
+   "ok": true
+  },
+  {
+   "check": "residency: tuples completely written",
+   "expected": 30,
+   "observed": 30,
+   "ok": true
+  },
+  {
+   "check": "residency: first tuple not allocated",
+   "expected": [
+    "B",
+    "B",
+    "B",
+    "B"
+   ],
+   "observed": [
+    "B",
+    "B",
+    "B",
+    "B"
+   ],
+   "ok": true
+  },
+  {
+   "check": "residency: backends equal",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "over-arity: loader refuses",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "over-arity: field",
+   "expected": "b",
+   "observed": "b",
+   "ok": true
+  },
+  {
+   "check": "over-arity: reason",
+   "expected": "relation label out of range",
+   "observed": "relation label out of range",
+   "ok": true
+  },
+  {
+   "check": "over-arity: run started",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "null probe: tuples",
+   "expected": 121,
+   "observed": 121,
+   "ok": true
+  },
+  {
+   "check": "null probe: distinct label vectors",
+   "expected": 81,
+   "observed": 81,
+   "ok": true
+  },
+  {
+   "check": "null probe: tuples sharing a vector with another",
+   "expected": 67,
+   "observed": 67,
+   "ok": true
+  },
+  {
+   "check": "null probe: vectors shared by more than one tuple",
+   "expected": 27,
+   "observed": 27,
+   "ok": true
+  },
+  {
+   "check": "null probe: smallest collision",
+   "expected": [
+    [],
+    [
+     "null"
+    ]
+   ],
+   "observed": [
+    [],
+    [
+     "null"
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "host_operations": {
+  "between_first_and_last_instruction": "none: the driver runs the core to a stop",
+  "driver_invocations": 3,
+  "final_states_read": 33,
+  "programs_built": 34,
+  "tuples_decoded": 31
+ },
+ "independent_run_totals": {
+  "allocations": 93,
+  "executed": 222,
+  "relation_writes": 98,
+  "searches": 98
+ },
+ "question": "Q-0002",
+ "smallest_counterexample": null
+}

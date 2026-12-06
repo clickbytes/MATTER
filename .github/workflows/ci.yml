@@ -21,7 +21,10 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
+      # The submodule is the pinned core; the Q-0002 tests build it, and run only on Linux x86-64.
       - uses: actions/checkout@v7
+        with:
+          submodules: true
 
       - uses: actions/setup-python@v7
         with:
