@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.14.0 (2026-12-06)
+
+- [neutral] A second worked case of part 3 on the core: a reduction of a finite automaton states its loss as a witness (Q-0015, C-0037 to C-0039). Of five candidate partitions of a six-state automaton the core reported lossless the two that keep the language and, for the three that merge states of different behaviour, the pair and what breaks (acceptance or a letter); the reference agreed. The condition is partition refinement's and is established; the witness is the first violation of a scan, not the shortest word. A negative control named in the prediction could not fail and was replaced. Decision D-0006 records the scope of the instruction to iterate forward. T-0003 is not answered. Nothing was refuted.
+
 ## 0.13.0 (2026-12-06)
 
 - [against] Stating a loss in the structure of a reduction is not new either (C-0034 to C-0036). A second search, read as summaries only, found approximate bisimulation and behavioural pseudometrics, which attach a distance to the equivalence, and quantitative measures of the precision lost by an abstraction in abstract interpretation. What is left of part 3 is the combination, a loss stated for a chosen observable in the same description as what is kept on a fixed small core; none of 14 works found was described as doing that. My expectation that abstract interpretation states no quantity was wrong. Q-0013 stays advanced and not answered; nothing was refuted and the formulation is unchanged.

@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 36: 2 assumed, 9 reported, 22 checked, 3 derived |
-| Questions | 6 open or proposed, of 15 |
+| Claims | 39: 2 assumed, 9 reported, 25 checked, 3 derived |
+| Questions | 5 open or proposed, of 15 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 14: 1 running, 13 closed |
+| Iterations | 14: 14 closed |
 | Sources | 24: 24 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 5 against, 4 for, 8 neutral |
+| Changes, by the way each cut | 5 against, 4 for, 9 neutral |
 
 ## What has been overturned
 
@@ -58,6 +58,9 @@ Nothing yet.
 - [C-0034](../claims/C-0034.md) · observation, reported · As reported by the summaries of S-0020 to S-0022, and not read in the works: approximate bisimulation lets the observations of two systems differ by a bounded distance, a precision parameter, with relations given as level sets of a bisimulation function; and…
 - [C-0035](../claims/C-0035.md) · observation, reported · As reported by the summaries of S-0023 and S-0024, and not read in the works: for abstract interpretation, which proves soundness and does not state a loss, quantitative estimates of the precision lost by an abstraction have been proposed, with a distance on…
 - [C-0036](../claims/C-0036.md) · observation, reported · After the second pass, no work among the 14 found for part 3 (S-0011 to S-0019 and S-0020 to S-0024) was described, in the summaries reached, as keeping an observable, stating the loss in the structure of the reduction and holding both on a fixed core of six…
+- [C-0037](../claims/C-0037.md) · computation, checked · Of five candidate partitions of the six-state automaton of the manifest, the core reports lossless the identity (6 blocks) and the minimal partition (4 blocks), and reports a violation for the three that merge states of different behaviour; the reference, by…
+- [C-0038](../claims/C-0038.md) · computation, checked · For the three lossy candidates the core reports a witness of the first violation of its scan: the pair (0, 1) breaks at letter a, (3, 5) at acceptance, (1, 5) at letter a, as the reference predicts. The loss is stated in the same description as what is kept.…
+- [C-0039](../claims/C-0039.md) · computation, checked · The checks of Q-0015 fail when the scan is wrong: without the acceptance comparison the merge of the accepting states with the sink is reported lossless, and a scan that never follows the letter a differs for the other two merges. No candidate violates at the…
 
 ## Open questions
 
@@ -68,11 +71,10 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0015](../questions/Q-0015.md) | Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? | proposed | data | A frozen manifest of one six-state automaton and five candidate partitions, a reference that shares no code with the encoder, the prediction committed first. Answered *yes* if each candidate gets the outcome of the refe… |
 
 ## Iterations under way
 
-- [I-0014](../iterations/I-0014.md) · running · Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? · on Q-0015
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -83,6 +85,6 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.13.0 (2026-12-06)**
+**0.14.0 (2026-12-06)**
 
-- [against] Stating a loss in the structure of a reduction is not new either (C-0034 to C-0036). A second search, read as summaries only, found approximate bisimulation and behavioural pseudometrics, which attach a distance to the equivalence, and quantitative measures of the precision lost by an abstraction in abstract interpretation. What is left of part 3 is the combination, a loss stated for a chosen observable in the same description as what is kept on a fixed small core; none of 14 works found was described as doing that. My expectation that abstract interpretation states no quantity was wrong. Q-0013 stays advanced and not answered; nothing was refuted and the formulation is unchanged.
+- [neutral] A second worked case of part 3 on the core: a reduction of a finite automaton states its loss as a witness (Q-0015, C-0037 to C-0039). Of five candidate partitions of a six-state automaton the core reported lossless the two that keep the language and, for the three that merge states of different behaviour, the pair and what breaks (acceptance or a letter); the reference agreed. The condition is partition refinement's and is established; the witness is the first violation of a scan, not the shortest word. A negative control named in the prediction could not fail and was replaced. Decision D-0006 records the scope of the instruction to iterate forward. T-0003 is not answered. Nothing was refuted.
