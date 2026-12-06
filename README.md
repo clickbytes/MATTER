@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.16.0**, released 2026-12-06.
+**Version 0.17.0**, in progress, draft: this is not a release. The last released version is 0.16.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0016](questions/Q-0016.md) Which checked claims of 0.13 to 0.15 have a proof for every input?
   - Decision: Q-0016 is answered: one theorem derived, the rest stay `checked` or `reported`.
   - Direction of its changes: neutral
+- Under way: [I-0017](iterations/I-0017.md) Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? · running · on the branch `version/0.17`
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.17`
+  - To be worked on the branch `version/0.18`
 
 ## What has been overturned
 
