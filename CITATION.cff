@@ -9,6 +9,8 @@ abstract: >-
 authors:
   - name: "clickbytes"
 repository-code: "https://github.com/clickbytes/MATTER"
-license: CC-BY-4.0
+license:
+  - MIT
+  - CC-BY-4.0
 version: "0.1.0"
 date-released: "2026-12-06"
