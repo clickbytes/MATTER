@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.13.0** · a research programme, not peer reviewed
+**Version 0.14.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -23,6 +23,7 @@ The formulation is kept in `HYPOTHESIS.md`, in three parts: relations in context
 | [D-0003](../decisions/D-0003.md) | The author delegated the work of version 0.3 and the merge of version 0.2 | 2026-12-06 |
 | [D-0004](../decisions/D-0004.md) | The author asked that the iterations continue, which extends the delegation to the merge of version 0.3 and to version 0.4 | 2026-12-06 |
 | [D-0005](../decisions/D-0005.md) | The author's standing instruction: iterate, review, merge after review, and plan after each iteration | 2026-12-06 |
+| [D-0006](../decisions/D-0006.md) | The instruction of 2026-12-06 to iterate everything forward and check side threads for one hour | 2026-12-06 |
 
 ## 2. Claims and their evidence
 

@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.13.0** · a research programme, not peer reviewed
+**Version 0.14.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -10,8 +10,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | --- | --- |
 | Claims | 36: 2 assumed, 9 reported, 22 checked, 3 derived |
 | Questions | 6 open or proposed, of 15 |
-| Decisions | 5 in force, 0 superseded |
-| Iterations | 13: 13 closed |
+| Decisions | 6 in force, 0 superseded |
+| Iterations | 14: 1 running, 13 closed |
 | Sources | 24: 24 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
 | Changes, by the way each cut | 5 against, 4 for, 8 neutral |
@@ -72,7 +72,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0014](../iterations/I-0014.md) · running · Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? · on Q-0015
 
 ## What waits for a decision or for someone outside
 
