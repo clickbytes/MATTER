@@ -1,5 +1,5 @@
 {
- "all_as_predicted": false,
+ "all_as_predicted": true,
  "case": "CTX-H3, the orbital counts with a sum done in place",
  "checks": [
   {
@@ -17,25 +17,20 @@
   {
    "check": "runs of the manifest that halted",
    "expected": 15,
-   "observed": 14,
-   "ok": false
+   "observed": 15,
+   "ok": true
   },
   {
    "check": "runs of the manifest out of memory at entity 32",
    "expected": 5,
-   "observed": 2,
-   "ok": false
+   "observed": 5,
+   "ok": true
   },
   {
    "check": "runs the core did not load",
    "expected": [],
-   "observed": [
-    "IP1:63",
-    "IP1:64",
-    "IP2:63",
-    "IP2:64"
-   ],
-   "ok": false
+   "observed": [],
+   "ok": true
   },
   {
    "check": "backend divergences",
@@ -52,19 +47,14 @@
   {
    "check": "IP2: the highest level counted",
    "expected": 63,
-   "observed": 24,
-   "ok": false
+   "observed": 63,
+   "ok": true
   },
   {
    "check": "runs of the manifest that differ in any field",
    "expected": [],
-   "observed": [
-    "IP1:63",
-    "IP1:64",
-    "IP2:63",
-    "IP2:64"
-   ],
-   "ok": false
+   "observed": [],
+   "ok": true
   }
  ],
  "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
@@ -116,12 +106,14 @@
    "value": true
   },
   "IP1:63": {
-   "reason": "file length does not match instruction count",
-   "status": "NOT LOADED"
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
   },
   "IP1:64": {
-   "reason": "file length does not match instruction count",
-   "status": "NOT LOADED"
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
   },
   "IP1:7": {
    "entities": 32,
@@ -182,12 +174,15 @@
    "value": true
   },
   "IP2:63": {
-   "reason": "file length does not match instruction count",
-   "status": "NOT LOADED"
+   "allocations": 32,
+   "entities": 32,
+   "status": "HALTED",
+   "value": true
   },
   "IP2:64": {
-   "reason": "file length does not match instruction count",
-   "status": "NOT LOADED"
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
   },
   "IP2:7": {
    "allocations": 17,

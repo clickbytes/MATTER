@@ -2,23 +2,24 @@
 
 # Brief
 
-**Version 0.21.0** · a research programme, not peer reviewed
+**Version 0.22.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 54: 2 assumed, 12 reported, 33 checked, 6 derived, 1 refuted |
-| Questions | 6 open or proposed, of 21 |
+| Claims | 57: 2 assumed, 12 reported, 35 checked, 6 derived, 1 refuted, 1 withdrawn |
+| Questions | 5 open or proposed, of 21 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 21: 21 closed |
+| Iterations | 22: 22 closed |
 | Sources | 27: 27 secondary |
-| Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 7 against, 4 for, 14 neutral |
+| Open tasks | 5, of which 4 wait for a decision or for someone outside |
+| Changes, by the way each cut | 8 against, 4 for, 14 neutral |
 
 ## What has been overturned
 
 - [C-0049](../claims/C-0049.md) · refuted · The capacity that limits the hydrogen runs on the core is the absence of deallocation as much as the encoding of a number: changing the encoding of a number from unary to bits moved the table of three levels into reach and moved the counts by one level, because each sum allocates a new chain and none is freed
+- [C-0053](../claims/C-0053.md) · withdrawn · On the pinned core, rewriting the one addend chain as well as the accumulator counts the orbitals through level 24 in 27 entities, as the formula 1 + 2 b(n^2) + b(2n - 1) gives (b the bit length); the limit that formula puts at level 64 was not reached because the core refuses programs of about 2,000 instructions (loaded at 1,612, refused at 2,182)
 
 ## What stands
 
@@ -73,8 +74,10 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0050](../claims/C-0050.md) · theorem, derived · Given the allocation counts of the routines of Q-0004 (a chain of k allocates k, a sum allocates the length of the chain it walks, a product the product of the two lengths, nothing is freed), counting the orbitals of level n by successive sums with unary numb…
 - [C-0051](../claims/C-0051.md) · theorem, derived · Given the allocation counts of the bit-chain routines of Q-0018 (the bits of m allocate its bit length, a sum one entity per bit of its result, nothing is freed, one token), counting the orbitals of level n by successive sums needs D(n) entities, increasing i…
 - [C-0052](../claims/C-0052.md) · computation, checked · With the sum done in place (bits rewritten, an entity appended only to grow the accumulator) and each addend built fresh, the orbital count halts for levels 1 to 6 (3, 9, 14, 19, 23, 29 entities, as 1 + 2 b(n^2) + the bit lengths of the addends gives) and fai…
-- [C-0053](../claims/C-0053.md) · computation, checked · With the one addend chain rewritten as well, the count halts for every level run from 1 to 24 (3, 9, 12, 14, 15, 17, 17, 19 entities at levels 1 to 8, 24 at level 16, 27 at level 24), equal to 1 + 2 b(n^2) + b(2n - 1). The formula puts the limit at level 64 (…
 - [C-0054](../claims/C-0054.md) · computation, checked · A looped count, which tests its end against a stored target and so needs two more chains (the target and the constant 2), halts at levels 8 and 16 (25 and 31 entities) and fails at 17 (33), as the formula 1 + 2 b(n^2) + 2 b(2n - 1) + 2 gives. Control flow hel…
+- [C-0055](../claims/C-0055.md) · computation, checked · The refusal 'file length does not match instruction count' of the programs for levels 63 and 64 in 0.21 came from `static char line[1 << 16]` in `analysis/q0002/tuple_driver.c`, the line buffer of the test driver of this repository: a program line is a name,…
+- [C-0056](../claims/C-0056.md) · computation, checked · The count with the rewritten addend (IP2) halts at level 63 in 32 entities and fails out of memory at entity 32 at level 64 (34 demanded), the limit that the frozen prediction of Q-0020 put there; every level run from 1 to 63 has the demand 1 + 2 b(n^2) + b(2…
+- [C-0057](../claims/C-0057.md) · computation, checked · A count by a loop that stores no target and ends when the accumulator equals the answer the host holds anyway halts for every level run from 1 to 45 (32 entities at 45) and fails out of memory at 46 and 47 (34), with the demand 1 + 2 b(n^2) + b(2n - 1) + 2: t…
 
 ## Open questions
 
@@ -85,7 +88,6 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0021](../questions/Q-0021.md) | After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45? | open | data | The frozen runs of Q-0020 at levels 63 and 64, and a looped count of Q-0021 at levels 40 to 46, each with its demand formula written first. Answered *yes* if both hold at the formulas, and *no* with the first level wher… |
 
 ## Iterations under way
 
@@ -100,6 +102,6 @@ None.
 
 ## Latest released changes
 
-**0.21.0 (2026-12-06)**
+**0.22.0 (2026-12-06)**
 
-- [against] The limit on the orbital counts was the routine's and not the core's (Q-0020, C-0052 to C-0054). A sum done in place counts to level 6 on the 32-entity core, a rewritten addend to at least level 24 and a looped routine to level 16, where the fresh sums of 0.19 stopped at level 4. **C-0049, which put the limit in the core's lack of deallocation, is refuted in that half.** The run is not as predicted: the core refused the programs for levels 63 and 64 (a program-length cap between 1,612 and 2,182 instructions, not foreseen), so the limit at level 64 is untested; the looped runs were added after the first run and are flagged. Formulation unchanged.
+- [against] **A correction to 0.21.** The refusal of the programs for levels 63 and 64, which 0.21 attributed to the core, was the 64 KiB line buffer of the test driver of this repository (Q-0021, C-0055); C-0053 is withdrawn. With the buffer enlarged every earlier result regenerates unchanged, the frozen prediction of Q-0020 holds (the count with a rewritten addend halts at level 63 in 32 entities and fails at 64, C-0056) and a loop that ends on the answer reaches level 45 (C-0057). So capacity does not stop the hydrogen levels before level 45; what stops Q-0009 is a multiplication and a ratio on bit chains (T-0007). Formulation unchanged.
