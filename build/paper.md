@@ -21,6 +21,7 @@ The formulation is kept in `HYPOTHESIS.md`, in three parts: relations in context
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
 | [D-0002](../decisions/D-0002.md) | The first formulation is adopted as a loose direction in three parts, to be narrowed by results | 2026-12-06 |
 | [D-0003](../decisions/D-0003.md) | The author delegated the work of version 0.3 and the merge of version 0.2 | 2026-12-06 |
+| [D-0004](../decisions/D-0004.md) | The author asked that the iterations continue, which extends the delegation to the merge of version 0.3 and to version 0.4 | 2026-12-06 |
 
 ## 2. Claims and their evidence
 
@@ -34,6 +35,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0004](../claims/C-0004.md) | Holding two identities and all 31 tuples in the pinned core at once fails with out-of-memory at the 31st tuple, because 33 entities are needed and the limit is 32 | computation | checked | unknown | not compared |
 | [C-0005](../claims/C-0005.md) | The pinned core's loader refuses a write to relation label 4, so a tuple of arity 5 cannot be written by the direct encoding | computation | checked | unknown | not compared |
 | [C-0006](../claims/C-0006.md) | The direct encoding cannot keep an explicit null argument apart from a shorter tuple: 121 tuples over A, B and null give 81 label vectors | computation | checked | unknown | not compared |
+| [C-0007](../claims/C-0007.md) | A marker entity keeps an explicit null apart from a missing argument in all 121 tuples of arity 0 to 4 over A, B and null, at the price of one tuple held at once | computation | checked | unknown | not compared |
+| [C-0008](../claims/C-0008.md) | A tree in which a tuple is a node holds all 31 tuples over two identities in 31 entities, and a lookup run on the core finds each | computation | checked | unknown | not compared |
+| [C-0009](../claims/C-0009.md) | The tree keeps null apart for the 13 tuples of arity up to 2 over A, B and null and costs one entity per prefix, so the 121 tuples do not fit | computation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -50,5 +54,4 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
-| [Q-0012](../questions/Q-0012.md) | Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? | proposed | data | Two encodings tried on the manifest of Q-0002 and its null probe, predictions committed first: a marker entity for null, and a count of the arguments stored in the tuple. For each: the number of distinct vectors the 121… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | proposed | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
