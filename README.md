@@ -17,16 +17,15 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.7.0**, in progress, draft: this is not a release. The last released version is 0.6.0, on 2026-12-06.
+**Version 0.7.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0006](iterations/I-0006.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
-  - Question: [Q-0004](questions/Q-0004.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
-  - Decision: Q-0004 is answered: *yes, for classroom numbers*.
-  - Direction of its changes: against
-- Under way: [I-0007](iterations/I-0007.md) Can a change of a system and a change of what is known about it be kept apart in one description? · running · on the branch `version/0.7`
-- Recommended next: [Q-0006](questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
+- Last closed iteration: [I-0007](iterations/I-0007.md) Can a change of a system and a change of what is known about it be kept apart in one description?
+  - Question: [Q-0007](questions/Q-0007.md) Can a change of a system and a change of what is known about it be kept apart in one description?
+  - Decision: Q-0007 is answered: *yes, on this case*.
+  - Direction of its changes: for
+- Recommended next: [Q-0003](questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
   - Needs: data
   - To be worked on the branch `version/0.8`
 
@@ -36,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-15 claims stand: 2 assumed, 13 checked.
+18 claims stand: 2 assumed, 16 checked.
 
 No claim is derived yet.
 
@@ -55,25 +54,28 @@ No claim is derived yet.
 - [C-0013](claims/C-0013.md) · computation, checked · On 2026-12-06, with a natural number n held as a chain of n entities (label 0 to the next, zero as null), loops of the core's own instructions added, multiplied, tested for equality and ordered every pair x, y in 0..12: of 169 pairs, addit…
 - [C-0014](claims/C-0014.md) · computation, checked · On the same runs, with an integer held as a pair of naturals (p, n) meaning p - n and a positive rational as a pair (numerator, denominator), neither reduced, the core added, multiplied and compared them by loops of its own instructions: i…
 - [C-0015](claims/C-0015.md) · computation, checked · On the same runs the numbers that fit on the core are of classroom size.
+- [C-0016](claims/C-0016.md) · computation, checked · On 2026-12-06, on a particle on a line with four worlds for the state at time 0 (position 0 or 1, speed 1 or 2), mass 1 and net force 0, in each of the 65 ordered selections of the step S and the observations A (speed is 2), B (position no…
+- [C-0017](claims/C-0017.md) · computation, checked · On the same runs, the description kept a step and an observation apart: a step, computed for each world by the core with the arithmetic of 0.6.0, set a clock on the root and left the position at time 0 readable (x0 unknown 0 or 1 after a s…
+- [C-0018](claims/C-0018.md) · computation, checked · On the same sequences, the first encoding, in which an observation cut a world's link from its speed node, did not halt in the 33 sequences that have a step after an observation, with the execution error that SET has a null base (NULL_SOUR…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.7.0 | 2026-12-06 | [I-0007](iterations/I-0007.md) | Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description? | Q-0007 is answered: *yes, on this case*. | no | for | [v0.7.0](https://github.com/clickbytes/MATTER/tree/v0.7.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.7.0) |
 | 0.6.0 | 2026-12-06 | [I-0006](iterations/I-0006.md) | Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? | Q-0004 is answered: *yes, for classroom numbers*. | no | against | [v0.6.0](https://github.com/clickbytes/MATTER/tree/v0.6.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.6.0) |
 | 0.5.0 | 2026-12-06 | [I-0005](iterations/I-0005.md) | Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? | Q-0005 is answered: *yes*, on this world. | no | for | [v0.5.0](https://github.com/clickbytes/MATTER/tree/v0.5.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-06 | [I-0004](iterations/I-0004.md) | Q-0012 Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? | Q-0012 is answered: *yes*, by the tree, for the 31 tuples held at once; null is kept apart by the marker for all 121 tuples and by the tree for those that fit, each at a stated price; and no encoding tried holds 121 tuples in 32 entities,… | no | for | [v0.4.0](https://github.com/clickbytes/MATTER/tree/v0.4.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-06 | [I-0003](iterations/I-0003.md) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? | Part 2 of the formulation passed its smallest test and is not narrowed: the case could have failed, and the counterexample would have been the smallest failing tuple. | no | neutral | [v0.3.0](https://github.com/clickbytes/MATTER/tree/v0.3.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.3.0) |
-| 0.2.0 | 2026-12-06 | [I-0002](iterations/I-0002.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | D-0002: the formulation is adopted as a direction, with `formulation: changed`. | yes | neutral | [v0.2.0](https://github.com/clickbytes/MATTER/tree/v0.2.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.2.0) |
 
-The 5 newest of 6. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 7. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
