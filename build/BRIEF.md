@@ -2,23 +2,23 @@
 
 # Brief
 
-**Version 0.20.0** · a research programme, not peer reviewed
+**Version 0.21.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 51: 2 assumed, 12 reported, 31 checked, 6 derived |
-| Questions | 6 open or proposed, of 20 |
+| Claims | 54: 2 assumed, 12 reported, 33 checked, 6 derived, 1 refuted |
+| Questions | 5 open or proposed, of 20 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 20: 20 closed |
+| Iterations | 21: 21 closed |
 | Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 6 against, 4 for, 14 neutral |
+| Changes, by the way each cut | 7 against, 4 for, 14 neutral |
 
 ## What has been overturned
 
-Nothing yet.
+- [C-0049](../claims/C-0049.md) · refuted · The capacity that limits the hydrogen runs on the core is the absence of deallocation as much as the encoding of a number: changing the encoding of a number from unary to bits moved the table of three levels into reach and moved the counts by one level, because each sum allocates a new chain and none is freed
 
 ## What stands
 
@@ -70,9 +70,11 @@ Nothing yet.
 - [C-0046](../claims/C-0046.md) · observation, checked · This pass carries the discrete levels of hydrogen as a law, a unit and a count, and the manifest states five things the description leaves out: the splitting of levels of equal n (the model gives 2s and 2p one energy), hyperfine structure, the finite mass of…
 - [C-0047](../claims/C-0047.md) · computation, checked · Held as chains of bits, least significant first, the levels 36, 9 and 4 take 14 entities with the token (unary: 49, out of memory), 21 with the line 2-3 checked (4 + 5 = 9), and the lines 1-2 (9 + 27 = 36) and 1-3 (4 + 32 = 36) check in 22 entities each; the…
 - [C-0048](../claims/C-0048.md) · computation, checked · With the bit-chain encoding the table with all three lines checked (44 entities), the orbital counts of level 5 (36) and level 6 (47), and the same with spin (37, 48) each end in out of memory at entity 32. The counts by successive sums halt up to level 4 (27…
-- [C-0049](../claims/C-0049.md) · observation, checked · Changing the encoding of a number from unary to bits moved the table of three levels from out of memory (49 entities) to 14 and so within reach, but moved the successive-sum counts by one level (3 to 4), because every sum allocates a new chain and none is fre…
 - [C-0050](../claims/C-0050.md) · theorem, derived · Given the allocation counts of the routines of Q-0004 (a chain of k allocates k, a sum allocates the length of the chain it walks, a product the product of the two lengths, nothing is freed), counting the orbitals of level n by successive sums with unary numb…
 - [C-0051](../claims/C-0051.md) · theorem, derived · Given the allocation counts of the bit-chain routines of Q-0018 (the bits of m allocate its bit length, a sum one entity per bit of its result, nothing is freed, one token), counting the orbitals of level n by successive sums needs D(n) entities, increasing i…
+- [C-0052](../claims/C-0052.md) · computation, checked · With the sum done in place (bits rewritten, an entity appended only to grow the accumulator) and each addend built fresh, the orbital count halts for levels 1 to 6 (3, 9, 14, 19, 23, 29 entities, as 1 + 2 b(n^2) + the bit lengths of the addends gives) and fai…
+- [C-0053](../claims/C-0053.md) · computation, checked · With the one addend chain rewritten as well, the count halts for every level run from 1 to 24 (3, 9, 12, 14, 15, 17, 17, 19 entities at levels 1 to 8, 24 at level 16, 27 at level 24), equal to 1 + 2 b(n^2) + b(2n - 1). The formula puts the limit at level 64 (…
+- [C-0054](../claims/C-0054.md) · computation, checked · A looped count, which tests its end against a stored target and so needs two more chains (the target and the constant 2), halts at levels 8 and 16 (25 and 31 entities) and fails at 17 (33), as the formula 1 + 2 b(n^2) + 2 b(2n - 1) + 2 gives. Control flow hel…
 
 ## Open questions
 
@@ -83,7 +85,6 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0020](../questions/Q-0020.md) | Is the limit on the orbital counts of 0.19 the routine's or the core's: does a sum done in place, on the chain it adds to, count further without deallocation? | open | data | The counts of 0.19 again with two in-place routines, a prediction first: one that adds a freshly built chain into the accumulator, one that also rewrites a single addend chain. Answered with the level reached by each, a… |
 
 ## Iterations under way
 
@@ -98,6 +99,6 @@ None.
 
 ## Latest released changes
 
-**0.20.0 (2026-12-06)**
+**0.21.0 (2026-12-06)**
 
-- [neutral] Consolidation after 0.17 to 0.19 (Q-0019, C-0050, C-0051). Two limits found at a few values now have proofs for every n: the count of the orbitals of level n by successive sums fails on the 32-entity core for every n >= 4 with unary numbers and every n >= 5 with bit chains, given the allocation counts of the routines, which are read from them and checked on the runs. The other claims since 0.16 have no general proof (named runs, a host's law, a scope statement, a comparison of two encodings). No novelty was changed. Nothing was refuted.
+- [against] The limit on the orbital counts was the routine's and not the core's (Q-0020, C-0052 to C-0054). A sum done in place counts to level 6 on the 32-entity core, a rewritten addend to at least level 24 and a looped routine to level 16, where the fresh sums of 0.19 stopped at level 4. **C-0049, which put the limit in the core's lack of deallocation, is refuted in that half.** The run is not as predicted: the core refused the programs for levels 63 and 64 (a program-length cap between 1,612 and 2,182 instructions, not foreseen), so the limit at level 64 is untested; the looped runs were added after the first run and are flagged. Formulation unchanged.

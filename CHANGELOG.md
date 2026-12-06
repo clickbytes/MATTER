@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.21.0 (2026-12-06)
+
+- [against] The limit on the orbital counts was the routine's and not the core's (Q-0020, C-0052 to C-0054). A sum done in place counts to level 6 on the 32-entity core, a rewritten addend to at least level 24 and a looped routine to level 16, where the fresh sums of 0.19 stopped at level 4. **C-0049, which put the limit in the core's lack of deallocation, is refuted in that half.** The run is not as predicted: the core refused the programs for levels 63 and 64 (a program-length cap between 1,612 and 2,182 instructions, not foreseen), so the limit at level 64 is untested; the looped runs were added after the first run and are flagged. Formulation unchanged.
+
 ## 0.20.0 (2026-12-06)
 
 - [neutral] Consolidation after 0.17 to 0.19 (Q-0019, C-0050, C-0051). Two limits found at a few values now have proofs for every n: the count of the orbitals of level n by successive sums fails on the 32-entity core for every n >= 4 with unary numbers and every n >= 5 with bit chains, given the allocation counts of the routines, which are read from them and checked on the runs. The other claims since 0.16 have no general proof (named runs, a host's law, a scope statement, a comparison of two encodings). No novelty was changed. Nothing was refuted.
