@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 33: 2 assumed, 6 reported, 22 checked, 3 derived |
+| Claims | 36: 2 assumed, 9 reported, 22 checked, 3 derived |
 | Questions | 5 open or proposed, of 14 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 13: 1 running, 12 closed |
-| Sources | 19: 19 secondary |
+| Iterations | 13: 13 closed |
+| Sources | 24: 24 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 4 against, 4 for, 8 neutral |
+| Changes, by the way each cut | 5 against, 4 for, 8 neutral |
 
 ## What has been overturned
 
@@ -55,6 +55,9 @@ Nothing yet.
 - [C-0031](../claims/C-0031.md) · theorem, derived · With the routines of 0.6.0 a product of x and y needs x + y + xy entities and a sum 2x + y; a product fits in the 32 entities of the core exactly when (x + 1)(y + 1) <= 33; of the 169 pairs with x and y from 0 to 12, 77 fit.
 - [C-0032](../claims/C-0032.md) · theorem, derived · The 31 ordered tuples of arity 0 to 4 over two identities, with the two identities, need 33 entities when each tuple and each identity takes one, which is one more than the core has.
 - [C-0033](../claims/C-0033.md) · theorem, derived · For H = J sigma1.sigma2 / 4 the singlet and the m=0 triplet have energies -3J/4 and J/4 and the same one-spin state I/2, and any single value is at least |J|/2 from the energy of one of them.
+- [C-0034](../claims/C-0034.md) · observation, reported · As reported by the summaries of S-0020 to S-0022, and not read in the works: approximate bisimulation lets the observations of two systems differ by a bounded distance, a precision parameter, with relations given as level sets of a bisimulation function; and…
+- [C-0035](../claims/C-0035.md) · observation, reported · As reported by the summaries of S-0023 and S-0024, and not read in the works: for abstract interpretation, which proves soundness and does not state a loss, quantitative estimates of the precision lost by an abstraction have been proposed, with a distance on…
+- [C-0036](../claims/C-0036.md) · observation, reported · After the second pass, no work among the 14 found for part 3 (S-0011 to S-0019 and S-0020 to S-0024) was described, in the summaries reached, as keeping an observable, stating the loss in the structure of the reduction and holding both on a fixed core of six…
 
 ## Open questions
 
@@ -68,7 +71,7 @@ Nothing yet.
 
 ## Iterations under way
 
-- [I-0013](../iterations/I-0013.md) · running · Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? · on Q-0013
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -79,6 +82,6 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.12.0 (2026-12-06)**
+**0.13.0 (2026-12-06)**
 
-- [neutral] Consolidation after three iterations (Q-0014, C-0031 to C-0033). The capacity of the core for numbers (a product needs x + y + xy entities, 77 of 169 products fit), for the 31 tuples (33 entities against 32) and the bound of the two-spin control (J/2) now have a proof for every input, written in `proofs/` and recomputed by a test. The other results are facts about runs and stay `checked`. No novelty was changed, because every source is still read only at the level `secondary`. Nothing was refuted.
+- [against] Stating a loss in the structure of a reduction is not new either (C-0034 to C-0036). A second search, read as summaries only, found approximate bisimulation and behavioural pseudometrics, which attach a distance to the equivalence, and quantitative measures of the precision lost by an abstraction in abstract interpretation. What is left of part 3 is the combination, a loss stated for a chosen observable in the same description as what is kept on a fixed small core; none of 14 works found was described as doing that. My expectation that abstract interpretation states no quantity was wrong. Q-0013 stays advanced and not answered; nothing was refuted and the formulation is unchanged.
