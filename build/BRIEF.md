@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.1.0** · a research programme, not peer reviewed
+**Version 0.2.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 0: none |
-| Questions | 1 open or proposed, of 1 |
-| Decisions | 1 in force, 0 superseded |
-| Iterations | 1: 1 closed |
+| Claims | 2: 2 assumed |
+| Questions | 10 open or proposed, of 11 |
+| Decisions | 2 in force, 0 superseded |
+| Iterations | 2: 2 closed |
 | Sources | 0: none |
-| Open tasks | 1, of which 1 wait for a decision or for someone outside |
-| Changes, by the way each cut | 0 against, 0 for, 3 neutral |
+| Open tasks | 1, of which 0 wait for a decision or for someone outside |
+| Changes, by the way each cut | 0 against, 0 for, 4 neutral |
 
 ## What has been overturned
 
@@ -22,13 +22,23 @@ Nothing yet.
 
 ## What stands
 
-Nothing yet.
+- [C-0001](../claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set and the limits that…
+- [C-0002](../claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? | proposed | data | One run of the case drafted as CTX-B in docs/BENCHMARK_PROTOCOL.md, with its manifest and prediction committed first: the ordered tuples of arity 0 to 4 over two distinct identities, each encoded on the pinned core and… |
+| [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | proposed | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
+| [Q-0004](../questions/Q-0004.md) | Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? | proposed | data | A manifest and a prediction committed first, then a comparison of the core's result with exact fractions computed by a reference sharing no code with the encoder (C-0002), over an enumerated range of small integers and… |
+| [Q-0005](../questions/Q-0005.md) | Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? | proposed | data | The prediction is already written in the protocol: v=2 leaves 6 worlds, adding E=4 leaves 3, adding q=0 leaves 1, adding m=1 leaves 0, which is a contradiction. All 16 subsets and all 24 orderings of the four observatio… |
+| [Q-0006](../questions/Q-0006.md) | Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | proposed | data | The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidat… |
+| [Q-0007](../questions/Q-0007.md) | Can a change of a system and a change of what is known about it be kept apart in one description? | proposed | data | The CTX-E regression cases (a constant-acceleration control and a balanced-friction case with x=0, v=2, m=1, net force 0, dt=3 giving x=6), plus a pair that differs only in whether a step was a change or an observation,… |
+| [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |
+| [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
+| [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
+| [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 
 ## Iterations under way
 
@@ -36,12 +46,10 @@ None.
 
 ## What waits for a decision or for someone outside
 
-- [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
+Nothing.
 
 ## Latest released changes
 
-**0.1.0 (2026-12-06)**
+**0.2.0 (2026-12-06)**
 
-- [neutral] The repository starts from the research boilerplate: records, one validator, generated views (D-0001). `main` is an index and each iteration is one branch `version/0.Y`; the README is compiled from the records and `VERSIONS.md` lists the released versions.
-- [neutral] Prepare the contextual computation and multiscale matter research plan, draft formulation, benchmark protocol and pinned NOVA dependency. No claim has been adopted or tested.
-- [neutral] Iteration I-0001 closed without adopting a formulation: the draft, its assumptions and its proposed falsifiers are recorded, and Q-0001 stays open and is carried to the next iteration. Nothing was computed, measured or proved, and no claim exists; this version releases the form of the record and the research plan, not a result.
+- [neutral] The hypothesis has its first formulation, loose on purpose (D-0002): relations in context as the form of what is known about a system, one small fixed core that stores and transforms such descriptions with all outside work shown, and reductions across scales that say what they keep and lose. Each part carries what would count against it, and the direction has a condition under which it is judged empty. Nothing was tested. Q-0001 is answered; the assumptions are C-0001 and C-0002; The queue is recorded as ten questions and one task, with their blockers, Q-0002 first. Nothing was overturned: I-0001 had left the question open for want of a bounded formulation, and this answers it the other way, with a loose one.

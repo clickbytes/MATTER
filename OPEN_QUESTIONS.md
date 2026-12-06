@@ -4,12 +4,96 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0001 · What is the hypothesis, stated so that an observation could refute it?
+## Q-0002 · Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?
 
-**Status:** proposed · **Needs:** author · [record](questions/Q-0001.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0002.md)
 
-**What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
+**Blocks:** Q-0004, Q-0005
+
+**What would close it.** One run of the case drafted as CTX-B in docs/BENCHMARK_PROTOCOL.md, with its manifest and prediction committed first: the ordered tuples of arity 0 to 4 over two distinct identities, each encoded on the pinned core and decoded, compared with a reference by direct enumeration that shares no code with the encoder (C-0002). It is answered *yes* if every tuple round-trips, no two distinct tuples have the same encoding, order and repeated arguments are kept, and every operation outside the core is listed and counted. It is answered *no* by the smallest tuple that fails, kept as the counterexample. A tuple that fails only because the core has no room for it is reported as a capacity result, with the exact limit reached, and answers the question *in part*.
+
+## Q-0003 · Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0003.md)
+
+**What would close it.** A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability, filled only from what was read. It is answered by naming, for each of the four states, the formalisms that already keep it apart and the one thing, if any, that none of them does. If nothing is left, the answer is *nothing*, and part 1 is recorded as a reformulation of known work and not as a hypothesis of its own. It sets the `novelty` of every later claim and no claim may carry `new` before it.
+
+## Q-0004 · Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0004.md)
+
+**Blocked by:** Q-0002
+
+**Blocks:** Q-0006, Q-0008
+
+**What would close it.** A manifest and a prediction committed first, then a comparison of the core's result with exact fractions computed by a reference sharing no code with the encoder (C-0002), over an enumerated range of small integers and ratios. It is answered *yes* with the largest range that fits and the entities it uses, or *no* with the smallest operation that fails. Host arithmetic is reported separately and is never counted as the core's.
+
+## Q-0005 · Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0005.md)
+
+**Blocked by:** Q-0002
+
+**Blocks:** Q-0007
+
+**What would close it.** The prediction is already written in the protocol: v=2 leaves 6 worlds, adding E=4 leaves 3, adding q=0 leaves 1, adding m=1 leaves 0, which is a contradiction. All 16 subsets and all 24 orderings of the four observations are run, and the reference is direct enumeration. It is answered *yes* if every query returns the exact set, the unconstrained charge stays unknown after mass and speed are inferred, the contradiction is reported as a contradiction, and the answer does not depend on the order. It is answered *no* by the first case where it does.
+
+## Q-0006 · Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0006.md)
+
+**Blocked by:** Q-0004
+
+**Blocks:** Q-0009
+
+**What would close it.** The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidate. It is answered *yes* if each ill-formed input is refused and each well-formed one is exact, and *no* by the first ill-formed input that is computed. Host arithmetic is reported apart, and a solver called from the host is not a result of the core.
+
+## Q-0007 · Can a change of a system and a change of what is known about it be kept apart in one description?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0007.md)
+
+**Blocked by:** Q-0005
+
+**What would close it.** The CTX-E regression cases (a constant-acceleration control and a balanced-friction case with x=0, v=2, m=1, net force 0, dt=3 giving x=6), plus a pair that differs only in whether a step was a change or an observation, checked against an independent reference. It is answered *yes* if the two are kept apart on every case, and *no* by the smallest case where an observation is applied as a step or the reverse.
+
+## Q-0008 · Can a reduction state its own loss on the two-spin control?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0008.md)
+
+**Blocked by:** Q-0004
+
+**Blocks:** Q-0009
+
+**What would close it.** The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound |J|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduction reports a loss no smaller than the bound and the joint correlators separate the two states, and *no* if it returns a single value for both. Two states with the same density and opposite currents in a periodic box are the second half and state their gauge and normalisation.
+
+## Q-0009 · What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0009.md)
+
+**Blocked by:** Q-0006, Q-0008
+
+**Blocks:** Q-0010
+
+**What would close it.** A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *yes* with the observables kept and the error of each, and *no* with the first observable that cannot be carried or whose stated omission is wrong. Helium is the second case, where correlation makes the exact answer not analytic.
+
+## Q-0010 · Can the atom and the molecule be connected by a reduction that states its loss?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0010.md)
+
+**Blocked by:** Q-0009
+
+**Blocks:** Q-0011
+
+**What would close it.** An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports its loss within the tolerance on the distances tested, and *no* by the first observable where the stated loss is smaller than the actual one.
+
+## Q-0011 · Is the form worth carrying below the atom, to the nucleus and the hadron?
+
+**Status:** proposed · **Needs:** author · [record](questions/Q-0011.md)
+
+**Blocked by:** Q-0010
+
+**What would close it.** A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective interaction and the published uncertainty, compared only within the same conventions and regime.
 
 ## Settled
 
-None yet.
+- [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

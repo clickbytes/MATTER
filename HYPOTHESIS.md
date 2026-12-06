@@ -1,6 +1,6 @@
 # MATTER: the hypothesis
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -8,22 +8,54 @@ This file holds the current formulation and nothing else: no number that a recor
 
 ## Statement
 
-*Not yet written.* State what is proposed in a few sentences that an observation, a computation or a proof could count against. Q-0001 asks for it and T-0001 is the task.
+The formulation is loose on purpose (D-0002). It gives the programme a direction, and the iterations are meant to narrow it; it is not yet a prediction with a threshold.
+
+1. **Relations in context.** What is known about a system can be written as relations between things together with their context: the conditions under which each relation holds, its units and frame, how it is known and from where, and whether a value is unknown, absent, inapplicable or contradictory.
+2. **One small core.** Such descriptions can be stored and transformed by one small, fixed relational core that has no operation made for a particular domain, with every piece of work done outside the core shown and counted.
+3. **Across scales.** Descriptions of matter at different scales can be connected in that form by reductions that say which observables they keep and which they lose.
+
+It does not say that any of this is new, that it is better or cheaper than existing tools, that it is universal, or that it is a physical theory. Which precise version of parts 1 to 3 is true, false or empty is what the first iterations are to find out.
 
 ## What is assumed
 
-Each assumption is a claim of type `assumption` with status `assumed`, kept apart from what is derived or computed. List their identifiers here once they exist.
+Inputs, not results. Each is a claim of type `assumption` and says what would end it.
+
+- C-0001: the fixed core is the NOVA relational machine at one pinned revision, with the limits NOVA reports.
+- C-0002: every scored case is finite, fixed before the candidate is run, and decided by a reference that shares no code with the candidate.
 
 ## What would refute it
 
-The observations that would end the hypothesis, as distinct from the ones that would end a single claim. Written before the results they concern, dated, and never reworded after a result without a decision saying so.
+Written 2026-12-06, before any result. Because the statement is loose, these end a part or force it to be narrowed; none is a threshold. A failure of correctness counts against a part. A failure caused only by the size of the core restricts the scope and is reported as a result.
+
+1. **Against part 2.** A smallest case, ordered tuples of small arity written to the core and read back (Q-0002), cannot be done on the pinned core without work hidden outside it or a new instruction.
+2. **Against part 1.** A case in which the form cannot keep apart two states of knowledge that an independent reference keeps apart, or in which it yields as definite something that is false in a state the reference admits.
+3. **Against part 3.** A case where the loss under a reduction is known exactly, and no reduction can be written in the form that states that loss. The two-spin control drafted in [docs/BENCHMARK_PROTOCOL.md](docs/BENCHMARK_PROTOCOL.md) is such a case.
+4. **Against the whole: emptiness.** After three further iterations no claim sharper than this statement has been recorded and tested, or every tested case is done as well by an existing method with nothing gained in what is made explicit. Then the direction is judged empty, and the author decides whether to narrow it or stop.
+
+A result that counts against a part is met by a decision that narrows the part, never by rereading it.
 
 ## What is meant by the words
 
-Each term is defined once, where it is introduced. When a word has several meanings that the evidence can reach separately, name them here and make every claim say which one it reaches.
+Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](docs/SEMANTICS.md) and none of them is adopted yet; *useful* and *common form* are deliberately left undefined.
+
+- **Relation in context**: a relation with ordered arguments, carried together with what it depends on (conditions, units, frame) and where it comes from.
+- **Unknown, absent, inapplicable, contradictory**: four things a description can say about a value in place of the value. Unknown is not zero, and absence of a relation is not its negation.
+- **Core**: the machine of C-0001. **Outside the core**: any compiler, adapter, enumeration or solver run by the host; a result computed there and written into the core is not a result of the core.
+- **Reduction**: a map from a finer description to a coarser one, stated with the observables it is meant to keep.
+- **Scale**: a level of description of matter with its own effective theory; a hierarchy of descriptions is not a hierarchy of separable parts.
+- **Evolution and update**: a change of the system and a change of what is known about it are different things.
 
 ## What remains
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
 
-1. Q-0001: the first formulation.
+1. **Q-0002**, ordered tuples on the pinned core. It decides part 2 and sizes everything after it. First needs T-0002, building the pinned core here.
+2. **Q-0003**, what existing formalisms already do. It needs nothing from the core and can run beside Q-0002 on a `research/` branch; it sets the novelty of every claim after it.
+3. **Q-0005**, the four states of knowledge on a finite world. It decides part 1.
+4. **Q-0004**, exact numbers on the core, then **Q-0006**, quantities with units and a frame.
+5. **Q-0007**, a change of a system against a change of knowledge.
+6. **Q-0008**, the two-spin reduction that states its loss. It is the first case for part 3.
+7. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule.
+8. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
+
+About every third iteration consolidates: after the first three iterations of this queue, claims that are `checked` are turned into `derived` where a proof exists, and the claims whose novelty is `unknown` are searched in the literature. The condition under which the direction is judged empty is under *What would refute it*.

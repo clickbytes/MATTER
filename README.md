@@ -5,23 +5,29 @@ This is a research compendium. What the project knows is held in records, one fi
 
 ## What the project proposes
 
-The statement of the hypothesis is not written yet.
+The formulation is loose on purpose (D-0002). It gives the programme a direction, and the iterations are meant to narrow it; it is not yet a prediction with a threshold.
+
+1. **Relations in context.** What is known about a system can be written as relations between things together with their context: the conditions under which each relation holds, its units and frame, how it is known and from where, and whether a value is unknown, absent, inapplicable or contradictory.
+2. **One small core.** Such descriptions can be stored and transformed by one small, fixed relational core that has no operation made for a particular domain, with every piece of work done outside the core shown and counted.
+3. **Across scales.** Descriptions of matter at different scales can be connected in that form by reductions that say which observables they keep and which they lose.
+
+It does not say that any of this is new, that it is better or cheaper than existing tools, that it is universal, or that it is a physical theory. Which precise version of parts 1 to 3 is true, false or empty is what the first iterations are to find out.
 
 The full formulation, with what is assumed and what would refute it, is in [`HYPOTHESIS.md`](HYPOTHESIS.md).
 
 ## State
 
-**Version 0.1.0**, released 2026-12-06.
+**Version 0.2.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0001](iterations/I-0001.md) Decide the initial falsifiable MATTER formulation
+- Last closed iteration: [I-0002](iterations/I-0002.md) What is the hypothesis, stated so that an observation could refute it?
   - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
-  - Decision: The iteration closes without a formulation, by the branch of the prediction that says to leave the question open rather than restrict the scope: the draft is not yet bounded enough for a restriction to mean anything.
+  - Decision: D-0002: the formulation is adopted as a direction, with `formulation: changed`.
   - Direction of its changes: neutral
-- Recommended next: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
-  - Needs: author
-  - To be worked on the branch `version/0.2`
+- Recommended next: [Q-0002](questions/Q-0002.md) Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?
+  - Needs: data
+  - To be worked on the branch `version/0.3`
 
 ## What has been overturned
 
@@ -29,18 +35,25 @@ Nothing has been refuted yet.
 
 ## What stands
 
-No claim is recorded yet.
+2 claims stand: 2 assumed.
+
+No claim is derived yet.
+
+- [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
+- [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| author | Q-0001 What is the hypothesis, stated so that an observation could refute it?<br>T-0001 Write the first formulation of the hypothesis and choose the question of the first iteration |
+| data (the project can do these unaided) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?<br>Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?<br>Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>T-0002 Build and run NOVA at the pinned revision here, and record the commands, the environment and what its own tests report |
+| author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron? |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.2.0 | 2026-12-06 | [I-0002](iterations/I-0002.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | D-0002: the formulation is adopted as a direction, with `formulation: changed`. | yes | neutral | [v0.2.0](https://github.com/clickbytes/MATTER/tree/v0.2.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-06 | [I-0001](iterations/I-0001.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | The iteration closes without a formulation, by the branch of the prediction that says to leave the question open rather than restrict the scope: the draft is not yet bounded enough for a restriction to mean anything. | no | neutral | [v0.1.0](https://github.com/clickbytes/MATTER/tree/v0.1.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.1.0) |
 
 ## What to read
