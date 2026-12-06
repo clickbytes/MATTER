@@ -1,4 +1,4 @@
-# Research Boilerplate
+# MATTER
 
 This is a research compendium. What the project knows is held in records, one file each: claims with their evidence and status, open questions with what would close them, decisions, sources with how far each was read, and outstanding work. Evidence is append-only; a claim changes status and is never reworded to earn one; a wrong claim stays, marked as refuted. Every statement below the title is either a fixed description of this form or computed from those records.
 
@@ -60,3 +60,7 @@ Nothing needs installing: the framework runs on the Python standard library. Any
 ## Citing and licence
 
 [`CITATION.cff`](CITATION.cff). Cite the tag you read, not the branch. Text and code are under open licences; both texts are in [`LICENSES/`](LICENSES/).
+
+## MATTER domain research
+
+The programme studies contextual relational computation and information-preserving representations of matter. It uses NOVA as a pinned computational dependency, not as proof of the physical hypotheses. No UI is in scope. Read [the draft formulation](docs/DRAFT_HYPOTHESIS.md), [research plan](docs/RESEARCH_PLAN.md), [candidate semantics](docs/SEMANTICS.md), [benchmark protocol](docs/BENCHMARK_PROTOCOL.md), [physics track](docs/PHYSICS.md), [roadmap](docs/ROADMAP.md), [dependency policy](docs/UPSTREAM.md) and [agent handoff](docs/AGENT_HANDOFF.md).

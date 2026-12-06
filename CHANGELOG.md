@@ -6,6 +6,7 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
-## 0.1.0 (2026-12-03)
 
 - [neutral] The repository starts from the research boilerplate: records, one validator, generated views (D-0001). `main` is an index and each iteration is one branch `version/0.Y`; the README is compiled from the records and `VERSIONS.md` lists the released versions.
+
+- [neutral] Prepare the contextual computation and multiscale matter research plan, draft formulation, benchmark protocol and pinned NOVA dependency. No claim has been adopted or tested.
