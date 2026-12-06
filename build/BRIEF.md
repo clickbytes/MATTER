@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.14.0** · a research programme, not peer reviewed
+**Version 0.15.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 39: 2 assumed, 9 reported, 25 checked, 3 derived |
+| Claims | 42: 2 assumed, 12 reported, 25 checked, 3 derived |
 | Questions | 5 open or proposed, of 15 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 14: 14 closed |
-| Sources | 24: 24 secondary |
+| Iterations | 15: 15 closed |
+| Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 5 against, 4 for, 9 neutral |
+| Changes, by the way each cut | 6 against, 4 for, 9 neutral |
 
 ## What has been overturned
 
@@ -61,6 +61,9 @@ Nothing yet.
 - [C-0037](../claims/C-0037.md) · computation, checked · Of five candidate partitions of the six-state automaton of the manifest, the core reports lossless the identity (6 blocks) and the minimal partition (4 blocks), and reports a violation for the three that merge states of different behaviour; the reference, by…
 - [C-0038](../claims/C-0038.md) · computation, checked · For the three lossy candidates the core reports a witness of the first violation of its scan: the pair (0, 1) breaks at letter a, (3, 5) at acceptance, (1, 5) at letter a, as the reference predicts. The loss is stated in the same description as what is kept.…
 - [C-0039](../claims/C-0039.md) · computation, checked · The checks of Q-0015 fail when the scan is wrong: without the acceptance comparison the merge of the accepting states with the sink is reported lossless, and a scan that never follows the letter a differs for the other two merges. No candidate violates at the…
+- [C-0040](../claims/C-0040.md) · observation, reported · As reported by the summaries of S-0025 and not read in the works: the Mori-Zwanzig formalism uses a projection operator to separate resolved from unresolved variables; the generalised Langevin equation that results for the resolved ones is an exact consequenc…
+- [C-0041](../claims/C-0041.md) · observation, reported · As reported by the summaries of S-0026 and S-0027 and not read in the works: in Wilsonian renormalisation the high-momentum modes are integrated out and the low-energy theory depends on relevant, marginal and sometimes irrelevant operators, whose coefficients…
+- [C-0042](../claims/C-0042.md) · observation, reported · After the third pass, no work among the 17 found for part 3 (S-0011 to S-0027) was described, in the summaries reached, as keeping an observable, stating the loss and holding both in one exact description on a fixed core of six instructions. The Mori-Zwanzig…
 
 ## Open questions
 
@@ -85,6 +88,6 @@ None.
 
 ## Latest released changes
 
-**0.14.0 (2026-12-06)**
+**0.15.0 (2026-12-06)**
 
-- [neutral] A second worked case of part 3 on the core: a reduction of a finite automaton states its loss as a witness (Q-0015, C-0037 to C-0039). Of five candidate partitions of a six-state automaton the core reported lossless the two that keep the language and, for the three that merge states of different behaviour, the pair and what breaks (acceptance or a letter); the reference agreed. The condition is partition refinement's and is established; the witness is the first violation of a scan, not the shortest word. A negative control named in the prediction could not fail and was replaced. Decision D-0006 records the scope of the instruction to iterate forward. T-0003 is not answered. Nothing was refuted.
+- [against] The idea of a reduction that states what it leaves out is established in four fields (C-0040 to C-0042). A third search, read as summaries only, found the Mori-Zwanzig projection, which carries the loss in the same equation as what is kept, renormalisation, which drops irrelevant operators, and the information bottleneck, which weighs relevance against compression. What is left of part 3 is the finite, exact, small-core setting, which the programme has tested in two controls (a bound and a witness). No further pass on Q-0013 is useful without the full texts (T-0006). The expectations of the prediction held; nothing was refuted and the formulation is unchanged.
