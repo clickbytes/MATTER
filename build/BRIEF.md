@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.19.0** · a research programme, not peer reviewed
+**Version 0.20.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 49: 2 assumed, 12 reported, 31 checked, 4 derived |
-| Questions | 6 open or proposed, of 19 |
+| Claims | 51: 2 assumed, 12 reported, 31 checked, 6 derived |
+| Questions | 5 open or proposed, of 19 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 19: 19 closed |
+| Iterations | 20: 20 closed |
 | Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 6 against, 4 for, 13 neutral |
+| Changes, by the way each cut | 6 against, 4 for, 14 neutral |
 
 ## What has been overturned
 
@@ -71,6 +71,8 @@ Nothing yet.
 - [C-0047](../claims/C-0047.md) · computation, checked · Held as chains of bits, least significant first, the levels 36, 9 and 4 take 14 entities with the token (unary: 49, out of memory), 21 with the line 2-3 checked (4 + 5 = 9), and the lines 1-2 (9 + 27 = 36) and 1-3 (4 + 32 = 36) check in 22 entities each; the…
 - [C-0048](../claims/C-0048.md) · computation, checked · With the bit-chain encoding the table with all three lines checked (44 entities), the orbital counts of level 5 (36) and level 6 (47), and the same with spin (37, 48) each end in out of memory at entity 32. The counts by successive sums halt up to level 4 (27…
 - [C-0049](../claims/C-0049.md) · observation, checked · Changing the encoding of a number from unary to bits moved the table of three levels from out of memory (49 entities) to 14 and so within reach, but moved the successive-sum counts by one level (3 to 4), because every sum allocates a new chain and none is fre…
+- [C-0050](../claims/C-0050.md) · theorem, derived · Given the allocation counts of the routines of Q-0004 (a chain of k allocates k, a sum allocates the length of the chain it walks, a product the product of the two lengths, nothing is freed), counting the orbitals of level n by successive sums with unary numb…
+- [C-0051](../claims/C-0051.md) · theorem, derived · Given the allocation counts of the bit-chain routines of Q-0018 (the bits of m allocate its bit length, a sum one entity per bit of its result, nothing is freed, one token), counting the orbitals of level n by successive sums needs D(n) entities, increasing i…
 
 ## Open questions
 
@@ -81,7 +83,6 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0019](../questions/Q-0019.md) | Consolidation after 0.17 to 0.19: which of the checked claims added since state a fact that a short proof gives for every input and not only for the cases run? | open | data | A proof in `proofs/` for a new claim of type `theorem`, status `derived`, with a test of the formula it uses, for each fact that has one; the list of what has none. No novelty is changed while every source is `secondary… |
 
 ## Iterations under way
 
@@ -96,6 +97,6 @@ None.
 
 ## Latest released changes
 
-**0.19.0 (2026-12-06)**
+**0.20.0 (2026-12-06)**
 
-- [neutral] A bit-chain encoding of numbers on the core (Q-0018, C-0047 to C-0049): the table of the three lowest hydrogen levels in one unit now fits (14 entities, unary 49) and a line checks beside it (21), but all three lines (44) and the orbital counts of levels 5 and 6 still do not. The counts reach level 4 where the unary counts reached 3. The remaining limit is that the core frees nothing, so the encoding alone does not carry the atom. Prediction held in every field; instruction counts were not predicted. Nothing was refuted; the formulation is unchanged.
+- [neutral] Consolidation after 0.17 to 0.19 (Q-0019, C-0050, C-0051). Two limits found at a few values now have proofs for every n: the count of the orbitals of level n by successive sums fails on the 32-entity core for every n >= 4 with unary numbers and every n >= 5 with bit chains, given the allocation counts of the routines, which are read from them and checked on the runs. The other claims since 0.16 have no general proof (named runs, a host's law, a scope statement, a comparison of two encodings). No novelty was changed. Nothing was refuted.

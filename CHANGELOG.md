@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.20.0 (2026-12-06)
+
+- [neutral] Consolidation after 0.17 to 0.19 (Q-0019, C-0050, C-0051). Two limits found at a few values now have proofs for every n: the count of the orbitals of level n by successive sums fails on the 32-entity core for every n >= 4 with unary numbers and every n >= 5 with bit chains, given the allocation counts of the routines, which are read from them and checked on the runs. The other claims since 0.16 have no general proof (named runs, a host's law, a scope statement, a comparison of two encodings). No novelty was changed. Nothing was refuted.
+
 ## 0.19.0 (2026-12-06)
 
 - [neutral] A bit-chain encoding of numbers on the core (Q-0018, C-0047 to C-0049): the table of the three lowest hydrogen levels in one unit now fits (14 entities, unary 49) and a line checks beside it (21), but all three lines (44) and the orbital counts of levels 5 and 6 still do not. The counts reach level 4 where the unary counts reached 3. The remaining limit is that the core frees nothing, so the encoding alone does not carry the atom. Prediction held in every field; instruction counts were not predicted. Nothing was refuted; the formulation is unchanged.
