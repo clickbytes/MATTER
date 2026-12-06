@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.2.0 (2026-12-06)
+
 - [neutral] The hypothesis has its first formulation, loose on purpose (D-0002): relations in context as the form of what is known about a system, one small fixed core that stores and transforms such descriptions with all outside work shown, and reductions across scales that say what they keep and lose. Each part carries what would count against it, and the direction has a condition under which it is judged empty. Nothing was tested. Q-0001 is answered; the assumptions are C-0001 and C-0002; Q-0002 is the first technical question. Nothing was overturned: I-0001 had left the question open for want of a bounded formulation, and this answers it the other way, with a loose one.
 
 ## 0.1.0 (2026-12-06)
