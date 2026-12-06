@@ -54,3 +54,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0007](questions/Q-0007.md) · Can a change of a system and a change of what is known about it be kept apart in one description? · answered by I-0007, C-0017
 - [Q-0008](questions/Q-0008.md) · Can a reduction state its own loss on the two-spin control? · answered by I-0011
 - [Q-0012](questions/Q-0012.md) · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · answered by I-0004, C-0008
+- [Q-0014](questions/Q-0014.md) · Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? · answered by I-0012

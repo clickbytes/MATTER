@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.11.0** · a research programme, not peer reviewed
+**Version 0.12.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -60,6 +60,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0028](../claims/C-0028.md) | On the pinned core, the singlet and the m=0 triplet of two spins have equal one-spin states, and the reduction refuses a single energy for both and reports the loss bound J/2, the half of the gap of their energies, in both orders | computation | checked | known | not compared |
 | [C-0029](../claims/C-0029.md) | On the pinned core, the reduction makes no claim of a bound when the one-spin states differ (\|01> against the singlet, \|01> against \|10>), and reports no loss for a state against itself | computation | checked | known | not compared |
 | [C-0030](../claims/C-0030.md) | The checks of Q-0008 can fail: a reduction that never reports the loss misses the bound for the singlet and the triplet, and a comparison that always says equal claims equal one-spin states for states that differ | computation | checked | known | not compared |
+| [C-0031](../claims/C-0031.md) | The routines of 0.6.0 need x + y + xy entities for a product of x and y and 2x + y for a sum, so a product fits in the 32 entities of the core exactly when (x + 1)(y + 1) is at most 33, and 77 of the 169 products with x and y from 0 to 12 fit | theorem | derived | known | not compared |
+| [C-0032](../claims/C-0032.md) | The 31 ordered tuples of arity 0 to 4 over two identities, with the two identities, need 33 entities, one more than the 32 of the core, so no encoding that spends one entity on each tuple and one on each identity holds them all | theorem | derived | known | not compared |
+| [C-0033](../claims/C-0033.md) | For H = J sigma1.sigma2 / 4 the singlet and the m=0 triplet have energies -3J/4 and J/4 and the same one-spin state I/2, and any single value is at least J/2 from the energy of one of them | theorem | derived | known | not compared |
 
 ## 3. What is open
 
