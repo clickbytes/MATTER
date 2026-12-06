@@ -13,7 +13,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Decisions | 3 in force, 0 superseded |
 | Iterations | 3: 3 closed |
 | Sources | 0: none |
-| Open tasks | 2, of which 2 wait for a decision or for someone outside |
+| Open tasks | 3, of which 3 wait for a decision or for someone outside |
 | Changes, by the way each cut | 1 against, 1 for, 5 neutral |
 
 ## What has been overturned
@@ -53,6 +53,7 @@ None.
 
 - [T-0003](../tasks/T-0003.md) · decide · needs author · Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control
 - [T-0004](../tasks/T-0004.md) · decide · needs author · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend
+- [T-0005](../tasks/T-0005.md) · decide · needs author · Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project
 
 ## Latest released changes
 
