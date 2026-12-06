@@ -1,0 +1,168 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-F, the two-spin half",
+ "checks": [
+  {
+   "check": "pairs run",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  },
+  {
+   "check": "pairs that did not halt",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "pair ST: outcome",
+   "expected": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 4,
+    "same_one_spin_state": true,
+    "single_value_refused": true
+   },
+   "observed": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 4,
+    "same_one_spin_state": true,
+    "single_value_refused": true
+   },
+   "ok": true
+  },
+  {
+   "check": "pair TS: outcome",
+   "expected": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 4,
+    "same_one_spin_state": true,
+    "single_value_refused": true
+   },
+   "observed": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 4,
+    "same_one_spin_state": true,
+    "single_value_refused": true
+   },
+   "ok": true
+  },
+  {
+   "check": "pair SS: outcome",
+   "expected": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "same_one_spin_state": true,
+    "single_value_refused": false
+   },
+   "observed": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "same_one_spin_state": true,
+    "single_value_refused": false
+   },
+   "ok": true
+  },
+  {
+   "check": "pair TT: outcome",
+   "expected": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "same_one_spin_state": true,
+    "single_value_refused": false
+   },
+   "observed": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "same_one_spin_state": true,
+    "single_value_refused": false
+   },
+   "ok": true
+  },
+  {
+   "check": "pair SU: outcome",
+   "expected": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "same_one_spin_state": false,
+    "single_value_refused": false
+   },
+   "observed": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "same_one_spin_state": false,
+    "single_value_refused": false
+   },
+   "ok": true
+  },
+  {
+   "check": "pair UV: outcome",
+   "expected": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "same_one_spin_state": false,
+    "single_value_refused": false
+   },
+   "observed": {
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "same_one_spin_state": false,
+    "single_value_refused": false
+   },
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "entities": {
+  "SS": 20,
+  "ST": 20,
+  "SU": 8,
+  "TS": 20,
+  "TT": 20,
+  "UV": 8
+ },
+ "outcomes": {
+  "SS": {
+   "hermitian": true,
+   "loss_bound_in_eighths_of_J": 0,
+   "same_one_spin_state": true,
+   "single_value_refused": false
+  },
+  "ST": {
+   "hermitian": true,
+   "loss_bound_in_eighths_of_J": 4,
+   "same_one_spin_state": true,
+   "single_value_refused": true
+  },
+  "SU": {
+   "hermitian": true,
+   "loss_bound_in_eighths_of_J": 0,
+   "same_one_spin_state": false,
+   "single_value_refused": false
+  },
+  "TS": {
+   "hermitian": true,
+   "loss_bound_in_eighths_of_J": 4,
+   "same_one_spin_state": true,
+   "single_value_refused": true
+  },
+  "TT": {
+   "hermitian": true,
+   "loss_bound_in_eighths_of_J": 0,
+   "same_one_spin_state": true,
+   "single_value_refused": false
+  },
+  "UV": {
+   "hermitian": true,
+   "loss_bound_in_eighths_of_J": 0,
+   "same_one_spin_state": false,
+   "single_value_refused": false
+  }
+ },
+ "question": "Q-0008"
+}
