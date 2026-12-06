@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.4.0** · a research programme, not peer reviewed
+**Version 0.5.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -22,6 +22,7 @@ The formulation is kept in `HYPOTHESIS.md`, in three parts: relations in context
 | [D-0002](../decisions/D-0002.md) | The first formulation is adopted as a loose direction in three parts, to be narrowed by results | 2026-12-06 |
 | [D-0003](../decisions/D-0003.md) | The author delegated the work of version 0.3 and the merge of version 0.2 | 2026-12-06 |
 | [D-0004](../decisions/D-0004.md) | The author asked that the iterations continue, which extends the delegation to the merge of version 0.3 and to version 0.4 | 2026-12-06 |
+| [D-0005](../decisions/D-0005.md) | The author's standing instruction: iterate, review, merge after review, and plan after each iteration | 2026-12-06 |
 
 ## 2. Claims and their evidence
 
@@ -38,6 +39,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0007](../claims/C-0007.md) | A marker entity keeps an explicit null apart from a missing argument in all 121 tuples of arity 0 to 4 over A, B and null, at the price of one tuple held at once | computation | checked | unknown | not compared |
 | [C-0008](../claims/C-0008.md) | A tree in which a tuple is a node holds all 31 tuples over two identities in 31 entities, and a lookup run on the core finds each | computation | checked | unknown | not compared |
 | [C-0009](../claims/C-0009.md) | The tree keeps null apart for the 13 tuples of arity up to 2 over A, B and null and costs one entity per prefix, so the 121 tuples do not fit | computation | checked | unknown | not compared |
+| [C-0010](../claims/C-0010.md) | On the 18 worlds of CTX-C, after each of four observations held as cuts in a tree on the pinned core, the worlds that remain are the enumerated ones for every subset and every order, and the 24 orders end in one table | computation | checked | unknown | not compared |
+| [C-0011](../claims/C-0011.md) | A charge that is not given is classified unknown and not zero, and a state with no world remaining is a contradiction, on the same encoding | computation | checked | unknown | not compared |
+| [C-0012](../claims/C-0012.md) | Holding the 18 worlds and four observations, with the decision of one observation made by the core, costs 18 entities and 86 instructions, of which 55 are relation writes | computation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -47,7 +51,6 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | proposed | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
 | [Q-0004](../questions/Q-0004.md) | Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? | proposed | data | A manifest and a prediction committed first, then a comparison of the core's result with exact fractions computed by a reference sharing no code with the encoder (C-0002), over an enumerated range of small integers and… |
-| [Q-0005](../questions/Q-0005.md) | Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? | proposed | data | The prediction is already written in the protocol: v=2 leaves 6 worlds, adding E=4 leaves 3, adding q=0 leaves 1, adding m=1 leaves 0, which is a contradiction. All 16 subsets and all 24 orderings of the four observatio… |
 | [Q-0006](../questions/Q-0006.md) | Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | proposed | data | The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidat… |
 | [Q-0007](../questions/Q-0007.md) | Can a change of a system and a change of what is known about it be kept apart in one description? | proposed | data | The CTX-E regression cases (a constant-acceleration control and a balanced-friction case with x=0, v=2, m=1, net force 0, dt=3 giving x=6), plus a pair that differs only in whether a step was a change or an observation,… |
 | [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |

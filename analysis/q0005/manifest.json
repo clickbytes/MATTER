@@ -1,0 +1,191 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-C",
+ "question": "Q-0005",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c, unchanged",
+ "world": {
+  "fields": {
+   "m": [
+    1,
+    2
+   ],
+   "v": [
+    0,
+    1,
+    2
+   ],
+   "q": [
+    -1,
+    0,
+    1
+   ]
+  },
+  "units": "m in kg, v in m/s, q in e",
+  "frame": "one fixed inertial frame",
+  "law": "E = m v^2 / 2, exact rational joules",
+  "worlds": 18,
+  "queries": [
+   "m",
+   "v",
+   "q",
+   "E",
+   "p",
+   "r"
+  ],
+  "p": "pressure: not defined for one particle; declared inapplicable in the world model",
+  "r": "a field that no statement ever mentions: not recorded, neither unknown-valued nor negated"
+ },
+ "observations": {
+  "order": [
+   "v=2",
+   "E=4",
+   "q=0",
+   "m=1"
+  ],
+  "meaning": {
+   "v=2": "speed is 2 m/s",
+   "E=4": "energy is 4 J",
+   "q=0": "charge is 0 e",
+   "m=1": "mass is 1 kg"
+  }
+ },
+ "encoding": {
+  "rule": "A tree of entities, allocated in this order: 1 root R; 2,3 mass nodes M1, M2 (R label 0 and 1); 4..9 speed nodes in the order M1 v0, M1 v1, M1 v2, M2 v0, M2 v1, M2 v2 (mass node label v points to the speed node); 10,11,12 charge symbols for q = -1, 0, +1 (speed node label 0, 1, 2 point to them); 13..17 energy symbols in the order E=1/2, 2, 1, 4, 0 (speed node label 3 points to the symbol of E(m, v) = m v^2 / 2); 18 a marker meaning that field p is inapplicable (R label 2). R label 3 is never set. A world is a path of non-null labels from R to a charge symbol.",
+  "registers": "r1 R, r2 M1, r3 M2, r4..r9 the six speed nodes, r10..r12 the charge symbols, r13 a temporary for each energy symbol and then the marker, r14 the energy-4 symbol (entity 16), which stays for the observation E=4. r15 is not used.",
+  "build_order": "NEW r1; NEW r2; NEW r3; SET r1,0,r2; SET r1,1,r3; for each speed node in order: NEW rK; SET its mass register, v, rK; then NEW r10, r11, r12 and 18 SETs linking every speed node's labels 0,1,2 to them; then for each energy symbol in order a NEW (r13, but r14 for E=4) followed by a SET of label 3 on each speed node that has that energy (E=0 has two: M1 v0 and M2 v0); then NEW r13 and SET r1,2,r13; then the observation programs of the case; then HALT.",
+  "model_data": "the energy table is the world model, an input; the host writes it as the linking SETs listed above and it is a host choice, stated here",
+  "observation_programs": {
+   "v=2": "SET r2,0,r0; SET r2,1,r0; SET r3,0,r0; SET r3,1,r0 (cuts the v=0 and v=1 speed nodes from both masses)",
+   "m=1": "SET r1,1,r0 (cuts M2 from the root)",
+   "q=0": "for each of the six speed nodes, SET rK,0,r0 and SET rK,2,r0 (cuts charge -1 and +1)",
+   "E=4": "for each speed node: GET r13,rK,3; JEQ r13,r14,<the instruction after the next>; SET <its mass register>,<v>,r0. The JEQ jumps over the SET when the energy is the energy-4 symbol, so the core decides which nodes are cut."
+  },
+  "order_independence": "every program writes only null, to cells chosen without reading, except E=4, which reads label 3 of speed nodes, and no program writes label 3; so all programs commute and the instruction count of any set of observations does not depend on the order"
+ },
+ "classification": {
+  "rule": "read from the final relation table by the host, by following non-null labels from entity 1: worlds are the paths that end at a charge symbol; a field with no world is CONTRADICTION; one value is EXACT; two or more is UNKNOWN; field p is INAPPLICABLE when R label 2 points to the marker; field r is ABSENT when R label 3 is null",
+  "format": "EXACT:x, UNKNOWN:a,b,..., CONTRADICTION, INAPPLICABLE, ABSENT; values in increasing order"
+ },
+ "reference": {
+  "kind": "direct enumeration of the 18 worlds with each observation as a predicate on (m, v, q), exact fractions; the classification of every query computed from the eligible worlds",
+  "independence": "it reads no program the encoder emits and shares no code with it"
+ },
+ "runs": {
+  "canonical_prefixes": "the observations in the order above, prefixes of length 0 to 4",
+  "subsets": "all 16 subsets, each in the order above",
+  "permutations": "all 24 orders of the four observations, each at every prefix of length 0 to 4: 120 states"
+ },
+ "expected": {
+  "canonical_prefixes": [
+   {
+    "worlds": 18,
+    "m": "UNKNOWN:1,2",
+    "v": "UNKNOWN:0,1,2",
+    "q": "UNKNOWN:-1,0,1",
+    "E": "UNKNOWN:0,1/2,1,2,4",
+    "p": "INAPPLICABLE",
+    "r": "ABSENT"
+   },
+   {
+    "worlds": 6,
+    "m": "UNKNOWN:1,2",
+    "v": "EXACT:2",
+    "q": "UNKNOWN:-1,0,1",
+    "E": "UNKNOWN:2,4",
+    "p": "INAPPLICABLE",
+    "r": "ABSENT"
+   },
+   {
+    "worlds": 3,
+    "m": "EXACT:2",
+    "v": "EXACT:2",
+    "q": "UNKNOWN:-1,0,1",
+    "E": "EXACT:4",
+    "p": "INAPPLICABLE",
+    "r": "ABSENT"
+   },
+   {
+    "worlds": 1,
+    "m": "EXACT:2",
+    "v": "EXACT:2",
+    "q": "EXACT:0",
+    "E": "EXACT:4",
+    "p": "INAPPLICABLE",
+    "r": "ABSENT"
+   },
+   {
+    "worlds": 0,
+    "m": "CONTRADICTION",
+    "v": "CONTRADICTION",
+    "q": "CONTRADICTION",
+    "E": "CONTRADICTION",
+    "p": "INAPPLICABLE",
+    "r": "ABSENT"
+   }
+  ],
+  "subsets_world_count": {
+   "key": "one character per observation in the order v=2, E=4, q=0, m=1; 1 means it is applied",
+   "counts": {
+    "0000": 18,
+    "1000": 6,
+    "0100": 3,
+    "1100": 3,
+    "0010": 6,
+    "1010": 2,
+    "0110": 1,
+    "1110": 1,
+    "0001": 9,
+    "1001": 3,
+    "0101": 0,
+    "1101": 0,
+    "0011": 3,
+    "1011": 1,
+    "0111": 0,
+    "1111": 0
+   }
+  },
+  "permutations": {
+   "states": 120,
+   "classification_mismatches": 0,
+   "distinct_final_tables_over_24_orders": 1,
+   "backend_divergences": 0
+  },
+  "unknown_is_not_zero": {
+   "after": [
+    "v=2",
+    "E=4"
+   ],
+   "q": "UNKNOWN:-1,0,1",
+   "not": "EXACT:0"
+  },
+  "full_run": {
+   "status": "HALTED",
+   "error": "none",
+   "entity_count": 18,
+   "executed": 86,
+   "allocations": 18,
+   "relation_writes": 55,
+   "searches": 61
+  },
+  "per_part_instructions": {
+   "build": 51,
+   "v=2": 4,
+   "m=1": 1,
+   "q=0": 12,
+   "E=4": 17,
+   "halt": 1
+  },
+  "not_tested": [
+   "an observation that asserts a field to be explicitly absent",
+   "a field whose value is a set that is not a product of fields, other than E"
+  ]
+ },
+ "seed": "none"
+}

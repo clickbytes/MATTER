@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.5.0 (2026-12-06)
+
+- [for] The first test of part 1 passed, on the case drafted for it and with every number written before the run (C-0010 to C-0012). The 18 worlds of mass, speed and charge were held as a tree on the pinned core, four observations cut it, and in all 120 states of the 24 orders of the observations unknown, exact, contradictory, inapplicable and absent were read apart; a charge that was not given was never read as zero, and the answer did not depend on the order. Nothing was overturned. The test could have failed on three counts and did not, but the observations here only remove worlds, so they commute by construction; whether the form keeps this when a change of the system and a change of knowledge are mixed is Q-0007. A first negative control did not see a fault because the reference shared code with the reading; it was fixed before the claims were recorded.
+
 ## 0.4.0 (2026-12-06)
 
 - [for] Both limits found in 0.3 have a way round, each at a stated price, on the same pinned core (C-0007 to C-0009). A marker entity keeps an explicit null apart from a missing argument in all 121 tuples of arity 0 to 4 over A, B and null, and costs one tuple of room. A tree in which a tuple is a node holds all 31 tuples in 31 entities, where the direct encoding held 30, and each is found by a lookup run on the core. No encoding tried holds the 121 tuples at once, which is a bound by counting. Nothing was overturned; this tests part 2 again on one small domain and is not evidence for parts 1 or 3.

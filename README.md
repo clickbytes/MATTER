@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.4.0**, released 2026-12-06.
+**Version 0.5.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0004](iterations/I-0004.md) Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities?
-  - Question: [Q-0012](questions/Q-0012.md) Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities?
-  - Decision: Q-0012 is answered: *yes*, by the tree, for the 31 tuples held at once; null is kept apart by the marker for all 121 tuples and by the tree for those that fit, each at a stated price; and no encoding tried holds 121 tuples in 32 entities,…
+- Last closed iteration: [I-0005](iterations/I-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
+  - Question: [Q-0005](questions/Q-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
+  - Decision: Q-0005 is answered: *yes*, on this world.
   - Direction of its changes: for
-- Recommended next: [Q-0005](questions/Q-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
+- Recommended next: [Q-0004](questions/Q-0004.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
   - Needs: data
-  - To be worked on the branch `version/0.5`
+  - To be worked on the branch `version/0.6`
 
 ## What has been overturned
 
@@ -35,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-9 claims stand: 2 assumed, 7 checked.
+12 claims stand: 2 assumed, 10 checked.
 
 No claim is derived yet.
 
@@ -48,18 +48,22 @@ No claim is derived yet.
 - [C-0007](claims/C-0007.md) · computation, checked · On 2026-12-06, with A, B and a marker entity for an explicit null as the first three entities and one further entity per tuple, each of the 121 tuples of arity 0 to 4 over A, B and null, run alone on the pinned core, halted, equalled the r…
 - [C-0008](claims/C-0008.md) · computation, checked · On 2026-12-06, a tree in which no identity is an entity and each tuple is a node, reached by following relation labels from a root (the child for appending A at label 0, for B at label 1), held all 31 tuples of arity 0 to 4 over A and B in…
 - [C-0009](claims/C-0009.md) · computation, checked · On 2026-12-06, the same tree with null as the third child (label 2) held the 13 tuples of arity 0 to 2 over A, B and null in 13 entities, as 13 different nodes, so the empty tuple and the tuple of one null, and (A) and (A, null), are kept…
+- [C-0010](claims/C-0010.md) · computation, checked · On 2026-12-06, with the 18 worlds held as a tree of 18 entities on the pinned core and each of four observations (speed is 2, energy is 4, charge is 0, mass is 1) applied as cuts of links by the core, 18, 6, 3, 1 and 0 worlds remained afte…
+- [C-0011](claims/C-0011.md) · computation, checked · On the same world, run and classification as C-0010, a charge not given was classified UNKNOWN over -1, 0 and +1 after the observations speed is 2 and energy is 4, and not EXACT 0; a state in which no world remained was classified CONTRADI…
+- [C-0012](claims/C-0012.md) · computation, checked · On 2026-12-06 the whole case, building the 18 worlds and applying the four observations in the canonical order, took 18 entities (of 32), 86 executed instructions (the program writes 87 with the one skipped), 18 allocations, 55 relation wr…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?<br>Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.5.0 | 2026-12-06 | [I-0005](iterations/I-0005.md) | Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? | Q-0005 is answered: *yes*, on this world. | no | for | [v0.5.0](https://github.com/clickbytes/MATTER/tree/v0.5.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-06 | [I-0004](iterations/I-0004.md) | Q-0012 Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? | Q-0012 is answered: *yes*, by the tree, for the 31 tuples held at once; null is kept apart by the marker for all 121 tuples and by the tree for those that fit, each at a stated price; and no encoding tried holds 121 tuples in 32 entities,… | no | for | [v0.4.0](https://github.com/clickbytes/MATTER/tree/v0.4.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-06 | [I-0003](iterations/I-0003.md) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? | Part 2 of the formulation passed its smallest test and is not narrowed: the case could have failed, and the counterexample would have been the smallest failing tuple. | no | neutral | [v0.3.0](https://github.com/clickbytes/MATTER/tree/v0.3.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-06 | [I-0002](iterations/I-0002.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | D-0002: the formulation is adopted as a direction, with `formulation: changed`. | yes | neutral | [v0.2.0](https://github.com/clickbytes/MATTER/tree/v0.2.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.2.0) |
