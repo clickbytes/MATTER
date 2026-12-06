@@ -44,12 +44,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
-## Q-0017 · Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0017.md)
-
-**What would close it.** The missing data found in a search result and written into `references.bib` and the source records, with the reading level left at `secondary` and the limits unchanged.
-
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
@@ -63,3 +57,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0014](questions/Q-0014.md) · Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? · answered by I-0012
 - [Q-0015](questions/Q-0015.md) · Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? · answered by I-0014
 - [Q-0016](questions/Q-0016.md) · Which checked claims of 0.13 to 0.15 have a proof for every input? · answered by I-0016
+- [Q-0017](questions/Q-0017.md) · Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? · answered by I-0017

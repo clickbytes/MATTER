@@ -9,12 +9,12 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 43: 2 assumed, 12 reported, 25 checked, 4 derived |
-| Questions | 6 open or proposed, of 17 |
+| Questions | 5 open or proposed, of 17 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 17: 1 running, 16 closed |
+| Iterations | 17: 17 closed |
 | Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 6 against, 4 for, 10 neutral |
+| Changes, by the way each cut | 6 against, 4 for, 11 neutral |
 
 ## What has been overturned
 
@@ -75,11 +75,10 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0017](../questions/Q-0017.md) | Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? | proposed | data | The missing data found in a search result and written into `references.bib` and the source records, with the reading level left at `secondary` and the limits unchanged. |
 
 ## Iterations under way
 
-- [I-0017](../iterations/I-0017.md) · running · Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? · on Q-0017
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -90,6 +89,6 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.16.0 (2026-12-06)**
+**0.17.0 (2026-12-06)**
 
-- [neutral] Consolidation after 0.13 to 0.15 (Q-0016, C-0043). The condition behind the automaton case, that a partition whose blocks agree on acceptance and on the block of each successor keeps the language, now has a proof for every automaton and an exhaustive test over the 203 partitions of the six states; it is sufficient and not necessary (one partition keeps the language without meeting it). The other results since 0.12 are facts about cases or readings and have no general proof. No novelty was changed. Nothing was refuted.
+- [neutral] The missing bibliographic data of three sources were found (Q-0017): the authors and venue of S-0019, the title and venue of S-0024 and the authors of one paper behind S-0025. Their reading level stays `secondary`, no claim changed, and the data come from search results and were not checked against the publishers. Nothing was refuted.
