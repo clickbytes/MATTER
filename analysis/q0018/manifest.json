@@ -1,0 +1,171 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-H2, the hydrogen levels in a bit-chain encoding",
+ "question": "Q-0018",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c, unchanged; Prog of analysis/q0004/run.py",
+ "representation": "a number is a chain of entities, label 0 the next higher bit (null at the top), label 1 a token entity for a one and null for a zero; the top entity of a nonzero number is a one; zero is the null register",
+ "host_work": "the law, the unit, the product n*n (the core has no multiplication in this encoding), writing the input chains, decoding the final chain",
+ "per_run": {
+  "GB:1": [
+   "HALTED",
+   3,
+   3,
+   true
+  ],
+  "SB:1": [
+   "HALTED",
+   4,
+   4,
+   2
+  ],
+  "GB:2": [
+   "HALTED",
+   10,
+   10,
+   true
+  ],
+  "SB:2": [
+   "HALTED",
+   11,
+   11,
+   8
+  ],
+  "GB:3": [
+   "HALTED",
+   18,
+   18,
+   true
+  ],
+  "SB:3": [
+   "HALTED",
+   19,
+   19,
+   18
+  ],
+  "GB:4": [
+   "HALTED",
+   27,
+   27,
+   true
+  ],
+  "SB:4": [
+   "HALTED",
+   28,
+   28,
+   32
+  ],
+  "GB:5": [
+   "FAILED",
+   null,
+   36,
+   null
+  ],
+  "SB:5": [
+   "FAILED",
+   null,
+   37,
+   null
+  ],
+  "GB:6": [
+   "FAILED",
+   null,
+   47,
+   null
+  ],
+  "SB:6": [
+   "FAILED",
+   null,
+   48,
+   null
+  ],
+  "LB:1,3,4": [
+   "HALTED",
+   10,
+   10,
+   true
+  ],
+  "LB:1,8,9": [
+   "HALTED",
+   14,
+   14,
+   true
+  ],
+  "LB:4,5,9": [
+   "HALTED",
+   15,
+   15,
+   true
+  ],
+  "LB:1,2,4": [
+   "HALTED",
+   9,
+   9,
+   false
+  ],
+  "LB:9,27,36": [
+   "HALTED",
+   22,
+   22,
+   true
+  ],
+  "LB:4,32,36": [
+   "HALTED",
+   22,
+   22,
+   true
+  ],
+  "TB:levels": [
+   "HALTED",
+   14,
+   14,
+   true
+  ],
+  "TB:one": [
+   "HALTED",
+   21,
+   21,
+   true
+  ],
+  "TB:all": [
+   "FAILED",
+   null,
+   44,
+   null
+  ]
+ },
+ "key": "[status, entities, allocations, value]; FAILED means out of memory at entity 32; GB: orbitals 1+3+..+(2n-1) equal to the host's n*n; SB: the same doubled; LB: a + d == b in one unit; TB: the three levels 36, 9, 4 held, with none, one (2-3) or all three line checks",
+ "expectation": {
+  "halted": [
+   "GB:1",
+   "GB:2",
+   "GB:3",
+   "GB:4",
+   "LB:1,2,4",
+   "LB:1,3,4",
+   "LB:1,8,9",
+   "LB:4,32,36",
+   "LB:4,5,9",
+   "LB:9,27,36",
+   "SB:1",
+   "SB:2",
+   "SB:3",
+   "SB:4",
+   "TB:levels",
+   "TB:one"
+  ],
+  "failed": [
+   "GB:5",
+   "GB:6",
+   "SB:5",
+   "SB:6",
+   "TB:all"
+  ]
+ }
+}
