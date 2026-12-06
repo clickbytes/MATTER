@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.23.0 (2026-12-06)
+
+- [neutral] A product on bit chains and the first two radial moments of hydrogen (Q-0022, C-0058 to C-0060). The product is right for five pairs up to 45 times 45. The identities A + q = 3p and p s = S, with A = 2<r> and S = 2<r^2> written from memory and not compared with a source, check on the core for the six states of levels 1 to 3, each in its own run; the relation of order 2, which needs two products, holds whole only for 1s (30 entities) and not in 32 for the five others. One prediction was wrong, K2b for 1s, by a sum the ledger counted and the program omits; the run exits 1 and says so. **A stale statement is corrected:** HYPOTHESIS said that approximate bisimulation had not been searched; it was, in 0.13 (S-0020 to S-0024). Formulation unchanged.
+
 ## 0.22.0 (2026-12-06)
 
 - [against] **A correction to 0.21.** The refusal of the programs for levels 63 and 64, which 0.21 attributed to the core, was the 64 KiB line buffer of the test driver of this repository (Q-0021, C-0055); C-0053 is withdrawn. With the buffer enlarged every earlier result regenerates unchanged, the frozen prediction of Q-0020 holds (the count with a rewritten addend halts at level 63 in 32 entities and fails at 64, C-0056) and a loop that ends on the answer reaches level 45 (C-0057). So capacity does not stop the hydrogen levels before level 45; what stops Q-0009 is a multiplication and a ratio on bit chains (T-0007). Formulation unchanged.

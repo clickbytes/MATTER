@@ -4,7 +4,7 @@
 
 The next steps as a graph, computed from the questions' `blocks` and `blocked_by` and from *What remains* in [HYPOTHESIS.md](../HYPOTHESIS.md). An arrow runs from a question to what it blocks. Green is answered, yellow is ready now, grey waits for a blocker, and a double border waits for the author. It is regenerated at the end of every iteration.
 
-Version 0.22.0, released. The next iteration is `version/0.23`.
+Version 0.23.0, released. The next iteration is `version/0.24`.
 
 ## Graph
 
@@ -17,7 +17,6 @@ flowchart LR
   Q0010["Q-0010<br/>Can the atom and the molecule be connected by a reduction…"]
   Q0011[["Q-0011<br/>Is the form worth carrying below the atom, to the nucleus…"]]
   Q0013["Q-0013<br/>Which established methods already give reductions that ke…"]
-  Q0022["Q-0022<br/>Can a shift-and-add product on bit chains let the core ch…"]
   Q0006 --> Q0009
   Q0008 --> Q0009
   Q0009 --> Q0010
@@ -26,7 +25,7 @@ flowchart LR
   classDef ready fill:#fff3bf,stroke:#c9a400
   classDef wait fill:#eeeeee,stroke:#999999,color:#555555
   class Q0006,Q0008 done
-  class Q0009,Q0003,Q0013,Q0022 ready
+  class Q0009,Q0003,Q0013 ready
   class Q0010,Q0011 wait
 ```
 
@@ -37,7 +36,6 @@ flowchart LR
 | 1 | [Q-0009](../questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | data |
 | 2 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
 | 3 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
-| 4 | [Q-0022](../questions/Q-0022.md) Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop? | data |
 
 **Recommended next:** Q-0009.
 
@@ -62,4 +60,3 @@ flowchart LR
 | Task | What |
 | --- | --- |
 | [T-0006](../tasks/T-0006.md) | Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
-| [T-0007](../tasks/T-0007.md) | Write a multiplication on bit chains and a ratio of two bit chains, so that the radial probability and the reduced mass of Q-0009 can be carried as exact rationals with squares |

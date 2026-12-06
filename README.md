@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.22.0**, released 2026-12-06.
+**Version 0.23.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0022](iterations/I-0022.md) After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45?
-  - Question: [Q-0021](questions/Q-0021.md) After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45?
-  - Decision: Q-0021 is answered, *yes*.
-  - Direction of its changes: against
+- Last closed iteration: [I-0023](iterations/I-0023.md) Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop?
+  - Question: [Q-0022](questions/Q-0022.md) Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop?
+  - Decision: Q-0022 is answered in part: the product exists on bit chains and the exact expectation values <r> and <r^2> of hydrogen are carried as identities on the core for the states of levels 1 to 3, with the relation of order 2 whole only for 1s.
+  - Direction of its changes: neutral
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.23`
+  - To be worked on the branch `version/0.24`
 
 ## What has been overturned
 
@@ -36,7 +36,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What stands
 
-55 claims stand: 2 assumed, 12 reported, 35 checked, 6 derived.
+58 claims stand: 2 assumed, 12 reported, 38 checked, 6 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -93,12 +93,15 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 - [C-0055](claims/C-0055.md) · computation, checked · The refusal 'file length does not match instruction count' of the programs for levels 63 and 64 in 0.21 came from `static char line[1 << 16]` in `analysis/q0002/tuple_driver.c`, the line buffer of the test driver of this repository: a prog…
 - [C-0056](claims/C-0056.md) · computation, checked · The count with the rewritten addend (IP2) halts at level 63 in 32 entities and fails out of memory at entity 32 at level 64 (34 demanded), the limit that the frozen prediction of Q-0020 put there; every level run from 1 to 63 has the deman…
 - [C-0057](claims/C-0057.md) · computation, checked · A count by a loop that stores no target and ends when the accumulator equals the answer the host holds anyway halts for every level run from 1 to 45 (32 entities at 45) and fails out of memory at 46 and 47 (34), with the demand 1 + 2 b(n^2…
+- [C-0058](claims/C-0058.md) · computation, checked · A product on bit chains, with the destination one entity without a bit, the chain of y shared and shifted by one new entity per bit of x and the in-place sum accumulating, gives the right value for 1x1, 3x5, 7x9, 12x13 and 45x45 = 2,025, i…
+- [C-0059](claims/C-0059.md) · computation, checked · With A = 2<r> = 3n^2 - l(l+1) and S = 2<r^2> = n^2 (5n^2 + 1 - 3 l(l+1)), written from memory, the identities A + q = 3p and p s = S (s = 5p + 1 - 3q, p = n^2, q = l(l+1)) check on the core, each in its own run, for the six states of level…
+- [C-0060](claims/C-0060.md) · computation, checked · The identity of order 2, 3s + 4q = 5A + 3, which needs two products, shifts and sums in one run, holds on the core for the state 1s in 30 entities and does not fit in 32 for any of the five states of levels 2 and 3 (out of memory at entity…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0022 Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop?<br>T-0007 Write a multiplication on bit chains and a ratio of two bit chains, so that the radial probability and the reduced mass of Q-0009 can be carried as exact rationals with squares |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
 | access | T-0006 Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
@@ -106,13 +109,13 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.23.0 | 2026-12-06 | [I-0023](iterations/I-0023.md) | Q-0022 Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop? | Q-0022 is answered in part: the product exists on bit chains and the exact expectation values <r> and <r^2> of hydrogen are carried as identities on the core for the states of levels 1 to 3, with the relation of order 2 whole only for 1s. | no | neutral | [v0.23.0](https://github.com/clickbytes/MATTER/tree/v0.23.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.23.0) |
 | 0.22.0 | 2026-12-06 | [I-0022](iterations/I-0022.md) | Q-0021 After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45? | Q-0021 is answered, *yes*. | no | against | [v0.22.0](https://github.com/clickbytes/MATTER/tree/v0.22.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.22.0) |
 | 0.21.0 | 2026-12-06 | [I-0021](iterations/I-0021.md) | Q-0020 Is the limit on the orbital counts of 0.19 the routine's or the core's: does a sum done in place, on the chain it adds to, count further without deallocation? | Q-0020 is answered, in part: the limit of 0.19 (level 4) was **the routine's and not the core's**; an in-place sum reaches level 6, a rewritten addend at least level 24, a looped routine level 16, all on the same core that frees nothing. | no | against | [v0.21.0](https://github.com/clickbytes/MATTER/tree/v0.21.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.21.0) |
 | 0.20.0 | 2026-12-06 | [I-0020](iterations/I-0020.md) | Q-0019 Consolidation after 0.17 to 0.19: which of the checked claims added since state a fact that a short proof gives for every input and not only for the cases run? | Q-0019 is answered. | no | neutral | [v0.20.0](https://github.com/clickbytes/MATTER/tree/v0.20.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.20.0) |
 | 0.19.0 | 2026-12-06 | [I-0019](iterations/I-0019.md) | Q-0018 Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop? | Q-0018 is answered: *yes, to a stated level*. | no | neutral | [v0.19.0](https://github.com/clickbytes/MATTER/tree/v0.19.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.19.0) |
-| 0.18.0 | 2026-12-06 | [I-0018](iterations/I-0018.md) | Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | Q-0009 is **advanced, not answered**: the discrete levels, their counts and three lines are carried exactly and the omissions are stated, but the question asks for a normalised radial probability, a reduced mass and a tolerance against mea… | no | neutral | [v0.18.0](https://github.com/clickbytes/MATTER/tree/v0.18.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.18.0) |
 
-The 5 newest of 22. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 23. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
