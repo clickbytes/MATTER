@@ -27,6 +27,11 @@ description: Use when starting, continuing or closing a research iteration, incl
 4. Update the row of the analysis guide and *What remains* in `HYPOTHESIS.md`.
 5. Set the iteration `closed` with its date; `python build.py --check`. If the iteration moved the formulation, record the decision with `formulation: changed`.
 6. Close the version: skill `version-bump`.
-7. Report to the author in this order: what was decided, what it changes in the hypothesis, what it opens, and the one question recommended next with the reason it has priority.
+7. Regenerate the plan, `python tools/plan.py`: a graph of the next steps computed from the questions' blockers, with
+   what is ready now, what waits and what waits for the author. Commit it with the closing of the version. Review the
+   pull request (read the diff, compare every number in the records with the saved result, run the tests), correct what
+   the review finds, wait for the checks, and merge it with a merge commit. The author has asked that the merge follow
+   the review; a change of the formulation or a question the author has not answered is still put to them first.
+8. Report to the author in this order: what was decided, what it changes in the hypothesis, what it opens, and the one question recommended next with the reason it has priority.
 
 Do not fill a gap in the same pass that finds it: the repair is its own iteration or its own decision.
