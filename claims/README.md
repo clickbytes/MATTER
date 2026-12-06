@@ -6,4 +6,5 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | MATTER takes the NOVA relational machine at one pinned revision as its fixed core, with the limits NOVA reports | assumption | assumed | unknown | not compared |
+| [C-0002](../claims/C-0002.md) | Every MATTER test case is finite and is decided by a reference that shares no code with the candidate | assumption | assumed | unknown | not compared |

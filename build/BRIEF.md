@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 0: none |
-| Questions | 1 open or proposed, of 1 |
-| Decisions | 1 in force, 0 superseded |
-| Iterations | 2: 1 running, 1 closed |
+| Claims | 2: 2 assumed |
+| Questions | 1 open or proposed, of 2 |
+| Decisions | 2 in force, 0 superseded |
+| Iterations | 2: 2 closed |
 | Sources | 0: none |
-| Open tasks | 1, of which 1 wait for a decision or for someone outside |
-| Changes, by the way each cut | 0 against, 0 for, 3 neutral |
+| Open tasks | 0, of which 0 wait for a decision or for someone outside |
+| Changes, by the way each cut | 0 against, 0 for, 4 neutral |
 
 ## What has been overturned
 
@@ -22,21 +22,22 @@ Nothing yet.
 
 ## What stands
 
-Nothing yet.
+- [C-0001](../claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set and the limits that…
+- [C-0002](../claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? | proposed | data | One run of the case drafted as CTX-B in docs/BENCHMARK_PROTOCOL.md, with its manifest and prediction committed first: the ordered tuples of arity 0 to 4 over two distinct identities, each encoded on the pinned core and… |
 
 ## Iterations under way
 
-- [I-0002](../iterations/I-0002.md) · running · What is the hypothesis, stated so that an observation could refute it? · on Q-0001
+None.
 
 ## What waits for a decision or for someone outside
 
-- [T-0001](../tasks/T-0001.md) · decide · needs author · Write the first formulation of the hypothesis and choose the question of the first iteration
+Nothing.
 
 ## Latest released changes
 

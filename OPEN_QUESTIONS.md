@@ -4,12 +4,12 @@
 
 Generated from the question records in `questions/`: where the thinking forks, what would close each fork, and what it needs.
 
-## Q-0001 · What is the hypothesis, stated so that an observation could refute it?
+## Q-0002 · Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?
 
-**Status:** proposed · **Needs:** author · [record](questions/Q-0001.md)
+**Status:** proposed · **Needs:** data · [record](questions/Q-0002.md)
 
-**What would close it.** A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by naming that decision in `answered_by`.
+**What would close it.** One run of the case drafted as CTX-B in docs/BENCHMARK_PROTOCOL.md, with its manifest and prediction committed first: the ordered tuples of arity 0 to 4 over two distinct identities, each encoded on the pinned core and decoded, compared with a reference by direct enumeration that shares no code with the encoder (C-0002). It is answered *yes* if every tuple round-trips, no two distinct tuples have the same encoding, order and repeated arguments are kept, and every operation outside the core is listed and counted. It is answered *no* by the smallest tuple that fails, kept as the counterexample. A tuple that fails only because the core has no room for it is reported as a capacity result, with the exact limit reached, and answers the question *in part*.
 
 ## Settled
 
-None yet.
+- [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

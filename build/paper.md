@@ -8,17 +8,18 @@ clickbytes
 
 ## Abstract
 
-*Not yet written.* State the question, what the records support and what they do not. An abstract says the results that run against the hypothesis in the same paragraph as those that run for it.
+MATTER asks whether what is known about a system, matter at different scales included, can be written as relations in context and computed with on one small fixed relational core, with everything done outside that core shown and counted. The formulation is loose on purpose and is to be narrowed by results. Nothing has been tested yet: the records hold the formulation, its assumptions and what would count against each of its parts, and no claim for or against it. The tables below are rendered from those records.
 
 ## 1. The hypothesis
 
-*Not yet written.* The formulation is kept in `HYPOTHESIS.md`; this section argues for it. Prose here explains and connects. It never adds a claim: a claim is a record, and the tables below are rendered from the records.
+The formulation is kept in `HYPOTHESIS.md`, in three parts: relations in context, one small core, and reductions across scales. It was adopted as a direction and not as a bounded prediction, because a bounded one could not be agreed without assuming its result. The argument for starting loose is that the first cases that would sharpen it are small and finite, and each part already names what would count against it; the argument against is that a loose statement restricts more often than it is refuted, which is why every narrowing is a recorded decision. Prose here explains and connects. It never adds a claim: a claim is a record, and the tables below are rendered from the records.
 
 ### 1.1 Decisions in force
 
 | Id | Decision | Date |
 | --- | --- | --- |
 | [D-0001](../decisions/D-0001.md) | The project is kept as a research compendium of records, with one validator and generated views | 2026-12-03 |
+| [D-0002](../decisions/D-0002.md) | The first formulation is adopted as a loose direction in three parts, to be narrowed by results | 2026-12-06 |
 
 ## 2. Claims and their evidence
 
@@ -26,7 +27,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 
 | Id | Claim | Type | Status | Novelty | Against its source |
 | --- | --- | --- | --- | --- | --- |
-| | No claim is recorded yet. | | | | |
+| [C-0001](../claims/C-0001.md) | MATTER takes the NOVA relational machine at one pinned revision as its fixed core, with the limits NOVA reports | assumption | assumed | unknown | not compared |
+| [C-0002](../claims/C-0002.md) | Every MATTER test case is finite and is decided by a reference that shares no code with the candidate | assumption | assumed | unknown | not compared |
 
 ## 3. What is open
 
@@ -34,4 +36,4 @@ The questions this work has not settled, each with what would close it and what 
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0001](../questions/Q-0001.md) | What is the hypothesis, stated so that an observation could refute it? | proposed | author | A formulation in HYPOTHESIS.md with its assumptions recorded as claims of type `assumption`, at least one claim that carries a filled `What would end it`, and a decision that adopts the formulation. It is closed by nami… |
+| [Q-0002](../questions/Q-0002.md) | Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? | proposed | data | One run of the case drafted as CTX-B in docs/BENCHMARK_PROTOCOL.md, with its manifest and prediction committed first: the ordered tuples of arity 0 to 4 over two distinct identities, each encoded on the pinned core and… |
