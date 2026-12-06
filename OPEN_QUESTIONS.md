@@ -44,6 +44,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
+## Q-0020 · Is the limit on the orbital counts of 0.19 the routine's or the core's: does a sum done in place, on the chain it adds to, count further without deallocation?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0020.md)
+
+**What would close it.** The counts of 0.19 again with two in-place routines, a prediction first: one that adds a freshly built chain into the accumulator, one that also rewrites a single addend chain. Answered with the level reached by each, against level 4 for the sums of 0.19, and with a proof of the bound if the formulas allow one.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

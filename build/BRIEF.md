@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 51: 2 assumed, 12 reported, 31 checked, 6 derived |
-| Questions | 5 open or proposed, of 19 |
+| Questions | 6 open or proposed, of 20 |
 | Decisions | 6 in force, 0 superseded |
 | Iterations | 20: 20 closed |
 | Sources | 27: 27 secondary |
@@ -83,6 +83,7 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0020](../questions/Q-0020.md) | Is the limit on the orbital counts of 0.19 the routine's or the core's: does a sum done in place, on the chain it adds to, count further without deallocation? | open | data | The counts of 0.19 again with two in-place routines, a prediction first: one that adds a freshly built chain into the accumulator, one that also rewrites a single addend chain. Answered with the level reached by each, a… |
 
 ## Iterations under way
 
