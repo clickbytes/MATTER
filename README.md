@@ -15,9 +15,13 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What is happening now
 
-- No iteration has been closed yet.
-- Under way: [I-0001](iterations/I-0001.md) Decide the initial falsifiable MATTER formulation · planned · on the branch `version/0.1`
-- No question is open to be taken next.
+- Last closed iteration: [I-0001](iterations/I-0001.md) Decide the initial falsifiable MATTER formulation
+  - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
+  - Decision: The iteration closes without a formulation, by the branch of the prediction that says to leave the question open rather than restrict the scope: the draft is not yet bounded enough for a restriction to mean anything.
+  - Direction of its changes: neutral
+- Recommended next: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
+  - Needs: author
+  - To be worked on the branch `version/0.2`
 
 ## What has been overturned
 

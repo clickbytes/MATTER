@@ -11,10 +11,10 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 0: none |
 | Questions | 1 open or proposed, of 1 |
 | Decisions | 1 in force, 0 superseded |
-| Iterations | 1: 1 planned |
+| Iterations | 1: 1 closed |
 | Sources | 0: none |
 | Open tasks | 1, of which 1 wait for a decision or for someone outside |
-| Changes, by the way each cut | 0 against, 0 for, 2 neutral |
+| Changes, by the way each cut | 0 against, 0 for, 3 neutral |
 
 ## What has been overturned
 
@@ -32,7 +32,7 @@ Nothing yet.
 
 ## Iterations under way
 
-- [I-0001](../iterations/I-0001.md) · planned · Decide the initial falsifiable MATTER formulation · on Q-0001
+None.
 
 ## What waits for a decision or for someone outside
 
