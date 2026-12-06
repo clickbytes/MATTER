@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.2.0**, released 2026-12-06.
+**Version 0.3.0**, in progress, draft: this is not a release. The last released version is 0.2.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
   - Decision: D-0002: the formulation is adopted as a direction, with `formulation: changed`.
   - Direction of its changes: neutral
-- Recommended next: [Q-0002](questions/Q-0002.md) Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?
+- Under way: [I-0003](iterations/I-0003.md) Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? · running · on the branch `version/0.3`
+- Recommended next: [Q-0003](questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
   - Needs: data
-  - To be worked on the branch `version/0.3`
+  - To be worked on the branch `version/0.4`
 
 ## What has been overturned
 

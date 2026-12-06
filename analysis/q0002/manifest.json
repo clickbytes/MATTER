@@ -1,0 +1,73 @@
+{
+  "format": "matter-case-manifest/1",
+  "case": "CTX-B",
+  "question": "Q-0002",
+  "frozen": "2026-12-06, before any result of this case was obtained",
+  "core": {
+    "repository": "https://github.com/clickbytes/NOVA",
+    "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+    "tag": "v0.2.0",
+    "backends": ["rel_step_c", "rel_step_asm"],
+    "entity_limit": 32,
+    "labels_per_entity": 4,
+    "registers": 16,
+    "opcodes": ["NEW", "GET", "SET", "COPY", "JEQ", "HALT"]
+  },
+  "encoding": {
+    "name": "direct",
+    "rule": "identities A and B are the first two entities allocated (entity 1 and 2). A tuple is one further entity T. Argument i of the tuple is the identity written to relation label i of T, for i = 0..arity-1; labels from arity upward are left unset (null).",
+    "program": "NEW r1; NEW r2; NEW r3; SET r3,0,rX0; ... SET r3,k-1,rXk-1; HALT, where rXi is r1 for A and r2 for B"
+  },
+  "domain": {
+    "identities": ["A", "B"],
+    "arities": [0, 1, 2, 3, 4],
+    "tuples_per_arity": [1, 2, 4, 8, 16],
+    "tuples_total": 31,
+    "order": "by arity, then lexicographic with A before B"
+  },
+  "reference": {
+    "kind": "direct enumeration of the domain, and the final relation table computed from the rule above by a formula, written apart from the encoder",
+    "independence": "the expected tuple set comes from itertools.product, and the expected final state of each run from the identity assignment A=1, B=2, T=3; neither reads the program the encoder emits"
+  },
+  "runs": {
+    "independent": "one fresh core state per tuple; 31 runs",
+    "residency": "one run holding A, B and all 31 tuples at once, in the order above",
+    "over_arity": "a program that writes relation label 4 of T, decoded by the core's own loader",
+    "null_probe": "all tuples of arity 0..4 over {A, B, null}, 121 in all, compared as 4-label vectors; no core run"
+  },
+  "expected": {
+    "independent_runs": {
+      "status": "HALTED",
+      "error": "none",
+      "round_trip_failures": 0,
+      "distinct_encodings": 31,
+      "backend_divergences": 0,
+      "executed_total": 222,
+      "allocations_total": 93,
+      "relation_writes_total": 98,
+      "searches_total": 98
+    },
+    "residency": {
+      "status": "FAILED",
+      "error": "OOM",
+      "entity_count_at_failure": 32,
+      "tuples_completely_written": 30,
+      "first_tuple_not_allocated": ["B", "B", "B", "B"]
+    },
+    "over_arity": {
+      "loader_refuses": true,
+      "field": "b",
+      "reason": "relation label out of range",
+      "run_started": false
+    },
+    "null_probe": {
+      "tuples": 121,
+      "distinct_label_vectors": 81,
+      "tuples_sharing_a_vector_with_another": 67,
+      "vectors_shared_by_more_than_one_tuple": 27,
+      "smallest_collision": [[], ["null"]]
+    }
+  },
+  "units": "counts of entities, instructions and tuples; no physical quantity",
+  "seed": "none: the case has no random element"
+}

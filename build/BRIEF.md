@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.2.0** · a research programme, not peer reviewed
+**Version 0.3.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 2: 2 assumed |
 | Questions | 10 open or proposed, of 11 |
 | Decisions | 2 in force, 0 superseded |
-| Iterations | 2: 2 closed |
+| Iterations | 3: 1 running, 2 closed |
 | Sources | 0: none |
 | Open tasks | 1, of which 0 wait for a decision or for someone outside |
 | Changes, by the way each cut | 0 against, 0 for, 4 neutral |
@@ -42,7 +42,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0003](../iterations/I-0003.md) · running · Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? · on Q-0002
 
 ## What waits for a decision or for someone outside
 
