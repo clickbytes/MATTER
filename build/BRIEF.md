@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 57: 2 assumed, 12 reported, 35 checked, 6 derived, 1 refuted, 1 withdrawn |
-| Questions | 5 open or proposed, of 21 |
+| Questions | 6 open or proposed, of 22 |
 | Decisions | 6 in force, 0 superseded |
 | Iterations | 22: 22 closed |
 | Sources | 27: 27 secondary |
@@ -88,6 +88,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0022](../questions/Q-0022.md) | Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop? | open | data | A product routine with its demand formula first, then the relations A + q = 3p and 3S + 4pq = p(5A + 3) for the states (n, l) of levels 1 to 3, a prediction before the run of which states fit in 32 entities. Answered wi… |
 
 ## Iterations under way
 
