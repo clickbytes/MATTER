@@ -17,15 +17,14 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.15.0**, in progress, draft: this is not a release. The last released version is 0.14.0, on 2026-12-06.
+**Version 0.15.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0014](iterations/I-0014.md) Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently?
-  - Question: [Q-0015](questions/Q-0015.md) Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently?
-  - Decision: Q-0015 is **answered, yes, on this automaton**: the form can check a reduction by its own instructions and say what breaks, in the same description as what is kept.
-  - Direction of its changes: neutral
-- Under way: [I-0015](iterations/I-0015.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? · running · on the branch `version/0.15`
+- Last closed iteration: [I-0015](iterations/I-0015.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
+  - Question: [Q-0013](questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
+  - Decision: Q-0013 stays `open`, advanced and not answered, now with 17 works; there is no further pass to make without the full texts (T-0006), and the next search would add summaries to summaries.
+  - Direction of its changes: against
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
   - To be worked on the branch `version/0.16`
@@ -36,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-39 claims stand: 2 assumed, 9 reported, 25 checked, 3 derived.
+42 claims stand: 2 assumed, 12 reported, 25 checked, 3 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -77,6 +76,9 @@ Nothing has been refuted yet.
 - [C-0037](claims/C-0037.md) · computation, checked · Of five candidate partitions of the six-state automaton of the manifest, the core reports lossless the identity (6 blocks) and the minimal partition (4 blocks), and reports a violation for the three that merge states of different behaviour…
 - [C-0038](claims/C-0038.md) · computation, checked · For the three lossy candidates the core reports a witness of the first violation of its scan: the pair (0, 1) breaks at letter a, (3, 5) at acceptance, (1, 5) at letter a, as the reference predicts.
 - [C-0039](claims/C-0039.md) · computation, checked · The checks of Q-0015 fail when the scan is wrong: without the acceptance comparison the merge of the accepting states with the sink is reported lossless, and a scan that never follows the letter a differs for the other two merges.
+- [C-0040](claims/C-0040.md) · observation, reported · As reported by the summaries of S-0025 and not read in the works: the Mori-Zwanzig formalism uses a projection operator to separate resolved from unresolved variables; the generalised Langevin equation that results for the resolved ones is…
+- [C-0041](claims/C-0041.md) · observation, reported · As reported by the summaries of S-0026 and S-0027 and not read in the works: in Wilsonian renormalisation the high-momentum modes are integrated out and the low-energy theory depends on relevant, marginal and sometimes irrelevant operators…
+- [C-0042](claims/C-0042.md) · observation, reported · After the third pass, no work among the 17 found for part 3 (S-0011 to S-0027) was described, in the summaries reached, as keeping an observable, stating the loss and holding both in one exact description on a fixed core of six instruction…
 
 ## What is open, and who has to move it
 
@@ -90,13 +92,13 @@ Nothing has been refuted yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.15.0 | 2026-12-06 | [I-0015](iterations/I-0015.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 17 works; there is no further pass to make without the full texts (T-0006), and the next search would add summaries to summaries. | no | against | [v0.15.0](https://github.com/clickbytes/MATTER/tree/v0.15.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.15.0) |
 | 0.14.0 | 2026-12-06 | [I-0014](iterations/I-0014.md) | Q-0015 Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? | Q-0015 is **answered, yes, on this automaton**: the form can check a reduction by its own instructions and say what breaks, in the same description as what is kept. | no | neutral | [v0.14.0](https://github.com/clickbytes/MATTER/tree/v0.14.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.14.0) |
 | 0.13.0 | 2026-12-06 | [I-0013](iterations/I-0013.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 14 works. | no | against | [v0.13.0](https://github.com/clickbytes/MATTER/tree/v0.13.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.13.0) |
 | 0.12.0 | 2026-12-06 | [I-0012](iterations/I-0012.md) | Q-0014 Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? | Q-0014 is answered: three claims are derived, the rest stay `checked`, and no novelty is changed before the full texts are read. | no | neutral | [v0.12.0](https://github.com/clickbytes/MATTER/tree/v0.12.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.12.0) |
 | 0.11.0 | 2026-12-06 | [I-0011](iterations/I-0011.md) | Q-0008 Can a reduction state its own loss on the two-spin control? | Q-0008 is **answered, yes, on this control**: the form can state, as a result of the reduction, that two states are not told apart by the one-spin description and by how much, and does not return one energy. | no | neutral | [v0.11.0](https://github.com/clickbytes/MATTER/tree/v0.11.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.11.0) |
-| 0.10.0 | 2026-12-06 | [I-0010](iterations/I-0010.md) | Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | Q-0006 is **answered, yes, on this small case**: the form can hold dimension, unit and frame and refuse the ill-formed inputs, with the limits above. | no | neutral | [v0.10.0](https://github.com/clickbytes/MATTER/tree/v0.10.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.10.0) |
 
-The 5 newest of 14. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 15. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

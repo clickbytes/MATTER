@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.15.0 (2026-12-06)
+
+- [against] The idea of a reduction that states what it leaves out is established in four fields (C-0040 to C-0042). A third search, read as summaries only, found the Mori-Zwanzig projection, which carries the loss in the same equation as what is kept, renormalisation, which drops irrelevant operators, and the information bottleneck, which weighs relevance against compression. What is left of part 3 is the finite, exact, small-core setting, which the programme has tested in two controls (a bound and a witness). No further pass on Q-0013 is useful without the full texts (T-0006). The expectations of the prediction held; nothing was refuted and the formulation is unchanged.
+
 ## 0.14.0 (2026-12-06)
 
 - [neutral] A second worked case of part 3 on the core: a reduction of a finite automaton states its loss as a witness (Q-0015, C-0037 to C-0039). Of five candidate partitions of a six-state automaton the core reported lossless the two that keep the language and, for the three that merge states of different behaviour, the pair and what breaks (acceptance or a letter); the reference agreed. The condition is partition refinement's and is established; the witness is the first violation of a scan, not the shortest word. A negative control named in the prediction could not fail and was replaced. Decision D-0006 records the scope of the instruction to iterate forward. T-0003 is not answered. Nothing was refuted.
