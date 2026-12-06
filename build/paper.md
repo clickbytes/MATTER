@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.15.0** · a research programme, not peer reviewed
+**Version 0.16.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -73,6 +73,7 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0040](../claims/C-0040.md) | The Mori-Zwanzig projection states what a reduction leaves out in the same equation as what it keeps: the generalised Langevin equation for the resolved variables carries a memory kernel and a random force that stand for the unresolved ones and are linked by a fluctuation-dissipation relation | observation | reported | known | not compared |
 | [C-0041](../claims/C-0041.md) | Renormalisation and the information bottleneck state a loss in their own terms: renormalisation drops the coefficients of irrelevant operators, whose information is erased as the flow proceeds, and the information bottleneck weighs what a compressed variable keeps about a target against how much it compresses, with a parameter beta | observation | reported | known | not compared |
 | [C-0042](../claims/C-0042.md) | After the third pass, no work among the 17 found for part 3 was described, in the summaries reached, as keeping an observable, stating the loss and holding both in one exact description on a fixed core of six instructions; the Mori-Zwanzig projection comes nearest, with the loss in the same equation, for a chosen set of observables | observation | reported | unknown | not compared |
+| [C-0043](../claims/C-0043.md) | A partition of the states of a deterministic automaton whose blocks agree on acceptance and send each letter into one block keeps the language, so a candidate that the scan of 0.14.0 reports lossless keeps it; the condition is sufficient and not necessary | theorem | derived | known | not compared |
 
 ## 3. What is open
 

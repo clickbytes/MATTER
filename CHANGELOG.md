@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.16.0 (2026-12-06)
+
+- [neutral] Consolidation after 0.13 to 0.15 (Q-0016, C-0043). The condition behind the automaton case, that a partition whose blocks agree on acceptance and on the block of each successor keeps the language, now has a proof for every automaton and an exhaustive test over the 203 partitions of the six states; it is sufficient and not necessary (one partition keeps the language without meeting it). The other results since 0.12 are facts about cases or readings and have no general proof. No novelty was changed. Nothing was refuted.
+
 ## 0.15.0 (2026-12-06)
 
 - [against] The idea of a reduction that states what it leaves out is established in four fields (C-0040 to C-0042). A third search, read as summaries only, found the Mori-Zwanzig projection, which carries the loss in the same equation as what is kept, renormalisation, which drops irrelevant operators, and the information bottleneck, which weighs relevance against compression. What is left of part 3 is the finite, exact, small-core setting, which the programme has tested in two controls (a bound and a witness). No further pass on Q-0013 is useful without the full texts (T-0006). The expectations of the prediction held; nothing was refuted and the formulation is unchanged.

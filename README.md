@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.15.0**, released 2026-12-06.
+**Version 0.16.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0015](iterations/I-0015.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
-  - Question: [Q-0013](questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
-  - Decision: Q-0013 stays `open`, advanced and not answered, now with 17 works; there is no further pass to make without the full texts (T-0006), and the next search would add summaries to summaries.
-  - Direction of its changes: against
+- Last closed iteration: [I-0016](iterations/I-0016.md) Which checked claims of 0.13 to 0.15 have a proof for every input?
+  - Question: [Q-0016](questions/Q-0016.md) Which checked claims of 0.13 to 0.15 have a proof for every input?
+  - Decision: Q-0016 is answered: one theorem derived, the rest stay `checked` or `reported`.
+  - Direction of its changes: neutral
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.16`
+  - To be worked on the branch `version/0.17`
 
 ## What has been overturned
 
@@ -35,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-42 claims stand: 2 assumed, 12 reported, 25 checked, 3 derived.
+43 claims stand: 2 assumed, 12 reported, 25 checked, 4 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -79,6 +79,7 @@ Nothing has been refuted yet.
 - [C-0040](claims/C-0040.md) · observation, reported · As reported by the summaries of S-0025 and not read in the works: the Mori-Zwanzig formalism uses a projection operator to separate resolved from unresolved variables; the generalised Langevin equation that results for the resolved ones is…
 - [C-0041](claims/C-0041.md) · observation, reported · As reported by the summaries of S-0026 and S-0027 and not read in the works: in Wilsonian renormalisation the high-momentum modes are integrated out and the low-energy theory depends on relevant, marginal and sometimes irrelevant operators…
 - [C-0042](claims/C-0042.md) · observation, reported · After the third pass, no work among the 17 found for part 3 (S-0011 to S-0027) was described, in the summaries reached, as keeping an observable, stating the loss and holding both in one exact description on a fixed core of six instruction…
+- [C-0043](claims/C-0043.md) · theorem, derived · A partition of the states of a deterministic automaton whose blocks agree on acceptance and send each letter into one block keeps the language, so a candidate that the scan of 0.14.0 reports lossless keeps it.
 
 ## What is open, and who has to move it
 
@@ -92,13 +93,13 @@ Nothing has been refuted yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.16.0 | 2026-12-06 | [I-0016](iterations/I-0016.md) | Q-0016 Which checked claims of 0.13 to 0.15 have a proof for every input? | Q-0016 is answered: one theorem derived, the rest stay `checked` or `reported`. | no | neutral | [v0.16.0](https://github.com/clickbytes/MATTER/tree/v0.16.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.16.0) |
 | 0.15.0 | 2026-12-06 | [I-0015](iterations/I-0015.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 17 works; there is no further pass to make without the full texts (T-0006), and the next search would add summaries to summaries. | no | against | [v0.15.0](https://github.com/clickbytes/MATTER/tree/v0.15.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.15.0) |
 | 0.14.0 | 2026-12-06 | [I-0014](iterations/I-0014.md) | Q-0015 Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? | Q-0015 is **answered, yes, on this automaton**: the form can check a reduction by its own instructions and say what breaks, in the same description as what is kept. | no | neutral | [v0.14.0](https://github.com/clickbytes/MATTER/tree/v0.14.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.14.0) |
 | 0.13.0 | 2026-12-06 | [I-0013](iterations/I-0013.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 14 works. | no | against | [v0.13.0](https://github.com/clickbytes/MATTER/tree/v0.13.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.13.0) |
 | 0.12.0 | 2026-12-06 | [I-0012](iterations/I-0012.md) | Q-0014 Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? | Q-0014 is answered: three claims are derived, the rest stay `checked`, and no novelty is changed before the full texts are read. | no | neutral | [v0.12.0](https://github.com/clickbytes/MATTER/tree/v0.12.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.12.0) |
-| 0.11.0 | 2026-12-06 | [I-0011](iterations/I-0011.md) | Q-0008 Can a reduction state its own loss on the two-spin control? | Q-0008 is **answered, yes, on this control**: the form can state, as a result of the reduction, that two states are not told apart by the one-spin description and by how much, and does not return one energy. | no | neutral | [v0.11.0](https://github.com/clickbytes/MATTER/tree/v0.11.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.11.0) |
 
-The 5 newest of 15. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 16. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
