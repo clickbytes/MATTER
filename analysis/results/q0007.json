@@ -1,0 +1,254 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-E, a step and an observation",
+ "checks": [
+  {
+   "check": "first encoding: sequences that did not halt are those with a step after an observation",
+   "expected": [
+    "A,B,D,S",
+    "A,B,S",
+    "A,B,S,D",
+    "A,D,B,S",
+    "A,D,S",
+    "A,D,S,B",
+    "A,S",
+    "A,S,B",
+    "A,S,B,D",
+    "A,S,D",
+    "A,S,D,B",
+    "B,A,D,S",
+    "B,A,S",
+    "B,A,S,D",
+    "B,D,A,S",
+    "B,D,S",
+    "B,D,S,A",
+    "B,S",
+    "B,S,A",
+    "B,S,A,D",
+    "B,S,D",
+    "B,S,D,A",
+    "D,A,B,S",
+    "D,A,S",
+    "D,A,S,B",
+    "D,B,A,S",
+    "D,B,S",
+    "D,B,S,A",
+    "D,S",
+    "D,S,A",
+    "D,S,A,B",
+    "D,S,B",
+    "D,S,B,A"
+   ],
+   "observed": [
+    "A,B,D,S",
+    "A,B,S",
+    "A,B,S,D",
+    "A,D,B,S",
+    "A,D,S",
+    "A,D,S,B",
+    "A,S",
+    "A,S,B",
+    "A,S,B,D",
+    "A,S,D",
+    "A,S,D,B",
+    "B,A,D,S",
+    "B,A,S",
+    "B,A,S,D",
+    "B,D,A,S",
+    "B,D,S",
+    "B,D,S,A",
+    "B,S",
+    "B,S,A",
+    "B,S,A,D",
+    "B,S,D",
+    "B,S,D,A",
+    "D,A,B,S",
+    "D,A,S",
+    "D,A,S,B",
+    "D,B,A,S",
+    "D,B,S",
+    "D,B,S,A",
+    "D,S",
+    "D,S,A",
+    "D,S,A,B",
+    "D,S,B",
+    "D,S,B,A"
+   ],
+   "ok": true
+  },
+  {
+   "check": "first encoding: how they failed",
+   "expected": [
+    [
+     "FAILED",
+     "NULL_SOURCE"
+    ]
+   ],
+   "observed": [
+    [
+     "FAILED",
+     "NULL_SOURCE"
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "first encoding: the sequences that halted equal the manifest",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "sequences run",
+   "expected": 65,
+   "observed": 65,
+   "ok": true
+  },
+  {
+   "check": "sequences that halted",
+   "expected": 65,
+   "observed": 65,
+   "ok": true
+  },
+  {
+   "check": "sequences that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "observations swapped with one another: [pairs, same result]",
+   "expected": [
+    66,
+    66
+   ],
+   "observed": [
+    66,
+    66
+   ],
+   "ok": true
+  },
+  {
+   "check": "observation A swapped with the step: [pairs, different result]",
+   "expected": [
+    22,
+    0
+   ],
+   "observed": [
+    22,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "observation B swapped with the step: [pairs, different result]",
+   "expected": [
+    22,
+    14
+   ],
+   "observed": [
+    22,
+    14
+   ],
+   "ok": true
+  },
+  {
+   "check": "observation D swapped with the step: [pairs, different result]",
+   "expected": [
+    22,
+    14
+   ],
+   "observed": [
+    22,
+    14
+   ],
+   "ok": true
+  },
+  {
+   "check": "B alone is a contradiction",
+   "expected": {
+    "clock": 0,
+    "entities": 14,
+    "v": "CONTRADICTION",
+    "worlds": 0,
+    "x": "CONTRADICTION",
+    "x0": "CONTRADICTION"
+   },
+   "observed": {
+    "clock": 0,
+    "entities": 14,
+    "v": "CONTRADICTION",
+    "worlds": 0,
+    "x": "CONTRADICTION",
+    "x0": "CONTRADICTION"
+   },
+   "ok": true
+  },
+  {
+   "check": "S then B keeps the prior state and the new position",
+   "expected": {
+    "clock": 1,
+    "entities": 25,
+    "v": "EXACT:2",
+    "worlds": 1,
+    "x": "EXACT:6",
+    "x0": "EXACT:0"
+   },
+   "observed": {
+    "clock": 1,
+    "entities": 25,
+    "v": "EXACT:2",
+    "worlds": 1,
+    "x": "EXACT:6",
+    "x0": "EXACT:0"
+   },
+   "ok": true
+  },
+  {
+   "check": "B then S does not remove the contradiction",
+   "expected": {
+    "clock": 1,
+    "entities": 25,
+    "v": "CONTRADICTION",
+    "worlds": 0,
+    "x": "CONTRADICTION",
+    "x0": "CONTRADICTION"
+   },
+   "observed": {
+    "clock": 1,
+    "entities": 25,
+    "v": "CONTRADICTION",
+    "worlds": 0,
+    "x": "CONTRADICTION",
+    "x0": "CONTRADICTION"
+   },
+   "ok": true
+  },
+  {
+   "check": "entities are 14 or 25",
+   "expected": [
+    14,
+    25
+   ],
+   "observed": [
+    14,
+    25
+   ],
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "instructions_executed_not_compared": {
+  "largest": 393,
+  "sequence_S": 144,
+  "sequence_empty": 32,
+  "smallest": 32
+ },
+ "question": "Q-0007"
+}
