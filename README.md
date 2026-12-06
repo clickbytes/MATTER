@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.14.0**, released 2026-12-06.
+**Version 0.15.0**, in progress, draft: this is not a release. The last released version is 0.14.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0015](questions/Q-0015.md) Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently?
   - Decision: Q-0015 is **answered, yes, on this automaton**: the form can check a reduction by its own instructions and say what breaks, in the same description as what is kept.
   - Direction of its changes: neutral
+- Under way: [I-0015](iterations/I-0015.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? · running · on the branch `version/0.15`
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.15`
+  - To be worked on the branch `version/0.16`
 
 ## What has been overturned
 

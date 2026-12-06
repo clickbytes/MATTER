@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.14.0** · a research programme, not peer reviewed
+**Version 0.15.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 39: 2 assumed, 9 reported, 25 checked, 3 derived |
 | Questions | 5 open or proposed, of 15 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 14: 14 closed |
+| Iterations | 15: 1 running, 14 closed |
 | Sources | 24: 24 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
 | Changes, by the way each cut | 5 against, 4 for, 9 neutral |
@@ -74,7 +74,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0015](../iterations/I-0015.md) · running · Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? · on Q-0013
 
 ## What waits for a decision or for someone outside
 
