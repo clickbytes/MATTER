@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.8.0**, released 2026-12-06.
+**Version 0.9.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0008](iterations/I-0008.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
-  - Question: [Q-0003](questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
-  - Decision: Q-0003 is **advanced and not answered**: it needs the works read at the level of the full text, for Belnap, Codd, Reiter and Imielinski and Lipski at least, and the searches not yet made.
+- Last closed iteration: [I-0009](iterations/I-0009.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
+  - Question: [Q-0013](questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
+  - Decision: Q-0013 is **advanced and not answered**, for the same reason as Q-0003: the works are read as summaries.
   - Direction of its changes: against
-- Recommended next: [Q-0013](questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
+- Recommended next: [Q-0006](questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
   - Needs: data
-  - To be worked on the branch `version/0.9`
+  - To be worked on the branch `version/0.10`
 
 ## What has been overturned
 
@@ -35,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-21 claims stand: 2 assumed, 3 reported, 16 checked.
+24 claims stand: 2 assumed, 6 reported, 16 checked.
 
 No claim is derived yet.
 
@@ -60,6 +60,9 @@ No claim is derived yet.
 - [C-0019](claims/C-0019.md) · observation, reported · As reported by the summaries of S-0001, S-0003 and S-0004, and not read in the works: Belnap's four-valued logic has the values true, false, both and neither, so that a conflict between sources (both) is kept apart from no report (neither)…
 - [C-0020](claims/C-0020.md) · observation, reported · As reported by the summaries of S-0005, S-0006, S-0007, S-0009 and S-0010, and not read in the works: conditional tables attach a condition to each row of an incomplete table (Imielinski and Lipski 1984); semirings of polynomials represent…
 - [C-0021](claims/C-0021.md) · observation, reported · Among the ten works found (S-0001 to S-0010), none was described, in the summaries that were reached, as keeping unknown, absent, inapplicable and contradictory apart in one structure with one rule, and none as running on a fixed core of s…
+- [C-0022](claims/C-0022.md) · observation, reported · As reported by the summaries of S-0011 to S-0015 and S-0018, and not read in the works: the relational coarsest partition algorithm of Paige and Tarjan, which applies to bisimulation, and Hopcroft's partition refinement for automata group…
+- [C-0023](claims/C-0023.md) · observation, reported · As reported by the summaries of S-0012, S-0016, S-0017 and S-0019, and not read in the works: Buchholz extends lumpability to near lumpability, yielding an approximate aggregation; balanced truncation has an a priori computable error bound…
+- [C-0024](claims/C-0024.md) · observation, reported · Among the nine works found for part 3 (S-0011 to S-0019), none was described, in the summaries that were reached, as keeping an observable, stating the loss and holding both in one description, or as running on a fixed core of six instruct…
 
 ## What is open, and who has to move it
 
@@ -73,13 +76,13 @@ No claim is derived yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.9.0 | 2026-12-06 | [I-0009](iterations/I-0009.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 is **advanced and not answered**, for the same reason as Q-0003: the works are read as summaries. | no | against | [v0.9.0](https://github.com/clickbytes/MATTER/tree/v0.9.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.9.0) |
 | 0.8.0 | 2026-12-06 | [I-0008](iterations/I-0008.md) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | Q-0003 is **advanced and not answered**: it needs the works read at the level of the full text, for Belnap, Codd, Reiter and Imielinski and Lipski at least, and the searches not yet made. | no | against | [v0.8.0](https://github.com/clickbytes/MATTER/tree/v0.8.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.8.0) |
 | 0.7.0 | 2026-12-06 | [I-0007](iterations/I-0007.md) | Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description? | Q-0007 is answered: *yes, on this case*. | no | for | [v0.7.0](https://github.com/clickbytes/MATTER/tree/v0.7.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.7.0) |
 | 0.6.0 | 2026-12-06 | [I-0006](iterations/I-0006.md) | Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? | Q-0004 is answered: *yes, for classroom numbers*. | no | against | [v0.6.0](https://github.com/clickbytes/MATTER/tree/v0.6.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.6.0) |
 | 0.5.0 | 2026-12-06 | [I-0005](iterations/I-0005.md) | Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? | Q-0005 is answered: *yes*, on this world. | no | for | [v0.5.0](https://github.com/clickbytes/MATTER/tree/v0.5.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.5.0) |
-| 0.4.0 | 2026-12-06 | [I-0004](iterations/I-0004.md) | Q-0012 Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? | Q-0012 is answered: *yes*, by the tree, for the 31 tuples held at once; null is kept apart by the marker for all 121 tuples and by the tree for those that fit, each at a stated price; and no encoding tried holds 121 tuples in 32 entities,… | no | for | [v0.4.0](https://github.com/clickbytes/MATTER/tree/v0.4.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.4.0) |
 
-The 5 newest of 8. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 9. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.8.0** · a research programme, not peer reviewed
+**Version 0.9.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 21: 2 assumed, 3 reported, 16 checked |
+| Claims | 24: 2 assumed, 6 reported, 16 checked |
 | Questions | 7 open or proposed, of 13 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 8: 8 closed |
-| Sources | 10: 10 secondary |
+| Iterations | 9: 9 closed |
+| Sources | 19: 19 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 3 against, 4 for, 5 neutral |
+| Changes, by the way each cut | 4 against, 4 for, 5 neutral |
 
 ## What has been overturned
 
@@ -43,6 +43,9 @@ Nothing yet.
 - [C-0019](../claims/C-0019.md) · observation, reported · As reported by the summaries of S-0001, S-0003 and S-0004, and not read in the works: Belnap's four-valued logic has the values true, false, both and neither, so that a conflict between sources (both) is kept apart from no report (neither); Codd's 1986 paper…
 - [C-0020](../claims/C-0020.md) · observation, reported · As reported by the summaries of S-0005, S-0006, S-0007, S-0009 and S-0010, and not read in the works: conditional tables attach a condition to each row of an incomplete table (Imielinski and Lipski 1984); semirings of polynomials represent the provenance of d…
 - [C-0021](../claims/C-0021.md) · observation, reported · Among the ten works found (S-0001 to S-0010), none was described, in the summaries that were reached, as keeping unknown, absent, inapplicable and contradictory apart in one structure with one rule, and none as running on a fixed core of six instructions with…
+- [C-0022](../claims/C-0022.md) · observation, reported · As reported by the summaries of S-0011 to S-0015 and S-0018, and not read in the works: the relational coarsest partition algorithm of Paige and Tarjan, which applies to bisimulation, and Hopcroft's partition refinement for automata group states that cannot b…
+- [C-0023](../claims/C-0023.md) · observation, reported · As reported by the summaries of S-0012, S-0016, S-0017 and S-0019, and not read in the works: Buchholz extends lumpability to near lumpability, yielding an approximate aggregation; balanced truncation has an a priori computable error bound in terms of the Han…
+- [C-0024](../claims/C-0024.md) · observation, reported · Among the nine works found for part 3 (S-0011 to S-0019), none was described, in the summaries that were reached, as keeping an observable, stating the loss and holding both in one description, or as running on a fixed core of six instructions with 32 entitie…
 
 ## Open questions
 
@@ -54,7 +57,7 @@ Nothing yet.
 | [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
-| [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | proposed | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
 
 ## Iterations under way
 
@@ -69,6 +72,6 @@ None.
 
 ## Latest released changes
 
-**0.8.0 (2026-12-06)**
+**0.9.0 (2026-12-06)**
 
-- [against] The four states of part 1 are not new one by one (C-0019 to C-0021). A search of ten works, read only as the summaries that a web search returns, found an established formalism for each of three of them: Belnap's four values for contradiction against unknown, Codd's two kinds of missing information for inapplicable against unknown, and the closed against the open world assumption for absent against unknown; and the other lines of the list of Q-0003, from conditional tables to dimension types and abstract interpretation, are covered by established work. No work found keeps the four apart in one structure with one rule on a fixed core, which is a statement about the searches and not about the literature. The programme therefore rests, for part 1, on the combination, and no claim of it may be `new`. Q-0003 is advanced and not answered: the full texts are unread. Nothing was refuted, and the formulation is unchanged.
+- [against] The two halves of part 3 are not new one by one (C-0022 to C-0024). A search of nine works, read only as the summaries that a web search returns, found established methods that keep an observable exactly by a reduction that is stable under the dynamics (partition refinement, bisimulation, lumpability, sufficient statistics) and established work that states a loss as a degree or a bound (near lumpability, the a priori bound of balanced truncation, goal-oriented error estimates). No work found holds both in one description on a fixed core, which is a statement about the searches and not about the literature. What remains of part 3 is a loss stated in the description of the reduction and not as a numerical error, and approximate bisimulation, which was not searched, may already do it. Q-0013 is advanced and not answered. Nothing was refuted, and the formulation is unchanged.

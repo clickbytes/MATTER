@@ -60,7 +60,7 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 ## Q-0013 · Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0013.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0013.md)
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 

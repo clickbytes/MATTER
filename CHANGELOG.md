@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.9.0 (2026-12-06)
+
+- [against] The two halves of part 3 are not new one by one (C-0022 to C-0024). A search of nine works, read only as the summaries that a web search returns, found established methods that keep an observable exactly by a reduction that is stable under the dynamics (partition refinement, bisimulation, lumpability, sufficient statistics) and established work that states a loss as a degree or a bound (near lumpability, the a priori bound of balanced truncation, goal-oriented error estimates). No work found holds both in one description on a fixed core, which is a statement about the searches and not about the literature. What remains of part 3 is a loss stated in the description of the reduction and not as a numerical error, and approximate bisimulation, which was not searched, may already do it. Q-0013 is advanced and not answered. Nothing was refuted, and the formulation is unchanged.
+
 ## 0.8.0 (2026-12-06)
 
 - [against] The four states of part 1 are not new one by one (C-0019 to C-0021). A search of ten works, read only as the summaries that a web search returns, found an established formalism for each of three of them: Belnap's four values for contradiction against unknown, Codd's two kinds of missing information for inapplicable against unknown, and the closed against the open world assumption for absent against unknown; and the other lines of the list of Q-0003, from conditional tables to dimension types and abstract interpretation, are covered by established work. No work found keeps the four apart in one structure with one rule on a fixed core, which is a statement about the searches and not about the literature. The programme therefore rests, for part 1, on the combination, and no claim of it may be `new`. Q-0003 is advanced and not answered: the full texts are unread. Nothing was refuted, and the formulation is unchanged.
