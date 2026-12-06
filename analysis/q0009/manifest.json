@@ -1,0 +1,142 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-H, the hydrogen atom, discrete levels, first pass",
+ "question": "Q-0009",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c, unchanged; the Prog, build, emit_add, emit_mul and emit_eq of analysis/q0004/run.py",
+ "reference": {
+  "law": "E_n = -1/n^2 in Rydberg units; a line from level hi to level lo has wavenumber 1/lo^2 - 1/hi^2; a level n holds n^2 orbitals (l = 0..n-1, m = -l..l) and 2 n^2 states with spin",
+  "tolerance": "exact: equality with the formula in whole units of one common unit; zero error. No comparison is made with a measured spectrum in this pass, because no measured level has been read (all sources of the programme are `secondary`)",
+  "common unit": {
+   "lines": "1-2 in units of Ry/4 (a=1, d=3, b=4); 1-3 in Ry/9 (a=1, d=8, b=9); 2-3 in Ry/36 (a=4, d=5, b=9)",
+   "all three levels": "Ry/36: 36, 9, 4"
+  },
+  "wrong control": "L:1,2,4 is a line of 2 units where the law gives 3; the check must say no"
+ },
+ "omitted_and_stated": [
+  "the splitting of levels of equal n (fine structure, the Lamb shift): the model gives 2s and 2p one energy",
+  "hyperfine structure",
+  "the finite mass of the nucleus (the reduced mass): the Rydberg unit is for an infinite mass",
+  "the continuum (E > 0) and the radial probability: not carried at all in this pass",
+  "the complex amplitudes of the wave functions: a level is a number and a count, not a state vector"
+ ],
+ "per_run": {
+  "G:1": [
+   "HALTED",
+   29,
+   4,
+   true,
+   4
+  ],
+  "S:1": [
+   "HALTED",
+   11,
+   2,
+   2,
+   2
+  ],
+  "G:2": [
+   "HALTED",
+   98,
+   14,
+   true,
+   14
+  ],
+  "S:2": [
+   "HALTED",
+   57,
+   11,
+   8,
+   11
+  ],
+  "G:3": [
+   "HALTED",
+   207,
+   30,
+   true,
+   30
+  ],
+  "S:3": [
+   "HALTED",
+   133,
+   26,
+   18,
+   26
+  ],
+  "G:4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   52
+  ],
+  "S:4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "L:1,3,4": [
+   "HALTED",
+   55,
+   10,
+   true,
+   10
+  ],
+  "L:1,8,9": [
+   "HALTED",
+   110,
+   20,
+   true,
+   20
+  ],
+  "L:4,5,9": [
+   "HALTED",
+   128,
+   23,
+   true,
+   23
+  ],
+  "L:1,2,4": [
+   "HALTED",
+   47,
+   9,
+   false,
+   9
+  ],
+  "T:36,9,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   49
+  ]
+ },
+ "key": "[status, instructions executed, allocations, value, demand]; FAILED means out of memory at entity 32",
+ "expectation": {
+  "halted": [
+   "G:1",
+   "G:2",
+   "G:3",
+   "L:1,2,4",
+   "L:1,3,4",
+   "L:1,8,9",
+   "L:4,5,9",
+   "S:1",
+   "S:2",
+   "S:3"
+  ],
+  "failed": [
+   "G:4",
+   "S:4",
+   "T:36,9,4"
+  ]
+ }
+}
