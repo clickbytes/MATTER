@@ -49,9 +49,8 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
 
-1. **Q-0006**, quantities with a unit and a frame, with small integers and ratios as the test of refusing a dimension error; its counterpart in the literature is S-0007, so its claim is that the form can hold it, not that it is new. Q-0004, answered in 0.6.0, says that the core carries exact numbers of classroom size only; what it is for beyond that is T-0004, the author's. **Q-0003** and **Q-0013**, advanced in 0.8.0 and 0.9.0 on summaries, wait for the full texts (T-0006), which need the author or a library, and for the searches not yet made (approximate bisimulation first); no claim of the programme may be `new` until then.
-2. **Q-0008**, the two-spin reduction that states its loss. It is the first case for part 3, unless the author takes the finite-automaton case first (T-0003); it needs a way of holding a number of more than a few units, so it is better taken after T-0004.
-3. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule.
-4. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
+1. **Q-0008**, the two-spin reduction that states its loss. It is the first case for part 3, unless the author takes the finite-automaton case first (T-0003); it needs a way of holding a number of more than a few units, so it is better taken after T-0004. What the core is for beyond classroom sizes is T-0004, the author's. **Q-0003** and **Q-0013**, advanced on summaries, wait for the full texts (T-0006) and for approximate bisimulation, which was not searched; no claim of the programme may be `new` until then.
+2. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule.
+3. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
 
 About every third iteration consolidates: after the first three iterations of this queue, claims that are `checked` are turned into `derived` where a proof exists, and the claims whose novelty is `unknown` are searched in the literature. The condition under which the direction is judged empty is under *What would refute it*.

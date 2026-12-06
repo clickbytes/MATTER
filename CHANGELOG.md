@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.10.0 (2026-12-06)
+
+- [neutral] Quantities with a dimension, a unit and a frame can be held on the core (Q-0006, C-0025 to C-0027). Of 21 frozen cases all gave the predicted outcome: dimension, kind, frame, missing-frame and zero-divisor inputs were refused, and a conversion by a whole factor was exact. The rules are written by the host as labels, so this shows that the form can hold them, not that it derives them, and the idea is established (S-0007). An affine scale with an offset does not fit 32 entities. Nothing was refuted.
+
 ## 0.9.0 (2026-12-06)
 
 - [against] The two halves of part 3 are not new one by one (C-0022 to C-0024). A search of nine works, read only as the summaries that a web search returns, found established methods that keep an observable exactly by a reduction that is stable under the dynamics (partition refinement, bisimulation, lumpability, sufficient statistics) and established work that states a loss as a degree or a bound (near lumpability, the a priori bound of balanced truncation, goal-oriented error estimates). No work found holds both in one description on a fixed core, which is a statement about the searches and not about the literature. What remains of part 3 is a loss stated in the description of the reduction and not as a numerical error, and approximate bisimulation, which was not searched, may already do it. Q-0013 is advanced and not answered. Nothing was refuted, and the formulation is unchanged.
