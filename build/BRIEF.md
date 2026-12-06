@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 30: 2 assumed, 6 reported, 22 checked |
-| Questions | 6 open or proposed, of 14 |
+| Claims | 33: 2 assumed, 6 reported, 22 checked, 3 derived |
+| Questions | 5 open or proposed, of 14 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 12: 1 running, 11 closed |
+| Iterations | 12: 12 closed |
 | Sources | 19: 19 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 4 against, 4 for, 7 neutral |
+| Changes, by the way each cut | 4 against, 4 for, 8 neutral |
 
 ## What has been overturned
 
@@ -52,6 +52,9 @@ Nothing yet.
 - [C-0028](../claims/C-0028.md) · computation, checked · Pairs S-T and T-S of the manifest (singlet (0,1,-1,0), triplet (0,1,1,0), H = J/4 (XX+YY+ZZ), J = 1): the core finds the one-spin states equal, both blocks symmetric, refuses a single value and reports the bound 4 in units of 1/8 of J, that is J/2. The refere…
 - [C-0029](../claims/C-0029.md) · computation, checked · Pairs S-U (|01> against the singlet) and U-V (|01> against |10>): the core finds the one-spin states different and reports no bound; pairs S-S and T-T: equal one-spin states with no gap, so no loss is reported and no single value is refused.
 - [C-0030](../claims/C-0030.md) · computation, checked · The checks of the Q-0008 run fail when the reduction is wrong: with the reporting of the loss removed the pair S-T differs from the manifest, and with the comparison of one-spin states always equal the pair S-U differs.
+- [C-0031](../claims/C-0031.md) · theorem, derived · With the routines of 0.6.0 a product of x and y needs x + y + xy entities and a sum 2x + y; a product fits in the 32 entities of the core exactly when (x + 1)(y + 1) <= 33; of the 169 pairs with x and y from 0 to 12, 77 fit.
+- [C-0032](../claims/C-0032.md) · theorem, derived · The 31 ordered tuples of arity 0 to 4 over two identities, with the two identities, need 33 entities when each tuple and each identity takes one, which is one more than the core has.
+- [C-0033](../claims/C-0033.md) · theorem, derived · For H = J sigma1.sigma2 / 4 the singlet and the m=0 triplet have energies -3J/4 and J/4 and the same one-spin state I/2, and any single value is at least |J|/2 from the energy of one of them.
 
 ## Open questions
 
@@ -62,11 +65,10 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0014](../questions/Q-0014.md) | Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? | proposed | data | A list, claim by claim, of what has a proof and what has not. A proof is written in `proofs/C-NNNN.md` for a new claim of type `theorem`, status `derived`, with a test of the computation it uses; a `checked` claim is ne… |
 
 ## Iterations under way
 
-- [I-0012](../iterations/I-0012.md) · running · Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? · on Q-0014
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -77,6 +79,6 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.11.0 (2026-12-06)**
+**0.12.0 (2026-12-06)**
 
-- [neutral] A reduction on the core can state its loss (Q-0008, C-0028 to C-0030). For the singlet and the m=0 triplet of two spins, which have the same one-spin state and energies -3J/4 and J/4, the reduction found the states equal, refused a single energy and reported the bound J/2, in both orders; where the one-spin states differ it claimed no bound. It is a control with real states in a two-dimensional block and J = 1, the bound is an elementary fact and established work, and the rule is the host's. Complex amplitudes, positivity checked in the core and the periodic-box half are not tested. Nothing was refuted.
+- [neutral] Consolidation after three iterations (Q-0014, C-0031 to C-0033). The capacity of the core for numbers (a product needs x + y + xy entities, 77 of 169 products fit), for the 31 tuples (33 entities against 32) and the bound of the two-spin control (J/2) now have a proof for every input, written in `proofs/` and recomputed by a test. The other results are facts about runs and stay `checked`. No novelty was changed, because every source is still read only at the level `secondary`. Nothing was refuted.

@@ -17,15 +17,14 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.12.0**, in progress, draft: this is not a release. The last released version is 0.11.0, on 2026-12-06.
+**Version 0.12.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0011](iterations/I-0011.md) Can a reduction state its own loss on the two-spin control?
-  - Question: [Q-0008](questions/Q-0008.md) Can a reduction state its own loss on the two-spin control?
-  - Decision: Q-0008 is **answered, yes, on this control**: the form can state, as a result of the reduction, that two states are not told apart by the one-spin description and by how much, and does not return one energy.
+- Last closed iteration: [I-0012](iterations/I-0012.md) Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched?
+  - Question: [Q-0014](questions/Q-0014.md) Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched?
+  - Decision: Q-0014 is answered: three claims are derived, the rest stay `checked`, and no novelty is changed before the full texts are read.
   - Direction of its changes: neutral
-- Under way: [I-0012](iterations/I-0012.md) Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? · running · on the branch `version/0.12`
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
   - To be worked on the branch `version/0.13`
@@ -36,9 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-30 claims stand: 2 assumed, 6 reported, 22 checked.
-
-No claim is derived yet.
+33 claims stand: 2 assumed, 6 reported, 22 checked, 3 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -70,12 +67,15 @@ No claim is derived yet.
 - [C-0028](claims/C-0028.md) · computation, checked · Pairs S-T and T-S of the manifest (singlet (0,1,-1,0), triplet (0,1,1,0), H = J/4 (XX+YY+ZZ), J = 1): the core finds the one-spin states equal, both blocks symmetric, refuses a single value and reports the bound 4 in units of 1/8 of J, tha…
 - [C-0029](claims/C-0029.md) · computation, checked · Pairs S-U (|01> against the singlet) and U-V (|01> against |10>): the core finds the one-spin states different and reports no bound; pairs S-S and T-T: equal one-spin states with no gap, so no loss is reported and no single value is refuse…
 - [C-0030](claims/C-0030.md) · computation, checked · The checks of the Q-0008 run fail when the reduction is wrong: with the reporting of the loss removed the pair S-T differs from the manifest, and with the comparison of one-spin states always equal the pair S-U differs.
+- [C-0031](claims/C-0031.md) · theorem, derived · With the routines of 0.6.0 a product of x and y needs x + y + xy entities and a sum 2x + y; a product fits in the 32 entities of the core exactly when (x + 1)(y + 1) <= 33; of the 169 pairs with x and y from 0 to 12, 77 fit.
+- [C-0032](claims/C-0032.md) · theorem, derived · The 31 ordered tuples of arity 0 to 4 over two identities, with the two identities, need 33 entities when each tuple and each identity takes one, which is one more than the core has.
+- [C-0033](claims/C-0033.md) · theorem, derived · For H = J sigma1.sigma2 / 4 the singlet and the m=0 triplet have energies -3J/4 and J/4 and the same one-spin state I/2, and any single value is at least |J|/2 from the energy of one of them.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0014 Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
 | access | T-0006 Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
@@ -83,13 +83,13 @@ No claim is derived yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.12.0 | 2026-12-06 | [I-0012](iterations/I-0012.md) | Q-0014 Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? | Q-0014 is answered: three claims are derived, the rest stay `checked`, and no novelty is changed before the full texts are read. | no | neutral | [v0.12.0](https://github.com/clickbytes/MATTER/tree/v0.12.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.12.0) |
 | 0.11.0 | 2026-12-06 | [I-0011](iterations/I-0011.md) | Q-0008 Can a reduction state its own loss on the two-spin control? | Q-0008 is **answered, yes, on this control**: the form can state, as a result of the reduction, that two states are not told apart by the one-spin description and by how much, and does not return one energy. | no | neutral | [v0.11.0](https://github.com/clickbytes/MATTER/tree/v0.11.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.11.0) |
 | 0.10.0 | 2026-12-06 | [I-0010](iterations/I-0010.md) | Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | Q-0006 is **answered, yes, on this small case**: the form can hold dimension, unit and frame and refuse the ill-formed inputs, with the limits above. | no | neutral | [v0.10.0](https://github.com/clickbytes/MATTER/tree/v0.10.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.10.0) |
 | 0.9.0 | 2026-12-06 | [I-0009](iterations/I-0009.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 is **advanced and not answered**, for the same reason as Q-0003: the works are read as summaries. | no | against | [v0.9.0](https://github.com/clickbytes/MATTER/tree/v0.9.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.9.0) |
 | 0.8.0 | 2026-12-06 | [I-0008](iterations/I-0008.md) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | Q-0003 is **advanced and not answered**: it needs the works read at the level of the full text, for Belnap, Codd, Reiter and Imielinski and Lipski at least, and the searches not yet made. | no | against | [v0.8.0](https://github.com/clickbytes/MATTER/tree/v0.8.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.8.0) |
-| 0.7.0 | 2026-12-06 | [I-0007](iterations/I-0007.md) | Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description? | Q-0007 is answered: *yes, on this case*. | no | for | [v0.7.0](https://github.com/clickbytes/MATTER/tree/v0.7.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.7.0) |
 
-The 5 newest of 11. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 12. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

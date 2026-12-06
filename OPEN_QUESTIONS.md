@@ -44,12 +44,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
-## Q-0014 · Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0014.md)
-
-**What would close it.** A list, claim by claim, of what has a proof and what has not. A proof is written in `proofs/C-NNNN.md` for a new claim of type `theorem`, status `derived`, with a test of the computation it uses; a `checked` claim is never edited into a theorem, because a claim changes status and not statement. For novelty: a claim whose subject is covered by the sources S-0001 to S-0019 is noted, and none is set to `known` unless a source was read at least as an extract.
-
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
@@ -60,3 +54,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0007](questions/Q-0007.md) · Can a change of a system and a change of what is known about it be kept apart in one description? · answered by I-0007, C-0017
 - [Q-0008](questions/Q-0008.md) · Can a reduction state its own loss on the two-spin control? · answered by I-0011
 - [Q-0012](questions/Q-0012.md) · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · answered by I-0004, C-0008
+- [Q-0014](questions/Q-0014.md) · Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? · answered by I-0012
