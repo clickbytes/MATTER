@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.4.0**, released 2026-12-06.
+**Version 0.5.0**, in progress, draft: this is not a release. The last released version is 0.4.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0012](questions/Q-0012.md) Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities?
   - Decision: Q-0012 is answered: *yes*, by the tree, for the 31 tuples held at once; null is kept apart by the marker for all 121 tuples and by the tree for those that fit, each at a stated price; and no encoding tried holds 121 tuples in 32 entities,…
   - Direction of its changes: for
-- Recommended next: [Q-0005](questions/Q-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
+- Under way: [I-0005](iterations/I-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? · running · on the branch `version/0.5`
+- Recommended next: [Q-0003](questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
   - Needs: data
-  - To be worked on the branch `version/0.5`
+  - To be worked on the branch `version/0.6`
 
 ## What has been overturned
 
