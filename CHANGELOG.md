@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.13.0 (2026-12-06)
+
+- [against] Stating a loss in the structure of a reduction is not new either (C-0034 to C-0036). A second search, read as summaries only, found approximate bisimulation and behavioural pseudometrics, which attach a distance to the equivalence, and quantitative measures of the precision lost by an abstraction in abstract interpretation. What is left of part 3 is the combination, a loss stated for a chosen observable in the same description as what is kept on a fixed small core; none of 14 works found was described as doing that. My expectation that abstract interpretation states no quantity was wrong. Q-0013 stays advanced and not answered; nothing was refuted and the formulation is unchanged.
+
 ## 0.12.0 (2026-12-06)
 
 - [neutral] Consolidation after three iterations (Q-0014, C-0031 to C-0033). The capacity of the core for numbers (a product needs x + y + xy entities, 77 of 169 products fit), for the 31 tuples (33 entities against 32) and the bound of the two-spin control (J/2) now have a proof for every input, written in `proofs/` and recomputed by a test. The other results are facts about runs and stay `checked`. No novelty was changed, because every source is still read only at the level `secondary`. Nothing was refuted.

@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.12.0**, released 2026-12-06.
+**Version 0.13.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0012](iterations/I-0012.md) Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched?
-  - Question: [Q-0014](questions/Q-0014.md) Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched?
-  - Decision: Q-0014 is answered: three claims are derived, the rest stay `checked`, and no novelty is changed before the full texts are read.
-  - Direction of its changes: neutral
+- Last closed iteration: [I-0013](iterations/I-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
+  - Question: [Q-0013](questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
+  - Decision: Q-0013 stays `open`, advanced and not answered, now with 14 works.
+  - Direction of its changes: against
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.13`
+  - To be worked on the branch `version/0.14`
 
 ## What has been overturned
 
@@ -35,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-33 claims stand: 2 assumed, 6 reported, 22 checked, 3 derived.
+36 claims stand: 2 assumed, 9 reported, 22 checked, 3 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -70,6 +70,9 @@ Nothing has been refuted yet.
 - [C-0031](claims/C-0031.md) · theorem, derived · With the routines of 0.6.0 a product of x and y needs x + y + xy entities and a sum 2x + y; a product fits in the 32 entities of the core exactly when (x + 1)(y + 1) <= 33; of the 169 pairs with x and y from 0 to 12, 77 fit.
 - [C-0032](claims/C-0032.md) · theorem, derived · The 31 ordered tuples of arity 0 to 4 over two identities, with the two identities, need 33 entities when each tuple and each identity takes one, which is one more than the core has.
 - [C-0033](claims/C-0033.md) · theorem, derived · For H = J sigma1.sigma2 / 4 the singlet and the m=0 triplet have energies -3J/4 and J/4 and the same one-spin state I/2, and any single value is at least |J|/2 from the energy of one of them.
+- [C-0034](claims/C-0034.md) · observation, reported · As reported by the summaries of S-0020 to S-0022, and not read in the works: approximate bisimulation lets the observations of two systems differ by a bounded distance, a precision parameter, with relations given as level sets of a bisimul…
+- [C-0035](claims/C-0035.md) · observation, reported · As reported by the summaries of S-0023 and S-0024, and not read in the works: for abstract interpretation, which proves soundness and does not state a loss, quantitative estimates of the precision lost by an abstraction have been proposed,…
+- [C-0036](claims/C-0036.md) · observation, reported · After the second pass, no work among the 14 found for part 3 (S-0011 to S-0019 and S-0020 to S-0024) was described, in the summaries reached, as keeping an observable, stating the loss in the structure of the reduction and holding both on…
 
 ## What is open, and who has to move it
 
@@ -83,13 +86,13 @@ Nothing has been refuted yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.13.0 | 2026-12-06 | [I-0013](iterations/I-0013.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 14 works. | no | against | [v0.13.0](https://github.com/clickbytes/MATTER/tree/v0.13.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.13.0) |
 | 0.12.0 | 2026-12-06 | [I-0012](iterations/I-0012.md) | Q-0014 Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? | Q-0014 is answered: three claims are derived, the rest stay `checked`, and no novelty is changed before the full texts are read. | no | neutral | [v0.12.0](https://github.com/clickbytes/MATTER/tree/v0.12.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.12.0) |
 | 0.11.0 | 2026-12-06 | [I-0011](iterations/I-0011.md) | Q-0008 Can a reduction state its own loss on the two-spin control? | Q-0008 is **answered, yes, on this control**: the form can state, as a result of the reduction, that two states are not told apart by the one-spin description and by how much, and does not return one energy. | no | neutral | [v0.11.0](https://github.com/clickbytes/MATTER/tree/v0.11.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.11.0) |
 | 0.10.0 | 2026-12-06 | [I-0010](iterations/I-0010.md) | Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | Q-0006 is **answered, yes, on this small case**: the form can hold dimension, unit and frame and refuse the ill-formed inputs, with the limits above. | no | neutral | [v0.10.0](https://github.com/clickbytes/MATTER/tree/v0.10.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.10.0) |
 | 0.9.0 | 2026-12-06 | [I-0009](iterations/I-0009.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 is **advanced and not answered**, for the same reason as Q-0003: the works are read as summaries. | no | against | [v0.9.0](https://github.com/clickbytes/MATTER/tree/v0.9.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.9.0) |
-| 0.8.0 | 2026-12-06 | [I-0008](iterations/I-0008.md) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | Q-0003 is **advanced and not answered**: it needs the works read at the level of the full text, for Belnap, Codd, Reiter and Imielinski and Lipski at least, and the searches not yet made. | no | against | [v0.8.0](https://github.com/clickbytes/MATTER/tree/v0.8.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.8.0) |
 
-The 5 newest of 12. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 13. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
