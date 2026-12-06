@@ -576,5 +576,12 @@
   "a step with a force other than zero or a mass other than 1",
   "a step that is not applied to every world"
  ],
- "seed": "none"
+ "seed": "none",
+ "second_encoding": {
+  "written": "2026-12-06, after the first run of the encoding above and before any run of this one",
+  "why": "In the first run the sequences with a step after an observation did not halt: the observation cut a world from its speed node, the step reaches a world through that node, the register held null and SET on a null base is an execution error of the core. The encoding of the observation is therefore changed; the system, the operations, the 65 sequences and every expected value are not.",
+  "rule": "an observation does not cut a link: it sets label 3 of the world to the token, which means that the world is excluded. The step visits every world, excluded or not. The reading takes the worlds that are reachable from the root and whose label 3 is null.",
+  "expected": "the table `expected` above, unchanged, with 14 entities, or 25 with a step; and the counts in `swaps`, unchanged",
+  "first_encoding": "kept in the script as the mode `cut` and run; its outcome is reported as observed and was not predicted: the manifest above predicted that every sequence halts"
+ }
 }
