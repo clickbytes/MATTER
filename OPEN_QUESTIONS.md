@@ -12,7 +12,7 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 ## Q-0009 · What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0009.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0009.md)
 
 **Blocked by:** Q-0006, Q-0008
 

@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.18.0 (2026-12-06)
+
+- [neutral] First pass on the hydrogen atom (Q-0009, C-0044 to C-0046), the discrete levels only. On the core, three lines of the formula E_n = -1/n^2 check exactly (1 + 3 = 4, 1 + 8 = 9, 4 + 5 = 9, each in its own unit), a wrong line is refused, and the orbitals of levels 1 to 3 are 1, 4, 9 (2, 8, 18 with spin). The table of the three levels in one unit (49 entities) and level 4 (52 entities) do not fit in 32; the cause is the unary encoding of a number, not hydrogen. The law and the unit are the host's, the reference is the formula and not a measured spectrum, and five omissions are stated. The prediction held in every field, instruction counts included. Q-0009 is advanced, not answered. The earlier forecast that Q-0009 had to wait for T-0004 was too strong. Nothing was refuted.
+
 ## 0.17.0 (2026-12-06)
 
 - [neutral] The missing bibliographic data of three sources were found (Q-0017): the authors and venue of S-0019, the title and venue of S-0024 and the authors of one paper behind S-0025. Their reading level stays `secondary`, no claim changed, and the data come from search results and were not checked against the publishers. Nothing was refuted.

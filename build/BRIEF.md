@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.17.0** · a research programme, not peer reviewed
+**Version 0.18.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 43: 2 assumed, 12 reported, 25 checked, 4 derived |
+| Claims | 46: 2 assumed, 12 reported, 28 checked, 4 derived |
 | Questions | 5 open or proposed, of 17 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 17: 17 closed |
+| Iterations | 18: 18 closed |
 | Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 6 against, 4 for, 11 neutral |
+| Changes, by the way each cut | 6 against, 4 for, 12 neutral |
 
 ## What has been overturned
 
@@ -65,13 +65,16 @@ Nothing yet.
 - [C-0041](../claims/C-0041.md) · observation, reported · As reported by the summaries of S-0026 and S-0027 and not read in the works: in Wilsonian renormalisation the high-momentum modes are integrated out and the low-energy theory depends on relevant, marginal and sometimes irrelevant operators, whose coefficients…
 - [C-0042](../claims/C-0042.md) · observation, reported · After the third pass, no work among the 17 found for part 3 (S-0011 to S-0027) was described, in the summaries reached, as keeping an observable, stating the loss and holding both in one exact description on a fixed core of six instructions. The Mori-Zwanzig…
 - [C-0043](../claims/C-0043.md) · theorem, derived · A partition of the states of a deterministic automaton whose blocks agree on acceptance and send each letter into one block keeps the language, so a candidate that the scan of 0.14.0 reports lossless keeps it. The condition is sufficient and not necessary.
+- [C-0044](../claims/C-0044.md) · computation, checked · The lines 1-2 (1 + 3 = 4 in Ry/4), 1-3 (1 + 8 = 9 in Ry/9) and 2-3 (4 + 5 = 9 in Ry/36) check on the core as sums of chains, a line of 2 units against 4 is refused, and the orbitals of levels 1, 2 and 3 counted as 1 + 3 + ... + (2n - 1) equal n*n (1, 4, 9) wi…
+- [C-0045](../claims/C-0045.md) · computation, checked · The three levels n = 1, 2, 3 in the one unit 36 (chains of 36, 9 and 4: 49 entities), the orbitals of level 4 counted as in C-0044 (52 entities) and the same with spin (47) each end in out of memory at entity 32 on the core, as the demand formulas predicted;…
+- [C-0046](../claims/C-0046.md) · observation, checked · This pass carries the discrete levels of hydrogen as a law, a unit and a count, and the manifest states five things the description leaves out: the splitting of levels of equal n (the model gives 2s and 2p one energy), hyperfine structure, the finite mass of…
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | open | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
-| [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
+| [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | open | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
@@ -89,6 +92,6 @@ None.
 
 ## Latest released changes
 
-**0.17.0 (2026-12-06)**
+**0.18.0 (2026-12-06)**
 
-- [neutral] The missing bibliographic data of three sources were found (Q-0017): the authors and venue of S-0019, the title and venue of S-0024 and the authors of one paper behind S-0025. Their reading level stays `secondary`, no claim changed, and the data come from search results and were not checked against the publishers. Nothing was refuted.
+- [neutral] First pass on the hydrogen atom (Q-0009, C-0044 to C-0046), the discrete levels only. On the core, three lines of the formula E_n = -1/n^2 check exactly (1 + 3 = 4, 1 + 8 = 9, 4 + 5 = 9, each in its own unit), a wrong line is refused, and the orbitals of levels 1 to 3 are 1, 4, 9 (2, 8, 18 with spin). The table of the three levels in one unit (49 entities) and level 4 (52 entities) do not fit in 32; the cause is the unary encoding of a number, not hydrogen. The law and the unit are the host's, the reference is the formula and not a measured spectrum, and five omissions are stated. The prediction held in every field, instruction counts included. Q-0009 is advanced, not answered. The earlier forecast that Q-0009 had to wait for T-0004 was too strong. Nothing was refuted.

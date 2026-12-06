@@ -1,0 +1,203 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-H, the hydrogen atom, discrete levels, first pass",
+ "checks": [
+  {
+   "check": "runs",
+   "expected": 13,
+   "observed": 13,
+   "ok": true
+  },
+  {
+   "check": "halted",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "check": "out of memory at entity 32",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "line L:1,3,4 checks",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "line L:1,8,9 checks",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "line L:4,5,9 checks",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "a wrong line is refused",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "orbitals of level 1 equal 1",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "states of level 1 with spin number 2",
+   "expected": 2,
+   "observed": 2,
+   "ok": true
+  },
+  {
+   "check": "orbitals of level 2 equal 4",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "states of level 2 with spin number 8",
+   "expected": 8,
+   "observed": 8,
+   "ok": true
+  },
+  {
+   "check": "orbitals of level 3 equal 9",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "states of level 3 with spin number 18",
+   "expected": 18,
+   "observed": 18,
+   "ok": true
+  },
+  {
+   "check": "level 4 is beyond the core (orbitals, with spin)",
+   "expected": [
+    "FAILED",
+    "FAILED"
+   ],
+   "observed": [
+    "FAILED",
+    "FAILED"
+   ],
+   "ok": true
+  },
+  {
+   "check": "the three levels do not fit in one unit",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  },
+  {
+   "check": "runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "observed": {
+  "G:1": {
+   "allocations": 4,
+   "entities": 4,
+   "executed": 29,
+   "status": "HALTED",
+   "value": true
+  },
+  "G:2": {
+   "allocations": 14,
+   "entities": 14,
+   "executed": 98,
+   "status": "HALTED",
+   "value": true
+  },
+  "G:3": {
+   "allocations": 30,
+   "entities": 30,
+   "executed": 207,
+   "status": "HALTED",
+   "value": true
+  },
+  "G:4": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "L:1,2,4": {
+   "allocations": 9,
+   "entities": 9,
+   "executed": 47,
+   "status": "HALTED",
+   "value": false
+  },
+  "L:1,3,4": {
+   "allocations": 10,
+   "entities": 10,
+   "executed": 55,
+   "status": "HALTED",
+   "value": true
+  },
+  "L:1,8,9": {
+   "allocations": 20,
+   "entities": 20,
+   "executed": 110,
+   "status": "HALTED",
+   "value": true
+  },
+  "L:4,5,9": {
+   "allocations": 23,
+   "entities": 23,
+   "executed": 128,
+   "status": "HALTED",
+   "value": true
+  },
+  "S:1": {
+   "allocations": 2,
+   "entities": 2,
+   "executed": 11,
+   "status": "HALTED",
+   "value": 2
+  },
+  "S:2": {
+   "allocations": 11,
+   "entities": 11,
+   "executed": 57,
+   "status": "HALTED",
+   "value": 8
+  },
+  "S:3": {
+   "allocations": 26,
+   "entities": 26,
+   "executed": 133,
+   "status": "HALTED",
+   "value": 18
+  },
+  "S:4": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "T:36,9,4": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  }
+ },
+ "question": "Q-0009"
+}

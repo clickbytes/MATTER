@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.17.0**, released 2026-12-06.
+**Version 0.18.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0017](iterations/I-0017.md) Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them?
-  - Question: [Q-0017](questions/Q-0017.md) Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them?
-  - Decision: Q-0017 is answered.
+- Last closed iteration: [I-0018](iterations/I-0018.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
+  - Question: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
+  - Decision: Q-0009 is **advanced, not answered**: the discrete levels, their counts and three lines are carried exactly and the omissions are stated, but the question asks for a normalised radial probability, a reduced mass and a tolerance against mea…
   - Direction of its changes: neutral
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.18`
+  - To be worked on the branch `version/0.19`
 
 ## What has been overturned
 
@@ -35,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-43 claims stand: 2 assumed, 12 reported, 25 checked, 4 derived.
+46 claims stand: 2 assumed, 12 reported, 28 checked, 4 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -80,6 +80,9 @@ Nothing has been refuted yet.
 - [C-0041](claims/C-0041.md) · observation, reported · As reported by the summaries of S-0026 and S-0027 and not read in the works: in Wilsonian renormalisation the high-momentum modes are integrated out and the low-energy theory depends on relevant, marginal and sometimes irrelevant operators…
 - [C-0042](claims/C-0042.md) · observation, reported · After the third pass, no work among the 17 found for part 3 (S-0011 to S-0027) was described, in the summaries reached, as keeping an observable, stating the loss and holding both in one exact description on a fixed core of six instruction…
 - [C-0043](claims/C-0043.md) · theorem, derived · A partition of the states of a deterministic automaton whose blocks agree on acceptance and send each letter into one block keeps the language, so a candidate that the scan of 0.14.0 reports lossless keeps it.
+- [C-0044](claims/C-0044.md) · computation, checked · The lines 1-2 (1 + 3 = 4 in Ry/4), 1-3 (1 + 8 = 9 in Ry/9) and 2-3 (4 + 5 = 9 in Ry/36) check on the core as sums of chains, a line of 2 units against 4 is refused, and the orbitals of levels 1, 2 and 3 counted as 1 + 3 + ...
+- [C-0045](claims/C-0045.md) · computation, checked · The three levels n = 1, 2, 3 in the one unit 36 (chains of 36, 9 and 4: 49 entities), the orbitals of level 4 counted as in C-0044 (52 entities) and the same with spin (47) each end in out of memory at entity 32 on the core, as the demand…
+- [C-0046](claims/C-0046.md) · observation, checked · This pass carries the discrete levels of hydrogen as a law, a unit and a count, and the manifest states five things the description leaves out: the splitting of levels of equal n (the model gives 2s and 2p one energy), hyperfine structure,…
 
 ## What is open, and who has to move it
 
@@ -93,13 +96,13 @@ Nothing has been refuted yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.18.0 | 2026-12-06 | [I-0018](iterations/I-0018.md) | Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | Q-0009 is **advanced, not answered**: the discrete levels, their counts and three lines are carried exactly and the omissions are stated, but the question asks for a normalised radial probability, a reduced mass and a tolerance against mea… | no | neutral | [v0.18.0](https://github.com/clickbytes/MATTER/tree/v0.18.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.18.0) |
 | 0.17.0 | 2026-12-06 | [I-0017](iterations/I-0017.md) | Q-0017 Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? | Q-0017 is answered. | no | neutral | [v0.17.0](https://github.com/clickbytes/MATTER/tree/v0.17.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.17.0) |
 | 0.16.0 | 2026-12-06 | [I-0016](iterations/I-0016.md) | Q-0016 Which checked claims of 0.13 to 0.15 have a proof for every input? | Q-0016 is answered: one theorem derived, the rest stay `checked` or `reported`. | no | neutral | [v0.16.0](https://github.com/clickbytes/MATTER/tree/v0.16.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.16.0) |
 | 0.15.0 | 2026-12-06 | [I-0015](iterations/I-0015.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 17 works; there is no further pass to make without the full texts (T-0006), and the next search would add summaries to summaries. | no | against | [v0.15.0](https://github.com/clickbytes/MATTER/tree/v0.15.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.15.0) |
 | 0.14.0 | 2026-12-06 | [I-0014](iterations/I-0014.md) | Q-0015 Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? | Q-0015 is **answered, yes, on this automaton**: the form can check a reduction by its own instructions and say what breaks, in the same description as what is kept. | no | neutral | [v0.14.0](https://github.com/clickbytes/MATTER/tree/v0.14.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.14.0) |
-| 0.13.0 | 2026-12-06 | [I-0013](iterations/I-0013.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 14 works. | no | against | [v0.13.0](https://github.com/clickbytes/MATTER/tree/v0.13.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.13.0) |
 
-The 5 newest of 17. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 18. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
