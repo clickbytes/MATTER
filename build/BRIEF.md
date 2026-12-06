@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.13.0** · a research programme, not peer reviewed
+**Version 0.14.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 36: 2 assumed, 9 reported, 22 checked, 3 derived |
-| Questions | 5 open or proposed, of 14 |
-| Decisions | 5 in force, 0 superseded |
-| Iterations | 13: 13 closed |
+| Claims | 39: 2 assumed, 9 reported, 25 checked, 3 derived |
+| Questions | 5 open or proposed, of 15 |
+| Decisions | 6 in force, 0 superseded |
+| Iterations | 14: 14 closed |
 | Sources | 24: 24 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 5 against, 4 for, 8 neutral |
+| Changes, by the way each cut | 5 against, 4 for, 9 neutral |
 
 ## What has been overturned
 
@@ -58,6 +58,9 @@ Nothing yet.
 - [C-0034](../claims/C-0034.md) · observation, reported · As reported by the summaries of S-0020 to S-0022, and not read in the works: approximate bisimulation lets the observations of two systems differ by a bounded distance, a precision parameter, with relations given as level sets of a bisimulation function; and…
 - [C-0035](../claims/C-0035.md) · observation, reported · As reported by the summaries of S-0023 and S-0024, and not read in the works: for abstract interpretation, which proves soundness and does not state a loss, quantitative estimates of the precision lost by an abstraction have been proposed, with a distance on…
 - [C-0036](../claims/C-0036.md) · observation, reported · After the second pass, no work among the 14 found for part 3 (S-0011 to S-0019 and S-0020 to S-0024) was described, in the summaries reached, as keeping an observable, stating the loss in the structure of the reduction and holding both on a fixed core of six…
+- [C-0037](../claims/C-0037.md) · computation, checked · Of five candidate partitions of the six-state automaton of the manifest, the core reports lossless the identity (6 blocks) and the minimal partition (4 blocks), and reports a violation for the three that merge states of different behaviour; the reference, by…
+- [C-0038](../claims/C-0038.md) · computation, checked · For the three lossy candidates the core reports a witness of the first violation of its scan: the pair (0, 1) breaks at letter a, (3, 5) at acceptance, (1, 5) at letter a, as the reference predicts. The loss is stated in the same description as what is kept.…
+- [C-0039](../claims/C-0039.md) · computation, checked · The checks of Q-0015 fail when the scan is wrong: without the acceptance comparison the merge of the accepting states with the sink is reported lossless, and a scan that never follows the letter a differs for the other two merges. No candidate violates at the…
 
 ## Open questions
 
@@ -82,6 +85,6 @@ None.
 
 ## Latest released changes
 
-**0.13.0 (2026-12-06)**
+**0.14.0 (2026-12-06)**
 
-- [against] Stating a loss in the structure of a reduction is not new either (C-0034 to C-0036). A second search, read as summaries only, found approximate bisimulation and behavioural pseudometrics, which attach a distance to the equivalence, and quantitative measures of the precision lost by an abstraction in abstract interpretation. What is left of part 3 is the combination, a loss stated for a chosen observable in the same description as what is kept on a fixed small core; none of 14 works found was described as doing that. My expectation that abstract interpretation states no quantity was wrong. Q-0013 stays advanced and not answered; nothing was refuted and the formulation is unchanged.
+- [neutral] A second worked case of part 3 on the core: a reduction of a finite automaton states its loss as a witness (Q-0015, C-0037 to C-0039). Of five candidate partitions of a six-state automaton the core reported lossless the two that keep the language and, for the three that merge states of different behaviour, the pair and what breaks (acceptance or a letter); the reference agreed. The condition is partition refinement's and is established; the witness is the first violation of a scan, not the shortest word. A negative control named in the prediction could not fail and was replaced. Decision D-0006 records the scope of the instruction to iterate forward. T-0003 is not answered. Nothing was refuted.

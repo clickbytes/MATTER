@@ -55,3 +55,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0008](questions/Q-0008.md) · Can a reduction state its own loss on the two-spin control? · answered by I-0011
 - [Q-0012](questions/Q-0012.md) · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · answered by I-0004, C-0008
 - [Q-0014](questions/Q-0014.md) · Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? · answered by I-0012
+- [Q-0015](questions/Q-0015.md) · Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? · answered by I-0014

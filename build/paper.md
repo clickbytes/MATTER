@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.13.0** · a research programme, not peer reviewed
+**Version 0.14.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -23,6 +23,7 @@ The formulation is kept in `HYPOTHESIS.md`, in three parts: relations in context
 | [D-0003](../decisions/D-0003.md) | The author delegated the work of version 0.3 and the merge of version 0.2 | 2026-12-06 |
 | [D-0004](../decisions/D-0004.md) | The author asked that the iterations continue, which extends the delegation to the merge of version 0.3 and to version 0.4 | 2026-12-06 |
 | [D-0005](../decisions/D-0005.md) | The author's standing instruction: iterate, review, merge after review, and plan after each iteration | 2026-12-06 |
+| [D-0006](../decisions/D-0006.md) | The instruction of 2026-12-06 to iterate everything forward and check side threads for one hour | 2026-12-06 |
 
 ## 2. Claims and their evidence
 
@@ -66,6 +67,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0034](../claims/C-0034.md) | Approximate bisimulation and behavioural metrics attach a quantity to the equivalence itself: a precision bound for the distance between the observations of two systems, and a distance between processes that is zero exactly for bisimilar ones | observation | reported | known | not compared |
 | [C-0035](../claims/C-0035.md) | Quantitative measures of the precision lost by an abstraction in abstract interpretation have been proposed: a distance on posets, the norm of a linear operator encoding incompleteness, and volumes of abstract values | observation | reported | known | not compared |
 | [C-0036](../claims/C-0036.md) | After the second pass, no work among the 14 found for part 3 was described, in the summaries reached, as keeping an observable, stating the loss in the structure of the reduction and holding both on a fixed core of six instructions; the loss stated in the structure of a reduction is itself established work | observation | reported | unknown | not compared |
+| [C-0037](../claims/C-0037.md) | On the pinned core, a candidate partition of a six-state automaton is reported lossless exactly when it keeps the language: the identity and the minimal partition are reported lossless, and the three that merge states of different behaviour are not | computation | checked | known | not compared |
+| [C-0038](../claims/C-0038.md) | On the pinned core, a reduction that merges states of different behaviour states its loss as a witness in the same description, the first pair of one block whose acceptance or whose successor block differs: the pair (0, 1) at letter a, (3, 5) at acceptance and (1, 5) at letter a | computation | checked | known | not compared |
+| [C-0039](../claims/C-0039.md) | The checks of Q-0015 can fail: a scan without the acceptance comparison reports the merge of an accepting state with the sink lossless, and a scan that never follows the letter a misses the other two merges; no candidate violates at the letter b, so that path of the scan is not exercised | computation | checked | known | not compared |
 
 ## 3. What is open
 

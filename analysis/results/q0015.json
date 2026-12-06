@@ -1,0 +1,181 @@
+{
+ "all_as_predicted": true,
+ "case": "finite automaton, a reduction that states its loss",
+ "checks": [
+  {
+   "check": "candidates run",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "check": "candidates that did not halt",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "candidate identity: outcome",
+   "expected": {
+    "first_violation": null,
+    "reported_lossless": true
+   },
+   "observed": {
+    "first_violation": null,
+    "reported_lossless": true
+   },
+   "ok": true
+  },
+  {
+   "check": "candidate minimal: outcome",
+   "expected": {
+    "first_violation": null,
+    "reported_lossless": true
+   },
+   "observed": {
+    "first_violation": null,
+    "reported_lossless": true
+   },
+   "ok": true
+  },
+  {
+   "check": "candidate start with its successors: outcome",
+   "expected": {
+    "first_violation": {
+     "breaks": "letter a",
+     "pair": [
+      0,
+      1
+     ]
+    },
+    "reported_lossless": false
+   },
+   "observed": {
+    "first_violation": {
+     "breaks": "letter a",
+     "pair": [
+      0,
+      1
+     ]
+    },
+    "reported_lossless": false
+   },
+   "ok": true
+  },
+  {
+   "check": "candidate accepting with the sink: outcome",
+   "expected": {
+    "first_violation": {
+     "breaks": "acceptance",
+     "pair": [
+      3,
+      5
+     ]
+    },
+    "reported_lossless": false
+   },
+   "observed": {
+    "first_violation": {
+     "breaks": "acceptance",
+     "pair": [
+      3,
+      5
+     ]
+    },
+    "reported_lossless": false
+   },
+   "ok": true
+  },
+  {
+   "check": "candidate one successor to the sink: outcome",
+   "expected": {
+    "first_violation": {
+     "breaks": "letter a",
+     "pair": [
+      1,
+      5
+     ]
+    },
+    "reported_lossless": false
+   },
+   "observed": {
+    "first_violation": {
+     "breaks": "letter a",
+     "pair": [
+      1,
+      5
+     ]
+    },
+    "reported_lossless": false
+   },
+   "ok": true
+  },
+  {
+   "check": "reported lossless exactly when the language is kept",
+   "expected": [
+    "identity",
+    "minimal"
+   ],
+   "observed": [
+    "identity",
+    "minimal"
+   ],
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "entities": {
+  "accepting with the sink": 12,
+  "identity": 14,
+  "minimal": 12,
+  "one successor to the sink": 12,
+  "start with its successors": 11
+ },
+ "outcomes": {
+  "accepting with the sink": {
+   "first_violation": {
+    "breaks": "acceptance",
+    "pair": [
+     3,
+     5
+    ]
+   },
+   "reported_lossless": false
+  },
+  "identity": {
+   "first_violation": null,
+   "reported_lossless": true
+  },
+  "minimal": {
+   "first_violation": null,
+   "reported_lossless": true
+  },
+  "one successor to the sink": {
+   "first_violation": {
+    "breaks": "letter a",
+    "pair": [
+     1,
+     5
+    ]
+   },
+   "reported_lossless": false
+  },
+  "start with its successors": {
+   "first_violation": {
+    "breaks": "letter a",
+    "pair": [
+     0,
+     1
+    ]
+   },
+   "reported_lossless": false
+  }
+ },
+ "question": "Q-0015"
+}
