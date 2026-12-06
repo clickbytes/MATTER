@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.17.0** · a research programme, not peer reviewed
+**Version 0.18.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -74,6 +74,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0041](../claims/C-0041.md) | Renormalisation and the information bottleneck state a loss in their own terms: renormalisation drops the coefficients of irrelevant operators, whose information is erased as the flow proceeds, and the information bottleneck weighs what a compressed variable keeps about a target against how much it compresses, with a parameter beta | observation | reported | known | not compared |
 | [C-0042](../claims/C-0042.md) | After the third pass, no work among the 17 found for part 3 was described, in the summaries reached, as keeping an observable, stating the loss and holding both in one exact description on a fixed core of six instructions; the Mori-Zwanzig projection comes nearest, with the loss in the same equation, for a chosen set of observables | observation | reported | unknown | not compared |
 | [C-0043](../claims/C-0043.md) | A partition of the states of a deterministic automaton whose blocks agree on acceptance and send each letter into one block keeps the language, so a candidate that the scan of 0.14.0 reports lossless keeps it; the condition is sufficient and not necessary | theorem | derived | known | not compared |
+| [C-0044](../claims/C-0044.md) | On the pinned core, three lines of hydrogen and the orbital counts of the levels 1 to 3 check exactly against E_n = -1/n^2 in whole units of one common unit, and a wrong line is refused; the law and the unit are the host's | computation | checked | known | not compared |
+| [C-0045](../claims/C-0045.md) | On the pinned core, the table of the three lowest levels in one common unit (36, 9, 4) and the orbitals of level 4, with or without spin, do not fit in 32 entities: each ends in out of memory at entity 32, where each line and each count to level 3 halts | computation | checked | known | not compared |
+| [C-0046](../claims/C-0046.md) | The description of hydrogen carried in this pass is a law, a unit and a count, with five omissions stated in the manifest: the splitting of levels of equal n, hyperfine structure, the finite nuclear mass, the continuum with the radial probability, and the complex amplitudes; it carries no state vector and is not compared with a measured spectrum | observation | checked | known | not compared |
 
 ## 3. What is open
 
@@ -82,7 +85,7 @@ The questions this work has not settled, each with what would close it and what 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | open | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
-| [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
+| [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | open | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |

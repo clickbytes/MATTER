@@ -1,6 +1,6 @@
 # MATTER: the hypothesis
 
-**Version:** 0.17.0
+**Version:** 0.18.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -49,7 +49,7 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
 
-1. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule. They need complex amplitudes and sizes beyond 32 entities (C-0015), so what the core is for (T-0004) comes first. **Q-0003** and **Q-0013**, advanced on summaries, wait for the full texts (T-0006) and for approximate bisimulation, which was not searched; no claim of the programme may be `new` until then.
+1. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule. A first pass (0.18) carried the discrete levels, their counts and three lines, and found the table of three levels and level 4 beyond 32 entities in the unary encoding (C-0045); the radial probability, the reduced mass and the complex amplitudes still need rationals with squares, a measured level read at full text and more room, so what the core is for (T-0004) comes before the rest. Next step inside the question: a positional encoding of a number on the core. **Q-0003** and **Q-0013**, advanced on summaries, wait for the full texts (T-0006) and for approximate bisimulation, which was not searched; no claim of the programme may be `new` until then.
 2. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
 
 About every third iteration consolidates: after the first three iterations of this queue, claims that are `checked` are turned into `derived` where a proof exists, and the claims whose novelty is `unknown` are searched in the literature. The condition under which the direction is judged empty is under *What would refute it*.
