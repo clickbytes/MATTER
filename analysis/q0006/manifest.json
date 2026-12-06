@@ -1,0 +1,437 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-D, the quantities half",
+ "question": "Q-0006",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c, unchanged; the routines of analysis/q0004/run.py (add, multiply, equal), unchanged",
+ "world_model": [
+  "one yard is three feet",
+  "length (LEN), time (TIME), absolute temperature (TABS), temperature difference (TDIF) and speed (SPEED) are dimensions",
+  "absolute + difference is absolute, in either order; difference + difference is a difference; absolute + absolute is not defined",
+  "length divided by time is a speed and no other division is defined; two quantities must be in the same frame; a missing frame is reported as missing",
+  "the checks are made in the order frame, dimension, unit; a divisor of zero is refused after the dimension check"
+ ],
+ "encoding": {
+  "quantity": "an entity: label 0 the value (a chain of that many entities, null for zero; for a quotient a pair entity of the two chains), label 1 its dimension, label 2 its unit, label 3 its frame or null",
+  "rules_on_entities": "each dimension entity: label 0 the dimension that it may be added to (itself, except an absolute temperature, which points to the difference), label 1 the dimension of the sum (itself), label 2 the dimension that it may be divided by (length: time), label 3 the dimension of that quotient (length: speed). Each unit entity: label 0 the unit that it converts to and label 1 a chain of the factor (the yard: the foot and three); the foot has none",
+  "outcome": "register r1 at the halt: a quantity entity, or the true token (the first entity) or null for a comparison, or a marker entity with links to itself at the labels of the reason: DIM label 0, KIND label 1, FRAME label 2, MISSING_FRAME label 3, ZERO labels 0 and 1",
+  "host_work": "writing the symbols and the rules (the world model above), the two input quantities, and reading the outcome; every check, conversion, sum, comparison and refusal is done by the core"
+ },
+ "cases": {
+  "add 2 yd + 1 yd": {
+   "op": "add",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "YD",
+    "f": "F1"
+   },
+   "b": {
+    "v": 1,
+    "d": "LEN",
+    "u": "YD",
+    "f": "F1"
+   },
+   "expected": {
+    "value": 3,
+    "dim": "LEN",
+    "unit": "YD",
+    "frame": "F1"
+   }
+  },
+  "add 2 yd + 3 ft": {
+   "op": "add",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "YD",
+    "f": "F1"
+   },
+   "b": {
+    "v": 3,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "expected": {
+    "value": 9,
+    "dim": "LEN",
+    "unit": "FT",
+    "frame": "F1"
+   }
+  },
+  "add 3 ft + 2 yd": {
+   "op": "add",
+   "a": {
+    "v": 3,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "LEN",
+    "u": "YD",
+    "f": "F1"
+   },
+   "expected": {
+    "value": 9,
+    "dim": "LEN",
+    "unit": "FT",
+    "frame": "F1"
+   }
+  },
+  "add length + time": {
+   "op": "add",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 1,
+    "d": "TIME",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "refused": "DIM"
+   }
+  },
+  "add absolute + absolute": {
+   "op": "add",
+   "a": {
+    "v": 2,
+    "d": "TABS",
+    "u": "U",
+    "f": "F1"
+   },
+   "b": {
+    "v": 1,
+    "d": "TABS",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "refused": "KIND"
+   }
+  },
+  "add absolute + difference": {
+   "op": "add",
+   "a": {
+    "v": 2,
+    "d": "TABS",
+    "u": "U",
+    "f": "F1"
+   },
+   "b": {
+    "v": 1,
+    "d": "TDIF",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "value": 3,
+    "dim": "TABS",
+    "unit": "U",
+    "frame": "F1"
+   }
+  },
+  "add difference + absolute": {
+   "op": "add",
+   "a": {
+    "v": 1,
+    "d": "TDIF",
+    "u": "U",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "TABS",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "value": 3,
+    "dim": "TABS",
+    "unit": "U",
+    "frame": "F1"
+   }
+  },
+  "add difference + difference": {
+   "op": "add",
+   "a": {
+    "v": 1,
+    "d": "TDIF",
+    "u": "U",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "TDIF",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "value": 3,
+    "dim": "TDIF",
+    "unit": "U",
+    "frame": "F1"
+   }
+  },
+  "add other frames": {
+   "op": "add",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 1,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F2"
+   },
+   "expected": {
+    "refused": "FRAME"
+   }
+  },
+  "add frame missing in one": {
+   "op": "add",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 1,
+    "d": "LEN",
+    "u": "FT",
+    "f": null
+   },
+   "expected": {
+    "refused": "MISSING_FRAME"
+   }
+  },
+  "add frame missing in both": {
+   "op": "add",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "FT",
+    "f": null
+   },
+   "b": {
+    "v": 1,
+    "d": "LEN",
+    "u": "FT",
+    "f": null
+   },
+   "expected": {
+    "refused": "MISSING_FRAME"
+   }
+  },
+  "eq 2 yd = 6 ft": {
+   "op": "eq",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "YD",
+    "f": "F1"
+   },
+   "b": {
+    "v": 6,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "expected": {
+    "bool": true
+   }
+  },
+  "eq 6 ft = 2 yd": {
+   "op": "eq",
+   "a": {
+    "v": 6,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "LEN",
+    "u": "YD",
+    "f": "F1"
+   },
+   "expected": {
+    "bool": true
+   }
+  },
+  "eq 2 yd = 5 ft": {
+   "op": "eq",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "YD",
+    "f": "F1"
+   },
+   "b": {
+    "v": 5,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "expected": {
+    "bool": false
+   }
+  },
+  "eq length = time": {
+   "op": "eq",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "TIME",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "refused": "DIM"
+   }
+  },
+  "eq 2 time = 2 time": {
+   "op": "eq",
+   "a": {
+    "v": 2,
+    "d": "TIME",
+    "u": "U",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "TIME",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "bool": true
+   }
+  },
+  "eq frame missing": {
+   "op": "eq",
+   "a": {
+    "v": 2,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "LEN",
+    "u": "FT",
+    "f": null
+   },
+   "expected": {
+    "refused": "MISSING_FRAME"
+   }
+  },
+  "div 6 ft / 2 time": {
+   "op": "div",
+   "a": {
+    "v": 6,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "TIME",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "ratio": [
+     6,
+     2
+    ],
+    "dim": "SPEED",
+    "frame": "F1"
+   }
+  },
+  "div by zero": {
+   "op": "div",
+   "a": {
+    "v": 6,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 0,
+    "d": "TIME",
+    "u": "U",
+    "f": "F1"
+   },
+   "expected": {
+    "refused": "ZERO"
+   }
+  },
+  "div time / length": {
+   "op": "div",
+   "a": {
+    "v": 2,
+    "d": "TIME",
+    "u": "U",
+    "f": "F1"
+   },
+   "b": {
+    "v": 6,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "expected": {
+    "refused": "DIM"
+   }
+  },
+  "div length / length": {
+   "op": "div",
+   "a": {
+    "v": 6,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "b": {
+    "v": 2,
+    "d": "LEN",
+    "u": "FT",
+    "f": "F1"
+   },
+   "expected": {
+    "refused": "DIM"
+   }
+  }
+ },
+ "not_tested": [
+  "the inversion of a law in two ways",
+  "a unit conversion by a factor that is not a whole number or a ratio of two small numbers",
+  "a real affine scale with an offset such as Celsius to kelvin, whose offset does not fit on the core (C-0015)",
+  "powers and roots of dimensions",
+  "more than two frames"
+ ],
+ "seed": "none"
+}

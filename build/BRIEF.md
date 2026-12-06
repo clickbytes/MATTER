@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.9.0** · a research programme, not peer reviewed
+**Version 0.10.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 24: 2 assumed, 6 reported, 16 checked |
 | Questions | 7 open or proposed, of 13 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 9: 9 closed |
+| Iterations | 10: 1 running, 9 closed |
 | Sources | 19: 19 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
 | Changes, by the way each cut | 4 against, 4 for, 5 neutral |
@@ -61,7 +61,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0010](../iterations/I-0010.md) · running · Can quantities with units and a frame be carried so that a dimension error is refused and not computed? · on Q-0006
 
 ## What waits for a decision or for someone outside
 
