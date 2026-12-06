@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.3.0**, released 2026-12-06.
+**Version 0.4.0**, in progress, draft: this is not a release. The last released version is 0.3.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0002](questions/Q-0002.md) Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?
   - Decision: Part 2 of the formulation passed its smallest test and is not narrowed: the case could have failed, and the counterexample would have been the smallest failing tuple.
   - Direction of its changes: neutral
-- Recommended next: [Q-0012](questions/Q-0012.md) Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities?
+- Under way: [I-0004](iterations/I-0004.md) Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · running · on the branch `version/0.4`
+- Recommended next: [Q-0005](questions/Q-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
   - Needs: data
-  - To be worked on the branch `version/0.4`
+  - To be worked on the branch `version/0.5`
 
 ## What has been overturned
 

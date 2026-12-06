@@ -1,0 +1,62 @@
+{
+  "format": "matter-case-manifest/1",
+  "case": "CTX-B, second and third encodings",
+  "question": "Q-0012",
+  "frozen": "2026-12-06, before any result of this case was obtained",
+  "core": {"revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975", "entity_limit": 32, "labels_per_entity": 4, "registers": 16},
+  "driver": "analysis/q0002/tuple_driver.c, unchanged",
+  "symbols": {"A": "identity, 1", "B": "identity, 2", "N": "an explicit null argument"},
+  "encodings": {
+    "marker": {
+      "rule": "A, B and a marker entity N are the first three entities (1, 2, 3). A tuple is one further entity T. Argument i is the identity written to label i of T; an explicit null argument is the marker N. Labels from the arity upward stay unset.",
+      "program": "NEW r1; NEW r2; NEW r3; NEW r4; SET r4,i,rX for each argument; HALT"
+    },
+    "trie": {
+      "rule": "No identity is an entity. A tuple is a node of a tree whose root is the empty tuple. The child of a node for appending A is at label 0, for appending B at label 1, for appending a null at label 2. Label 3 is unused. A tuple is found by following labels from the root.",
+      "program": "NEW r1 (the root); then, in preorder with the children in the order A, B, null, for each tuple t of the set: NEW r(depth+1); SET r(depth),label,r(depth+1); HALT. The register of depth d holds the node of the last tuple of length d.",
+      "lookup": "the same program without HALT, then GET r(d+1),r(d),label along the path of the tuple, then HALT; the register r(arity+1) is read"
+    },
+    "count": {
+      "rule": "the number of arguments stored in one further label of the tuple entity",
+      "run": false,
+      "reason": "it needs one label, so arity 4 leaves none: the arity 4 tuples cannot be written. Counted, not run."
+    }
+  },
+  "domain": {
+    "with_null": "all tuples of arity 0..4 over A, B, N: 121",
+    "without_null": "all tuples of arity 0..4 over A, B: 31, in the order by arity then A before B",
+    "small_with_null": "all tuples of arity 0..2 over A, B, N: 13, in preorder"
+  },
+  "reference": {
+    "kind": "the domain by itertools.product; the expected label vectors, node numbers and totals by formula from the rules above, written apart from the encoder",
+    "independence": "no expected value reads a program the encoder emits"
+  },
+  "expected": {
+    "marker_independent_121": {
+      "status": "HALTED", "error": "none", "round_trip_failures": 0, "distinct_encodings": 121,
+      "backend_divergences": 0, "executed_total": 1031, "allocations_total": 484,
+      "relation_writes_total": 426, "searches_total": 426
+    },
+    "marker_residency_31": {
+      "status": "FAILED", "error": "OOM", "entity_count_at_failure": 32,
+      "tuples_completely_written": 29, "first_tuple_not_allocated": ["B", "B", "B", "A"]
+    },
+    "trie_31": {
+      "status": "HALTED", "error": "none", "entity_count": 31, "executed": 62, "allocations": 31,
+      "relation_writes": 30, "searches": 30, "distinct_nodes": 31, "decoded_set_equals_domain": true,
+      "backend_divergences": 0,
+      "lookups": {"runs": 31, "wrong": 0, "executed_total": 2020, "searches_total": 1028}
+    },
+    "trie_13_with_null": {
+      "status": "HALTED", "error": "none", "entity_count": 13, "executed": 26, "allocations": 13,
+      "relation_writes": 12, "searches": 12, "distinct_nodes": 13, "decoded_set_equals_domain": true,
+      "lookups": {"runs": 13, "wrong": 0}
+    },
+    "trie_121_with_null": {
+      "status": "FAILED", "error": "OOM", "entity_count_at_failure": 32,
+      "tuples_completely_written": 32, "first_tuple_not_allocated": ["A", "N", "A", "N"]
+    },
+    "count_encoding": {"tuples_arity_0_to_3_over_A_B_N": 40, "arity_4_expressible": false}
+  },
+  "seed": "none"
+}
