@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.6.0**, released 2026-12-06.
+**Version 0.7.0**, in progress, draft: this is not a release. The last released version is 0.6.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0004](questions/Q-0004.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
   - Decision: Q-0004 is answered: *yes, for classroom numbers*.
   - Direction of its changes: against
-- Recommended next: [Q-0007](questions/Q-0007.md) Can a change of a system and a change of what is known about it be kept apart in one description?
+- Under way: [I-0007](iterations/I-0007.md) Can a change of a system and a change of what is known about it be kept apart in one description? · running · on the branch `version/0.7`
+- Recommended next: [Q-0006](questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
   - Needs: data
-  - To be worked on the branch `version/0.7`
+  - To be worked on the branch `version/0.8`
 
 ## What has been overturned
 
