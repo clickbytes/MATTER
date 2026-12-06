@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.9.0**, released 2026-12-06.
+**Version 0.10.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0009](iterations/I-0009.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
-  - Question: [Q-0013](questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
-  - Decision: Q-0013 is **advanced and not answered**, for the same reason as Q-0003: the works are read as summaries.
-  - Direction of its changes: against
-- Recommended next: [Q-0006](questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
+- Last closed iteration: [I-0010](iterations/I-0010.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
+  - Question: [Q-0006](questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
+  - Decision: Q-0006 is **answered, yes, on this small case**: the form can hold dimension, unit and frame and refuse the ill-formed inputs, with the limits above.
+  - Direction of its changes: neutral
+- Recommended next: [Q-0008](questions/Q-0008.md) Can a reduction state its own loss on the two-spin control?
   - Needs: data
-  - To be worked on the branch `version/0.10`
+  - To be worked on the branch `version/0.11`
 
 ## What has been overturned
 
@@ -35,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-24 claims stand: 2 assumed, 6 reported, 16 checked.
+27 claims stand: 2 assumed, 6 reported, 19 checked.
 
 No claim is derived yet.
 
@@ -63,12 +63,15 @@ No claim is derived yet.
 - [C-0022](claims/C-0022.md) · observation, reported · As reported by the summaries of S-0011 to S-0015 and S-0018, and not read in the works: the relational coarsest partition algorithm of Paige and Tarjan, which applies to bisimulation, and Hopcroft's partition refinement for automata group…
 - [C-0023](claims/C-0023.md) · observation, reported · As reported by the summaries of S-0012, S-0016, S-0017 and S-0019, and not read in the works: Buchholz extends lumpability to near lumpability, yielding an approximate aggregation; balanced truncation has an a priori computable error bound…
 - [C-0024](claims/C-0024.md) · observation, reported · Among the nine works found for part 3 (S-0011 to S-0019), none was described, in the summaries that were reached, as keeping an observable, stating the loss and holding both in one description, or as running on a fixed core of six instruct…
+- [C-0025](claims/C-0025.md) · computation, checked · Of 21 cases (11 sums, 6 comparisons, 4 divisions) frozen in analysis/q0006/manifest.json before the run, all 21 halt and each gives the manifest's outcome on the core at 5e6eeb9, in both executors.
+- [C-0026](claims/C-0026.md) · computation, checked · On the same 21 cases, a sum or comparison across yards and feet is converted by the core by the factor 3 held as a chain: 2 yd + 3 ft and 3 ft + 2 yd give 9 ft, 2 yd = 6 ft and 6 ft = 2 yd are true, 2 yd = 5 ft is false.
+- [C-0027](claims/C-0027.md) · computation, checked · The checks of the Q-0006 run fail when the core's behaviour is wrong: a program that skips the dimension check computes cases that the manifest refuses, and a program that defaults a missing frame gives outcomes that differ from the manife…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
 | access | T-0006 Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
@@ -76,13 +79,13 @@ No claim is derived yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.10.0 | 2026-12-06 | [I-0010](iterations/I-0010.md) | Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | Q-0006 is **answered, yes, on this small case**: the form can hold dimension, unit and frame and refuse the ill-formed inputs, with the limits above. | no | neutral | [v0.10.0](https://github.com/clickbytes/MATTER/tree/v0.10.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.10.0) |
 | 0.9.0 | 2026-12-06 | [I-0009](iterations/I-0009.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 is **advanced and not answered**, for the same reason as Q-0003: the works are read as summaries. | no | against | [v0.9.0](https://github.com/clickbytes/MATTER/tree/v0.9.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.9.0) |
 | 0.8.0 | 2026-12-06 | [I-0008](iterations/I-0008.md) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | Q-0003 is **advanced and not answered**: it needs the works read at the level of the full text, for Belnap, Codd, Reiter and Imielinski and Lipski at least, and the searches not yet made. | no | against | [v0.8.0](https://github.com/clickbytes/MATTER/tree/v0.8.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.8.0) |
 | 0.7.0 | 2026-12-06 | [I-0007](iterations/I-0007.md) | Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description? | Q-0007 is answered: *yes, on this case*. | no | for | [v0.7.0](https://github.com/clickbytes/MATTER/tree/v0.7.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.7.0) |
 | 0.6.0 | 2026-12-06 | [I-0006](iterations/I-0006.md) | Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? | Q-0004 is answered: *yes, for classroom numbers*. | no | against | [v0.6.0](https://github.com/clickbytes/MATTER/tree/v0.6.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.6.0) |
-| 0.5.0 | 2026-12-06 | [I-0005](iterations/I-0005.md) | Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? | Q-0005 is answered: *yes*, on this world. | no | for | [v0.5.0](https://github.com/clickbytes/MATTER/tree/v0.5.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.5.0) |
 
-The 5 newest of 9. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 10. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

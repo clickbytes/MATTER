@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.9.0** · a research programme, not peer reviewed
+**Version 0.10.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -54,6 +54,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0022](../claims/C-0022.md) | Established methods keep an observable exactly by a reduction of the state that is stable under the dynamics: partition refinement for automata and for bisimulation, lumpability for Markov chains, and sufficiency for statistics | observation | reported | known | not compared |
 | [C-0023](../claims/C-0023.md) | Established work also states what is lost when an observable cannot be kept exactly, as a degree or a bound: near lumpability for Markov chains, an a priori error bound for balanced truncation, goal-oriented error estimates, and formal error bounds for the reduction of Markov chains | observation | reported | known | not compared |
 | [C-0024](../claims/C-0024.md) | No work among those found was described, in the summaries that were reached, as keeping an observable, stating the loss and holding both in one description on a fixed core of six instructions | observation | reported | unknown | not compared |
+| [C-0025](../claims/C-0025.md) | On the pinned core, 21 quantity cases (dimension, unit, frame) give the outcome of the frozen manifest: every dimension error, kind error, frame error, missing frame and zero divisor is refused and nothing is computed across a refusal | computation | checked | known | not compared |
+| [C-0026](../claims/C-0026.md) | On the pinned core, a conversion by a whole factor is exact: 2 yd + 3 ft and 3 ft + 2 yd both give 9 ft and 2 yd = 6 ft is true, 2 yd = 5 ft false | computation | checked | known | not compared |
+| [C-0027](../claims/C-0027.md) | The checks of Q-0006 can fail: a program with no dimension check computes cases that are refused, and one that defaults a missing frame differs from the manifest | computation | checked | known | not compared |
 
 ## 3. What is open
 
@@ -62,7 +65,6 @@ The questions this work has not settled, each with what would close it and what 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | open | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
-| [Q-0006](../questions/Q-0006.md) | Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | proposed | data | The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidat… |
 | [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |
 | [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |

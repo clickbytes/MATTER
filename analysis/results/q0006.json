@@ -1,0 +1,196 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-D, the quantities half",
+ "checks": [
+  {
+   "check": "cases run",
+   "expected": 21,
+   "observed": 21,
+   "ok": true
+  },
+  {
+   "check": "cases that halted",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "cases whose outcome differs from the manifest",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "cases that the manifest refuses and the core computed",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "cases that the manifest computes and the core refused",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "refusals by reason",
+   "expected": {
+    "DIM": 4,
+    "FRAME": 1,
+    "KIND": 1,
+    "MISSING_FRAME": 3,
+    "ZERO": 1
+   },
+   "observed": {
+    "DIM": 4,
+    "FRAME": 1,
+    "KIND": 1,
+    "MISSING_FRAME": 3,
+    "ZERO": 1
+   },
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "entities": {
+  "add 2 yd + 1 yd": 15,
+  "add 2 yd + 3 ft": 27,
+  "add 3 ft + 2 yd": 24,
+  "add absolute + absolute": 10,
+  "add absolute + difference": 12,
+  "add difference + absolute": 11,
+  "add difference + difference": 10,
+  "add frame missing in both": 8,
+  "add frame missing in one": 9,
+  "add length + time": 11,
+  "add other frames": 10,
+  "div 6 ft / 2 time": 18,
+  "div by zero": 15,
+  "div length / length": 16,
+  "div time / length": 17,
+  "eq 2 time = 2 time": 10,
+  "eq 2 yd = 5 ft": 23,
+  "eq 2 yd = 6 ft": 24,
+  "eq 6 ft = 2 yd": 24,
+  "eq frame missing": 11,
+  "eq length = time": 13
+ },
+ "instructions_executed_not_compared": {
+  "add 2 yd + 1 yd": 70,
+  "add 2 yd + 3 ft": 155,
+  "add 3 ft + 2 yd": 138,
+  "add absolute + absolute": 39,
+  "add absolute + difference": 62,
+  "add difference + absolute": 59,
+  "add difference + difference": 53,
+  "add frame missing in both": 25,
+  "add frame missing in one": 28,
+  "add length + time": 42,
+  "add other frames": 32,
+  "div 6 ft / 2 time": 66,
+  "div by zero": 55,
+  "div length / length": 57,
+  "div time / length": 56,
+  "eq 2 time = 2 time": 57,
+  "eq 2 yd = 5 ft": 146,
+  "eq 2 yd = 6 ft": 155,
+  "eq 6 ft = 2 yd": 156,
+  "eq frame missing": 32,
+  "eq length = time": 42
+ },
+ "outcomes": {
+  "add 2 yd + 1 yd": {
+   "dim": "LEN",
+   "frame": "F1",
+   "unit": "YD",
+   "value": 3
+  },
+  "add 2 yd + 3 ft": {
+   "dim": "LEN",
+   "frame": "F1",
+   "unit": "FT",
+   "value": 9
+  },
+  "add 3 ft + 2 yd": {
+   "dim": "LEN",
+   "frame": "F1",
+   "unit": "FT",
+   "value": 9
+  },
+  "add absolute + absolute": {
+   "refused": "KIND"
+  },
+  "add absolute + difference": {
+   "dim": "TABS",
+   "frame": "F1",
+   "unit": "U",
+   "value": 3
+  },
+  "add difference + absolute": {
+   "dim": "TABS",
+   "frame": "F1",
+   "unit": "U",
+   "value": 3
+  },
+  "add difference + difference": {
+   "dim": "TDIF",
+   "frame": "F1",
+   "unit": "U",
+   "value": 3
+  },
+  "add frame missing in both": {
+   "refused": "MISSING_FRAME"
+  },
+  "add frame missing in one": {
+   "refused": "MISSING_FRAME"
+  },
+  "add length + time": {
+   "refused": "DIM"
+  },
+  "add other frames": {
+   "refused": "FRAME"
+  },
+  "div 6 ft / 2 time": {
+   "dim": "SPEED",
+   "frame": "F1",
+   "ratio": [
+    6,
+    2
+   ]
+  },
+  "div by zero": {
+   "refused": "ZERO"
+  },
+  "div length / length": {
+   "refused": "DIM"
+  },
+  "div time / length": {
+   "refused": "DIM"
+  },
+  "eq 2 time = 2 time": {
+   "bool": true
+  },
+  "eq 2 yd = 5 ft": {
+   "bool": false
+  },
+  "eq 2 yd = 6 ft": {
+   "bool": true
+  },
+  "eq 6 ft = 2 yd": {
+   "bool": true
+  },
+  "eq frame missing": {
+   "refused": "MISSING_FRAME"
+  },
+  "eq length = time": {
+   "refused": "DIM"
+  }
+ },
+ "question": "Q-0006"
+}

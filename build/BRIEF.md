@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.9.0** · a research programme, not peer reviewed
+**Version 0.10.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 24: 2 assumed, 6 reported, 16 checked |
-| Questions | 7 open or proposed, of 13 |
+| Claims | 27: 2 assumed, 6 reported, 19 checked |
+| Questions | 6 open or proposed, of 13 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 9: 9 closed |
+| Iterations | 10: 10 closed |
 | Sources | 19: 19 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 4 against, 4 for, 5 neutral |
+| Changes, by the way each cut | 4 against, 4 for, 6 neutral |
 
 ## What has been overturned
 
@@ -46,13 +46,15 @@ Nothing yet.
 - [C-0022](../claims/C-0022.md) · observation, reported · As reported by the summaries of S-0011 to S-0015 and S-0018, and not read in the works: the relational coarsest partition algorithm of Paige and Tarjan, which applies to bisimulation, and Hopcroft's partition refinement for automata group states that cannot b…
 - [C-0023](../claims/C-0023.md) · observation, reported · As reported by the summaries of S-0012, S-0016, S-0017 and S-0019, and not read in the works: Buchholz extends lumpability to near lumpability, yielding an approximate aggregation; balanced truncation has an a priori computable error bound in terms of the Han…
 - [C-0024](../claims/C-0024.md) · observation, reported · Among the nine works found for part 3 (S-0011 to S-0019), none was described, in the summaries that were reached, as keeping an observable, stating the loss and holding both in one description, or as running on a fixed core of six instructions with 32 entitie…
+- [C-0025](../claims/C-0025.md) · computation, checked · Of 21 cases (11 sums, 6 comparisons, 4 divisions) frozen in analysis/q0006/manifest.json before the run, all 21 halt and each gives the manifest's outcome on the core at 5e6eeb9, in both executors. The refusals are 10: 4 dimension, 1 kind (two absolute temper…
+- [C-0026](../claims/C-0026.md) · computation, checked · On the same 21 cases, a sum or comparison across yards and feet is converted by the core by the factor 3 held as a chain: 2 yd + 3 ft and 3 ft + 2 yd give 9 ft, 2 yd = 6 ft and 6 ft = 2 yd are true, 2 yd = 5 ft is false.
+- [C-0027](../claims/C-0027.md) · computation, checked · The checks of the Q-0006 run fail when the core's behaviour is wrong: a program that skips the dimension check computes cases that the manifest refuses, and a program that defaults a missing frame gives outcomes that differ from the manifest.
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | open | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
-| [Q-0006](../questions/Q-0006.md) | Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | proposed | data | The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidat… |
 | [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |
 | [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
@@ -72,6 +74,6 @@ None.
 
 ## Latest released changes
 
-**0.9.0 (2026-12-06)**
+**0.10.0 (2026-12-06)**
 
-- [against] The two halves of part 3 are not new one by one (C-0022 to C-0024). A search of nine works, read only as the summaries that a web search returns, found established methods that keep an observable exactly by a reduction that is stable under the dynamics (partition refinement, bisimulation, lumpability, sufficient statistics) and established work that states a loss as a degree or a bound (near lumpability, the a priori bound of balanced truncation, goal-oriented error estimates). No work found holds both in one description on a fixed core, which is a statement about the searches and not about the literature. What remains of part 3 is a loss stated in the description of the reduction and not as a numerical error, and approximate bisimulation, which was not searched, may already do it. Q-0013 is advanced and not answered. Nothing was refuted, and the formulation is unchanged.
+- [neutral] Quantities with a dimension, a unit and a frame can be held on the core (Q-0006, C-0025 to C-0027). Of 21 frozen cases all gave the predicted outcome: dimension, kind, frame, missing-frame and zero-divisor inputs were refused, and a conversion by a whole factor was exact. The rules are written by the host as labels, so this shows that the form can hold them, not that it derives them, and the idea is established (S-0007). An affine scale with an offset does not fit 32 entities. Nothing was refuted.
