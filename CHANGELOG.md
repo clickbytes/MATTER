@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.7.0 (2026-12-06)
+
+- [for] The second test of part 1 passed, after one failure of the encoding (C-0016 to C-0018). On a four-world system with a step of dt = 3 computed by the core, the same observations in another order gave the same description in all 66 swaps; the step commuted with the observation of the speed it does not change and did not commute with the observations of the position it does (14 of 22 swaps each); a step set a clock and left the prior position readable, an observation only excluded worlds, and a contradiction was not removed by a later step. The prediction was wrong in one respect: the first encoding cut a link that the step walks and did not halt in 33 sequences, so an observation has to mark and not remove; the prediction of every result stands. Nothing was refuted, and the formulation is unchanged. The test covers one particle with mass 1 and net force 0, and not an atomic commit of several observations.
+
 ## 0.6.0 (2026-12-06)
 
 - [against] The core carries exact arithmetic, but only of classroom size (C-0013 to C-0015). Naturals as chains of entities, integers as differences and positive rationals as pairs were added, multiplied and compared by loops of the core's own instructions in 2,212 runs, every outcome and every instruction count as predicted, with no wrong value; and a product of x and y needs x + y + xy entities, so only 77 of 169 products below 13 fit, and 1/3 + 2/3 does not. This restricts what part 2 can reach: arithmetic of a quantity of physical size cannot be done on the core and has to be outside it, shown and counted, as the formulation already allows. It leaves the calculator option of T-0004 failing; the choice between a ledger and a larger core is the author's. Nothing was refuted, and the formulation is unchanged.

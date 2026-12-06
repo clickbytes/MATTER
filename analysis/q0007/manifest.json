@@ -1,0 +1,587 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-E, a step and an observation",
+ "question": "Q-0007",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c, unchanged; the routines of analysis/q0004/run.py (add, multiply, equal), unchanged",
+ "system": "a particle on a line, mass 1, net force 0 (balanced friction), time step dt = 3 in unit steps of the declared integrator: the position moves by v * dt and the speed is unchanged. Four worlds for the state at time 0: position x0 in {0, 1} and speed v in {1, 2}; so the position after the step is x0 + 3 v in {3, 6, 4, 7}. The regression case x0 = 0, v = 2 gives 6.",
+ "operations": {
+  "S": "the step: the core computes x0 + 3v for each world (multiply v by dt, add x0) and records on the root that a step has happened",
+  "A": "observe: the speed is 2",
+  "B": "observe: the position now is 6",
+  "D": "observe: the position now is 0"
+ },
+ "now": "an observation of the position is about the position now: at time 0 before a step, after a step at the time of the step",
+ "encoding": {
+  "entities": "1 token; 2..7 a ruler of six entities (the number k is the k-th, a chain of k); 8 the root R; 9, 10 the speed nodes (label 0 speed 1, label 1 speed 2 of R); 11..14 the worlds in the order (x0, v) = (0,1), (1,1), (0,2), (1,2), each under its speed node at label x0; after a step 11 more entities, the products v * 3 (3 and 6) and the sums x0 + 3 v (0, 1, 0, 1 new entities)",
+  "world": "label 0 points to the position at time 0 (a number in the ruler, or null for zero), label 1 to the speed, label 2, after a step, to the position after the step, a chain of that length",
+  "root": "label 3 is set to the token by a step, and it is the clock",
+  "observation": "for each world, read the quantity, compare its chain with the number observed by the equality routine of the core, and if they differ cut the link of the world from its speed node; reading the position takes label 0 before a step and label 2 after one",
+  "reading": "by the host from the final table: the worlds are the paths from the root; x0, x and v by the length of a chain; clock by label 3 of the root"
+ },
+ "sequences": "all 65 ordered selections without repetition of A, B, D and S, from the empty one to the 24 of length four; each is one run",
+ "expected": {
+  "-": {
+   "worlds": 4,
+   "x0": "UNKNOWN:0,1",
+   "x": "UNKNOWN:0,1",
+   "v": "UNKNOWN:1,2",
+   "clock": 0,
+   "entities": 14
+  },
+  "A": {
+   "worlds": 2,
+   "x0": "UNKNOWN:0,1",
+   "x": "UNKNOWN:0,1",
+   "v": "EXACT:2",
+   "clock": 0,
+   "entities": 14
+  },
+  "B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "D": {
+   "worlds": 2,
+   "x0": "EXACT:0",
+   "x": "EXACT:0",
+   "v": "UNKNOWN:1,2",
+   "clock": 0,
+   "entities": 14
+  },
+  "S": {
+   "worlds": 4,
+   "x0": "UNKNOWN:0,1",
+   "x": "UNKNOWN:3,4,6,7",
+   "v": "UNKNOWN:1,2",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "A,D": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:0",
+   "v": "EXACT:2",
+   "clock": 0,
+   "entities": 14
+  },
+  "A,S": {
+   "worlds": 2,
+   "x0": "UNKNOWN:0,1",
+   "x": "UNKNOWN:6,7",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "B,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "B,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,A": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:0",
+   "v": "EXACT:2",
+   "clock": 0,
+   "entities": 14
+  },
+  "D,B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "D,S": {
+   "worlds": 2,
+   "x0": "EXACT:0",
+   "x": "UNKNOWN:3,6",
+   "v": "UNKNOWN:1,2",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,A": {
+   "worlds": 2,
+   "x0": "UNKNOWN:0,1",
+   "x": "UNKNOWN:6,7",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,B": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,B,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "A,B,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,D,B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "A,D,S": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,S,B": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,S,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,A,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "B,A,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,D,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "B,D,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,S,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,S,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,A,B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "D,A,S": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,B,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 0,
+   "entities": 14
+  },
+  "D,B,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,S,A": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,S,B": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,A,B": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,A,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,B,A": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,B,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,D,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,D,B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,B,D,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,B,S,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,D,B,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,D,S,B": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,S,B,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "A,S,D,B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,A,D,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,A,S,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,D,A,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,D,S,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,S,A,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "B,S,D,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,A,B,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,A,S,B": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,B,A,S": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,B,S,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,S,A,B": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "D,S,B,A": {
+   "worlds": 1,
+   "x0": "EXACT:0",
+   "x": "EXACT:6",
+   "v": "EXACT:2",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,A,B,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,A,D,B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,B,A,D": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,B,D,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,D,A,B": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  },
+  "S,D,B,A": {
+   "worlds": 0,
+   "x0": "CONTRADICTION",
+   "x": "CONTRADICTION",
+   "v": "CONTRADICTION",
+   "clock": 1,
+   "entities": 25
+  }
+ },
+ "swaps": {
+  "meaning": "for every adjacent pair of every one of the 65 sequences, the sequence with the two swapped: [pairs, how many gave the same result for obs_obs, and how many gave a different result for obs_step]",
+  "obs_obs": [
+   66,
+   66
+  ],
+  "obs_step": {
+   "A": [
+    22,
+    0
+   ],
+   "B": [
+    22,
+    14
+   ],
+   "D": [
+    22,
+    14
+   ]
+  }
+ },
+ "not_predicted": "the instructions executed; they are reported and not compared",
+ "not_tested": [
+  "a conflict between two observations that disagree and neither is a contradiction of the model",
+  "an atomic commit of several observations as one",
+  "a step with a force other than zero or a mass other than 1",
+  "a step that is not applied to every world"
+ ],
+ "seed": "none",
+ "second_encoding": {
+  "written": "2026-12-06, after the first run of the encoding above and before any run of this one",
+  "why": "In the first run the sequences with a step after an observation did not halt: the observation cut a world from its speed node, the step reaches a world through that node, the register held null and SET on a null base is an execution error of the core. The encoding of the observation is therefore changed; the system, the operations, the 65 sequences and every expected value are not.",
+  "rule": "an observation does not cut a link: it sets label 3 of the world to the token, which means that the world is excluded. The step visits every world, excluded or not. The reading takes the worlds that are reachable from the root and whose label 3 is null.",
+  "expected": "the table `expected` above, unchanged, with 14 entities, or 25 with a step; and the counts in `swaps`, unchanged",
+  "first_encoding": "kept in the script as the mode `cut` and run; its outcome is reported as observed and was not predicted: the manifest above predicted that every sequence halts"
+ }
+}

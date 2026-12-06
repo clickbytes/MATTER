@@ -4,7 +4,7 @@
 
 The next steps as a graph, computed from the questions' `blocks` and `blocked_by` and from *What remains* in [HYPOTHESIS.md](../HYPOTHESIS.md). An arrow runs from a question to what it blocks. Green is answered, yellow is ready now, grey waits for a blocker, and a double border waits for the author. It is regenerated at the end of every iteration.
 
-Version 0.6.0, released. The next iteration is `version/0.7`.
+Version 0.7.0, released. The next iteration is `version/0.8`.
 
 ## Graph
 
@@ -12,9 +12,7 @@ Version 0.6.0, released. The next iteration is `version/0.7`.
 flowchart LR
   Q0003["Q-0003<br/>Which existing formalisms already keep unknown, absent, i…"]
   Q0004["Q-0004<br/>Can exact integers and rationals be carried on the pinned…"]
-  Q0005["Q-0005<br/>Does the form keep unknown, absent, inapplicable and cont…"]
   Q0006["Q-0006<br/>Can quantities with units and a frame be carried so that…"]
-  Q0007["Q-0007<br/>Can a change of a system and a change of what is known ab…"]
   Q0008["Q-0008<br/>Can a reduction state its own loss on the two-spin contro…"]
   Q0009["Q-0009<br/>What is the smallest description of the hydrogen atom tha…"]
   Q0010["Q-0010<br/>Can the atom and the molecule be connected by a reduction…"]
@@ -22,7 +20,6 @@ flowchart LR
   Q0013["Q-0013<br/>Which established methods already give reductions that ke…"]
   Q0004 --> Q0006
   Q0004 --> Q0008
-  Q0005 --> Q0007
   Q0006 --> Q0009
   Q0008 --> Q0009
   Q0009 --> Q0010
@@ -30,8 +27,8 @@ flowchart LR
   classDef done fill:#d9f2d9,stroke:#4c9a4c
   classDef ready fill:#fff3bf,stroke:#c9a400
   classDef wait fill:#eeeeee,stroke:#999999,color:#555555
-  class Q0004,Q0005 done
-  class Q0007,Q0006,Q0003,Q0013,Q0008 ready
+  class Q0004 done
+  class Q0003,Q0013,Q0006,Q0008 ready
   class Q0009,Q0010,Q0011 wait
 ```
 
@@ -39,13 +36,12 @@ flowchart LR
 
 | Order | Question | Needs |
 | --- | --- | --- |
-| 1 | [Q-0007](../questions/Q-0007.md) Can a change of a system and a change of what is known about it be kept apart in one description? | data |
-| 2 | [Q-0006](../questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | data |
-| 3 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
-| 4 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
-| 5 | [Q-0008](../questions/Q-0008.md) Can a reduction state its own loss on the two-spin control? | data |
+| 1 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
+| 2 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
+| 3 | [Q-0006](../questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | data |
+| 4 | [Q-0008](../questions/Q-0008.md) Can a reduction state its own loss on the two-spin control? | data |
 
-**Recommended next:** Q-0007.
+**Recommended next:** Q-0003.
 
 ## Waiting for a blocker
 

@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.6.0** · a research programme, not peer reviewed
+**Version 0.7.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -45,6 +45,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0013](../claims/C-0013.md) | Natural numbers carried as chains of entities are added, multiplied, tested for equality and ordered by loops of the core's own instructions, exactly, for every pair in 0..12 whose entities fit in 32, and every other pair fails with out-of-memory and never with a wrong value | computation | checked | reformulation | not compared |
 | [C-0014](../claims/C-0014.md) | Integers as differences of naturals and positive rationals as pairs of naturals are added, multiplied and compared exactly by the core, unreduced, in every case of a small domain whose entities fit, at the cost of the closed forms of the routines | computation | checked | reformulation | not compared |
 | [C-0015](../claims/C-0015.md) | The numbers that fit on the core are classroom-sized: a product needs x + y + xy entities and fits in 77 of 169 pairs below 13, 1/2 + 1/3 fits and 1/3 + 2/3 does not | computation | checked | unknown | not compared |
+| [C-0016](../claims/C-0016.md) | On the four-world balanced-friction system, the same observations in another order gave the same description in all 66 adjacent swaps of two observations, and a step commuted with the speed observation in all 22 swaps and did not commute with an observation of the position in 14 of 22 swaps each | computation | checked | unknown | not compared |
+| [C-0017](../claims/C-0017.md) | A step and an observation are kept apart in one description: the step is computed by the core and recorded as a clock on the root and leaves the prior position readable, an observation only excludes worlds, and a contradiction is not removed by a later step | computation | checked | unknown | not compared |
+| [C-0018](../claims/C-0018.md) | An encoding in which an observation cuts a world from the tree that a later step walks fails, with an execution error of the core, in all 33 sequences that have a step after an observation, and an encoding that marks the world excluded does not | computation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -54,7 +57,6 @@ The questions this work has not settled, each with what would close it and what 
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | proposed | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
 | [Q-0006](../questions/Q-0006.md) | Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | proposed | data | The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidat… |
-| [Q-0007](../questions/Q-0007.md) | Can a change of a system and a change of what is known about it be kept apart in one description? | proposed | data | The CTX-E regression cases (a constant-acceleration control and a balanced-friction case with x=0, v=2, m=1, net force 0, dt=3 giving x=6), plus a pair that differs only in whether a step was a change or an observation,… |
 | [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |
 | [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |

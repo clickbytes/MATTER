@@ -20,14 +20,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidate. It is answered *yes* if each ill-formed input is refused and each well-formed one is exact, and *no* by the first ill-formed input that is computed. Host arithmetic is reported apart, and a solver called from the host is not a result of the core.
 
-## Q-0007 · Can a change of a system and a change of what is known about it be kept apart in one description?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0007.md)
-
-**Blocked by:** Q-0005
-
-**What would close it.** The CTX-E regression cases (a constant-acceleration control and a balanced-friction case with x=0, v=2, m=1, net force 0, dt=3 giving x=6), plus a pair that differs only in whether a step was a change or an observation, checked against an independent reference. It is answered *yes* if the two are kept apart on every case, and *no* by the smallest case where an observation is applied as a step or the reverse.
-
 ## Q-0008 · Can a reduction state its own loss on the two-spin control?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0008.md)
@@ -78,4 +70,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0002](questions/Q-0002.md) · Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? · answered by I-0003, C-0003
 - [Q-0004](questions/Q-0004.md) · Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? · answered by I-0006, C-0013
 - [Q-0005](questions/Q-0005.md) · Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? · answered by I-0005, C-0010
+- [Q-0007](questions/Q-0007.md) · Can a change of a system and a change of what is known about it be kept apart in one description? · answered by I-0007, C-0017
 - [Q-0012](questions/Q-0012.md) · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · answered by I-0004, C-0008
