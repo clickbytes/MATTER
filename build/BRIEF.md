@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 42: 2 assumed, 12 reported, 25 checked, 3 derived |
-| Questions | 6 open or proposed, of 16 |
+| Claims | 43: 2 assumed, 12 reported, 25 checked, 4 derived |
+| Questions | 5 open or proposed, of 16 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 16: 1 running, 15 closed |
+| Iterations | 16: 16 closed |
 | Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 6 against, 4 for, 9 neutral |
+| Changes, by the way each cut | 6 against, 4 for, 10 neutral |
 
 ## What has been overturned
 
@@ -64,6 +64,7 @@ Nothing yet.
 - [C-0040](../claims/C-0040.md) · observation, reported · As reported by the summaries of S-0025 and not read in the works: the Mori-Zwanzig formalism uses a projection operator to separate resolved from unresolved variables; the generalised Langevin equation that results for the resolved ones is an exact consequenc…
 - [C-0041](../claims/C-0041.md) · observation, reported · As reported by the summaries of S-0026 and S-0027 and not read in the works: in Wilsonian renormalisation the high-momentum modes are integrated out and the low-energy theory depends on relevant, marginal and sometimes irrelevant operators, whose coefficients…
 - [C-0042](../claims/C-0042.md) · observation, reported · After the third pass, no work among the 17 found for part 3 (S-0011 to S-0027) was described, in the summaries reached, as keeping an observable, stating the loss and holding both in one exact description on a fixed core of six instructions. The Mori-Zwanzig…
+- [C-0043](../claims/C-0043.md) · theorem, derived · A partition of the states of a deterministic automaton whose blocks agree on acceptance and send each letter into one block keeps the language, so a candidate that the scan of 0.14.0 reports lossless keeps it. The condition is sufficient and not necessary.
 
 ## Open questions
 
@@ -74,11 +75,10 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0016](../questions/Q-0016.md) | Which checked claims of 0.13 to 0.15 have a proof for every input? | proposed | data | A proof in `proofs/` for a new claim of type `theorem`, status `derived`, with a test of the computation it uses, for each fact that has one; the list of what has none. No novelty is changed while every source is `secon… |
 
 ## Iterations under way
 
-- [I-0016](../iterations/I-0016.md) · running · Which checked claims of 0.13 to 0.15 have a proof for every input? · on Q-0016
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -89,6 +89,6 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.15.0 (2026-12-06)**
+**0.16.0 (2026-12-06)**
 
-- [against] The idea of a reduction that states what it leaves out is established in four fields (C-0040 to C-0042). A third search, read as summaries only, found the Mori-Zwanzig projection, which carries the loss in the same equation as what is kept, renormalisation, which drops irrelevant operators, and the information bottleneck, which weighs relevance against compression. What is left of part 3 is the finite, exact, small-core setting, which the programme has tested in two controls (a bound and a witness). No further pass on Q-0013 is useful without the full texts (T-0006). The expectations of the prediction held; nothing was refuted and the formulation is unchanged.
+- [neutral] Consolidation after 0.13 to 0.15 (Q-0016, C-0043). The condition behind the automaton case, that a partition whose blocks agree on acceptance and on the block of each successor keeps the language, now has a proof for every automaton and an exhaustive test over the 203 partitions of the six states; it is sufficient and not necessary (one partition keeps the language without meeting it). The other results since 0.12 are facts about cases or readings and have no general proof. No novelty was changed. Nothing was refuted.

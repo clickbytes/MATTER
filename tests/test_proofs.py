@@ -41,3 +41,41 @@ class Proofs(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def set_partitions(n):
+    """Every partition of 0..n-1, as a block number for each state, with blocks numbered in order of first appearance."""
+    def rec(i, blocks):
+        if i == n:
+            yield list(blocks)
+            return
+        for b in range(max(blocks, default=-1) + 2):
+            blocks.append(b)
+            yield from rec(i + 1, blocks)
+            blocks.pop()
+    yield from rec(0, [])
+
+
+class AutomatonProof(unittest.TestCase):
+    def test_a_congruence_keeps_the_language(self):
+        spec = importlib.util.spec_from_file_location("p15", os.path.join(ROOT, "analysis", "q0015", "predict.py"))
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        partitions = list(set_partitions(6))
+        self.assertEqual(len(partitions), 203)
+        congruences = keep_not_congruence = 0
+        for block in partitions:
+            merged = [(i, j) for i in range(6) for j in range(i + 1, 6) if block[i] == block[j]]
+            keeps = all(m.equivalent(i, j) for i, j in merged)
+            congruent = m.first_violation(block) is None
+            if congruent:
+                congruences += 1
+                self.assertTrue(keeps, block)
+            elif keeps:
+                keep_not_congruence += 1
+        self.assertGreater(congruences, 0)
+        self.assertGreater(keep_not_congruence, 0)
+        self.assertTrue(m.equivalent(1, 2) and m.first_violation([0, 1, 1, 3, 4, 5]) is not None)
+        self.assertEqual((congruences, keep_not_congruence), self.counts)
+
+    counts = (3, 1)
