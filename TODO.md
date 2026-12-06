@@ -10,7 +10,7 @@ Nothing.
 
 ## Work the project can do unaided
 
-Nothing.
+- [T-0002](tasks/T-0002.md) · Build and run NOVA at the pinned revision here, and record the commands, the environment and what its own tests report · needs data · raised in 0.2.0
 
 ## Work that needs someone or something outside
 

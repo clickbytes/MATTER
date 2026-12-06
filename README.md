@@ -46,7 +46,8 @@ No claim is derived yet.
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? |
+| data (the project can do these unaided) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?<br>Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?<br>Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>T-0002 Build and run NOVA at the pinned revision here, and record the commands, the environment and what its own tests report |
+| author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron? |
 
 ## Recent versions
 

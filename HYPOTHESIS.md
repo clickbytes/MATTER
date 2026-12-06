@@ -49,4 +49,13 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
 
-1. Q-0002: ordered tuples on the pinned core. First step: commit the manifest and the prediction of the case, then run it against a reference by enumeration. It comes first because part 2 rests on it and everything later is sized by what it costs.
+1. **Q-0002**, ordered tuples on the pinned core. It decides part 2 and sizes everything after it. First needs T-0002, building the pinned core here.
+2. **Q-0003**, what existing formalisms already do. It needs nothing from the core and can run beside Q-0002 on a `research/` branch; it sets the novelty of every claim after it.
+3. **Q-0005**, the four states of knowledge on a finite world. It decides part 1.
+4. **Q-0004**, exact numbers on the core, then **Q-0006**, quantities with units and a frame.
+5. **Q-0007**, a change of a system against a change of knowledge.
+6. **Q-0008**, the two-spin reduction that states its loss. It is the first case for part 3.
+7. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule.
+8. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
+
+About every third iteration consolidates: after the first three iterations of this queue, claims that are `checked` are turned into `derived` where a proof exists, and the claims whose novelty is `unknown` are searched in the literature. The condition under which the direction is judged empty is under *What would refute it*.
