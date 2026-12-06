@@ -4,7 +4,7 @@
 
 The next steps as a graph, computed from the questions' `blocks` and `blocked_by` and from *What remains* in [HYPOTHESIS.md](../HYPOTHESIS.md). An arrow runs from a question to what it blocks. Green is answered, yellow is ready now, grey waits for a blocker, and a double border waits for the author. It is regenerated at the end of every iteration.
 
-Version 0.7.0, released. The next iteration is `version/0.8`.
+Version 0.8.0, released. The next iteration is `version/0.9`.
 
 ## Graph
 
@@ -28,7 +28,7 @@ flowchart LR
   classDef ready fill:#fff3bf,stroke:#c9a400
   classDef wait fill:#eeeeee,stroke:#999999,color:#555555
   class Q0004 done
-  class Q0003,Q0013,Q0006,Q0008 ready
+  class Q0013,Q0003,Q0006,Q0008 ready
   class Q0009,Q0010,Q0011 wait
 ```
 
@@ -36,12 +36,12 @@ flowchart LR
 
 | Order | Question | Needs |
 | --- | --- | --- |
-| 1 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
-| 2 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
+| 1 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
+| 2 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
 | 3 | [Q-0006](../questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | data |
 | 4 | [Q-0008](../questions/Q-0008.md) Can a reduction state its own loss on the two-spin control? | data |
 
-**Recommended next:** Q-0003.
+**Recommended next:** Q-0013.
 
 ## Waiting for a blocker
 

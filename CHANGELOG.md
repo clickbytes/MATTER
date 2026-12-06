@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.8.0 (2026-12-06)
+
+- [against] The four states of part 1 are not new one by one (C-0019 to C-0021). A search of ten works, read only as the summaries that a web search returns, found an established formalism for each of three of them: Belnap's four values for contradiction against unknown, Codd's two kinds of missing information for inapplicable against unknown, and the closed against the open world assumption for absent against unknown; and the other lines of the list of Q-0003, from conditional tables to dimension types and abstract interpretation, are covered by established work. No work found keeps the four apart in one structure with one rule on a fixed core, which is a statement about the searches and not about the literature. The programme therefore rests, for part 1, on the combination, and no claim of it may be `new`. Q-0003 is advanced and not answered: the full texts are unread. Nothing was refuted, and the formulation is unchanged.
+
 ## 0.7.0 (2026-12-06)
 
 - [for] The second test of part 1 passed, after one failure of the encoding (C-0016 to C-0018). On a four-world system with a step of dt = 3 computed by the core, the same observations in another order gave the same description in all 66 swaps; the step commuted with the observation of the speed it does not change and did not commute with the observations of the position it does (14 of 22 swaps each); a step set a clock and left the prior position readable, an observation only excluded worlds, and a contradiction was not removed by a later step. The prediction was wrong in one respect: the first encoding cut a link that the step walks and did not halt in 33 sequences, so an observation has to mark and not remove; the prediction of every result stands. Nothing was refuted, and the formulation is unchanged. The test covers one particle with mass 1 and net force 0, and not an atomic commit of several observations.

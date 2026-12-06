@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 18: 2 assumed, 16 checked |
+| Claims | 21: 2 assumed, 3 reported, 16 checked |
 | Questions | 7 open or proposed, of 13 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 8: 1 running, 7 closed |
-| Sources | 0: none |
+| Iterations | 8: 8 closed |
+| Sources | 10: 10 secondary |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
-| Changes, by the way each cut | 2 against, 4 for, 5 neutral |
+| Changes, by the way each cut | 3 against, 4 for, 5 neutral |
 
 ## What has been overturned
 
@@ -40,12 +40,15 @@ Nothing yet.
 - [C-0016](../claims/C-0016.md) · computation, checked · On 2026-12-06, on a particle on a line with four worlds for the state at time 0 (position 0 or 1, speed 1 or 2), mass 1 and net force 0, in each of the 65 ordered selections of the step S and the observations A (speed is 2), B (position now is 6) and D (posit…
 - [C-0017](../claims/C-0017.md) · computation, checked · On the same runs, the description kept a step and an observation apart: a step, computed for each world by the core with the arithmetic of 0.6.0, set a clock on the root and left the position at time 0 readable (x0 unknown 0 or 1 after a step that made x unkn…
 - [C-0018](../claims/C-0018.md) · computation, checked · On the same sequences, the first encoding, in which an observation cut a world's link from its speed node, did not halt in the 33 sequences that have a step after an observation, with the execution error that SET has a null base (NULL_SOURCE), because the ste…
+- [C-0019](../claims/C-0019.md) · observation, reported · As reported by the summaries of S-0001, S-0003 and S-0004, and not read in the works: Belnap's four-valued logic has the values true, false, both and neither, so that a conflict between sources (both) is kept apart from no report (neither); Codd's 1986 paper…
+- [C-0020](../claims/C-0020.md) · observation, reported · As reported by the summaries of S-0005, S-0006, S-0007, S-0009 and S-0010, and not read in the works: conditional tables attach a condition to each row of an incomplete table (Imielinski and Lipski 1984); semirings of polynomials represent the provenance of d…
+- [C-0021](../claims/C-0021.md) · observation, reported · Among the ten works found (S-0001 to S-0010), none was described, in the summaries that were reached, as keeping unknown, absent, inapplicable and contradictory apart in one structure with one rule, and none as running on a fixed core of six instructions with…
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
-| [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | proposed | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
+| [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | open | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
 | [Q-0006](../questions/Q-0006.md) | Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | proposed | data | The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidat… |
 | [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |
 | [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
@@ -55,7 +58,7 @@ Nothing yet.
 
 ## Iterations under way
 
-- [I-0008](../iterations/I-0008.md) · running · Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? · on Q-0003
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -65,6 +68,6 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.7.0 (2026-12-06)**
+**0.8.0 (2026-12-06)**
 
-- [for] The second test of part 1 passed, after one failure of the encoding (C-0016 to C-0018). On a four-world system with a step of dt = 3 computed by the core, the same observations in another order gave the same description in all 66 swaps; the step commuted with the observation of the speed it does not change and did not commute with the observations of the position it does (14 of 22 swaps each); a step set a clock and left the prior position readable, an observation only excluded worlds, and a contradiction was not removed by a later step. The prediction was wrong in one respect: the first encoding cut a link that the step walks and did not halt in 33 sequences, so an observation has to mark and not remove; the prediction of every result stands. Nothing was refuted, and the formulation is unchanged. The test covers one particle with mass 1 and net force 0, and not an atomic commit of several observations.
+- [against] The four states of part 1 are not new one by one (C-0019 to C-0021). A search of ten works, read only as the summaries that a web search returns, found an established formalism for each of three of them: Belnap's four values for contradiction against unknown, Codd's two kinds of missing information for inapplicable against unknown, and the closed against the open world assumption for absent against unknown; and the other lines of the list of Q-0003, from conditional tables to dimension types and abstract interpretation, are covered by established work. No work found keeps the four apart in one structure with one rule on a fixed core, which is a statement about the searches and not about the literature. The programme therefore rests, for part 1, on the combination, and no claim of it may be `new`. Q-0003 is advanced and not answered: the full texts are unread. Nothing was refuted, and the formulation is unchanged.

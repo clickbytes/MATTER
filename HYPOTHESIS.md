@@ -49,7 +49,7 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
 
-1. **Q-0003**, what existing formalisms already do for part 1, and **Q-0013**, what established methods already do for the reductions of part 3. They need a literature search and not the core, and they are due: the novelty of every claim from C-0003 to C-0018 is `unknown`. This is the consolidation, after Q-0005, Q-0004 and Q-0007, answered in 0.5.0, 0.6.0 and 0.7.0.
+1. **Q-0013**, what established methods already do for the reductions of part 3: bisimulation, partition refinement, lumping, abstract interpretation. It is the same search as Q-0003 made for part 3, and abstract interpretation was found in it. **Q-0003**, advanced in 0.8.0, then waits for the full texts of Belnap, Codd, Reiter and Imielinski and Lipski, which were not reachable; no claim of the programme may be `new` until then.
 2. **Q-0006**, quantities with a unit and a frame, with small integers and ratios as the test of refusing a dimension error. Q-0004, answered in 0.6.0, says that the core carries exact numbers of classroom size only; what it is for beyond that is T-0004, the author's.
 3. **Q-0008**, the two-spin reduction that states its loss. It is the first case for part 3, unless the author takes the finite-automaton case first (T-0003); it needs a way of holding a number of more than a few units, so it is better taken after T-0004.
 4. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule.
