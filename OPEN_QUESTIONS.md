@@ -6,7 +6,7 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 ## Q-0003 · Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
 
-**Status:** proposed · **Needs:** data · [record](questions/Q-0003.md)
+**Status:** open · **Needs:** data · [record](questions/Q-0003.md)
 
 **What would close it.** A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability, filled only from what was read. It is answered by naming, for each of the four states, the formalisms that already keep it apart and the one thing, if any, that none of them does. If nothing is left, the answer is *nothing*, and part 1 is recorded as a reformulation of known work and not as a hypothesis of its own. It sets the `novelty` of every later claim and no claim may carry `new` before it.
 
