@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.12.0**, released 2026-12-06.
+**Version 0.13.0**, in progress, draft: this is not a release. The last released version is 0.12.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0014](questions/Q-0014.md) Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched?
   - Decision: Q-0014 is answered: three claims are derived, the rest stay `checked`, and no novelty is changed before the full texts are read.
   - Direction of its changes: neutral
+- Under way: [I-0013](iterations/I-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? · running · on the branch `version/0.13`
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.13`
+  - To be worked on the branch `version/0.14`
 
 ## What has been overturned
 
