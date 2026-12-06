@@ -5,9 +5,10 @@
 #   nothing          the reader's files are as they were at the tag (tooling takes no number)
 #   refuse           the reader's files changed under a number already tagged, or main holds a version still in progress: the job fails
 #
-# NOT YET EXERCISED ON A RUNNER. The decision is tested by `python tools/release.py
-# --self-test`; the steps below that tag and publish have not run anywhere. Watch
-# the first release, and remove this note when it has been seen to work.
+# Seen to work: the first release, v0.1.0, ran here on 2026-12-06. `--decide` answered
+# `release v0.1.0`, the checks and every suite passed, the tag was set on the merge
+# commit and the release was published with build/paper.md and build/BRIEF.md. The
+# decision itself is also tested by `python tools/release.py --self-test`.
 name: release
 
 on:
@@ -22,12 +23,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           fetch-tags: true
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
