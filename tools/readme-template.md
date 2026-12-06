@@ -59,7 +59,7 @@ Nothing needs installing: the framework runs on the Python standard library. Any
 
 ## Citing and licence
 
-[`CITATION.cff`](CITATION.cff). Cite the tag you read, not the branch. Text and code are under open licences; both texts are in [`LICENSES/`](LICENSES/).
+[`CITATION.cff`](CITATION.cff). Cite the tag you read, not the branch. The code — `build.py`, `research.py`, `init.py`, `tools/`, `tests/` — is under the `MIT` licence; the text and the records — the manuscript, the documents, `claims/`, `questions/`, `decisions/`, `tasks/`, `sources/`, `iterations/` and the data committed with them — are under `CC-BY-4.0`. Both texts are in [`LICENSES/`](LICENSES/).
 
 ## MATTER domain research
 
