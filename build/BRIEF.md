@@ -40,4 +40,8 @@ None.
 
 ## Latest released changes
 
-Nothing released yet.
+**0.1.0 (2026-12-06)**
+
+- [neutral] The repository starts from the research boilerplate: records, one validator, generated views (D-0001). `main` is an index and each iteration is one branch `version/0.Y`; the README is compiled from the records and `VERSIONS.md` lists the released versions.
+- [neutral] Prepare the contextual computation and multiscale matter research plan, draft formulation, benchmark protocol and pinned NOVA dependency. No claim has been adopted or tested.
+- [neutral] Iteration I-0001 closed without adopting a formulation: the draft, its assumptions and its proposed falsifiers are recorded, and Q-0001 stays open and is carried to the next iteration. Nothing was computed, measured or proved, and no claim exists; this version releases the form of the record and the research plan, not a result.
