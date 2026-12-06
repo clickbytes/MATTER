@@ -10,16 +10,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability, filled only from what was read. It is answered by naming, for each of the four states, the formalisms that already keep it apart and the one thing, if any, that none of them does. If nothing is left, the answer is *nothing*, and part 1 is recorded as a reformulation of known work and not as a hypothesis of its own. It sets the `novelty` of every later claim and no claim may carry `new` before it.
 
-## Q-0004 · Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0004.md)
-
-**Blocked by:** Q-0002
-
-**Blocks:** Q-0006, Q-0008
-
-**What would close it.** A manifest and a prediction committed first, then a comparison of the core's result with exact fractions computed by a reference sharing no code with the encoder (C-0002), over an enumerated range of small integers and ratios. It is answered *yes* with the largest range that fits and the entities it uses, or *no* with the smallest operation that fails. Host arithmetic is reported separately and is never counted as the core's.
-
 ## Q-0006 · Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0006.md)
@@ -86,5 +76,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
 - [Q-0002](questions/Q-0002.md) · Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? · answered by I-0003, C-0003
+- [Q-0004](questions/Q-0004.md) · Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? · answered by I-0006, C-0013
 - [Q-0005](questions/Q-0005.md) · Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? · answered by I-0005, C-0010
 - [Q-0012](questions/Q-0012.md) · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · answered by I-0004, C-0008

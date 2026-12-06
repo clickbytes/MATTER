@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.5.0** · a research programme, not peer reviewed
+**Version 0.6.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 12: 2 assumed, 10 checked |
-| Questions | 9 open or proposed, of 13 |
+| Claims | 15: 2 assumed, 13 checked |
+| Questions | 8 open or proposed, of 13 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 5: 5 closed |
+| Iterations | 6: 6 closed |
 | Sources | 0: none |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
-| Changes, by the way each cut | 1 against, 3 for, 5 neutral |
+| Changes, by the way each cut | 2 against, 3 for, 5 neutral |
 
 ## What has been overturned
 
@@ -34,13 +34,15 @@ Nothing yet.
 - [C-0010](../claims/C-0010.md) · computation, checked · On 2026-12-06, with the 18 worlds held as a tree of 18 entities on the pinned core and each of four observations (speed is 2, energy is 4, charge is 0, mass is 1) applied as cuts of links by the core, 18, 6, 3, 1 and 0 worlds remained after 0 to 4 observation…
 - [C-0011](../claims/C-0011.md) · computation, checked · On the same world, run and classification as C-0010, a charge not given was classified UNKNOWN over -1, 0 and +1 after the observations speed is 2 and energy is 4, and not EXACT 0; a state in which no world remained was classified CONTRADICTION in every query…
 - [C-0012](../claims/C-0012.md) · computation, checked · On 2026-12-06 the whole case, building the 18 worlds and applying the four observations in the canonical order, took 18 entities (of 32), 86 executed instructions (the program writes 87 with the one skipped), 18 allocations, 55 relation writes and 61 searches…
+- [C-0013](../claims/C-0013.md) · computation, checked · On 2026-12-06, with a natural number n held as a chain of n entities (label 0 to the next, zero as null), loops of the core's own instructions added, multiplied, tested for equality and ordered every pair x, y in 0..12: of 169 pairs, addition fitted and was e…
+- [C-0014](../claims/C-0014.md) · computation, checked · On the same runs, with an integer held as a pair of naturals (p, n) meaning p - n and a positive rational as a pair (numerator, denominator), neither reduced, the core added, multiplied and compared them by loops of its own instructions: integers with a, b, c…
+- [C-0015](../claims/C-0015.md) · computation, checked · On the same runs the numbers that fit on the core are of classroom size. A product of x and y needs x + y + xy entities, so of the 169 products below 13 only 77 fit, and the first that does not, by demand, is 4 times 6 (34 entities); a sum of x and y needs 2x…
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | proposed | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
-| [Q-0004](../questions/Q-0004.md) | Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? | proposed | data | A manifest and a prediction committed first, then a comparison of the core's result with exact fractions computed by a reference sharing no code with the encoder (C-0002), over an enumerated range of small integers and… |
 | [Q-0006](../questions/Q-0006.md) | Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | proposed | data | The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidat… |
 | [Q-0007](../questions/Q-0007.md) | Can a change of a system and a change of what is known about it be kept apart in one description? | proposed | data | The CTX-E regression cases (a constant-acceleration control and a balanced-friction case with x=0, v=2, m=1, net force 0, dt=3 giving x=6), plus a pair that differs only in whether a step was a change or an observation,… |
 | [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |
@@ -61,6 +63,6 @@ None.
 
 ## Latest released changes
 
-**0.5.0 (2026-12-06)**
+**0.6.0 (2026-12-06)**
 
-- [for] The first test of part 1 passed, on the case drafted for it and with every number written before the run (C-0010 to C-0012). The 18 worlds of mass, speed and charge were held as a tree on the pinned core, four observations cut it, and in all 120 states of the 24 orders of the observations unknown, exact, contradictory, inapplicable and absent were read apart; a charge that was not given was never read as zero, and the answer did not depend on the order. Nothing was overturned. The test could have failed on three counts and did not, but the observations here only remove worlds, so they commute by construction; whether the form keeps this when a change of the system and a change of knowledge are mixed is Q-0007. A first negative control did not see a fault because the reference shared code with the reading; it was fixed before the claims were recorded.
+- [against] The core carries exact arithmetic, but only of classroom size (C-0013 to C-0015). Naturals as chains of entities, integers as differences and positive rationals as pairs were added, multiplied and compared by loops of the core's own instructions in 2,212 runs, every outcome and every instruction count as predicted, with no wrong value; and a product of x and y needs x + y + xy entities, so only 77 of 169 products below 13 fit, and 1/3 + 2/3 does not. This restricts what part 2 can reach: arithmetic of a quantity of physical size cannot be done on the core and has to be outside it, shown and counted, as the formulation already allows. It leaves the calculator option of T-0004 failing; the choice between a ledger and a larger core is the author's. Nothing was refuted, and the formulation is unchanged.

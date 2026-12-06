@@ -1,0 +1,16926 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-D, the numbers half",
+ "question": "Q-0004",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c, unchanged",
+ "representation": {
+  "natural": "a chain of n entities, each with label 0 pointing to the next and the last to null; zero is the null register; the successor of x is one new entity whose label 0 is x, so it shares the whole of x",
+  "integer": "a pair entity (label 0 a natural p, label 1 a natural n) meaning p - n; not reduced, so one integer has many pairs",
+  "rational": "a pair entity (label 0 a natural, label 1 a natural) meaning the numerator over the denominator, a positive rational; not reduced",
+  "the result of a comparison": "a token entity allocated first: the result register holds the token when the relation holds and null when it does not"
+ },
+ "routines": {
+  "build n": "the host writes n entities in a register: NEW, then NEW, SET next, COPY for each further one: 3n - 2 instructions, none for zero; this is the input encoding and is the host's",
+  "add(x, y)": "COPY dst,y; COPY c,x; loop while c is not null: NEW t; SET t,0,dst; COPY dst,t; GET c,c,0. It allocates len(x) entities and shares y: 6 len(x) + 3 instructions",
+  "mul(x, y)": "dst starts null; for each entity of x, for each entity of y, prepend one new entity to dst. It allocates len(x) len(y) entities: 6 len(x) len(y) + 5 len(x) + 3 instructions",
+  "eq(x, y)": "walk both chains together; the token if both end together: 5 min(len x, len y) + 6 instructions when len x <= len y, and 5 min + 5 otherwise",
+  "le(x, y)": "the same walk; the token when x ends first or together: 5 min + 5 instructions",
+  "pair of routines": "integers: add is (a + c, b + d), mul is (ac + bd, ad + bc), eq is a + d = c + b; rationals p/q and r/s: add is (ps + rq)/(qs), mul is pr/qs, eq is ps = rq"
+ },
+ "domain": {
+  "natural": "x, y in 0..12, 169 pairs for each of add, mul, eq, le",
+  "integer": "a, b, c, d in 0..3: 256 for each of add, mul, eq",
+  "rational": "p in 0..3, q in 1..4, r in 0..3, s in 1..4: 256 for each of add, mul, eq"
+ },
+ "outcome_rule": "a run halts with the value of the reference if the entities it needs, counted by the demand in the table, are at most 32; otherwise it fails with OOM at entity count 32 and no value is claimed. The demand is derived from the routines, and it is the count of the entities the run allocates when it halts.",
+ "reference": "exact values by Python integers and fractions; the costs by the closed forms in predict.py, which imports nothing from the encoder",
+ "per_run_fields": [
+  "status",
+  "executed",
+  "allocations",
+  "value",
+  "demand"
+ ],
+ "per_run": {
+  "N-add:0,0": [
+   "HALTED",
+   4,
+   0,
+   0,
+   0
+  ],
+  "N-mul:0,0": [
+   "HALTED",
+   4,
+   0,
+   0,
+   0
+  ],
+  "N-eq:0,0": [
+   "HALTED",
+   8,
+   1,
+   true,
+   1
+  ],
+  "N-le:0,0": [
+   "HALTED",
+   7,
+   1,
+   true,
+   1
+  ],
+  "N-add:0,1": [
+   "HALTED",
+   5,
+   1,
+   1,
+   1
+  ],
+  "N-mul:0,1": [
+   "HALTED",
+   5,
+   1,
+   0,
+   1
+  ],
+  "N-eq:0,1": [
+   "HALTED",
+   9,
+   2,
+   false,
+   2
+  ],
+  "N-le:0,1": [
+   "HALTED",
+   8,
+   2,
+   true,
+   2
+  ],
+  "N-add:0,2": [
+   "HALTED",
+   8,
+   2,
+   2,
+   2
+  ],
+  "N-mul:0,2": [
+   "HALTED",
+   8,
+   2,
+   0,
+   2
+  ],
+  "N-eq:0,2": [
+   "HALTED",
+   12,
+   3,
+   false,
+   3
+  ],
+  "N-le:0,2": [
+   "HALTED",
+   11,
+   3,
+   true,
+   3
+  ],
+  "N-add:0,3": [
+   "HALTED",
+   11,
+   3,
+   3,
+   3
+  ],
+  "N-mul:0,3": [
+   "HALTED",
+   11,
+   3,
+   0,
+   3
+  ],
+  "N-eq:0,3": [
+   "HALTED",
+   15,
+   4,
+   false,
+   4
+  ],
+  "N-le:0,3": [
+   "HALTED",
+   14,
+   4,
+   true,
+   4
+  ],
+  "N-add:0,4": [
+   "HALTED",
+   14,
+   4,
+   4,
+   4
+  ],
+  "N-mul:0,4": [
+   "HALTED",
+   14,
+   4,
+   0,
+   4
+  ],
+  "N-eq:0,4": [
+   "HALTED",
+   18,
+   5,
+   false,
+   5
+  ],
+  "N-le:0,4": [
+   "HALTED",
+   17,
+   5,
+   true,
+   5
+  ],
+  "N-add:0,5": [
+   "HALTED",
+   17,
+   5,
+   5,
+   5
+  ],
+  "N-mul:0,5": [
+   "HALTED",
+   17,
+   5,
+   0,
+   5
+  ],
+  "N-eq:0,5": [
+   "HALTED",
+   21,
+   6,
+   false,
+   6
+  ],
+  "N-le:0,5": [
+   "HALTED",
+   20,
+   6,
+   true,
+   6
+  ],
+  "N-add:0,6": [
+   "HALTED",
+   20,
+   6,
+   6,
+   6
+  ],
+  "N-mul:0,6": [
+   "HALTED",
+   20,
+   6,
+   0,
+   6
+  ],
+  "N-eq:0,6": [
+   "HALTED",
+   24,
+   7,
+   false,
+   7
+  ],
+  "N-le:0,6": [
+   "HALTED",
+   23,
+   7,
+   true,
+   7
+  ],
+  "N-add:0,7": [
+   "HALTED",
+   23,
+   7,
+   7,
+   7
+  ],
+  "N-mul:0,7": [
+   "HALTED",
+   23,
+   7,
+   0,
+   7
+  ],
+  "N-eq:0,7": [
+   "HALTED",
+   27,
+   8,
+   false,
+   8
+  ],
+  "N-le:0,7": [
+   "HALTED",
+   26,
+   8,
+   true,
+   8
+  ],
+  "N-add:0,8": [
+   "HALTED",
+   26,
+   8,
+   8,
+   8
+  ],
+  "N-mul:0,8": [
+   "HALTED",
+   26,
+   8,
+   0,
+   8
+  ],
+  "N-eq:0,8": [
+   "HALTED",
+   30,
+   9,
+   false,
+   9
+  ],
+  "N-le:0,8": [
+   "HALTED",
+   29,
+   9,
+   true,
+   9
+  ],
+  "N-add:0,9": [
+   "HALTED",
+   29,
+   9,
+   9,
+   9
+  ],
+  "N-mul:0,9": [
+   "HALTED",
+   29,
+   9,
+   0,
+   9
+  ],
+  "N-eq:0,9": [
+   "HALTED",
+   33,
+   10,
+   false,
+   10
+  ],
+  "N-le:0,9": [
+   "HALTED",
+   32,
+   10,
+   true,
+   10
+  ],
+  "N-add:0,10": [
+   "HALTED",
+   32,
+   10,
+   10,
+   10
+  ],
+  "N-mul:0,10": [
+   "HALTED",
+   32,
+   10,
+   0,
+   10
+  ],
+  "N-eq:0,10": [
+   "HALTED",
+   36,
+   11,
+   false,
+   11
+  ],
+  "N-le:0,10": [
+   "HALTED",
+   35,
+   11,
+   true,
+   11
+  ],
+  "N-add:0,11": [
+   "HALTED",
+   35,
+   11,
+   11,
+   11
+  ],
+  "N-mul:0,11": [
+   "HALTED",
+   35,
+   11,
+   0,
+   11
+  ],
+  "N-eq:0,11": [
+   "HALTED",
+   39,
+   12,
+   false,
+   12
+  ],
+  "N-le:0,11": [
+   "HALTED",
+   38,
+   12,
+   true,
+   12
+  ],
+  "N-add:0,12": [
+   "HALTED",
+   38,
+   12,
+   12,
+   12
+  ],
+  "N-mul:0,12": [
+   "HALTED",
+   38,
+   12,
+   0,
+   12
+  ],
+  "N-eq:0,12": [
+   "HALTED",
+   42,
+   13,
+   false,
+   13
+  ],
+  "N-le:0,12": [
+   "HALTED",
+   41,
+   13,
+   true,
+   13
+  ],
+  "N-add:1,0": [
+   "HALTED",
+   11,
+   2,
+   1,
+   2
+  ],
+  "N-mul:1,0": [
+   "HALTED",
+   10,
+   1,
+   0,
+   1
+  ],
+  "N-eq:1,0": [
+   "HALTED",
+   8,
+   2,
+   false,
+   2
+  ],
+  "N-le:1,0": [
+   "HALTED",
+   8,
+   2,
+   false,
+   2
+  ],
+  "N-add:1,1": [
+   "HALTED",
+   12,
+   3,
+   2,
+   3
+  ],
+  "N-mul:1,1": [
+   "HALTED",
+   17,
+   3,
+   1,
+   3
+  ],
+  "N-eq:1,1": [
+   "HALTED",
+   15,
+   3,
+   true,
+   3
+  ],
+  "N-le:1,1": [
+   "HALTED",
+   14,
+   3,
+   true,
+   3
+  ],
+  "N-add:1,2": [
+   "HALTED",
+   15,
+   4,
+   3,
+   4
+  ],
+  "N-mul:1,2": [
+   "HALTED",
+   26,
+   5,
+   2,
+   5
+  ],
+  "N-eq:1,2": [
+   "HALTED",
+   18,
+   4,
+   false,
+   4
+  ],
+  "N-le:1,2": [
+   "HALTED",
+   17,
+   4,
+   true,
+   4
+  ],
+  "N-add:1,3": [
+   "HALTED",
+   18,
+   5,
+   4,
+   5
+  ],
+  "N-mul:1,3": [
+   "HALTED",
+   35,
+   7,
+   3,
+   7
+  ],
+  "N-eq:1,3": [
+   "HALTED",
+   21,
+   5,
+   false,
+   5
+  ],
+  "N-le:1,3": [
+   "HALTED",
+   20,
+   5,
+   true,
+   5
+  ],
+  "N-add:1,4": [
+   "HALTED",
+   21,
+   6,
+   5,
+   6
+  ],
+  "N-mul:1,4": [
+   "HALTED",
+   44,
+   9,
+   4,
+   9
+  ],
+  "N-eq:1,4": [
+   "HALTED",
+   24,
+   6,
+   false,
+   6
+  ],
+  "N-le:1,4": [
+   "HALTED",
+   23,
+   6,
+   true,
+   6
+  ],
+  "N-add:1,5": [
+   "HALTED",
+   24,
+   7,
+   6,
+   7
+  ],
+  "N-mul:1,5": [
+   "HALTED",
+   53,
+   11,
+   5,
+   11
+  ],
+  "N-eq:1,5": [
+   "HALTED",
+   27,
+   7,
+   false,
+   7
+  ],
+  "N-le:1,5": [
+   "HALTED",
+   26,
+   7,
+   true,
+   7
+  ],
+  "N-add:1,6": [
+   "HALTED",
+   27,
+   8,
+   7,
+   8
+  ],
+  "N-mul:1,6": [
+   "HALTED",
+   62,
+   13,
+   6,
+   13
+  ],
+  "N-eq:1,6": [
+   "HALTED",
+   30,
+   8,
+   false,
+   8
+  ],
+  "N-le:1,6": [
+   "HALTED",
+   29,
+   8,
+   true,
+   8
+  ],
+  "N-add:1,7": [
+   "HALTED",
+   30,
+   9,
+   8,
+   9
+  ],
+  "N-mul:1,7": [
+   "HALTED",
+   71,
+   15,
+   7,
+   15
+  ],
+  "N-eq:1,7": [
+   "HALTED",
+   33,
+   9,
+   false,
+   9
+  ],
+  "N-le:1,7": [
+   "HALTED",
+   32,
+   9,
+   true,
+   9
+  ],
+  "N-add:1,8": [
+   "HALTED",
+   33,
+   10,
+   9,
+   10
+  ],
+  "N-mul:1,8": [
+   "HALTED",
+   80,
+   17,
+   8,
+   17
+  ],
+  "N-eq:1,8": [
+   "HALTED",
+   36,
+   10,
+   false,
+   10
+  ],
+  "N-le:1,8": [
+   "HALTED",
+   35,
+   10,
+   true,
+   10
+  ],
+  "N-add:1,9": [
+   "HALTED",
+   36,
+   11,
+   10,
+   11
+  ],
+  "N-mul:1,9": [
+   "HALTED",
+   89,
+   19,
+   9,
+   19
+  ],
+  "N-eq:1,9": [
+   "HALTED",
+   39,
+   11,
+   false,
+   11
+  ],
+  "N-le:1,9": [
+   "HALTED",
+   38,
+   11,
+   true,
+   11
+  ],
+  "N-add:1,10": [
+   "HALTED",
+   39,
+   12,
+   11,
+   12
+  ],
+  "N-mul:1,10": [
+   "HALTED",
+   98,
+   21,
+   10,
+   21
+  ],
+  "N-eq:1,10": [
+   "HALTED",
+   42,
+   12,
+   false,
+   12
+  ],
+  "N-le:1,10": [
+   "HALTED",
+   41,
+   12,
+   true,
+   12
+  ],
+  "N-add:1,11": [
+   "HALTED",
+   42,
+   13,
+   12,
+   13
+  ],
+  "N-mul:1,11": [
+   "HALTED",
+   107,
+   23,
+   11,
+   23
+  ],
+  "N-eq:1,11": [
+   "HALTED",
+   45,
+   13,
+   false,
+   13
+  ],
+  "N-le:1,11": [
+   "HALTED",
+   44,
+   13,
+   true,
+   13
+  ],
+  "N-add:1,12": [
+   "HALTED",
+   45,
+   14,
+   13,
+   14
+  ],
+  "N-mul:1,12": [
+   "HALTED",
+   116,
+   25,
+   12,
+   25
+  ],
+  "N-eq:1,12": [
+   "HALTED",
+   48,
+   14,
+   false,
+   14
+  ],
+  "N-le:1,12": [
+   "HALTED",
+   47,
+   14,
+   true,
+   14
+  ],
+  "N-add:2,0": [
+   "HALTED",
+   20,
+   4,
+   2,
+   4
+  ],
+  "N-mul:2,0": [
+   "HALTED",
+   18,
+   2,
+   0,
+   2
+  ],
+  "N-eq:2,0": [
+   "HALTED",
+   11,
+   3,
+   false,
+   3
+  ],
+  "N-le:2,0": [
+   "HALTED",
+   11,
+   3,
+   false,
+   3
+  ],
+  "N-add:2,1": [
+   "HALTED",
+   21,
+   5,
+   3,
+   5
+  ],
+  "N-mul:2,1": [
+   "HALTED",
+   31,
+   5,
+   2,
+   5
+  ],
+  "N-eq:2,1": [
+   "HALTED",
+   17,
+   4,
+   false,
+   4
+  ],
+  "N-le:2,1": [
+   "HALTED",
+   17,
+   4,
+   false,
+   4
+  ],
+  "N-add:2,2": [
+   "HALTED",
+   24,
+   6,
+   4,
+   6
+  ],
+  "N-mul:2,2": [
+   "HALTED",
+   46,
+   8,
+   4,
+   8
+  ],
+  "N-eq:2,2": [
+   "HALTED",
+   26,
+   5,
+   true,
+   5
+  ],
+  "N-le:2,2": [
+   "HALTED",
+   25,
+   5,
+   true,
+   5
+  ],
+  "N-add:2,3": [
+   "HALTED",
+   27,
+   7,
+   5,
+   7
+  ],
+  "N-mul:2,3": [
+   "HALTED",
+   61,
+   11,
+   6,
+   11
+  ],
+  "N-eq:2,3": [
+   "HALTED",
+   29,
+   6,
+   false,
+   6
+  ],
+  "N-le:2,3": [
+   "HALTED",
+   28,
+   6,
+   true,
+   6
+  ],
+  "N-add:2,4": [
+   "HALTED",
+   30,
+   8,
+   6,
+   8
+  ],
+  "N-mul:2,4": [
+   "HALTED",
+   76,
+   14,
+   8,
+   14
+  ],
+  "N-eq:2,4": [
+   "HALTED",
+   32,
+   7,
+   false,
+   7
+  ],
+  "N-le:2,4": [
+   "HALTED",
+   31,
+   7,
+   true,
+   7
+  ],
+  "N-add:2,5": [
+   "HALTED",
+   33,
+   9,
+   7,
+   9
+  ],
+  "N-mul:2,5": [
+   "HALTED",
+   91,
+   17,
+   10,
+   17
+  ],
+  "N-eq:2,5": [
+   "HALTED",
+   35,
+   8,
+   false,
+   8
+  ],
+  "N-le:2,5": [
+   "HALTED",
+   34,
+   8,
+   true,
+   8
+  ],
+  "N-add:2,6": [
+   "HALTED",
+   36,
+   10,
+   8,
+   10
+  ],
+  "N-mul:2,6": [
+   "HALTED",
+   106,
+   20,
+   12,
+   20
+  ],
+  "N-eq:2,6": [
+   "HALTED",
+   38,
+   9,
+   false,
+   9
+  ],
+  "N-le:2,6": [
+   "HALTED",
+   37,
+   9,
+   true,
+   9
+  ],
+  "N-add:2,7": [
+   "HALTED",
+   39,
+   11,
+   9,
+   11
+  ],
+  "N-mul:2,7": [
+   "HALTED",
+   121,
+   23,
+   14,
+   23
+  ],
+  "N-eq:2,7": [
+   "HALTED",
+   41,
+   10,
+   false,
+   10
+  ],
+  "N-le:2,7": [
+   "HALTED",
+   40,
+   10,
+   true,
+   10
+  ],
+  "N-add:2,8": [
+   "HALTED",
+   42,
+   12,
+   10,
+   12
+  ],
+  "N-mul:2,8": [
+   "HALTED",
+   136,
+   26,
+   16,
+   26
+  ],
+  "N-eq:2,8": [
+   "HALTED",
+   44,
+   11,
+   false,
+   11
+  ],
+  "N-le:2,8": [
+   "HALTED",
+   43,
+   11,
+   true,
+   11
+  ],
+  "N-add:2,9": [
+   "HALTED",
+   45,
+   13,
+   11,
+   13
+  ],
+  "N-mul:2,9": [
+   "HALTED",
+   151,
+   29,
+   18,
+   29
+  ],
+  "N-eq:2,9": [
+   "HALTED",
+   47,
+   12,
+   false,
+   12
+  ],
+  "N-le:2,9": [
+   "HALTED",
+   46,
+   12,
+   true,
+   12
+  ],
+  "N-add:2,10": [
+   "HALTED",
+   48,
+   14,
+   12,
+   14
+  ],
+  "N-mul:2,10": [
+   "HALTED",
+   166,
+   32,
+   20,
+   32
+  ],
+  "N-eq:2,10": [
+   "HALTED",
+   50,
+   13,
+   false,
+   13
+  ],
+  "N-le:2,10": [
+   "HALTED",
+   49,
+   13,
+   true,
+   13
+  ],
+  "N-add:2,11": [
+   "HALTED",
+   51,
+   15,
+   13,
+   15
+  ],
+  "N-mul:2,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "N-eq:2,11": [
+   "HALTED",
+   53,
+   14,
+   false,
+   14
+  ],
+  "N-le:2,11": [
+   "HALTED",
+   52,
+   14,
+   true,
+   14
+  ],
+  "N-add:2,12": [
+   "HALTED",
+   54,
+   16,
+   14,
+   16
+  ],
+  "N-mul:2,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   38
+  ],
+  "N-eq:2,12": [
+   "HALTED",
+   56,
+   15,
+   false,
+   15
+  ],
+  "N-le:2,12": [
+   "HALTED",
+   55,
+   15,
+   true,
+   15
+  ],
+  "N-add:3,0": [
+   "HALTED",
+   29,
+   6,
+   3,
+   6
+  ],
+  "N-mul:3,0": [
+   "HALTED",
+   26,
+   3,
+   0,
+   3
+  ],
+  "N-eq:3,0": [
+   "HALTED",
+   14,
+   4,
+   false,
+   4
+  ],
+  "N-le:3,0": [
+   "HALTED",
+   14,
+   4,
+   false,
+   4
+  ],
+  "N-add:3,1": [
+   "HALTED",
+   30,
+   7,
+   4,
+   7
+  ],
+  "N-mul:3,1": [
+   "HALTED",
+   45,
+   7,
+   3,
+   7
+  ],
+  "N-eq:3,1": [
+   "HALTED",
+   20,
+   5,
+   false,
+   5
+  ],
+  "N-le:3,1": [
+   "HALTED",
+   20,
+   5,
+   false,
+   5
+  ],
+  "N-add:3,2": [
+   "HALTED",
+   33,
+   8,
+   5,
+   8
+  ],
+  "N-mul:3,2": [
+   "HALTED",
+   66,
+   11,
+   6,
+   11
+  ],
+  "N-eq:3,2": [
+   "HALTED",
+   28,
+   6,
+   false,
+   6
+  ],
+  "N-le:3,2": [
+   "HALTED",
+   28,
+   6,
+   false,
+   6
+  ],
+  "N-add:3,3": [
+   "HALTED",
+   36,
+   9,
+   6,
+   9
+  ],
+  "N-mul:3,3": [
+   "HALTED",
+   87,
+   15,
+   9,
+   15
+  ],
+  "N-eq:3,3": [
+   "HALTED",
+   37,
+   7,
+   true,
+   7
+  ],
+  "N-le:3,3": [
+   "HALTED",
+   36,
+   7,
+   true,
+   7
+  ],
+  "N-add:3,4": [
+   "HALTED",
+   39,
+   10,
+   7,
+   10
+  ],
+  "N-mul:3,4": [
+   "HALTED",
+   108,
+   19,
+   12,
+   19
+  ],
+  "N-eq:3,4": [
+   "HALTED",
+   40,
+   8,
+   false,
+   8
+  ],
+  "N-le:3,4": [
+   "HALTED",
+   39,
+   8,
+   true,
+   8
+  ],
+  "N-add:3,5": [
+   "HALTED",
+   42,
+   11,
+   8,
+   11
+  ],
+  "N-mul:3,5": [
+   "HALTED",
+   129,
+   23,
+   15,
+   23
+  ],
+  "N-eq:3,5": [
+   "HALTED",
+   43,
+   9,
+   false,
+   9
+  ],
+  "N-le:3,5": [
+   "HALTED",
+   42,
+   9,
+   true,
+   9
+  ],
+  "N-add:3,6": [
+   "HALTED",
+   45,
+   12,
+   9,
+   12
+  ],
+  "N-mul:3,6": [
+   "HALTED",
+   150,
+   27,
+   18,
+   27
+  ],
+  "N-eq:3,6": [
+   "HALTED",
+   46,
+   10,
+   false,
+   10
+  ],
+  "N-le:3,6": [
+   "HALTED",
+   45,
+   10,
+   true,
+   10
+  ],
+  "N-add:3,7": [
+   "HALTED",
+   48,
+   13,
+   10,
+   13
+  ],
+  "N-mul:3,7": [
+   "HALTED",
+   171,
+   31,
+   21,
+   31
+  ],
+  "N-eq:3,7": [
+   "HALTED",
+   49,
+   11,
+   false,
+   11
+  ],
+  "N-le:3,7": [
+   "HALTED",
+   48,
+   11,
+   true,
+   11
+  ],
+  "N-add:3,8": [
+   "HALTED",
+   51,
+   14,
+   11,
+   14
+  ],
+  "N-mul:3,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "N-eq:3,8": [
+   "HALTED",
+   52,
+   12,
+   false,
+   12
+  ],
+  "N-le:3,8": [
+   "HALTED",
+   51,
+   12,
+   true,
+   12
+  ],
+  "N-add:3,9": [
+   "HALTED",
+   54,
+   15,
+   12,
+   15
+  ],
+  "N-mul:3,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "N-eq:3,9": [
+   "HALTED",
+   55,
+   13,
+   false,
+   13
+  ],
+  "N-le:3,9": [
+   "HALTED",
+   54,
+   13,
+   true,
+   13
+  ],
+  "N-add:3,10": [
+   "HALTED",
+   57,
+   16,
+   13,
+   16
+  ],
+  "N-mul:3,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   43
+  ],
+  "N-eq:3,10": [
+   "HALTED",
+   58,
+   14,
+   false,
+   14
+  ],
+  "N-le:3,10": [
+   "HALTED",
+   57,
+   14,
+   true,
+   14
+  ],
+  "N-add:3,11": [
+   "HALTED",
+   60,
+   17,
+   14,
+   17
+  ],
+  "N-mul:3,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "N-eq:3,11": [
+   "HALTED",
+   61,
+   15,
+   false,
+   15
+  ],
+  "N-le:3,11": [
+   "HALTED",
+   60,
+   15,
+   true,
+   15
+  ],
+  "N-add:3,12": [
+   "HALTED",
+   63,
+   18,
+   15,
+   18
+  ],
+  "N-mul:3,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   51
+  ],
+  "N-eq:3,12": [
+   "HALTED",
+   64,
+   16,
+   false,
+   16
+  ],
+  "N-le:3,12": [
+   "HALTED",
+   63,
+   16,
+   true,
+   16
+  ],
+  "N-add:4,0": [
+   "HALTED",
+   38,
+   8,
+   4,
+   8
+  ],
+  "N-mul:4,0": [
+   "HALTED",
+   34,
+   4,
+   0,
+   4
+  ],
+  "N-eq:4,0": [
+   "HALTED",
+   17,
+   5,
+   false,
+   5
+  ],
+  "N-le:4,0": [
+   "HALTED",
+   17,
+   5,
+   false,
+   5
+  ],
+  "N-add:4,1": [
+   "HALTED",
+   39,
+   9,
+   5,
+   9
+  ],
+  "N-mul:4,1": [
+   "HALTED",
+   59,
+   9,
+   4,
+   9
+  ],
+  "N-eq:4,1": [
+   "HALTED",
+   23,
+   6,
+   false,
+   6
+  ],
+  "N-le:4,1": [
+   "HALTED",
+   23,
+   6,
+   false,
+   6
+  ],
+  "N-add:4,2": [
+   "HALTED",
+   42,
+   10,
+   6,
+   10
+  ],
+  "N-mul:4,2": [
+   "HALTED",
+   86,
+   14,
+   8,
+   14
+  ],
+  "N-eq:4,2": [
+   "HALTED",
+   31,
+   7,
+   false,
+   7
+  ],
+  "N-le:4,2": [
+   "HALTED",
+   31,
+   7,
+   false,
+   7
+  ],
+  "N-add:4,3": [
+   "HALTED",
+   45,
+   11,
+   7,
+   11
+  ],
+  "N-mul:4,3": [
+   "HALTED",
+   113,
+   19,
+   12,
+   19
+  ],
+  "N-eq:4,3": [
+   "HALTED",
+   39,
+   8,
+   false,
+   8
+  ],
+  "N-le:4,3": [
+   "HALTED",
+   39,
+   8,
+   false,
+   8
+  ],
+  "N-add:4,4": [
+   "HALTED",
+   48,
+   12,
+   8,
+   12
+  ],
+  "N-mul:4,4": [
+   "HALTED",
+   140,
+   24,
+   16,
+   24
+  ],
+  "N-eq:4,4": [
+   "HALTED",
+   48,
+   9,
+   true,
+   9
+  ],
+  "N-le:4,4": [
+   "HALTED",
+   47,
+   9,
+   true,
+   9
+  ],
+  "N-add:4,5": [
+   "HALTED",
+   51,
+   13,
+   9,
+   13
+  ],
+  "N-mul:4,5": [
+   "HALTED",
+   167,
+   29,
+   20,
+   29
+  ],
+  "N-eq:4,5": [
+   "HALTED",
+   51,
+   10,
+   false,
+   10
+  ],
+  "N-le:4,5": [
+   "HALTED",
+   50,
+   10,
+   true,
+   10
+  ],
+  "N-add:4,6": [
+   "HALTED",
+   54,
+   14,
+   10,
+   14
+  ],
+  "N-mul:4,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "N-eq:4,6": [
+   "HALTED",
+   54,
+   11,
+   false,
+   11
+  ],
+  "N-le:4,6": [
+   "HALTED",
+   53,
+   11,
+   true,
+   11
+  ],
+  "N-add:4,7": [
+   "HALTED",
+   57,
+   15,
+   11,
+   15
+  ],
+  "N-mul:4,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "N-eq:4,7": [
+   "HALTED",
+   57,
+   12,
+   false,
+   12
+  ],
+  "N-le:4,7": [
+   "HALTED",
+   56,
+   12,
+   true,
+   12
+  ],
+  "N-add:4,8": [
+   "HALTED",
+   60,
+   16,
+   12,
+   16
+  ],
+  "N-mul:4,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "N-eq:4,8": [
+   "HALTED",
+   60,
+   13,
+   false,
+   13
+  ],
+  "N-le:4,8": [
+   "HALTED",
+   59,
+   13,
+   true,
+   13
+  ],
+  "N-add:4,9": [
+   "HALTED",
+   63,
+   17,
+   13,
+   17
+  ],
+  "N-mul:4,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   49
+  ],
+  "N-eq:4,9": [
+   "HALTED",
+   63,
+   14,
+   false,
+   14
+  ],
+  "N-le:4,9": [
+   "HALTED",
+   62,
+   14,
+   true,
+   14
+  ],
+  "N-add:4,10": [
+   "HALTED",
+   66,
+   18,
+   14,
+   18
+  ],
+  "N-mul:4,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   54
+  ],
+  "N-eq:4,10": [
+   "HALTED",
+   66,
+   15,
+   false,
+   15
+  ],
+  "N-le:4,10": [
+   "HALTED",
+   65,
+   15,
+   true,
+   15
+  ],
+  "N-add:4,11": [
+   "HALTED",
+   69,
+   19,
+   15,
+   19
+  ],
+  "N-mul:4,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   59
+  ],
+  "N-eq:4,11": [
+   "HALTED",
+   69,
+   16,
+   false,
+   16
+  ],
+  "N-le:4,11": [
+   "HALTED",
+   68,
+   16,
+   true,
+   16
+  ],
+  "N-add:4,12": [
+   "HALTED",
+   72,
+   20,
+   16,
+   20
+  ],
+  "N-mul:4,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   64
+  ],
+  "N-eq:4,12": [
+   "HALTED",
+   72,
+   17,
+   false,
+   17
+  ],
+  "N-le:4,12": [
+   "HALTED",
+   71,
+   17,
+   true,
+   17
+  ],
+  "N-add:5,0": [
+   "HALTED",
+   47,
+   10,
+   5,
+   10
+  ],
+  "N-mul:5,0": [
+   "HALTED",
+   42,
+   5,
+   0,
+   5
+  ],
+  "N-eq:5,0": [
+   "HALTED",
+   20,
+   6,
+   false,
+   6
+  ],
+  "N-le:5,0": [
+   "HALTED",
+   20,
+   6,
+   false,
+   6
+  ],
+  "N-add:5,1": [
+   "HALTED",
+   48,
+   11,
+   6,
+   11
+  ],
+  "N-mul:5,1": [
+   "HALTED",
+   73,
+   11,
+   5,
+   11
+  ],
+  "N-eq:5,1": [
+   "HALTED",
+   26,
+   7,
+   false,
+   7
+  ],
+  "N-le:5,1": [
+   "HALTED",
+   26,
+   7,
+   false,
+   7
+  ],
+  "N-add:5,2": [
+   "HALTED",
+   51,
+   12,
+   7,
+   12
+  ],
+  "N-mul:5,2": [
+   "HALTED",
+   106,
+   17,
+   10,
+   17
+  ],
+  "N-eq:5,2": [
+   "HALTED",
+   34,
+   8,
+   false,
+   8
+  ],
+  "N-le:5,2": [
+   "HALTED",
+   34,
+   8,
+   false,
+   8
+  ],
+  "N-add:5,3": [
+   "HALTED",
+   54,
+   13,
+   8,
+   13
+  ],
+  "N-mul:5,3": [
+   "HALTED",
+   139,
+   23,
+   15,
+   23
+  ],
+  "N-eq:5,3": [
+   "HALTED",
+   42,
+   9,
+   false,
+   9
+  ],
+  "N-le:5,3": [
+   "HALTED",
+   42,
+   9,
+   false,
+   9
+  ],
+  "N-add:5,4": [
+   "HALTED",
+   57,
+   14,
+   9,
+   14
+  ],
+  "N-mul:5,4": [
+   "HALTED",
+   172,
+   29,
+   20,
+   29
+  ],
+  "N-eq:5,4": [
+   "HALTED",
+   50,
+   10,
+   false,
+   10
+  ],
+  "N-le:5,4": [
+   "HALTED",
+   50,
+   10,
+   false,
+   10
+  ],
+  "N-add:5,5": [
+   "HALTED",
+   60,
+   15,
+   10,
+   15
+  ],
+  "N-mul:5,5": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "N-eq:5,5": [
+   "HALTED",
+   59,
+   11,
+   true,
+   11
+  ],
+  "N-le:5,5": [
+   "HALTED",
+   58,
+   11,
+   true,
+   11
+  ],
+  "N-add:5,6": [
+   "HALTED",
+   63,
+   16,
+   11,
+   16
+  ],
+  "N-mul:5,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "N-eq:5,6": [
+   "HALTED",
+   62,
+   12,
+   false,
+   12
+  ],
+  "N-le:5,6": [
+   "HALTED",
+   61,
+   12,
+   true,
+   12
+  ],
+  "N-add:5,7": [
+   "HALTED",
+   66,
+   17,
+   12,
+   17
+  ],
+  "N-mul:5,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "N-eq:5,7": [
+   "HALTED",
+   65,
+   13,
+   false,
+   13
+  ],
+  "N-le:5,7": [
+   "HALTED",
+   64,
+   13,
+   true,
+   13
+  ],
+  "N-add:5,8": [
+   "HALTED",
+   69,
+   18,
+   13,
+   18
+  ],
+  "N-mul:5,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   53
+  ],
+  "N-eq:5,8": [
+   "HALTED",
+   68,
+   14,
+   false,
+   14
+  ],
+  "N-le:5,8": [
+   "HALTED",
+   67,
+   14,
+   true,
+   14
+  ],
+  "N-add:5,9": [
+   "HALTED",
+   72,
+   19,
+   14,
+   19
+  ],
+  "N-mul:5,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   59
+  ],
+  "N-eq:5,9": [
+   "HALTED",
+   71,
+   15,
+   false,
+   15
+  ],
+  "N-le:5,9": [
+   "HALTED",
+   70,
+   15,
+   true,
+   15
+  ],
+  "N-add:5,10": [
+   "HALTED",
+   75,
+   20,
+   15,
+   20
+  ],
+  "N-mul:5,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   65
+  ],
+  "N-eq:5,10": [
+   "HALTED",
+   74,
+   16,
+   false,
+   16
+  ],
+  "N-le:5,10": [
+   "HALTED",
+   73,
+   16,
+   true,
+   16
+  ],
+  "N-add:5,11": [
+   "HALTED",
+   78,
+   21,
+   16,
+   21
+  ],
+  "N-mul:5,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   71
+  ],
+  "N-eq:5,11": [
+   "HALTED",
+   77,
+   17,
+   false,
+   17
+  ],
+  "N-le:5,11": [
+   "HALTED",
+   76,
+   17,
+   true,
+   17
+  ],
+  "N-add:5,12": [
+   "HALTED",
+   81,
+   22,
+   17,
+   22
+  ],
+  "N-mul:5,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   77
+  ],
+  "N-eq:5,12": [
+   "HALTED",
+   80,
+   18,
+   false,
+   18
+  ],
+  "N-le:5,12": [
+   "HALTED",
+   79,
+   18,
+   true,
+   18
+  ],
+  "N-add:6,0": [
+   "HALTED",
+   56,
+   12,
+   6,
+   12
+  ],
+  "N-mul:6,0": [
+   "HALTED",
+   50,
+   6,
+   0,
+   6
+  ],
+  "N-eq:6,0": [
+   "HALTED",
+   23,
+   7,
+   false,
+   7
+  ],
+  "N-le:6,0": [
+   "HALTED",
+   23,
+   7,
+   false,
+   7
+  ],
+  "N-add:6,1": [
+   "HALTED",
+   57,
+   13,
+   7,
+   13
+  ],
+  "N-mul:6,1": [
+   "HALTED",
+   87,
+   13,
+   6,
+   13
+  ],
+  "N-eq:6,1": [
+   "HALTED",
+   29,
+   8,
+   false,
+   8
+  ],
+  "N-le:6,1": [
+   "HALTED",
+   29,
+   8,
+   false,
+   8
+  ],
+  "N-add:6,2": [
+   "HALTED",
+   60,
+   14,
+   8,
+   14
+  ],
+  "N-mul:6,2": [
+   "HALTED",
+   126,
+   20,
+   12,
+   20
+  ],
+  "N-eq:6,2": [
+   "HALTED",
+   37,
+   9,
+   false,
+   9
+  ],
+  "N-le:6,2": [
+   "HALTED",
+   37,
+   9,
+   false,
+   9
+  ],
+  "N-add:6,3": [
+   "HALTED",
+   63,
+   15,
+   9,
+   15
+  ],
+  "N-mul:6,3": [
+   "HALTED",
+   165,
+   27,
+   18,
+   27
+  ],
+  "N-eq:6,3": [
+   "HALTED",
+   45,
+   10,
+   false,
+   10
+  ],
+  "N-le:6,3": [
+   "HALTED",
+   45,
+   10,
+   false,
+   10
+  ],
+  "N-add:6,4": [
+   "HALTED",
+   66,
+   16,
+   10,
+   16
+  ],
+  "N-mul:6,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "N-eq:6,4": [
+   "HALTED",
+   53,
+   11,
+   false,
+   11
+  ],
+  "N-le:6,4": [
+   "HALTED",
+   53,
+   11,
+   false,
+   11
+  ],
+  "N-add:6,5": [
+   "HALTED",
+   69,
+   17,
+   11,
+   17
+  ],
+  "N-mul:6,5": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "N-eq:6,5": [
+   "HALTED",
+   61,
+   12,
+   false,
+   12
+  ],
+  "N-le:6,5": [
+   "HALTED",
+   61,
+   12,
+   false,
+   12
+  ],
+  "N-add:6,6": [
+   "HALTED",
+   72,
+   18,
+   12,
+   18
+  ],
+  "N-mul:6,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   48
+  ],
+  "N-eq:6,6": [
+   "HALTED",
+   70,
+   13,
+   true,
+   13
+  ],
+  "N-le:6,6": [
+   "HALTED",
+   69,
+   13,
+   true,
+   13
+  ],
+  "N-add:6,7": [
+   "HALTED",
+   75,
+   19,
+   13,
+   19
+  ],
+  "N-mul:6,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   55
+  ],
+  "N-eq:6,7": [
+   "HALTED",
+   73,
+   14,
+   false,
+   14
+  ],
+  "N-le:6,7": [
+   "HALTED",
+   72,
+   14,
+   true,
+   14
+  ],
+  "N-add:6,8": [
+   "HALTED",
+   78,
+   20,
+   14,
+   20
+  ],
+  "N-mul:6,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   62
+  ],
+  "N-eq:6,8": [
+   "HALTED",
+   76,
+   15,
+   false,
+   15
+  ],
+  "N-le:6,8": [
+   "HALTED",
+   75,
+   15,
+   true,
+   15
+  ],
+  "N-add:6,9": [
+   "HALTED",
+   81,
+   21,
+   15,
+   21
+  ],
+  "N-mul:6,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   69
+  ],
+  "N-eq:6,9": [
+   "HALTED",
+   79,
+   16,
+   false,
+   16
+  ],
+  "N-le:6,9": [
+   "HALTED",
+   78,
+   16,
+   true,
+   16
+  ],
+  "N-add:6,10": [
+   "HALTED",
+   84,
+   22,
+   16,
+   22
+  ],
+  "N-mul:6,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   76
+  ],
+  "N-eq:6,10": [
+   "HALTED",
+   82,
+   17,
+   false,
+   17
+  ],
+  "N-le:6,10": [
+   "HALTED",
+   81,
+   17,
+   true,
+   17
+  ],
+  "N-add:6,11": [
+   "HALTED",
+   87,
+   23,
+   17,
+   23
+  ],
+  "N-mul:6,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   83
+  ],
+  "N-eq:6,11": [
+   "HALTED",
+   85,
+   18,
+   false,
+   18
+  ],
+  "N-le:6,11": [
+   "HALTED",
+   84,
+   18,
+   true,
+   18
+  ],
+  "N-add:6,12": [
+   "HALTED",
+   90,
+   24,
+   18,
+   24
+  ],
+  "N-mul:6,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   90
+  ],
+  "N-eq:6,12": [
+   "HALTED",
+   88,
+   19,
+   false,
+   19
+  ],
+  "N-le:6,12": [
+   "HALTED",
+   87,
+   19,
+   true,
+   19
+  ],
+  "N-add:7,0": [
+   "HALTED",
+   65,
+   14,
+   7,
+   14
+  ],
+  "N-mul:7,0": [
+   "HALTED",
+   58,
+   7,
+   0,
+   7
+  ],
+  "N-eq:7,0": [
+   "HALTED",
+   26,
+   8,
+   false,
+   8
+  ],
+  "N-le:7,0": [
+   "HALTED",
+   26,
+   8,
+   false,
+   8
+  ],
+  "N-add:7,1": [
+   "HALTED",
+   66,
+   15,
+   8,
+   15
+  ],
+  "N-mul:7,1": [
+   "HALTED",
+   101,
+   15,
+   7,
+   15
+  ],
+  "N-eq:7,1": [
+   "HALTED",
+   32,
+   9,
+   false,
+   9
+  ],
+  "N-le:7,1": [
+   "HALTED",
+   32,
+   9,
+   false,
+   9
+  ],
+  "N-add:7,2": [
+   "HALTED",
+   69,
+   16,
+   9,
+   16
+  ],
+  "N-mul:7,2": [
+   "HALTED",
+   146,
+   23,
+   14,
+   23
+  ],
+  "N-eq:7,2": [
+   "HALTED",
+   40,
+   10,
+   false,
+   10
+  ],
+  "N-le:7,2": [
+   "HALTED",
+   40,
+   10,
+   false,
+   10
+  ],
+  "N-add:7,3": [
+   "HALTED",
+   72,
+   17,
+   10,
+   17
+  ],
+  "N-mul:7,3": [
+   "HALTED",
+   191,
+   31,
+   21,
+   31
+  ],
+  "N-eq:7,3": [
+   "HALTED",
+   48,
+   11,
+   false,
+   11
+  ],
+  "N-le:7,3": [
+   "HALTED",
+   48,
+   11,
+   false,
+   11
+  ],
+  "N-add:7,4": [
+   "HALTED",
+   75,
+   18,
+   11,
+   18
+  ],
+  "N-mul:7,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "N-eq:7,4": [
+   "HALTED",
+   56,
+   12,
+   false,
+   12
+  ],
+  "N-le:7,4": [
+   "HALTED",
+   56,
+   12,
+   false,
+   12
+  ],
+  "N-add:7,5": [
+   "HALTED",
+   78,
+   19,
+   12,
+   19
+  ],
+  "N-mul:7,5": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "N-eq:7,5": [
+   "HALTED",
+   64,
+   13,
+   false,
+   13
+  ],
+  "N-le:7,5": [
+   "HALTED",
+   64,
+   13,
+   false,
+   13
+  ],
+  "N-add:7,6": [
+   "HALTED",
+   81,
+   20,
+   13,
+   20
+  ],
+  "N-mul:7,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   55
+  ],
+  "N-eq:7,6": [
+   "HALTED",
+   72,
+   14,
+   false,
+   14
+  ],
+  "N-le:7,6": [
+   "HALTED",
+   72,
+   14,
+   false,
+   14
+  ],
+  "N-add:7,7": [
+   "HALTED",
+   84,
+   21,
+   14,
+   21
+  ],
+  "N-mul:7,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   63
+  ],
+  "N-eq:7,7": [
+   "HALTED",
+   81,
+   15,
+   true,
+   15
+  ],
+  "N-le:7,7": [
+   "HALTED",
+   80,
+   15,
+   true,
+   15
+  ],
+  "N-add:7,8": [
+   "HALTED",
+   87,
+   22,
+   15,
+   22
+  ],
+  "N-mul:7,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   71
+  ],
+  "N-eq:7,8": [
+   "HALTED",
+   84,
+   16,
+   false,
+   16
+  ],
+  "N-le:7,8": [
+   "HALTED",
+   83,
+   16,
+   true,
+   16
+  ],
+  "N-add:7,9": [
+   "HALTED",
+   90,
+   23,
+   16,
+   23
+  ],
+  "N-mul:7,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   79
+  ],
+  "N-eq:7,9": [
+   "HALTED",
+   87,
+   17,
+   false,
+   17
+  ],
+  "N-le:7,9": [
+   "HALTED",
+   86,
+   17,
+   true,
+   17
+  ],
+  "N-add:7,10": [
+   "HALTED",
+   93,
+   24,
+   17,
+   24
+  ],
+  "N-mul:7,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   87
+  ],
+  "N-eq:7,10": [
+   "HALTED",
+   90,
+   18,
+   false,
+   18
+  ],
+  "N-le:7,10": [
+   "HALTED",
+   89,
+   18,
+   true,
+   18
+  ],
+  "N-add:7,11": [
+   "HALTED",
+   96,
+   25,
+   18,
+   25
+  ],
+  "N-mul:7,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   95
+  ],
+  "N-eq:7,11": [
+   "HALTED",
+   93,
+   19,
+   false,
+   19
+  ],
+  "N-le:7,11": [
+   "HALTED",
+   92,
+   19,
+   true,
+   19
+  ],
+  "N-add:7,12": [
+   "HALTED",
+   99,
+   26,
+   19,
+   26
+  ],
+  "N-mul:7,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   103
+  ],
+  "N-eq:7,12": [
+   "HALTED",
+   96,
+   20,
+   false,
+   20
+  ],
+  "N-le:7,12": [
+   "HALTED",
+   95,
+   20,
+   true,
+   20
+  ],
+  "N-add:8,0": [
+   "HALTED",
+   74,
+   16,
+   8,
+   16
+  ],
+  "N-mul:8,0": [
+   "HALTED",
+   66,
+   8,
+   0,
+   8
+  ],
+  "N-eq:8,0": [
+   "HALTED",
+   29,
+   9,
+   false,
+   9
+  ],
+  "N-le:8,0": [
+   "HALTED",
+   29,
+   9,
+   false,
+   9
+  ],
+  "N-add:8,1": [
+   "HALTED",
+   75,
+   17,
+   9,
+   17
+  ],
+  "N-mul:8,1": [
+   "HALTED",
+   115,
+   17,
+   8,
+   17
+  ],
+  "N-eq:8,1": [
+   "HALTED",
+   35,
+   10,
+   false,
+   10
+  ],
+  "N-le:8,1": [
+   "HALTED",
+   35,
+   10,
+   false,
+   10
+  ],
+  "N-add:8,2": [
+   "HALTED",
+   78,
+   18,
+   10,
+   18
+  ],
+  "N-mul:8,2": [
+   "HALTED",
+   166,
+   26,
+   16,
+   26
+  ],
+  "N-eq:8,2": [
+   "HALTED",
+   43,
+   11,
+   false,
+   11
+  ],
+  "N-le:8,2": [
+   "HALTED",
+   43,
+   11,
+   false,
+   11
+  ],
+  "N-add:8,3": [
+   "HALTED",
+   81,
+   19,
+   11,
+   19
+  ],
+  "N-mul:8,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "N-eq:8,3": [
+   "HALTED",
+   51,
+   12,
+   false,
+   12
+  ],
+  "N-le:8,3": [
+   "HALTED",
+   51,
+   12,
+   false,
+   12
+  ],
+  "N-add:8,4": [
+   "HALTED",
+   84,
+   20,
+   12,
+   20
+  ],
+  "N-mul:8,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "N-eq:8,4": [
+   "HALTED",
+   59,
+   13,
+   false,
+   13
+  ],
+  "N-le:8,4": [
+   "HALTED",
+   59,
+   13,
+   false,
+   13
+  ],
+  "N-add:8,5": [
+   "HALTED",
+   87,
+   21,
+   13,
+   21
+  ],
+  "N-mul:8,5": [
+   "FAILED",
+   null,
+   null,
+   null,
+   53
+  ],
+  "N-eq:8,5": [
+   "HALTED",
+   67,
+   14,
+   false,
+   14
+  ],
+  "N-le:8,5": [
+   "HALTED",
+   67,
+   14,
+   false,
+   14
+  ],
+  "N-add:8,6": [
+   "HALTED",
+   90,
+   22,
+   14,
+   22
+  ],
+  "N-mul:8,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   62
+  ],
+  "N-eq:8,6": [
+   "HALTED",
+   75,
+   15,
+   false,
+   15
+  ],
+  "N-le:8,6": [
+   "HALTED",
+   75,
+   15,
+   false,
+   15
+  ],
+  "N-add:8,7": [
+   "HALTED",
+   93,
+   23,
+   15,
+   23
+  ],
+  "N-mul:8,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   71
+  ],
+  "N-eq:8,7": [
+   "HALTED",
+   83,
+   16,
+   false,
+   16
+  ],
+  "N-le:8,7": [
+   "HALTED",
+   83,
+   16,
+   false,
+   16
+  ],
+  "N-add:8,8": [
+   "HALTED",
+   96,
+   24,
+   16,
+   24
+  ],
+  "N-mul:8,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   80
+  ],
+  "N-eq:8,8": [
+   "HALTED",
+   92,
+   17,
+   true,
+   17
+  ],
+  "N-le:8,8": [
+   "HALTED",
+   91,
+   17,
+   true,
+   17
+  ],
+  "N-add:8,9": [
+   "HALTED",
+   99,
+   25,
+   17,
+   25
+  ],
+  "N-mul:8,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   89
+  ],
+  "N-eq:8,9": [
+   "HALTED",
+   95,
+   18,
+   false,
+   18
+  ],
+  "N-le:8,9": [
+   "HALTED",
+   94,
+   18,
+   true,
+   18
+  ],
+  "N-add:8,10": [
+   "HALTED",
+   102,
+   26,
+   18,
+   26
+  ],
+  "N-mul:8,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   98
+  ],
+  "N-eq:8,10": [
+   "HALTED",
+   98,
+   19,
+   false,
+   19
+  ],
+  "N-le:8,10": [
+   "HALTED",
+   97,
+   19,
+   true,
+   19
+  ],
+  "N-add:8,11": [
+   "HALTED",
+   105,
+   27,
+   19,
+   27
+  ],
+  "N-mul:8,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   107
+  ],
+  "N-eq:8,11": [
+   "HALTED",
+   101,
+   20,
+   false,
+   20
+  ],
+  "N-le:8,11": [
+   "HALTED",
+   100,
+   20,
+   true,
+   20
+  ],
+  "N-add:8,12": [
+   "HALTED",
+   108,
+   28,
+   20,
+   28
+  ],
+  "N-mul:8,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   116
+  ],
+  "N-eq:8,12": [
+   "HALTED",
+   104,
+   21,
+   false,
+   21
+  ],
+  "N-le:8,12": [
+   "HALTED",
+   103,
+   21,
+   true,
+   21
+  ],
+  "N-add:9,0": [
+   "HALTED",
+   83,
+   18,
+   9,
+   18
+  ],
+  "N-mul:9,0": [
+   "HALTED",
+   74,
+   9,
+   0,
+   9
+  ],
+  "N-eq:9,0": [
+   "HALTED",
+   32,
+   10,
+   false,
+   10
+  ],
+  "N-le:9,0": [
+   "HALTED",
+   32,
+   10,
+   false,
+   10
+  ],
+  "N-add:9,1": [
+   "HALTED",
+   84,
+   19,
+   10,
+   19
+  ],
+  "N-mul:9,1": [
+   "HALTED",
+   129,
+   19,
+   9,
+   19
+  ],
+  "N-eq:9,1": [
+   "HALTED",
+   38,
+   11,
+   false,
+   11
+  ],
+  "N-le:9,1": [
+   "HALTED",
+   38,
+   11,
+   false,
+   11
+  ],
+  "N-add:9,2": [
+   "HALTED",
+   87,
+   20,
+   11,
+   20
+  ],
+  "N-mul:9,2": [
+   "HALTED",
+   186,
+   29,
+   18,
+   29
+  ],
+  "N-eq:9,2": [
+   "HALTED",
+   46,
+   12,
+   false,
+   12
+  ],
+  "N-le:9,2": [
+   "HALTED",
+   46,
+   12,
+   false,
+   12
+  ],
+  "N-add:9,3": [
+   "HALTED",
+   90,
+   21,
+   12,
+   21
+  ],
+  "N-mul:9,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "N-eq:9,3": [
+   "HALTED",
+   54,
+   13,
+   false,
+   13
+  ],
+  "N-le:9,3": [
+   "HALTED",
+   54,
+   13,
+   false,
+   13
+  ],
+  "N-add:9,4": [
+   "HALTED",
+   93,
+   22,
+   13,
+   22
+  ],
+  "N-mul:9,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   49
+  ],
+  "N-eq:9,4": [
+   "HALTED",
+   62,
+   14,
+   false,
+   14
+  ],
+  "N-le:9,4": [
+   "HALTED",
+   62,
+   14,
+   false,
+   14
+  ],
+  "N-add:9,5": [
+   "HALTED",
+   96,
+   23,
+   14,
+   23
+  ],
+  "N-mul:9,5": [
+   "FAILED",
+   null,
+   null,
+   null,
+   59
+  ],
+  "N-eq:9,5": [
+   "HALTED",
+   70,
+   15,
+   false,
+   15
+  ],
+  "N-le:9,5": [
+   "HALTED",
+   70,
+   15,
+   false,
+   15
+  ],
+  "N-add:9,6": [
+   "HALTED",
+   99,
+   24,
+   15,
+   24
+  ],
+  "N-mul:9,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   69
+  ],
+  "N-eq:9,6": [
+   "HALTED",
+   78,
+   16,
+   false,
+   16
+  ],
+  "N-le:9,6": [
+   "HALTED",
+   78,
+   16,
+   false,
+   16
+  ],
+  "N-add:9,7": [
+   "HALTED",
+   102,
+   25,
+   16,
+   25
+  ],
+  "N-mul:9,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   79
+  ],
+  "N-eq:9,7": [
+   "HALTED",
+   86,
+   17,
+   false,
+   17
+  ],
+  "N-le:9,7": [
+   "HALTED",
+   86,
+   17,
+   false,
+   17
+  ],
+  "N-add:9,8": [
+   "HALTED",
+   105,
+   26,
+   17,
+   26
+  ],
+  "N-mul:9,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   89
+  ],
+  "N-eq:9,8": [
+   "HALTED",
+   94,
+   18,
+   false,
+   18
+  ],
+  "N-le:9,8": [
+   "HALTED",
+   94,
+   18,
+   false,
+   18
+  ],
+  "N-add:9,9": [
+   "HALTED",
+   108,
+   27,
+   18,
+   27
+  ],
+  "N-mul:9,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   99
+  ],
+  "N-eq:9,9": [
+   "HALTED",
+   103,
+   19,
+   true,
+   19
+  ],
+  "N-le:9,9": [
+   "HALTED",
+   102,
+   19,
+   true,
+   19
+  ],
+  "N-add:9,10": [
+   "HALTED",
+   111,
+   28,
+   19,
+   28
+  ],
+  "N-mul:9,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   109
+  ],
+  "N-eq:9,10": [
+   "HALTED",
+   106,
+   20,
+   false,
+   20
+  ],
+  "N-le:9,10": [
+   "HALTED",
+   105,
+   20,
+   true,
+   20
+  ],
+  "N-add:9,11": [
+   "HALTED",
+   114,
+   29,
+   20,
+   29
+  ],
+  "N-mul:9,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   119
+  ],
+  "N-eq:9,11": [
+   "HALTED",
+   109,
+   21,
+   false,
+   21
+  ],
+  "N-le:9,11": [
+   "HALTED",
+   108,
+   21,
+   true,
+   21
+  ],
+  "N-add:9,12": [
+   "HALTED",
+   117,
+   30,
+   21,
+   30
+  ],
+  "N-mul:9,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   129
+  ],
+  "N-eq:9,12": [
+   "HALTED",
+   112,
+   22,
+   false,
+   22
+  ],
+  "N-le:9,12": [
+   "HALTED",
+   111,
+   22,
+   true,
+   22
+  ],
+  "N-add:10,0": [
+   "HALTED",
+   92,
+   20,
+   10,
+   20
+  ],
+  "N-mul:10,0": [
+   "HALTED",
+   82,
+   10,
+   0,
+   10
+  ],
+  "N-eq:10,0": [
+   "HALTED",
+   35,
+   11,
+   false,
+   11
+  ],
+  "N-le:10,0": [
+   "HALTED",
+   35,
+   11,
+   false,
+   11
+  ],
+  "N-add:10,1": [
+   "HALTED",
+   93,
+   21,
+   11,
+   21
+  ],
+  "N-mul:10,1": [
+   "HALTED",
+   143,
+   21,
+   10,
+   21
+  ],
+  "N-eq:10,1": [
+   "HALTED",
+   41,
+   12,
+   false,
+   12
+  ],
+  "N-le:10,1": [
+   "HALTED",
+   41,
+   12,
+   false,
+   12
+  ],
+  "N-add:10,2": [
+   "HALTED",
+   96,
+   22,
+   12,
+   22
+  ],
+  "N-mul:10,2": [
+   "HALTED",
+   206,
+   32,
+   20,
+   32
+  ],
+  "N-eq:10,2": [
+   "HALTED",
+   49,
+   13,
+   false,
+   13
+  ],
+  "N-le:10,2": [
+   "HALTED",
+   49,
+   13,
+   false,
+   13
+  ],
+  "N-add:10,3": [
+   "HALTED",
+   99,
+   23,
+   13,
+   23
+  ],
+  "N-mul:10,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   43
+  ],
+  "N-eq:10,3": [
+   "HALTED",
+   57,
+   14,
+   false,
+   14
+  ],
+  "N-le:10,3": [
+   "HALTED",
+   57,
+   14,
+   false,
+   14
+  ],
+  "N-add:10,4": [
+   "HALTED",
+   102,
+   24,
+   14,
+   24
+  ],
+  "N-mul:10,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   54
+  ],
+  "N-eq:10,4": [
+   "HALTED",
+   65,
+   15,
+   false,
+   15
+  ],
+  "N-le:10,4": [
+   "HALTED",
+   65,
+   15,
+   false,
+   15
+  ],
+  "N-add:10,5": [
+   "HALTED",
+   105,
+   25,
+   15,
+   25
+  ],
+  "N-mul:10,5": [
+   "FAILED",
+   null,
+   null,
+   null,
+   65
+  ],
+  "N-eq:10,5": [
+   "HALTED",
+   73,
+   16,
+   false,
+   16
+  ],
+  "N-le:10,5": [
+   "HALTED",
+   73,
+   16,
+   false,
+   16
+  ],
+  "N-add:10,6": [
+   "HALTED",
+   108,
+   26,
+   16,
+   26
+  ],
+  "N-mul:10,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   76
+  ],
+  "N-eq:10,6": [
+   "HALTED",
+   81,
+   17,
+   false,
+   17
+  ],
+  "N-le:10,6": [
+   "HALTED",
+   81,
+   17,
+   false,
+   17
+  ],
+  "N-add:10,7": [
+   "HALTED",
+   111,
+   27,
+   17,
+   27
+  ],
+  "N-mul:10,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   87
+  ],
+  "N-eq:10,7": [
+   "HALTED",
+   89,
+   18,
+   false,
+   18
+  ],
+  "N-le:10,7": [
+   "HALTED",
+   89,
+   18,
+   false,
+   18
+  ],
+  "N-add:10,8": [
+   "HALTED",
+   114,
+   28,
+   18,
+   28
+  ],
+  "N-mul:10,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   98
+  ],
+  "N-eq:10,8": [
+   "HALTED",
+   97,
+   19,
+   false,
+   19
+  ],
+  "N-le:10,8": [
+   "HALTED",
+   97,
+   19,
+   false,
+   19
+  ],
+  "N-add:10,9": [
+   "HALTED",
+   117,
+   29,
+   19,
+   29
+  ],
+  "N-mul:10,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   109
+  ],
+  "N-eq:10,9": [
+   "HALTED",
+   105,
+   20,
+   false,
+   20
+  ],
+  "N-le:10,9": [
+   "HALTED",
+   105,
+   20,
+   false,
+   20
+  ],
+  "N-add:10,10": [
+   "HALTED",
+   120,
+   30,
+   20,
+   30
+  ],
+  "N-mul:10,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   120
+  ],
+  "N-eq:10,10": [
+   "HALTED",
+   114,
+   21,
+   true,
+   21
+  ],
+  "N-le:10,10": [
+   "HALTED",
+   113,
+   21,
+   true,
+   21
+  ],
+  "N-add:10,11": [
+   "HALTED",
+   123,
+   31,
+   21,
+   31
+  ],
+  "N-mul:10,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   131
+  ],
+  "N-eq:10,11": [
+   "HALTED",
+   117,
+   22,
+   false,
+   22
+  ],
+  "N-le:10,11": [
+   "HALTED",
+   116,
+   22,
+   true,
+   22
+  ],
+  "N-add:10,12": [
+   "HALTED",
+   126,
+   32,
+   22,
+   32
+  ],
+  "N-mul:10,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   142
+  ],
+  "N-eq:10,12": [
+   "HALTED",
+   120,
+   23,
+   false,
+   23
+  ],
+  "N-le:10,12": [
+   "HALTED",
+   119,
+   23,
+   true,
+   23
+  ],
+  "N-add:11,0": [
+   "HALTED",
+   101,
+   22,
+   11,
+   22
+  ],
+  "N-mul:11,0": [
+   "HALTED",
+   90,
+   11,
+   0,
+   11
+  ],
+  "N-eq:11,0": [
+   "HALTED",
+   38,
+   12,
+   false,
+   12
+  ],
+  "N-le:11,0": [
+   "HALTED",
+   38,
+   12,
+   false,
+   12
+  ],
+  "N-add:11,1": [
+   "HALTED",
+   102,
+   23,
+   12,
+   23
+  ],
+  "N-mul:11,1": [
+   "HALTED",
+   157,
+   23,
+   11,
+   23
+  ],
+  "N-eq:11,1": [
+   "HALTED",
+   44,
+   13,
+   false,
+   13
+  ],
+  "N-le:11,1": [
+   "HALTED",
+   44,
+   13,
+   false,
+   13
+  ],
+  "N-add:11,2": [
+   "HALTED",
+   105,
+   24,
+   13,
+   24
+  ],
+  "N-mul:11,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "N-eq:11,2": [
+   "HALTED",
+   52,
+   14,
+   false,
+   14
+  ],
+  "N-le:11,2": [
+   "HALTED",
+   52,
+   14,
+   false,
+   14
+  ],
+  "N-add:11,3": [
+   "HALTED",
+   108,
+   25,
+   14,
+   25
+  ],
+  "N-mul:11,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "N-eq:11,3": [
+   "HALTED",
+   60,
+   15,
+   false,
+   15
+  ],
+  "N-le:11,3": [
+   "HALTED",
+   60,
+   15,
+   false,
+   15
+  ],
+  "N-add:11,4": [
+   "HALTED",
+   111,
+   26,
+   15,
+   26
+  ],
+  "N-mul:11,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   59
+  ],
+  "N-eq:11,4": [
+   "HALTED",
+   68,
+   16,
+   false,
+   16
+  ],
+  "N-le:11,4": [
+   "HALTED",
+   68,
+   16,
+   false,
+   16
+  ],
+  "N-add:11,5": [
+   "HALTED",
+   114,
+   27,
+   16,
+   27
+  ],
+  "N-mul:11,5": [
+   "FAILED",
+   null,
+   null,
+   null,
+   71
+  ],
+  "N-eq:11,5": [
+   "HALTED",
+   76,
+   17,
+   false,
+   17
+  ],
+  "N-le:11,5": [
+   "HALTED",
+   76,
+   17,
+   false,
+   17
+  ],
+  "N-add:11,6": [
+   "HALTED",
+   117,
+   28,
+   17,
+   28
+  ],
+  "N-mul:11,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   83
+  ],
+  "N-eq:11,6": [
+   "HALTED",
+   84,
+   18,
+   false,
+   18
+  ],
+  "N-le:11,6": [
+   "HALTED",
+   84,
+   18,
+   false,
+   18
+  ],
+  "N-add:11,7": [
+   "HALTED",
+   120,
+   29,
+   18,
+   29
+  ],
+  "N-mul:11,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   95
+  ],
+  "N-eq:11,7": [
+   "HALTED",
+   92,
+   19,
+   false,
+   19
+  ],
+  "N-le:11,7": [
+   "HALTED",
+   92,
+   19,
+   false,
+   19
+  ],
+  "N-add:11,8": [
+   "HALTED",
+   123,
+   30,
+   19,
+   30
+  ],
+  "N-mul:11,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   107
+  ],
+  "N-eq:11,8": [
+   "HALTED",
+   100,
+   20,
+   false,
+   20
+  ],
+  "N-le:11,8": [
+   "HALTED",
+   100,
+   20,
+   false,
+   20
+  ],
+  "N-add:11,9": [
+   "HALTED",
+   126,
+   31,
+   20,
+   31
+  ],
+  "N-mul:11,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   119
+  ],
+  "N-eq:11,9": [
+   "HALTED",
+   108,
+   21,
+   false,
+   21
+  ],
+  "N-le:11,9": [
+   "HALTED",
+   108,
+   21,
+   false,
+   21
+  ],
+  "N-add:11,10": [
+   "HALTED",
+   129,
+   32,
+   21,
+   32
+  ],
+  "N-mul:11,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   131
+  ],
+  "N-eq:11,10": [
+   "HALTED",
+   116,
+   22,
+   false,
+   22
+  ],
+  "N-le:11,10": [
+   "HALTED",
+   116,
+   22,
+   false,
+   22
+  ],
+  "N-add:11,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "N-mul:11,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   143
+  ],
+  "N-eq:11,11": [
+   "HALTED",
+   125,
+   23,
+   true,
+   23
+  ],
+  "N-le:11,11": [
+   "HALTED",
+   124,
+   23,
+   true,
+   23
+  ],
+  "N-add:11,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "N-mul:11,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   155
+  ],
+  "N-eq:11,12": [
+   "HALTED",
+   128,
+   24,
+   false,
+   24
+  ],
+  "N-le:11,12": [
+   "HALTED",
+   127,
+   24,
+   true,
+   24
+  ],
+  "N-add:12,0": [
+   "HALTED",
+   110,
+   24,
+   12,
+   24
+  ],
+  "N-mul:12,0": [
+   "HALTED",
+   98,
+   12,
+   0,
+   12
+  ],
+  "N-eq:12,0": [
+   "HALTED",
+   41,
+   13,
+   false,
+   13
+  ],
+  "N-le:12,0": [
+   "HALTED",
+   41,
+   13,
+   false,
+   13
+  ],
+  "N-add:12,1": [
+   "HALTED",
+   111,
+   25,
+   13,
+   25
+  ],
+  "N-mul:12,1": [
+   "HALTED",
+   171,
+   25,
+   12,
+   25
+  ],
+  "N-eq:12,1": [
+   "HALTED",
+   47,
+   14,
+   false,
+   14
+  ],
+  "N-le:12,1": [
+   "HALTED",
+   47,
+   14,
+   false,
+   14
+  ],
+  "N-add:12,2": [
+   "HALTED",
+   114,
+   26,
+   14,
+   26
+  ],
+  "N-mul:12,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   38
+  ],
+  "N-eq:12,2": [
+   "HALTED",
+   55,
+   15,
+   false,
+   15
+  ],
+  "N-le:12,2": [
+   "HALTED",
+   55,
+   15,
+   false,
+   15
+  ],
+  "N-add:12,3": [
+   "HALTED",
+   117,
+   27,
+   15,
+   27
+  ],
+  "N-mul:12,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   51
+  ],
+  "N-eq:12,3": [
+   "HALTED",
+   63,
+   16,
+   false,
+   16
+  ],
+  "N-le:12,3": [
+   "HALTED",
+   63,
+   16,
+   false,
+   16
+  ],
+  "N-add:12,4": [
+   "HALTED",
+   120,
+   28,
+   16,
+   28
+  ],
+  "N-mul:12,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   64
+  ],
+  "N-eq:12,4": [
+   "HALTED",
+   71,
+   17,
+   false,
+   17
+  ],
+  "N-le:12,4": [
+   "HALTED",
+   71,
+   17,
+   false,
+   17
+  ],
+  "N-add:12,5": [
+   "HALTED",
+   123,
+   29,
+   17,
+   29
+  ],
+  "N-mul:12,5": [
+   "FAILED",
+   null,
+   null,
+   null,
+   77
+  ],
+  "N-eq:12,5": [
+   "HALTED",
+   79,
+   18,
+   false,
+   18
+  ],
+  "N-le:12,5": [
+   "HALTED",
+   79,
+   18,
+   false,
+   18
+  ],
+  "N-add:12,6": [
+   "HALTED",
+   126,
+   30,
+   18,
+   30
+  ],
+  "N-mul:12,6": [
+   "FAILED",
+   null,
+   null,
+   null,
+   90
+  ],
+  "N-eq:12,6": [
+   "HALTED",
+   87,
+   19,
+   false,
+   19
+  ],
+  "N-le:12,6": [
+   "HALTED",
+   87,
+   19,
+   false,
+   19
+  ],
+  "N-add:12,7": [
+   "HALTED",
+   129,
+   31,
+   19,
+   31
+  ],
+  "N-mul:12,7": [
+   "FAILED",
+   null,
+   null,
+   null,
+   103
+  ],
+  "N-eq:12,7": [
+   "HALTED",
+   95,
+   20,
+   false,
+   20
+  ],
+  "N-le:12,7": [
+   "HALTED",
+   95,
+   20,
+   false,
+   20
+  ],
+  "N-add:12,8": [
+   "HALTED",
+   132,
+   32,
+   20,
+   32
+  ],
+  "N-mul:12,8": [
+   "FAILED",
+   null,
+   null,
+   null,
+   116
+  ],
+  "N-eq:12,8": [
+   "HALTED",
+   103,
+   21,
+   false,
+   21
+  ],
+  "N-le:12,8": [
+   "HALTED",
+   103,
+   21,
+   false,
+   21
+  ],
+  "N-add:12,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "N-mul:12,9": [
+   "FAILED",
+   null,
+   null,
+   null,
+   129
+  ],
+  "N-eq:12,9": [
+   "HALTED",
+   111,
+   22,
+   false,
+   22
+  ],
+  "N-le:12,9": [
+   "HALTED",
+   111,
+   22,
+   false,
+   22
+  ],
+  "N-add:12,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "N-mul:12,10": [
+   "FAILED",
+   null,
+   null,
+   null,
+   142
+  ],
+  "N-eq:12,10": [
+   "HALTED",
+   119,
+   23,
+   false,
+   23
+  ],
+  "N-le:12,10": [
+   "HALTED",
+   119,
+   23,
+   false,
+   23
+  ],
+  "N-add:12,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "N-mul:12,11": [
+   "FAILED",
+   null,
+   null,
+   null,
+   155
+  ],
+  "N-eq:12,11": [
+   "HALTED",
+   127,
+   24,
+   false,
+   24
+  ],
+  "N-le:12,11": [
+   "HALTED",
+   127,
+   24,
+   false,
+   24
+  ],
+  "N-add:12,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "N-mul:12,12": [
+   "FAILED",
+   null,
+   null,
+   null,
+   168
+  ],
+  "N-eq:12,12": [
+   "HALTED",
+   136,
+   25,
+   true,
+   25
+  ],
+  "N-le:12,12": [
+   "HALTED",
+   135,
+   25,
+   true,
+   25
+  ],
+  "Z-add:0,0,0,0": [
+   "HALTED",
+   20,
+   3,
+   0,
+   3
+  ],
+  "Z-mul:0,0,0,0": [
+   "HALTED",
+   32,
+   3,
+   0,
+   3
+  ],
+  "Z-eq:0,0,0,0": [
+   "HALTED",
+   24,
+   3,
+   true,
+   3
+  ],
+  "Z-add:0,0,0,1": [
+   "HALTED",
+   21,
+   4,
+   -1,
+   4
+  ],
+  "Z-mul:0,0,0,1": [
+   "HALTED",
+   33,
+   4,
+   0,
+   4
+  ],
+  "Z-eq:0,0,0,1": [
+   "HALTED",
+   24,
+   4,
+   false,
+   4
+  ],
+  "Z-add:0,0,0,2": [
+   "HALTED",
+   24,
+   5,
+   -2,
+   5
+  ],
+  "Z-mul:0,0,0,2": [
+   "HALTED",
+   36,
+   5,
+   0,
+   5
+  ],
+  "Z-eq:0,0,0,2": [
+   "HALTED",
+   27,
+   5,
+   false,
+   5
+  ],
+  "Z-add:0,0,0,3": [
+   "HALTED",
+   27,
+   6,
+   -3,
+   6
+  ],
+  "Z-mul:0,0,0,3": [
+   "HALTED",
+   39,
+   6,
+   0,
+   6
+  ],
+  "Z-eq:0,0,0,3": [
+   "HALTED",
+   30,
+   6,
+   false,
+   6
+  ],
+  "Z-add:0,0,1,0": [
+   "HALTED",
+   21,
+   4,
+   1,
+   4
+  ],
+  "Z-mul:0,0,1,0": [
+   "HALTED",
+   33,
+   4,
+   0,
+   4
+  ],
+  "Z-eq:0,0,1,0": [
+   "HALTED",
+   31,
+   5,
+   false,
+   5
+  ],
+  "Z-add:0,0,1,1": [
+   "HALTED",
+   22,
+   5,
+   0,
+   5
+  ],
+  "Z-mul:0,0,1,1": [
+   "HALTED",
+   34,
+   5,
+   0,
+   5
+  ],
+  "Z-eq:0,0,1,1": [
+   "HALTED",
+   37,
+   6,
+   true,
+   6
+  ],
+  "Z-add:0,0,1,2": [
+   "HALTED",
+   25,
+   6,
+   -1,
+   6
+  ],
+  "Z-mul:0,0,1,2": [
+   "HALTED",
+   37,
+   6,
+   0,
+   6
+  ],
+  "Z-eq:0,0,1,2": [
+   "HALTED",
+   39,
+   7,
+   false,
+   7
+  ],
+  "Z-add:0,0,1,3": [
+   "HALTED",
+   28,
+   7,
+   -2,
+   7
+  ],
+  "Z-mul:0,0,1,3": [
+   "HALTED",
+   40,
+   7,
+   0,
+   7
+  ],
+  "Z-eq:0,0,1,3": [
+   "HALTED",
+   42,
+   8,
+   false,
+   8
+  ],
+  "Z-add:0,0,2,0": [
+   "HALTED",
+   24,
+   5,
+   2,
+   5
+  ],
+  "Z-mul:0,0,2,0": [
+   "HALTED",
+   36,
+   5,
+   0,
+   5
+  ],
+  "Z-eq:0,0,2,0": [
+   "HALTED",
+   40,
+   7,
+   false,
+   7
+  ],
+  "Z-add:0,0,2,1": [
+   "HALTED",
+   25,
+   6,
+   1,
+   6
+  ],
+  "Z-mul:0,0,2,1": [
+   "HALTED",
+   37,
+   6,
+   0,
+   6
+  ],
+  "Z-eq:0,0,2,1": [
+   "HALTED",
+   46,
+   8,
+   false,
+   8
+  ],
+  "Z-add:0,0,2,2": [
+   "HALTED",
+   28,
+   7,
+   0,
+   7
+  ],
+  "Z-mul:0,0,2,2": [
+   "HALTED",
+   40,
+   7,
+   0,
+   7
+  ],
+  "Z-eq:0,0,2,2": [
+   "HALTED",
+   54,
+   9,
+   true,
+   9
+  ],
+  "Z-add:0,0,2,3": [
+   "HALTED",
+   31,
+   8,
+   -1,
+   8
+  ],
+  "Z-mul:0,0,2,3": [
+   "HALTED",
+   43,
+   8,
+   0,
+   8
+  ],
+  "Z-eq:0,0,2,3": [
+   "HALTED",
+   56,
+   10,
+   false,
+   10
+  ],
+  "Z-add:0,0,3,0": [
+   "HALTED",
+   27,
+   6,
+   3,
+   6
+  ],
+  "Z-mul:0,0,3,0": [
+   "HALTED",
+   39,
+   6,
+   0,
+   6
+  ],
+  "Z-eq:0,0,3,0": [
+   "HALTED",
+   49,
+   9,
+   false,
+   9
+  ],
+  "Z-add:0,0,3,1": [
+   "HALTED",
+   28,
+   7,
+   2,
+   7
+  ],
+  "Z-mul:0,0,3,1": [
+   "HALTED",
+   40,
+   7,
+   0,
+   7
+  ],
+  "Z-eq:0,0,3,1": [
+   "HALTED",
+   55,
+   10,
+   false,
+   10
+  ],
+  "Z-add:0,0,3,2": [
+   "HALTED",
+   31,
+   8,
+   1,
+   8
+  ],
+  "Z-mul:0,0,3,2": [
+   "HALTED",
+   43,
+   8,
+   0,
+   8
+  ],
+  "Z-eq:0,0,3,2": [
+   "HALTED",
+   63,
+   11,
+   false,
+   11
+  ],
+  "Z-add:0,0,3,3": [
+   "HALTED",
+   34,
+   9,
+   0,
+   9
+  ],
+  "Z-mul:0,0,3,3": [
+   "HALTED",
+   46,
+   9,
+   0,
+   9
+  ],
+  "Z-eq:0,0,3,3": [
+   "HALTED",
+   71,
+   12,
+   true,
+   12
+  ],
+  "Z-add:0,1,0,0": [
+   "HALTED",
+   27,
+   5,
+   -1,
+   5
+  ],
+  "Z-mul:0,1,0,0": [
+   "HALTED",
+   43,
+   4,
+   0,
+   4
+  ],
+  "Z-eq:0,1,0,0": [
+   "HALTED",
+   25,
+   4,
+   false,
+   4
+  ],
+  "Z-add:0,1,0,1": [
+   "HALTED",
+   28,
+   6,
+   -2,
+   6
+  ],
+  "Z-mul:0,1,0,1": [
+   "HALTED",
+   50,
+   6,
+   1,
+   6
+  ],
+  "Z-eq:0,1,0,1": [
+   "HALTED",
+   31,
+   5,
+   true,
+   5
+  ],
+  "Z-add:0,1,0,2": [
+   "HALTED",
+   31,
+   7,
+   -3,
+   7
+  ],
+  "Z-mul:0,1,0,2": [
+   "HALTED",
+   59,
+   8,
+   2,
+   8
+  ],
+  "Z-eq:0,1,0,2": [
+   "HALTED",
+   33,
+   6,
+   false,
+   6
+  ],
+  "Z-add:0,1,0,3": [
+   "HALTED",
+   34,
+   8,
+   -4,
+   8
+  ],
+  "Z-mul:0,1,0,3": [
+   "HALTED",
+   68,
+   10,
+   3,
+   10
+  ],
+  "Z-eq:0,1,0,3": [
+   "HALTED",
+   36,
+   7,
+   false,
+   7
+  ],
+  "Z-add:0,1,1,0": [
+   "HALTED",
+   28,
+   6,
+   0,
+   6
+  ],
+  "Z-mul:0,1,1,0": [
+   "HALTED",
+   50,
+   6,
+   -1,
+   6
+  ],
+  "Z-eq:0,1,1,0": [
+   "HALTED",
+   32,
+   6,
+   false,
+   6
+  ],
+  "Z-add:0,1,1,1": [
+   "HALTED",
+   29,
+   7,
+   -1,
+   7
+  ],
+  "Z-mul:0,1,1,1": [
+   "HALTED",
+   57,
+   8,
+   0,
+   8
+  ],
+  "Z-eq:0,1,1,1": [
+   "HALTED",
+   38,
+   7,
+   false,
+   7
+  ],
+  "Z-add:0,1,1,2": [
+   "HALTED",
+   32,
+   8,
+   -2,
+   8
+  ],
+  "Z-mul:0,1,1,2": [
+   "HALTED",
+   66,
+   10,
+   1,
+   10
+  ],
+  "Z-eq:0,1,1,2": [
+   "HALTED",
+   46,
+   8,
+   true,
+   8
+  ],
+  "Z-add:0,1,1,3": [
+   "HALTED",
+   35,
+   9,
+   -3,
+   9
+  ],
+  "Z-mul:0,1,1,3": [
+   "HALTED",
+   75,
+   12,
+   2,
+   12
+  ],
+  "Z-eq:0,1,1,3": [
+   "HALTED",
+   48,
+   9,
+   false,
+   9
+  ],
+  "Z-add:0,1,2,0": [
+   "HALTED",
+   31,
+   7,
+   1,
+   7
+  ],
+  "Z-mul:0,1,2,0": [
+   "HALTED",
+   59,
+   8,
+   -2,
+   8
+  ],
+  "Z-eq:0,1,2,0": [
+   "HALTED",
+   41,
+   8,
+   false,
+   8
+  ],
+  "Z-add:0,1,2,1": [
+   "HALTED",
+   32,
+   8,
+   0,
+   8
+  ],
+  "Z-mul:0,1,2,1": [
+   "HALTED",
+   66,
+   10,
+   -1,
+   10
+  ],
+  "Z-eq:0,1,2,1": [
+   "HALTED",
+   47,
+   9,
+   false,
+   9
+  ],
+  "Z-add:0,1,2,2": [
+   "HALTED",
+   35,
+   9,
+   -1,
+   9
+  ],
+  "Z-mul:0,1,2,2": [
+   "HALTED",
+   75,
+   12,
+   0,
+   12
+  ],
+  "Z-eq:0,1,2,2": [
+   "HALTED",
+   55,
+   10,
+   false,
+   10
+  ],
+  "Z-add:0,1,2,3": [
+   "HALTED",
+   38,
+   10,
+   -2,
+   10
+  ],
+  "Z-mul:0,1,2,3": [
+   "HALTED",
+   84,
+   14,
+   1,
+   14
+  ],
+  "Z-eq:0,1,2,3": [
+   "HALTED",
+   63,
+   11,
+   true,
+   11
+  ],
+  "Z-add:0,1,3,0": [
+   "HALTED",
+   34,
+   8,
+   2,
+   8
+  ],
+  "Z-mul:0,1,3,0": [
+   "HALTED",
+   68,
+   10,
+   -3,
+   10
+  ],
+  "Z-eq:0,1,3,0": [
+   "HALTED",
+   50,
+   10,
+   false,
+   10
+  ],
+  "Z-add:0,1,3,1": [
+   "HALTED",
+   35,
+   9,
+   1,
+   9
+  ],
+  "Z-mul:0,1,3,1": [
+   "HALTED",
+   75,
+   12,
+   -2,
+   12
+  ],
+  "Z-eq:0,1,3,1": [
+   "HALTED",
+   56,
+   11,
+   false,
+   11
+  ],
+  "Z-add:0,1,3,2": [
+   "HALTED",
+   38,
+   10,
+   0,
+   10
+  ],
+  "Z-mul:0,1,3,2": [
+   "HALTED",
+   84,
+   14,
+   -1,
+   14
+  ],
+  "Z-eq:0,1,3,2": [
+   "HALTED",
+   64,
+   12,
+   false,
+   12
+  ],
+  "Z-add:0,1,3,3": [
+   "HALTED",
+   41,
+   11,
+   -1,
+   11
+  ],
+  "Z-mul:0,1,3,3": [
+   "HALTED",
+   93,
+   16,
+   0,
+   16
+  ],
+  "Z-eq:0,1,3,3": [
+   "HALTED",
+   72,
+   13,
+   false,
+   13
+  ],
+  "Z-add:0,2,0,0": [
+   "HALTED",
+   36,
+   7,
+   -2,
+   7
+  ],
+  "Z-mul:0,2,0,0": [
+   "HALTED",
+   56,
+   5,
+   0,
+   5
+  ],
+  "Z-eq:0,2,0,0": [
+   "HALTED",
+   28,
+   5,
+   false,
+   5
+  ],
+  "Z-add:0,2,0,1": [
+   "HALTED",
+   37,
+   8,
+   -3,
+   8
+  ],
+  "Z-mul:0,2,0,1": [
+   "HALTED",
+   69,
+   8,
+   2,
+   8
+  ],
+  "Z-eq:0,2,0,1": [
+   "HALTED",
+   34,
+   6,
+   false,
+   6
+  ],
+  "Z-add:0,2,0,2": [
+   "HALTED",
+   40,
+   9,
+   -4,
+   9
+  ],
+  "Z-mul:0,2,0,2": [
+   "HALTED",
+   84,
+   11,
+   4,
+   11
+  ],
+  "Z-eq:0,2,0,2": [
+   "HALTED",
+   42,
+   7,
+   true,
+   7
+  ],
+  "Z-add:0,2,0,3": [
+   "HALTED",
+   43,
+   10,
+   -5,
+   10
+  ],
+  "Z-mul:0,2,0,3": [
+   "HALTED",
+   99,
+   14,
+   6,
+   14
+  ],
+  "Z-eq:0,2,0,3": [
+   "HALTED",
+   44,
+   8,
+   false,
+   8
+  ],
+  "Z-add:0,2,1,0": [
+   "HALTED",
+   37,
+   8,
+   -1,
+   8
+  ],
+  "Z-mul:0,2,1,0": [
+   "HALTED",
+   69,
+   8,
+   -2,
+   8
+  ],
+  "Z-eq:0,2,1,0": [
+   "HALTED",
+   35,
+   7,
+   false,
+   7
+  ],
+  "Z-add:0,2,1,1": [
+   "HALTED",
+   38,
+   9,
+   -2,
+   9
+  ],
+  "Z-mul:0,2,1,1": [
+   "HALTED",
+   82,
+   11,
+   0,
+   11
+  ],
+  "Z-eq:0,2,1,1": [
+   "HALTED",
+   41,
+   8,
+   false,
+   8
+  ],
+  "Z-add:0,2,1,2": [
+   "HALTED",
+   41,
+   10,
+   -3,
+   10
+  ],
+  "Z-mul:0,2,1,2": [
+   "HALTED",
+   97,
+   14,
+   2,
+   14
+  ],
+  "Z-eq:0,2,1,2": [
+   "HALTED",
+   49,
+   9,
+   false,
+   9
+  ],
+  "Z-add:0,2,1,3": [
+   "HALTED",
+   44,
+   11,
+   -4,
+   11
+  ],
+  "Z-mul:0,2,1,3": [
+   "HALTED",
+   112,
+   17,
+   4,
+   17
+  ],
+  "Z-eq:0,2,1,3": [
+   "HALTED",
+   57,
+   10,
+   true,
+   10
+  ],
+  "Z-add:0,2,2,0": [
+   "HALTED",
+   40,
+   9,
+   0,
+   9
+  ],
+  "Z-mul:0,2,2,0": [
+   "HALTED",
+   84,
+   11,
+   -4,
+   11
+  ],
+  "Z-eq:0,2,2,0": [
+   "HALTED",
+   44,
+   9,
+   false,
+   9
+  ],
+  "Z-add:0,2,2,1": [
+   "HALTED",
+   41,
+   10,
+   -1,
+   10
+  ],
+  "Z-mul:0,2,2,1": [
+   "HALTED",
+   97,
+   14,
+   -2,
+   14
+  ],
+  "Z-eq:0,2,2,1": [
+   "HALTED",
+   50,
+   10,
+   false,
+   10
+  ],
+  "Z-add:0,2,2,2": [
+   "HALTED",
+   44,
+   11,
+   -2,
+   11
+  ],
+  "Z-mul:0,2,2,2": [
+   "HALTED",
+   112,
+   17,
+   0,
+   17
+  ],
+  "Z-eq:0,2,2,2": [
+   "HALTED",
+   58,
+   11,
+   false,
+   11
+  ],
+  "Z-add:0,2,2,3": [
+   "HALTED",
+   47,
+   12,
+   -3,
+   12
+  ],
+  "Z-mul:0,2,2,3": [
+   "HALTED",
+   127,
+   20,
+   2,
+   20
+  ],
+  "Z-eq:0,2,2,3": [
+   "HALTED",
+   66,
+   12,
+   false,
+   12
+  ],
+  "Z-add:0,2,3,0": [
+   "HALTED",
+   43,
+   10,
+   1,
+   10
+  ],
+  "Z-mul:0,2,3,0": [
+   "HALTED",
+   99,
+   14,
+   -6,
+   14
+  ],
+  "Z-eq:0,2,3,0": [
+   "HALTED",
+   53,
+   11,
+   false,
+   11
+  ],
+  "Z-add:0,2,3,1": [
+   "HALTED",
+   44,
+   11,
+   0,
+   11
+  ],
+  "Z-mul:0,2,3,1": [
+   "HALTED",
+   112,
+   17,
+   -4,
+   17
+  ],
+  "Z-eq:0,2,3,1": [
+   "HALTED",
+   59,
+   12,
+   false,
+   12
+  ],
+  "Z-add:0,2,3,2": [
+   "HALTED",
+   47,
+   12,
+   -1,
+   12
+  ],
+  "Z-mul:0,2,3,2": [
+   "HALTED",
+   127,
+   20,
+   -2,
+   20
+  ],
+  "Z-eq:0,2,3,2": [
+   "HALTED",
+   67,
+   13,
+   false,
+   13
+  ],
+  "Z-add:0,2,3,3": [
+   "HALTED",
+   50,
+   13,
+   -2,
+   13
+  ],
+  "Z-mul:0,2,3,3": [
+   "HALTED",
+   142,
+   23,
+   0,
+   23
+  ],
+  "Z-eq:0,2,3,3": [
+   "HALTED",
+   75,
+   14,
+   false,
+   14
+  ],
+  "Z-add:0,3,0,0": [
+   "HALTED",
+   45,
+   9,
+   -3,
+   9
+  ],
+  "Z-mul:0,3,0,0": [
+   "HALTED",
+   69,
+   6,
+   0,
+   6
+  ],
+  "Z-eq:0,3,0,0": [
+   "HALTED",
+   31,
+   6,
+   false,
+   6
+  ],
+  "Z-add:0,3,0,1": [
+   "HALTED",
+   46,
+   10,
+   -4,
+   10
+  ],
+  "Z-mul:0,3,0,1": [
+   "HALTED",
+   88,
+   10,
+   3,
+   10
+  ],
+  "Z-eq:0,3,0,1": [
+   "HALTED",
+   37,
+   7,
+   false,
+   7
+  ],
+  "Z-add:0,3,0,2": [
+   "HALTED",
+   49,
+   11,
+   -5,
+   11
+  ],
+  "Z-mul:0,3,0,2": [
+   "HALTED",
+   109,
+   14,
+   6,
+   14
+  ],
+  "Z-eq:0,3,0,2": [
+   "HALTED",
+   45,
+   8,
+   false,
+   8
+  ],
+  "Z-add:0,3,0,3": [
+   "HALTED",
+   52,
+   12,
+   -6,
+   12
+  ],
+  "Z-mul:0,3,0,3": [
+   "HALTED",
+   130,
+   18,
+   9,
+   18
+  ],
+  "Z-eq:0,3,0,3": [
+   "HALTED",
+   53,
+   9,
+   true,
+   9
+  ],
+  "Z-add:0,3,1,0": [
+   "HALTED",
+   46,
+   10,
+   -2,
+   10
+  ],
+  "Z-mul:0,3,1,0": [
+   "HALTED",
+   88,
+   10,
+   -3,
+   10
+  ],
+  "Z-eq:0,3,1,0": [
+   "HALTED",
+   38,
+   8,
+   false,
+   8
+  ],
+  "Z-add:0,3,1,1": [
+   "HALTED",
+   47,
+   11,
+   -3,
+   11
+  ],
+  "Z-mul:0,3,1,1": [
+   "HALTED",
+   107,
+   14,
+   0,
+   14
+  ],
+  "Z-eq:0,3,1,1": [
+   "HALTED",
+   44,
+   9,
+   false,
+   9
+  ],
+  "Z-add:0,3,1,2": [
+   "HALTED",
+   50,
+   12,
+   -4,
+   12
+  ],
+  "Z-mul:0,3,1,2": [
+   "HALTED",
+   128,
+   18,
+   3,
+   18
+  ],
+  "Z-eq:0,3,1,2": [
+   "HALTED",
+   52,
+   10,
+   false,
+   10
+  ],
+  "Z-add:0,3,1,3": [
+   "HALTED",
+   53,
+   13,
+   -5,
+   13
+  ],
+  "Z-mul:0,3,1,3": [
+   "HALTED",
+   149,
+   22,
+   6,
+   22
+  ],
+  "Z-eq:0,3,1,3": [
+   "HALTED",
+   60,
+   11,
+   false,
+   11
+  ],
+  "Z-add:0,3,2,0": [
+   "HALTED",
+   49,
+   11,
+   -1,
+   11
+  ],
+  "Z-mul:0,3,2,0": [
+   "HALTED",
+   109,
+   14,
+   -6,
+   14
+  ],
+  "Z-eq:0,3,2,0": [
+   "HALTED",
+   47,
+   10,
+   false,
+   10
+  ],
+  "Z-add:0,3,2,1": [
+   "HALTED",
+   50,
+   12,
+   -2,
+   12
+  ],
+  "Z-mul:0,3,2,1": [
+   "HALTED",
+   128,
+   18,
+   -3,
+   18
+  ],
+  "Z-eq:0,3,2,1": [
+   "HALTED",
+   53,
+   11,
+   false,
+   11
+  ],
+  "Z-add:0,3,2,2": [
+   "HALTED",
+   53,
+   13,
+   -3,
+   13
+  ],
+  "Z-mul:0,3,2,2": [
+   "HALTED",
+   149,
+   22,
+   0,
+   22
+  ],
+  "Z-eq:0,3,2,2": [
+   "HALTED",
+   61,
+   12,
+   false,
+   12
+  ],
+  "Z-add:0,3,2,3": [
+   "HALTED",
+   56,
+   14,
+   -4,
+   14
+  ],
+  "Z-mul:0,3,2,3": [
+   "HALTED",
+   170,
+   26,
+   3,
+   26
+  ],
+  "Z-eq:0,3,2,3": [
+   "HALTED",
+   69,
+   13,
+   false,
+   13
+  ],
+  "Z-add:0,3,3,0": [
+   "HALTED",
+   52,
+   12,
+   0,
+   12
+  ],
+  "Z-mul:0,3,3,0": [
+   "HALTED",
+   130,
+   18,
+   -9,
+   18
+  ],
+  "Z-eq:0,3,3,0": [
+   "HALTED",
+   56,
+   12,
+   false,
+   12
+  ],
+  "Z-add:0,3,3,1": [
+   "HALTED",
+   53,
+   13,
+   -1,
+   13
+  ],
+  "Z-mul:0,3,3,1": [
+   "HALTED",
+   149,
+   22,
+   -6,
+   22
+  ],
+  "Z-eq:0,3,3,1": [
+   "HALTED",
+   62,
+   13,
+   false,
+   13
+  ],
+  "Z-add:0,3,3,2": [
+   "HALTED",
+   56,
+   14,
+   -2,
+   14
+  ],
+  "Z-mul:0,3,3,2": [
+   "HALTED",
+   170,
+   26,
+   -3,
+   26
+  ],
+  "Z-eq:0,3,3,2": [
+   "HALTED",
+   70,
+   14,
+   false,
+   14
+  ],
+  "Z-add:0,3,3,3": [
+   "HALTED",
+   59,
+   15,
+   -3,
+   15
+  ],
+  "Z-mul:0,3,3,3": [
+   "HALTED",
+   191,
+   30,
+   0,
+   30
+  ],
+  "Z-eq:0,3,3,3": [
+   "HALTED",
+   78,
+   15,
+   false,
+   15
+  ],
+  "Z-add:1,0,0,0": [
+   "HALTED",
+   27,
+   5,
+   1,
+   5
+  ],
+  "Z-mul:1,0,0,0": [
+   "HALTED",
+   43,
+   4,
+   0,
+   4
+  ],
+  "Z-eq:1,0,0,0": [
+   "HALTED",
+   30,
+   5,
+   false,
+   5
+  ],
+  "Z-add:1,0,0,1": [
+   "HALTED",
+   28,
+   6,
+   0,
+   6
+  ],
+  "Z-mul:1,0,0,1": [
+   "HALTED",
+   56,
+   7,
+   -1,
+   7
+  ],
+  "Z-eq:1,0,0,1": [
+   "HALTED",
+   31,
+   6,
+   false,
+   6
+  ],
+  "Z-add:1,0,0,2": [
+   "HALTED",
+   31,
+   7,
+   -1,
+   7
+  ],
+  "Z-mul:1,0,0,2": [
+   "HALTED",
+   71,
+   10,
+   -2,
+   10
+  ],
+  "Z-eq:1,0,0,2": [
+   "HALTED",
+   34,
+   7,
+   false,
+   7
+  ],
+  "Z-add:1,0,0,3": [
+   "HALTED",
+   34,
+   8,
+   -2,
+   8
+  ],
+  "Z-mul:1,0,0,3": [
+   "HALTED",
+   86,
+   13,
+   -3,
+   13
+  ],
+  "Z-eq:1,0,0,3": [
+   "HALTED",
+   37,
+   8,
+   false,
+   8
+  ],
+  "Z-add:1,0,1,0": [
+   "HALTED",
+   28,
+   6,
+   2,
+   6
+  ],
+  "Z-mul:1,0,1,0": [
+   "HALTED",
+   56,
+   7,
+   1,
+   7
+  ],
+  "Z-eq:1,0,1,0": [
+   "HALTED",
+   43,
+   7,
+   true,
+   7
+  ],
+  "Z-add:1,0,1,1": [
+   "HALTED",
+   29,
+   7,
+   1,
+   7
+  ],
+  "Z-mul:1,0,1,1": [
+   "HALTED",
+   69,
+   10,
+   0,
+   10
+  ],
+  "Z-eq:1,0,1,1": [
+   "HALTED",
+   43,
+   8,
+   false,
+   8
+  ],
+  "Z-add:1,0,1,2": [
+   "HALTED",
+   32,
+   8,
+   0,
+   8
+  ],
+  "Z-mul:1,0,1,2": [
+   "HALTED",
+   84,
+   13,
+   -1,
+   13
+  ],
+  "Z-eq:1,0,1,2": [
+   "HALTED",
+   46,
+   9,
+   false,
+   9
+  ],
+  "Z-add:1,0,1,3": [
+   "HALTED",
+   35,
+   9,
+   -1,
+   9
+  ],
+  "Z-mul:1,0,1,3": [
+   "HALTED",
+   99,
+   16,
+   -2,
+   16
+  ],
+  "Z-eq:1,0,1,3": [
+   "HALTED",
+   49,
+   10,
+   false,
+   10
+  ],
+  "Z-add:1,0,2,0": [
+   "HALTED",
+   31,
+   7,
+   3,
+   7
+  ],
+  "Z-mul:1,0,2,0": [
+   "HALTED",
+   71,
+   10,
+   2,
+   10
+  ],
+  "Z-eq:1,0,2,0": [
+   "HALTED",
+   52,
+   9,
+   false,
+   9
+  ],
+  "Z-add:1,0,2,1": [
+   "HALTED",
+   32,
+   8,
+   2,
+   8
+  ],
+  "Z-mul:1,0,2,1": [
+   "HALTED",
+   84,
+   13,
+   1,
+   13
+  ],
+  "Z-eq:1,0,2,1": [
+   "HALTED",
+   58,
+   10,
+   true,
+   10
+  ],
+  "Z-add:1,0,2,2": [
+   "HALTED",
+   35,
+   9,
+   1,
+   9
+  ],
+  "Z-mul:1,0,2,2": [
+   "HALTED",
+   99,
+   16,
+   0,
+   16
+  ],
+  "Z-eq:1,0,2,2": [
+   "HALTED",
+   60,
+   11,
+   false,
+   11
+  ],
+  "Z-add:1,0,2,3": [
+   "HALTED",
+   38,
+   10,
+   0,
+   10
+  ],
+  "Z-mul:1,0,2,3": [
+   "HALTED",
+   114,
+   19,
+   -1,
+   19
+  ],
+  "Z-eq:1,0,2,3": [
+   "HALTED",
+   63,
+   12,
+   false,
+   12
+  ],
+  "Z-add:1,0,3,0": [
+   "HALTED",
+   34,
+   8,
+   4,
+   8
+  ],
+  "Z-mul:1,0,3,0": [
+   "HALTED",
+   86,
+   13,
+   3,
+   13
+  ],
+  "Z-eq:1,0,3,0": [
+   "HALTED",
+   61,
+   11,
+   false,
+   11
+  ],
+  "Z-add:1,0,3,1": [
+   "HALTED",
+   35,
+   9,
+   3,
+   9
+  ],
+  "Z-mul:1,0,3,1": [
+   "HALTED",
+   99,
+   16,
+   2,
+   16
+  ],
+  "Z-eq:1,0,3,1": [
+   "HALTED",
+   67,
+   12,
+   false,
+   12
+  ],
+  "Z-add:1,0,3,2": [
+   "HALTED",
+   38,
+   10,
+   2,
+   10
+  ],
+  "Z-mul:1,0,3,2": [
+   "HALTED",
+   114,
+   19,
+   1,
+   19
+  ],
+  "Z-eq:1,0,3,2": [
+   "HALTED",
+   75,
+   13,
+   true,
+   13
+  ],
+  "Z-add:1,0,3,3": [
+   "HALTED",
+   41,
+   11,
+   1,
+   11
+  ],
+  "Z-mul:1,0,3,3": [
+   "HALTED",
+   129,
+   22,
+   0,
+   22
+  ],
+  "Z-eq:1,0,3,3": [
+   "HALTED",
+   77,
+   14,
+   false,
+   14
+  ],
+  "Z-add:1,1,0,0": [
+   "HALTED",
+   34,
+   7,
+   0,
+   7
+  ],
+  "Z-mul:1,1,0,0": [
+   "HALTED",
+   54,
+   5,
+   0,
+   5
+  ],
+  "Z-eq:1,1,0,0": [
+   "HALTED",
+   37,
+   6,
+   true,
+   6
+  ],
+  "Z-add:1,1,0,1": [
+   "HALTED",
+   35,
+   8,
+   -1,
+   8
+  ],
+  "Z-mul:1,1,0,1": [
+   "HALTED",
+   73,
+   9,
+   0,
+   9
+  ],
+  "Z-eq:1,1,0,1": [
+   "HALTED",
+   37,
+   7,
+   false,
+   7
+  ],
+  "Z-add:1,1,0,2": [
+   "HALTED",
+   38,
+   9,
+   -2,
+   9
+  ],
+  "Z-mul:1,1,0,2": [
+   "HALTED",
+   94,
+   13,
+   0,
+   13
+  ],
+  "Z-eq:1,1,0,2": [
+   "HALTED",
+   40,
+   8,
+   false,
+   8
+  ],
+  "Z-add:1,1,0,3": [
+   "HALTED",
+   41,
+   10,
+   -3,
+   10
+  ],
+  "Z-mul:1,1,0,3": [
+   "HALTED",
+   115,
+   17,
+   0,
+   17
+  ],
+  "Z-eq:1,1,0,3": [
+   "HALTED",
+   43,
+   9,
+   false,
+   9
+  ],
+  "Z-add:1,1,1,0": [
+   "HALTED",
+   35,
+   8,
+   1,
+   8
+  ],
+  "Z-mul:1,1,1,0": [
+   "HALTED",
+   73,
+   9,
+   0,
+   9
+  ],
+  "Z-eq:1,1,1,0": [
+   "HALTED",
+   44,
+   8,
+   false,
+   8
+  ],
+  "Z-add:1,1,1,1": [
+   "HALTED",
+   36,
+   9,
+   0,
+   9
+  ],
+  "Z-mul:1,1,1,1": [
+   "HALTED",
+   92,
+   13,
+   0,
+   13
+  ],
+  "Z-eq:1,1,1,1": [
+   "HALTED",
+   50,
+   9,
+   true,
+   9
+  ],
+  "Z-add:1,1,1,2": [
+   "HALTED",
+   39,
+   10,
+   -1,
+   10
+  ],
+  "Z-mul:1,1,1,2": [
+   "HALTED",
+   113,
+   17,
+   0,
+   17
+  ],
+  "Z-eq:1,1,1,2": [
+   "HALTED",
+   52,
+   10,
+   false,
+   10
+  ],
+  "Z-add:1,1,1,3": [
+   "HALTED",
+   42,
+   11,
+   -2,
+   11
+  ],
+  "Z-mul:1,1,1,3": [
+   "HALTED",
+   134,
+   21,
+   0,
+   21
+  ],
+  "Z-eq:1,1,1,3": [
+   "HALTED",
+   55,
+   11,
+   false,
+   11
+  ],
+  "Z-add:1,1,2,0": [
+   "HALTED",
+   38,
+   9,
+   2,
+   9
+  ],
+  "Z-mul:1,1,2,0": [
+   "HALTED",
+   94,
+   13,
+   0,
+   13
+  ],
+  "Z-eq:1,1,2,0": [
+   "HALTED",
+   53,
+   10,
+   false,
+   10
+  ],
+  "Z-add:1,1,2,1": [
+   "HALTED",
+   39,
+   10,
+   1,
+   10
+  ],
+  "Z-mul:1,1,2,1": [
+   "HALTED",
+   113,
+   17,
+   0,
+   17
+  ],
+  "Z-eq:1,1,2,1": [
+   "HALTED",
+   59,
+   11,
+   false,
+   11
+  ],
+  "Z-add:1,1,2,2": [
+   "HALTED",
+   42,
+   11,
+   0,
+   11
+  ],
+  "Z-mul:1,1,2,2": [
+   "HALTED",
+   134,
+   21,
+   0,
+   21
+  ],
+  "Z-eq:1,1,2,2": [
+   "HALTED",
+   67,
+   12,
+   true,
+   12
+  ],
+  "Z-add:1,1,2,3": [
+   "HALTED",
+   45,
+   12,
+   -1,
+   12
+  ],
+  "Z-mul:1,1,2,3": [
+   "HALTED",
+   155,
+   25,
+   0,
+   25
+  ],
+  "Z-eq:1,1,2,3": [
+   "HALTED",
+   69,
+   13,
+   false,
+   13
+  ],
+  "Z-add:1,1,3,0": [
+   "HALTED",
+   41,
+   10,
+   3,
+   10
+  ],
+  "Z-mul:1,1,3,0": [
+   "HALTED",
+   115,
+   17,
+   0,
+   17
+  ],
+  "Z-eq:1,1,3,0": [
+   "HALTED",
+   62,
+   12,
+   false,
+   12
+  ],
+  "Z-add:1,1,3,1": [
+   "HALTED",
+   42,
+   11,
+   2,
+   11
+  ],
+  "Z-mul:1,1,3,1": [
+   "HALTED",
+   134,
+   21,
+   0,
+   21
+  ],
+  "Z-eq:1,1,3,1": [
+   "HALTED",
+   68,
+   13,
+   false,
+   13
+  ],
+  "Z-add:1,1,3,2": [
+   "HALTED",
+   45,
+   12,
+   1,
+   12
+  ],
+  "Z-mul:1,1,3,2": [
+   "HALTED",
+   155,
+   25,
+   0,
+   25
+  ],
+  "Z-eq:1,1,3,2": [
+   "HALTED",
+   76,
+   14,
+   false,
+   14
+  ],
+  "Z-add:1,1,3,3": [
+   "HALTED",
+   48,
+   13,
+   0,
+   13
+  ],
+  "Z-mul:1,1,3,3": [
+   "HALTED",
+   176,
+   29,
+   0,
+   29
+  ],
+  "Z-eq:1,1,3,3": [
+   "HALTED",
+   84,
+   15,
+   true,
+   15
+  ],
+  "Z-add:1,2,0,0": [
+   "HALTED",
+   43,
+   9,
+   -1,
+   9
+  ],
+  "Z-mul:1,2,0,0": [
+   "HALTED",
+   67,
+   6,
+   0,
+   6
+  ],
+  "Z-eq:1,2,0,0": [
+   "HALTED",
+   40,
+   7,
+   false,
+   7
+  ],
+  "Z-add:1,2,0,1": [
+   "HALTED",
+   44,
+   10,
+   -2,
+   10
+  ],
+  "Z-mul:1,2,0,1": [
+   "HALTED",
+   92,
+   11,
+   1,
+   11
+  ],
+  "Z-eq:1,2,0,1": [
+   "HALTED",
+   46,
+   8,
+   true,
+   8
+  ],
+  "Z-add:1,2,0,2": [
+   "HALTED",
+   47,
+   11,
+   -3,
+   11
+  ],
+  "Z-mul:1,2,0,2": [
+   "HALTED",
+   119,
+   16,
+   2,
+   16
+  ],
+  "Z-eq:1,2,0,2": [
+   "HALTED",
+   48,
+   9,
+   false,
+   9
+  ],
+  "Z-add:1,2,0,3": [
+   "HALTED",
+   50,
+   12,
+   -4,
+   12
+  ],
+  "Z-mul:1,2,0,3": [
+   "HALTED",
+   146,
+   21,
+   3,
+   21
+  ],
+  "Z-eq:1,2,0,3": [
+   "HALTED",
+   51,
+   10,
+   false,
+   10
+  ],
+  "Z-add:1,2,1,0": [
+   "HALTED",
+   44,
+   10,
+   0,
+   10
+  ],
+  "Z-mul:1,2,1,0": [
+   "HALTED",
+   92,
+   11,
+   -1,
+   11
+  ],
+  "Z-eq:1,2,1,0": [
+   "HALTED",
+   47,
+   9,
+   false,
+   9
+  ],
+  "Z-add:1,2,1,1": [
+   "HALTED",
+   45,
+   11,
+   -1,
+   11
+  ],
+  "Z-mul:1,2,1,1": [
+   "HALTED",
+   117,
+   16,
+   0,
+   16
+  ],
+  "Z-eq:1,2,1,1": [
+   "HALTED",
+   53,
+   10,
+   false,
+   10
+  ],
+  "Z-add:1,2,1,2": [
+   "HALTED",
+   48,
+   12,
+   -2,
+   12
+  ],
+  "Z-mul:1,2,1,2": [
+   "HALTED",
+   144,
+   21,
+   1,
+   21
+  ],
+  "Z-eq:1,2,1,2": [
+   "HALTED",
+   61,
+   11,
+   true,
+   11
+  ],
+  "Z-add:1,2,1,3": [
+   "HALTED",
+   51,
+   13,
+   -3,
+   13
+  ],
+  "Z-mul:1,2,1,3": [
+   "HALTED",
+   171,
+   26,
+   2,
+   26
+  ],
+  "Z-eq:1,2,1,3": [
+   "HALTED",
+   63,
+   12,
+   false,
+   12
+  ],
+  "Z-add:1,2,2,0": [
+   "HALTED",
+   47,
+   11,
+   1,
+   11
+  ],
+  "Z-mul:1,2,2,0": [
+   "HALTED",
+   119,
+   16,
+   -2,
+   16
+  ],
+  "Z-eq:1,2,2,0": [
+   "HALTED",
+   56,
+   11,
+   false,
+   11
+  ],
+  "Z-add:1,2,2,1": [
+   "HALTED",
+   48,
+   12,
+   0,
+   12
+  ],
+  "Z-mul:1,2,2,1": [
+   "HALTED",
+   144,
+   21,
+   -1,
+   21
+  ],
+  "Z-eq:1,2,2,1": [
+   "HALTED",
+   62,
+   12,
+   false,
+   12
+  ],
+  "Z-add:1,2,2,2": [
+   "HALTED",
+   51,
+   13,
+   -1,
+   13
+  ],
+  "Z-mul:1,2,2,2": [
+   "HALTED",
+   171,
+   26,
+   0,
+   26
+  ],
+  "Z-eq:1,2,2,2": [
+   "HALTED",
+   70,
+   13,
+   false,
+   13
+  ],
+  "Z-add:1,2,2,3": [
+   "HALTED",
+   54,
+   14,
+   -2,
+   14
+  ],
+  "Z-mul:1,2,2,3": [
+   "HALTED",
+   198,
+   31,
+   1,
+   31
+  ],
+  "Z-eq:1,2,2,3": [
+   "HALTED",
+   78,
+   14,
+   true,
+   14
+  ],
+  "Z-add:1,2,3,0": [
+   "HALTED",
+   50,
+   12,
+   2,
+   12
+  ],
+  "Z-mul:1,2,3,0": [
+   "HALTED",
+   146,
+   21,
+   -3,
+   21
+  ],
+  "Z-eq:1,2,3,0": [
+   "HALTED",
+   65,
+   13,
+   false,
+   13
+  ],
+  "Z-add:1,2,3,1": [
+   "HALTED",
+   51,
+   13,
+   1,
+   13
+  ],
+  "Z-mul:1,2,3,1": [
+   "HALTED",
+   171,
+   26,
+   -2,
+   26
+  ],
+  "Z-eq:1,2,3,1": [
+   "HALTED",
+   71,
+   14,
+   false,
+   14
+  ],
+  "Z-add:1,2,3,2": [
+   "HALTED",
+   54,
+   14,
+   0,
+   14
+  ],
+  "Z-mul:1,2,3,2": [
+   "HALTED",
+   198,
+   31,
+   -1,
+   31
+  ],
+  "Z-eq:1,2,3,2": [
+   "HALTED",
+   79,
+   15,
+   false,
+   15
+  ],
+  "Z-add:1,2,3,3": [
+   "HALTED",
+   57,
+   15,
+   -1,
+   15
+  ],
+  "Z-mul:1,2,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Z-eq:1,2,3,3": [
+   "HALTED",
+   87,
+   16,
+   false,
+   16
+  ],
+  "Z-add:1,3,0,0": [
+   "HALTED",
+   52,
+   11,
+   -2,
+   11
+  ],
+  "Z-mul:1,3,0,0": [
+   "HALTED",
+   80,
+   7,
+   0,
+   7
+  ],
+  "Z-eq:1,3,0,0": [
+   "HALTED",
+   43,
+   8,
+   false,
+   8
+  ],
+  "Z-add:1,3,0,1": [
+   "HALTED",
+   53,
+   12,
+   -3,
+   12
+  ],
+  "Z-mul:1,3,0,1": [
+   "HALTED",
+   111,
+   13,
+   2,
+   13
+  ],
+  "Z-eq:1,3,0,1": [
+   "HALTED",
+   49,
+   9,
+   false,
+   9
+  ],
+  "Z-add:1,3,0,2": [
+   "HALTED",
+   56,
+   13,
+   -4,
+   13
+  ],
+  "Z-mul:1,3,0,2": [
+   "HALTED",
+   144,
+   19,
+   4,
+   19
+  ],
+  "Z-eq:1,3,0,2": [
+   "HALTED",
+   57,
+   10,
+   true,
+   10
+  ],
+  "Z-add:1,3,0,3": [
+   "HALTED",
+   59,
+   14,
+   -5,
+   14
+  ],
+  "Z-mul:1,3,0,3": [
+   "HALTED",
+   177,
+   25,
+   6,
+   25
+  ],
+  "Z-eq:1,3,0,3": [
+   "HALTED",
+   59,
+   11,
+   false,
+   11
+  ],
+  "Z-add:1,3,1,0": [
+   "HALTED",
+   53,
+   12,
+   -1,
+   12
+  ],
+  "Z-mul:1,3,1,0": [
+   "HALTED",
+   111,
+   13,
+   -2,
+   13
+  ],
+  "Z-eq:1,3,1,0": [
+   "HALTED",
+   50,
+   10,
+   false,
+   10
+  ],
+  "Z-add:1,3,1,1": [
+   "HALTED",
+   54,
+   13,
+   -2,
+   13
+  ],
+  "Z-mul:1,3,1,1": [
+   "HALTED",
+   142,
+   19,
+   0,
+   19
+  ],
+  "Z-eq:1,3,1,1": [
+   "HALTED",
+   56,
+   11,
+   false,
+   11
+  ],
+  "Z-add:1,3,1,2": [
+   "HALTED",
+   57,
+   14,
+   -3,
+   14
+  ],
+  "Z-mul:1,3,1,2": [
+   "HALTED",
+   175,
+   25,
+   2,
+   25
+  ],
+  "Z-eq:1,3,1,2": [
+   "HALTED",
+   64,
+   12,
+   false,
+   12
+  ],
+  "Z-add:1,3,1,3": [
+   "HALTED",
+   60,
+   15,
+   -4,
+   15
+  ],
+  "Z-mul:1,3,1,3": [
+   "HALTED",
+   208,
+   31,
+   4,
+   31
+  ],
+  "Z-eq:1,3,1,3": [
+   "HALTED",
+   72,
+   13,
+   true,
+   13
+  ],
+  "Z-add:1,3,2,0": [
+   "HALTED",
+   56,
+   13,
+   0,
+   13
+  ],
+  "Z-mul:1,3,2,0": [
+   "HALTED",
+   144,
+   19,
+   -4,
+   19
+  ],
+  "Z-eq:1,3,2,0": [
+   "HALTED",
+   59,
+   12,
+   false,
+   12
+  ],
+  "Z-add:1,3,2,1": [
+   "HALTED",
+   57,
+   14,
+   -1,
+   14
+  ],
+  "Z-mul:1,3,2,1": [
+   "HALTED",
+   175,
+   25,
+   -2,
+   25
+  ],
+  "Z-eq:1,3,2,1": [
+   "HALTED",
+   65,
+   13,
+   false,
+   13
+  ],
+  "Z-add:1,3,2,2": [
+   "HALTED",
+   60,
+   15,
+   -2,
+   15
+  ],
+  "Z-mul:1,3,2,2": [
+   "HALTED",
+   208,
+   31,
+   0,
+   31
+  ],
+  "Z-eq:1,3,2,2": [
+   "HALTED",
+   73,
+   14,
+   false,
+   14
+  ],
+  "Z-add:1,3,2,3": [
+   "HALTED",
+   63,
+   16,
+   -3,
+   16
+  ],
+  "Z-mul:1,3,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Z-eq:1,3,2,3": [
+   "HALTED",
+   81,
+   15,
+   false,
+   15
+  ],
+  "Z-add:1,3,3,0": [
+   "HALTED",
+   59,
+   14,
+   1,
+   14
+  ],
+  "Z-mul:1,3,3,0": [
+   "HALTED",
+   177,
+   25,
+   -6,
+   25
+  ],
+  "Z-eq:1,3,3,0": [
+   "HALTED",
+   68,
+   14,
+   false,
+   14
+  ],
+  "Z-add:1,3,3,1": [
+   "HALTED",
+   60,
+   15,
+   0,
+   15
+  ],
+  "Z-mul:1,3,3,1": [
+   "HALTED",
+   208,
+   31,
+   -4,
+   31
+  ],
+  "Z-eq:1,3,3,1": [
+   "HALTED",
+   74,
+   15,
+   false,
+   15
+  ],
+  "Z-add:1,3,3,2": [
+   "HALTED",
+   63,
+   16,
+   -1,
+   16
+  ],
+  "Z-mul:1,3,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Z-eq:1,3,3,2": [
+   "HALTED",
+   82,
+   16,
+   false,
+   16
+  ],
+  "Z-add:1,3,3,3": [
+   "HALTED",
+   66,
+   17,
+   -2,
+   17
+  ],
+  "Z-mul:1,3,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   43
+  ],
+  "Z-eq:1,3,3,3": [
+   "HALTED",
+   90,
+   17,
+   false,
+   17
+  ],
+  "Z-add:2,0,0,0": [
+   "HALTED",
+   36,
+   7,
+   2,
+   7
+  ],
+  "Z-mul:2,0,0,0": [
+   "HALTED",
+   56,
+   5,
+   0,
+   5
+  ],
+  "Z-eq:2,0,0,0": [
+   "HALTED",
+   39,
+   7,
+   false,
+   7
+  ],
+  "Z-add:2,0,0,1": [
+   "HALTED",
+   37,
+   8,
+   1,
+   8
+  ],
+  "Z-mul:2,0,0,1": [
+   "HALTED",
+   81,
+   10,
+   -2,
+   10
+  ],
+  "Z-eq:2,0,0,1": [
+   "HALTED",
+   40,
+   8,
+   false,
+   8
+  ],
+  "Z-add:2,0,0,2": [
+   "HALTED",
+   40,
+   9,
+   0,
+   9
+  ],
+  "Z-mul:2,0,0,2": [
+   "HALTED",
+   108,
+   15,
+   -4,
+   15
+  ],
+  "Z-eq:2,0,0,2": [
+   "HALTED",
+   43,
+   9,
+   false,
+   9
+  ],
+  "Z-add:2,0,0,3": [
+   "HALTED",
+   43,
+   10,
+   -1,
+   10
+  ],
+  "Z-mul:2,0,0,3": [
+   "HALTED",
+   135,
+   20,
+   -6,
+   20
+  ],
+  "Z-eq:2,0,0,3": [
+   "HALTED",
+   46,
+   10,
+   false,
+   10
+  ],
+  "Z-add:2,0,1,0": [
+   "HALTED",
+   37,
+   8,
+   3,
+   8
+  ],
+  "Z-mul:2,0,1,0": [
+   "HALTED",
+   81,
+   10,
+   2,
+   10
+  ],
+  "Z-eq:2,0,1,0": [
+   "HALTED",
+   51,
+   9,
+   false,
+   9
+  ],
+  "Z-add:2,0,1,1": [
+   "HALTED",
+   38,
+   9,
+   2,
+   9
+  ],
+  "Z-mul:2,0,1,1": [
+   "HALTED",
+   106,
+   15,
+   0,
+   15
+  ],
+  "Z-eq:2,0,1,1": [
+   "HALTED",
+   52,
+   10,
+   false,
+   10
+  ],
+  "Z-add:2,0,1,2": [
+   "HALTED",
+   41,
+   10,
+   1,
+   10
+  ],
+  "Z-mul:2,0,1,2": [
+   "HALTED",
+   133,
+   20,
+   -2,
+   20
+  ],
+  "Z-eq:2,0,1,2": [
+   "HALTED",
+   55,
+   11,
+   false,
+   11
+  ],
+  "Z-add:2,0,1,3": [
+   "HALTED",
+   44,
+   11,
+   0,
+   11
+  ],
+  "Z-mul:2,0,1,3": [
+   "HALTED",
+   160,
+   25,
+   -4,
+   25
+  ],
+  "Z-eq:2,0,1,3": [
+   "HALTED",
+   58,
+   12,
+   false,
+   12
+  ],
+  "Z-add:2,0,2,0": [
+   "HALTED",
+   40,
+   9,
+   4,
+   9
+  ],
+  "Z-mul:2,0,2,0": [
+   "HALTED",
+   108,
+   15,
+   4,
+   15
+  ],
+  "Z-eq:2,0,2,0": [
+   "HALTED",
+   66,
+   11,
+   true,
+   11
+  ],
+  "Z-add:2,0,2,1": [
+   "HALTED",
+   41,
+   10,
+   3,
+   10
+  ],
+  "Z-mul:2,0,2,1": [
+   "HALTED",
+   133,
+   20,
+   2,
+   20
+  ],
+  "Z-eq:2,0,2,1": [
+   "HALTED",
+   66,
+   12,
+   false,
+   12
+  ],
+  "Z-add:2,0,2,2": [
+   "HALTED",
+   44,
+   11,
+   2,
+   11
+  ],
+  "Z-mul:2,0,2,2": [
+   "HALTED",
+   160,
+   25,
+   0,
+   25
+  ],
+  "Z-eq:2,0,2,2": [
+   "HALTED",
+   69,
+   13,
+   false,
+   13
+  ],
+  "Z-add:2,0,2,3": [
+   "HALTED",
+   47,
+   12,
+   1,
+   12
+  ],
+  "Z-mul:2,0,2,3": [
+   "HALTED",
+   187,
+   30,
+   -2,
+   30
+  ],
+  "Z-eq:2,0,2,3": [
+   "HALTED",
+   72,
+   14,
+   false,
+   14
+  ],
+  "Z-add:2,0,3,0": [
+   "HALTED",
+   43,
+   10,
+   5,
+   10
+  ],
+  "Z-mul:2,0,3,0": [
+   "HALTED",
+   135,
+   20,
+   6,
+   20
+  ],
+  "Z-eq:2,0,3,0": [
+   "HALTED",
+   75,
+   13,
+   false,
+   13
+  ],
+  "Z-add:2,0,3,1": [
+   "HALTED",
+   44,
+   11,
+   4,
+   11
+  ],
+  "Z-mul:2,0,3,1": [
+   "HALTED",
+   160,
+   25,
+   4,
+   25
+  ],
+  "Z-eq:2,0,3,1": [
+   "HALTED",
+   81,
+   14,
+   true,
+   14
+  ],
+  "Z-add:2,0,3,2": [
+   "HALTED",
+   47,
+   12,
+   3,
+   12
+  ],
+  "Z-mul:2,0,3,2": [
+   "HALTED",
+   187,
+   30,
+   2,
+   30
+  ],
+  "Z-eq:2,0,3,2": [
+   "HALTED",
+   83,
+   15,
+   false,
+   15
+  ],
+  "Z-add:2,0,3,3": [
+   "HALTED",
+   50,
+   13,
+   2,
+   13
+  ],
+  "Z-mul:2,0,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Z-eq:2,0,3,3": [
+   "HALTED",
+   86,
+   16,
+   false,
+   16
+  ],
+  "Z-add:2,1,0,0": [
+   "HALTED",
+   43,
+   9,
+   1,
+   9
+  ],
+  "Z-mul:2,1,0,0": [
+   "HALTED",
+   67,
+   6,
+   0,
+   6
+  ],
+  "Z-eq:2,1,0,0": [
+   "HALTED",
+   45,
+   8,
+   false,
+   8
+  ],
+  "Z-add:2,1,0,1": [
+   "HALTED",
+   44,
+   10,
+   0,
+   10
+  ],
+  "Z-mul:2,1,0,1": [
+   "HALTED",
+   98,
+   12,
+   -1,
+   12
+  ],
+  "Z-eq:2,1,0,1": [
+   "HALTED",
+   46,
+   9,
+   false,
+   9
+  ],
+  "Z-add:2,1,0,2": [
+   "HALTED",
+   47,
+   11,
+   -1,
+   11
+  ],
+  "Z-mul:2,1,0,2": [
+   "HALTED",
+   131,
+   18,
+   -2,
+   18
+  ],
+  "Z-eq:2,1,0,2": [
+   "HALTED",
+   49,
+   10,
+   false,
+   10
+  ],
+  "Z-add:2,1,0,3": [
+   "HALTED",
+   50,
+   12,
+   -2,
+   12
+  ],
+  "Z-mul:2,1,0,3": [
+   "HALTED",
+   164,
+   24,
+   -3,
+   24
+  ],
+  "Z-eq:2,1,0,3": [
+   "HALTED",
+   52,
+   11,
+   false,
+   11
+  ],
+  "Z-add:2,1,1,0": [
+   "HALTED",
+   44,
+   10,
+   2,
+   10
+  ],
+  "Z-mul:2,1,1,0": [
+   "HALTED",
+   98,
+   12,
+   1,
+   12
+  ],
+  "Z-eq:2,1,1,0": [
+   "HALTED",
+   58,
+   10,
+   true,
+   10
+  ],
+  "Z-add:2,1,1,1": [
+   "HALTED",
+   45,
+   11,
+   1,
+   11
+  ],
+  "Z-mul:2,1,1,1": [
+   "HALTED",
+   129,
+   18,
+   0,
+   18
+  ],
+  "Z-eq:2,1,1,1": [
+   "HALTED",
+   58,
+   11,
+   false,
+   11
+  ],
+  "Z-add:2,1,1,2": [
+   "HALTED",
+   48,
+   12,
+   0,
+   12
+  ],
+  "Z-mul:2,1,1,2": [
+   "HALTED",
+   162,
+   24,
+   -1,
+   24
+  ],
+  "Z-eq:2,1,1,2": [
+   "HALTED",
+   61,
+   12,
+   false,
+   12
+  ],
+  "Z-add:2,1,1,3": [
+   "HALTED",
+   51,
+   13,
+   -1,
+   13
+  ],
+  "Z-mul:2,1,1,3": [
+   "HALTED",
+   195,
+   30,
+   -2,
+   30
+  ],
+  "Z-eq:2,1,1,3": [
+   "HALTED",
+   64,
+   13,
+   false,
+   13
+  ],
+  "Z-add:2,1,2,0": [
+   "HALTED",
+   47,
+   11,
+   3,
+   11
+  ],
+  "Z-mul:2,1,2,0": [
+   "HALTED",
+   131,
+   18,
+   2,
+   18
+  ],
+  "Z-eq:2,1,2,0": [
+   "HALTED",
+   67,
+   12,
+   false,
+   12
+  ],
+  "Z-add:2,1,2,1": [
+   "HALTED",
+   48,
+   12,
+   2,
+   12
+  ],
+  "Z-mul:2,1,2,1": [
+   "HALTED",
+   162,
+   24,
+   1,
+   24
+  ],
+  "Z-eq:2,1,2,1": [
+   "HALTED",
+   73,
+   13,
+   true,
+   13
+  ],
+  "Z-add:2,1,2,2": [
+   "HALTED",
+   51,
+   13,
+   1,
+   13
+  ],
+  "Z-mul:2,1,2,2": [
+   "HALTED",
+   195,
+   30,
+   0,
+   30
+  ],
+  "Z-eq:2,1,2,2": [
+   "HALTED",
+   75,
+   14,
+   false,
+   14
+  ],
+  "Z-add:2,1,2,3": [
+   "HALTED",
+   54,
+   14,
+   0,
+   14
+  ],
+  "Z-mul:2,1,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Z-eq:2,1,2,3": [
+   "HALTED",
+   78,
+   15,
+   false,
+   15
+  ],
+  "Z-add:2,1,3,0": [
+   "HALTED",
+   50,
+   12,
+   4,
+   12
+  ],
+  "Z-mul:2,1,3,0": [
+   "HALTED",
+   164,
+   24,
+   3,
+   24
+  ],
+  "Z-eq:2,1,3,0": [
+   "HALTED",
+   76,
+   14,
+   false,
+   14
+  ],
+  "Z-add:2,1,3,1": [
+   "HALTED",
+   51,
+   13,
+   3,
+   13
+  ],
+  "Z-mul:2,1,3,1": [
+   "HALTED",
+   195,
+   30,
+   2,
+   30
+  ],
+  "Z-eq:2,1,3,1": [
+   "HALTED",
+   82,
+   15,
+   false,
+   15
+  ],
+  "Z-add:2,1,3,2": [
+   "HALTED",
+   54,
+   14,
+   2,
+   14
+  ],
+  "Z-mul:2,1,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Z-eq:2,1,3,2": [
+   "HALTED",
+   90,
+   16,
+   true,
+   16
+  ],
+  "Z-add:2,1,3,3": [
+   "HALTED",
+   57,
+   15,
+   1,
+   15
+  ],
+  "Z-mul:2,1,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   42
+  ],
+  "Z-eq:2,1,3,3": [
+   "HALTED",
+   92,
+   17,
+   false,
+   17
+  ],
+  "Z-add:2,2,0,0": [
+   "HALTED",
+   52,
+   11,
+   0,
+   11
+  ],
+  "Z-mul:2,2,0,0": [
+   "HALTED",
+   80,
+   7,
+   0,
+   7
+  ],
+  "Z-eq:2,2,0,0": [
+   "HALTED",
+   54,
+   9,
+   true,
+   9
+  ],
+  "Z-add:2,2,0,1": [
+   "HALTED",
+   53,
+   12,
+   -1,
+   12
+  ],
+  "Z-mul:2,2,0,1": [
+   "HALTED",
+   117,
+   14,
+   0,
+   14
+  ],
+  "Z-eq:2,2,0,1": [
+   "HALTED",
+   54,
+   10,
+   false,
+   10
+  ],
+  "Z-add:2,2,0,2": [
+   "HALTED",
+   56,
+   13,
+   -2,
+   13
+  ],
+  "Z-mul:2,2,0,2": [
+   "HALTED",
+   156,
+   21,
+   0,
+   21
+  ],
+  "Z-eq:2,2,0,2": [
+   "HALTED",
+   57,
+   11,
+   false,
+   11
+  ],
+  "Z-add:2,2,0,3": [
+   "HALTED",
+   59,
+   14,
+   -3,
+   14
+  ],
+  "Z-mul:2,2,0,3": [
+   "HALTED",
+   195,
+   28,
+   0,
+   28
+  ],
+  "Z-eq:2,2,0,3": [
+   "HALTED",
+   60,
+   12,
+   false,
+   12
+  ],
+  "Z-add:2,2,1,0": [
+   "HALTED",
+   53,
+   12,
+   1,
+   12
+  ],
+  "Z-mul:2,2,1,0": [
+   "HALTED",
+   117,
+   14,
+   0,
+   14
+  ],
+  "Z-eq:2,2,1,0": [
+   "HALTED",
+   61,
+   11,
+   false,
+   11
+  ],
+  "Z-add:2,2,1,1": [
+   "HALTED",
+   54,
+   13,
+   0,
+   13
+  ],
+  "Z-mul:2,2,1,1": [
+   "HALTED",
+   154,
+   21,
+   0,
+   21
+  ],
+  "Z-eq:2,2,1,1": [
+   "HALTED",
+   67,
+   12,
+   true,
+   12
+  ],
+  "Z-add:2,2,1,2": [
+   "HALTED",
+   57,
+   14,
+   -1,
+   14
+  ],
+  "Z-mul:2,2,1,2": [
+   "HALTED",
+   193,
+   28,
+   0,
+   28
+  ],
+  "Z-eq:2,2,1,2": [
+   "HALTED",
+   69,
+   13,
+   false,
+   13
+  ],
+  "Z-add:2,2,1,3": [
+   "HALTED",
+   60,
+   15,
+   -2,
+   15
+  ],
+  "Z-mul:2,2,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Z-eq:2,2,1,3": [
+   "HALTED",
+   72,
+   14,
+   false,
+   14
+  ],
+  "Z-add:2,2,2,0": [
+   "HALTED",
+   56,
+   13,
+   2,
+   13
+  ],
+  "Z-mul:2,2,2,0": [
+   "HALTED",
+   156,
+   21,
+   0,
+   21
+  ],
+  "Z-eq:2,2,2,0": [
+   "HALTED",
+   70,
+   13,
+   false,
+   13
+  ],
+  "Z-add:2,2,2,1": [
+   "HALTED",
+   57,
+   14,
+   1,
+   14
+  ],
+  "Z-mul:2,2,2,1": [
+   "HALTED",
+   193,
+   28,
+   0,
+   28
+  ],
+  "Z-eq:2,2,2,1": [
+   "HALTED",
+   76,
+   14,
+   false,
+   14
+  ],
+  "Z-add:2,2,2,2": [
+   "HALTED",
+   60,
+   15,
+   0,
+   15
+  ],
+  "Z-mul:2,2,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Z-eq:2,2,2,2": [
+   "HALTED",
+   84,
+   15,
+   true,
+   15
+  ],
+  "Z-add:2,2,2,3": [
+   "HALTED",
+   63,
+   16,
+   -1,
+   16
+  ],
+  "Z-mul:2,2,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   42
+  ],
+  "Z-eq:2,2,2,3": [
+   "HALTED",
+   86,
+   16,
+   false,
+   16
+  ],
+  "Z-add:2,2,3,0": [
+   "HALTED",
+   59,
+   14,
+   3,
+   14
+  ],
+  "Z-mul:2,2,3,0": [
+   "HALTED",
+   195,
+   28,
+   0,
+   28
+  ],
+  "Z-eq:2,2,3,0": [
+   "HALTED",
+   79,
+   15,
+   false,
+   15
+  ],
+  "Z-add:2,2,3,1": [
+   "HALTED",
+   60,
+   15,
+   2,
+   15
+  ],
+  "Z-mul:2,2,3,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Z-eq:2,2,3,1": [
+   "HALTED",
+   85,
+   16,
+   false,
+   16
+  ],
+  "Z-add:2,2,3,2": [
+   "HALTED",
+   63,
+   16,
+   1,
+   16
+  ],
+  "Z-mul:2,2,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   42
+  ],
+  "Z-eq:2,2,3,2": [
+   "HALTED",
+   93,
+   17,
+   false,
+   17
+  ],
+  "Z-add:2,2,3,3": [
+   "HALTED",
+   66,
+   17,
+   0,
+   17
+  ],
+  "Z-mul:2,2,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   49
+  ],
+  "Z-eq:2,2,3,3": [
+   "HALTED",
+   101,
+   18,
+   true,
+   18
+  ],
+  "Z-add:2,3,0,0": [
+   "HALTED",
+   61,
+   13,
+   -1,
+   13
+  ],
+  "Z-mul:2,3,0,0": [
+   "HALTED",
+   93,
+   8,
+   0,
+   8
+  ],
+  "Z-eq:2,3,0,0": [
+   "HALTED",
+   57,
+   10,
+   false,
+   10
+  ],
+  "Z-add:2,3,0,1": [
+   "HALTED",
+   62,
+   14,
+   -2,
+   14
+  ],
+  "Z-mul:2,3,0,1": [
+   "HALTED",
+   136,
+   16,
+   1,
+   16
+  ],
+  "Z-eq:2,3,0,1": [
+   "HALTED",
+   63,
+   11,
+   true,
+   11
+  ],
+  "Z-add:2,3,0,2": [
+   "HALTED",
+   65,
+   15,
+   -3,
+   15
+  ],
+  "Z-mul:2,3,0,2": [
+   "HALTED",
+   181,
+   24,
+   2,
+   24
+  ],
+  "Z-eq:2,3,0,2": [
+   "HALTED",
+   65,
+   12,
+   false,
+   12
+  ],
+  "Z-add:2,3,0,3": [
+   "HALTED",
+   68,
+   16,
+   -4,
+   16
+  ],
+  "Z-mul:2,3,0,3": [
+   "HALTED",
+   226,
+   32,
+   3,
+   32
+  ],
+  "Z-eq:2,3,0,3": [
+   "HALTED",
+   68,
+   13,
+   false,
+   13
+  ],
+  "Z-add:2,3,1,0": [
+   "HALTED",
+   62,
+   14,
+   0,
+   14
+  ],
+  "Z-mul:2,3,1,0": [
+   "HALTED",
+   136,
+   16,
+   -1,
+   16
+  ],
+  "Z-eq:2,3,1,0": [
+   "HALTED",
+   64,
+   12,
+   false,
+   12
+  ],
+  "Z-add:2,3,1,1": [
+   "HALTED",
+   63,
+   15,
+   -1,
+   15
+  ],
+  "Z-mul:2,3,1,1": [
+   "HALTED",
+   179,
+   24,
+   0,
+   24
+  ],
+  "Z-eq:2,3,1,1": [
+   "HALTED",
+   70,
+   13,
+   false,
+   13
+  ],
+  "Z-add:2,3,1,2": [
+   "HALTED",
+   66,
+   16,
+   -2,
+   16
+  ],
+  "Z-mul:2,3,1,2": [
+   "HALTED",
+   224,
+   32,
+   1,
+   32
+  ],
+  "Z-eq:2,3,1,2": [
+   "HALTED",
+   78,
+   14,
+   true,
+   14
+  ],
+  "Z-add:2,3,1,3": [
+   "HALTED",
+   69,
+   17,
+   -3,
+   17
+  ],
+  "Z-mul:2,3,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   40
+  ],
+  "Z-eq:2,3,1,3": [
+   "HALTED",
+   80,
+   15,
+   false,
+   15
+  ],
+  "Z-add:2,3,2,0": [
+   "HALTED",
+   65,
+   15,
+   1,
+   15
+  ],
+  "Z-mul:2,3,2,0": [
+   "HALTED",
+   181,
+   24,
+   -2,
+   24
+  ],
+  "Z-eq:2,3,2,0": [
+   "HALTED",
+   73,
+   14,
+   false,
+   14
+  ],
+  "Z-add:2,3,2,1": [
+   "HALTED",
+   66,
+   16,
+   0,
+   16
+  ],
+  "Z-mul:2,3,2,1": [
+   "HALTED",
+   224,
+   32,
+   -1,
+   32
+  ],
+  "Z-eq:2,3,2,1": [
+   "HALTED",
+   79,
+   15,
+   false,
+   15
+  ],
+  "Z-add:2,3,2,2": [
+   "HALTED",
+   69,
+   17,
+   -1,
+   17
+  ],
+  "Z-mul:2,3,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   40
+  ],
+  "Z-eq:2,3,2,2": [
+   "HALTED",
+   87,
+   16,
+   false,
+   16
+  ],
+  "Z-add:2,3,2,3": [
+   "HALTED",
+   72,
+   18,
+   -2,
+   18
+  ],
+  "Z-mul:2,3,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   48
+  ],
+  "Z-eq:2,3,2,3": [
+   "HALTED",
+   95,
+   17,
+   true,
+   17
+  ],
+  "Z-add:2,3,3,0": [
+   "HALTED",
+   68,
+   16,
+   2,
+   16
+  ],
+  "Z-mul:2,3,3,0": [
+   "HALTED",
+   226,
+   32,
+   -3,
+   32
+  ],
+  "Z-eq:2,3,3,0": [
+   "HALTED",
+   82,
+   16,
+   false,
+   16
+  ],
+  "Z-add:2,3,3,1": [
+   "HALTED",
+   69,
+   17,
+   1,
+   17
+  ],
+  "Z-mul:2,3,3,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   40
+  ],
+  "Z-eq:2,3,3,1": [
+   "HALTED",
+   88,
+   17,
+   false,
+   17
+  ],
+  "Z-add:2,3,3,2": [
+   "HALTED",
+   72,
+   18,
+   0,
+   18
+  ],
+  "Z-mul:2,3,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   48
+  ],
+  "Z-eq:2,3,3,2": [
+   "HALTED",
+   96,
+   18,
+   false,
+   18
+  ],
+  "Z-add:2,3,3,3": [
+   "HALTED",
+   75,
+   19,
+   -1,
+   19
+  ],
+  "Z-mul:2,3,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   56
+  ],
+  "Z-eq:2,3,3,3": [
+   "HALTED",
+   104,
+   19,
+   false,
+   19
+  ],
+  "Z-add:3,0,0,0": [
+   "HALTED",
+   45,
+   9,
+   3,
+   9
+  ],
+  "Z-mul:3,0,0,0": [
+   "HALTED",
+   69,
+   6,
+   0,
+   6
+  ],
+  "Z-eq:3,0,0,0": [
+   "HALTED",
+   48,
+   9,
+   false,
+   9
+  ],
+  "Z-add:3,0,0,1": [
+   "HALTED",
+   46,
+   10,
+   2,
+   10
+  ],
+  "Z-mul:3,0,0,1": [
+   "HALTED",
+   106,
+   13,
+   -3,
+   13
+  ],
+  "Z-eq:3,0,0,1": [
+   "HALTED",
+   49,
+   10,
+   false,
+   10
+  ],
+  "Z-add:3,0,0,2": [
+   "HALTED",
+   49,
+   11,
+   1,
+   11
+  ],
+  "Z-mul:3,0,0,2": [
+   "HALTED",
+   145,
+   20,
+   -6,
+   20
+  ],
+  "Z-eq:3,0,0,2": [
+   "HALTED",
+   52,
+   11,
+   false,
+   11
+  ],
+  "Z-add:3,0,0,3": [
+   "HALTED",
+   52,
+   12,
+   0,
+   12
+  ],
+  "Z-mul:3,0,0,3": [
+   "HALTED",
+   184,
+   27,
+   -9,
+   27
+  ],
+  "Z-eq:3,0,0,3": [
+   "HALTED",
+   55,
+   12,
+   false,
+   12
+  ],
+  "Z-add:3,0,1,0": [
+   "HALTED",
+   46,
+   10,
+   4,
+   10
+  ],
+  "Z-mul:3,0,1,0": [
+   "HALTED",
+   106,
+   13,
+   3,
+   13
+  ],
+  "Z-eq:3,0,1,0": [
+   "HALTED",
+   60,
+   11,
+   false,
+   11
+  ],
+  "Z-add:3,0,1,1": [
+   "HALTED",
+   47,
+   11,
+   3,
+   11
+  ],
+  "Z-mul:3,0,1,1": [
+   "HALTED",
+   143,
+   20,
+   0,
+   20
+  ],
+  "Z-eq:3,0,1,1": [
+   "HALTED",
+   61,
+   12,
+   false,
+   12
+  ],
+  "Z-add:3,0,1,2": [
+   "HALTED",
+   50,
+   12,
+   2,
+   12
+  ],
+  "Z-mul:3,0,1,2": [
+   "HALTED",
+   182,
+   27,
+   -3,
+   27
+  ],
+  "Z-eq:3,0,1,2": [
+   "HALTED",
+   64,
+   13,
+   false,
+   13
+  ],
+  "Z-add:3,0,1,3": [
+   "HALTED",
+   53,
+   13,
+   1,
+   13
+  ],
+  "Z-mul:3,0,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Z-eq:3,0,1,3": [
+   "HALTED",
+   67,
+   14,
+   false,
+   14
+  ],
+  "Z-add:3,0,2,0": [
+   "HALTED",
+   49,
+   11,
+   5,
+   11
+  ],
+  "Z-mul:3,0,2,0": [
+   "HALTED",
+   145,
+   20,
+   6,
+   20
+  ],
+  "Z-eq:3,0,2,0": [
+   "HALTED",
+   74,
+   13,
+   false,
+   13
+  ],
+  "Z-add:3,0,2,1": [
+   "HALTED",
+   50,
+   12,
+   4,
+   12
+  ],
+  "Z-mul:3,0,2,1": [
+   "HALTED",
+   182,
+   27,
+   3,
+   27
+  ],
+  "Z-eq:3,0,2,1": [
+   "HALTED",
+   75,
+   14,
+   false,
+   14
+  ],
+  "Z-add:3,0,2,2": [
+   "HALTED",
+   53,
+   13,
+   3,
+   13
+  ],
+  "Z-mul:3,0,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Z-eq:3,0,2,2": [
+   "HALTED",
+   78,
+   15,
+   false,
+   15
+  ],
+  "Z-add:3,0,2,3": [
+   "HALTED",
+   56,
+   14,
+   2,
+   14
+  ],
+  "Z-mul:3,0,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "Z-eq:3,0,2,3": [
+   "HALTED",
+   81,
+   16,
+   false,
+   16
+  ],
+  "Z-add:3,0,3,0": [
+   "HALTED",
+   52,
+   12,
+   6,
+   12
+  ],
+  "Z-mul:3,0,3,0": [
+   "HALTED",
+   184,
+   27,
+   9,
+   27
+  ],
+  "Z-eq:3,0,3,0": [
+   "HALTED",
+   89,
+   15,
+   true,
+   15
+  ],
+  "Z-add:3,0,3,1": [
+   "HALTED",
+   53,
+   13,
+   5,
+   13
+  ],
+  "Z-mul:3,0,3,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Z-eq:3,0,3,1": [
+   "HALTED",
+   89,
+   16,
+   false,
+   16
+  ],
+  "Z-add:3,0,3,2": [
+   "HALTED",
+   56,
+   14,
+   4,
+   14
+  ],
+  "Z-mul:3,0,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "Z-eq:3,0,3,2": [
+   "HALTED",
+   92,
+   17,
+   false,
+   17
+  ],
+  "Z-add:3,0,3,3": [
+   "HALTED",
+   59,
+   15,
+   3,
+   15
+  ],
+  "Z-mul:3,0,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   48
+  ],
+  "Z-eq:3,0,3,3": [
+   "HALTED",
+   95,
+   18,
+   false,
+   18
+  ],
+  "Z-add:3,1,0,0": [
+   "HALTED",
+   52,
+   11,
+   2,
+   11
+  ],
+  "Z-mul:3,1,0,0": [
+   "HALTED",
+   80,
+   7,
+   0,
+   7
+  ],
+  "Z-eq:3,1,0,0": [
+   "HALTED",
+   54,
+   10,
+   false,
+   10
+  ],
+  "Z-add:3,1,0,1": [
+   "HALTED",
+   53,
+   12,
+   1,
+   12
+  ],
+  "Z-mul:3,1,0,1": [
+   "HALTED",
+   123,
+   15,
+   -2,
+   15
+  ],
+  "Z-eq:3,1,0,1": [
+   "HALTED",
+   55,
+   11,
+   false,
+   11
+  ],
+  "Z-add:3,1,0,2": [
+   "HALTED",
+   56,
+   13,
+   0,
+   13
+  ],
+  "Z-mul:3,1,0,2": [
+   "HALTED",
+   168,
+   23,
+   -4,
+   23
+  ],
+  "Z-eq:3,1,0,2": [
+   "HALTED",
+   58,
+   12,
+   false,
+   12
+  ],
+  "Z-add:3,1,0,3": [
+   "HALTED",
+   59,
+   14,
+   -1,
+   14
+  ],
+  "Z-mul:3,1,0,3": [
+   "HALTED",
+   213,
+   31,
+   -6,
+   31
+  ],
+  "Z-eq:3,1,0,3": [
+   "HALTED",
+   61,
+   13,
+   false,
+   13
+  ],
+  "Z-add:3,1,1,0": [
+   "HALTED",
+   53,
+   12,
+   3,
+   12
+  ],
+  "Z-mul:3,1,1,0": [
+   "HALTED",
+   123,
+   15,
+   2,
+   15
+  ],
+  "Z-eq:3,1,1,0": [
+   "HALTED",
+   66,
+   12,
+   false,
+   12
+  ],
+  "Z-add:3,1,1,1": [
+   "HALTED",
+   54,
+   13,
+   2,
+   13
+  ],
+  "Z-mul:3,1,1,1": [
+   "HALTED",
+   166,
+   23,
+   0,
+   23
+  ],
+  "Z-eq:3,1,1,1": [
+   "HALTED",
+   67,
+   13,
+   false,
+   13
+  ],
+  "Z-add:3,1,1,2": [
+   "HALTED",
+   57,
+   14,
+   1,
+   14
+  ],
+  "Z-mul:3,1,1,2": [
+   "HALTED",
+   211,
+   31,
+   -2,
+   31
+  ],
+  "Z-eq:3,1,1,2": [
+   "HALTED",
+   70,
+   14,
+   false,
+   14
+  ],
+  "Z-add:3,1,1,3": [
+   "HALTED",
+   60,
+   15,
+   0,
+   15
+  ],
+  "Z-mul:3,1,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Z-eq:3,1,1,3": [
+   "HALTED",
+   73,
+   15,
+   false,
+   15
+  ],
+  "Z-add:3,1,2,0": [
+   "HALTED",
+   56,
+   13,
+   4,
+   13
+  ],
+  "Z-mul:3,1,2,0": [
+   "HALTED",
+   168,
+   23,
+   4,
+   23
+  ],
+  "Z-eq:3,1,2,0": [
+   "HALTED",
+   81,
+   14,
+   true,
+   14
+  ],
+  "Z-add:3,1,2,1": [
+   "HALTED",
+   57,
+   14,
+   3,
+   14
+  ],
+  "Z-mul:3,1,2,1": [
+   "HALTED",
+   211,
+   31,
+   2,
+   31
+  ],
+  "Z-eq:3,1,2,1": [
+   "HALTED",
+   81,
+   15,
+   false,
+   15
+  ],
+  "Z-add:3,1,2,2": [
+   "HALTED",
+   60,
+   15,
+   2,
+   15
+  ],
+  "Z-mul:3,1,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Z-eq:3,1,2,2": [
+   "HALTED",
+   84,
+   16,
+   false,
+   16
+  ],
+  "Z-add:3,1,2,3": [
+   "HALTED",
+   63,
+   16,
+   1,
+   16
+  ],
+  "Z-mul:3,1,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "Z-eq:3,1,2,3": [
+   "HALTED",
+   87,
+   17,
+   false,
+   17
+  ],
+  "Z-add:3,1,3,0": [
+   "HALTED",
+   59,
+   14,
+   5,
+   14
+  ],
+  "Z-mul:3,1,3,0": [
+   "HALTED",
+   213,
+   31,
+   6,
+   31
+  ],
+  "Z-eq:3,1,3,0": [
+   "HALTED",
+   90,
+   16,
+   false,
+   16
+  ],
+  "Z-add:3,1,3,1": [
+   "HALTED",
+   60,
+   15,
+   4,
+   15
+  ],
+  "Z-mul:3,1,3,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Z-eq:3,1,3,1": [
+   "HALTED",
+   96,
+   17,
+   true,
+   17
+  ],
+  "Z-add:3,1,3,2": [
+   "HALTED",
+   63,
+   16,
+   3,
+   16
+  ],
+  "Z-mul:3,1,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "Z-eq:3,1,3,2": [
+   "HALTED",
+   98,
+   18,
+   false,
+   18
+  ],
+  "Z-add:3,1,3,3": [
+   "HALTED",
+   66,
+   17,
+   2,
+   17
+  ],
+  "Z-mul:3,1,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   55
+  ],
+  "Z-eq:3,1,3,3": [
+   "HALTED",
+   101,
+   19,
+   false,
+   19
+  ],
+  "Z-add:3,2,0,0": [
+   "HALTED",
+   61,
+   13,
+   1,
+   13
+  ],
+  "Z-mul:3,2,0,0": [
+   "HALTED",
+   93,
+   8,
+   0,
+   8
+  ],
+  "Z-eq:3,2,0,0": [
+   "HALTED",
+   62,
+   11,
+   false,
+   11
+  ],
+  "Z-add:3,2,0,1": [
+   "HALTED",
+   62,
+   14,
+   0,
+   14
+  ],
+  "Z-mul:3,2,0,1": [
+   "HALTED",
+   142,
+   17,
+   -1,
+   17
+  ],
+  "Z-eq:3,2,0,1": [
+   "HALTED",
+   63,
+   12,
+   false,
+   12
+  ],
+  "Z-add:3,2,0,2": [
+   "HALTED",
+   65,
+   15,
+   -1,
+   15
+  ],
+  "Z-mul:3,2,0,2": [
+   "HALTED",
+   193,
+   26,
+   -2,
+   26
+  ],
+  "Z-eq:3,2,0,2": [
+   "HALTED",
+   66,
+   13,
+   false,
+   13
+  ],
+  "Z-add:3,2,0,3": [
+   "HALTED",
+   68,
+   16,
+   -2,
+   16
+  ],
+  "Z-mul:3,2,0,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Z-eq:3,2,0,3": [
+   "HALTED",
+   69,
+   14,
+   false,
+   14
+  ],
+  "Z-add:3,2,1,0": [
+   "HALTED",
+   62,
+   14,
+   2,
+   14
+  ],
+  "Z-mul:3,2,1,0": [
+   "HALTED",
+   142,
+   17,
+   1,
+   17
+  ],
+  "Z-eq:3,2,1,0": [
+   "HALTED",
+   75,
+   13,
+   true,
+   13
+  ],
+  "Z-add:3,2,1,1": [
+   "HALTED",
+   63,
+   15,
+   1,
+   15
+  ],
+  "Z-mul:3,2,1,1": [
+   "HALTED",
+   191,
+   26,
+   0,
+   26
+  ],
+  "Z-eq:3,2,1,1": [
+   "HALTED",
+   75,
+   14,
+   false,
+   14
+  ],
+  "Z-add:3,2,1,2": [
+   "HALTED",
+   66,
+   16,
+   0,
+   16
+  ],
+  "Z-mul:3,2,1,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Z-eq:3,2,1,2": [
+   "HALTED",
+   78,
+   15,
+   false,
+   15
+  ],
+  "Z-add:3,2,1,3": [
+   "HALTED",
+   69,
+   17,
+   -1,
+   17
+  ],
+  "Z-mul:3,2,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Z-eq:3,2,1,3": [
+   "HALTED",
+   81,
+   16,
+   false,
+   16
+  ],
+  "Z-add:3,2,2,0": [
+   "HALTED",
+   65,
+   15,
+   3,
+   15
+  ],
+  "Z-mul:3,2,2,0": [
+   "HALTED",
+   193,
+   26,
+   2,
+   26
+  ],
+  "Z-eq:3,2,2,0": [
+   "HALTED",
+   84,
+   15,
+   false,
+   15
+  ],
+  "Z-add:3,2,2,1": [
+   "HALTED",
+   66,
+   16,
+   2,
+   16
+  ],
+  "Z-mul:3,2,2,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Z-eq:3,2,2,1": [
+   "HALTED",
+   90,
+   16,
+   true,
+   16
+  ],
+  "Z-add:3,2,2,2": [
+   "HALTED",
+   69,
+   17,
+   1,
+   17
+  ],
+  "Z-mul:3,2,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Z-eq:3,2,2,2": [
+   "HALTED",
+   92,
+   17,
+   false,
+   17
+  ],
+  "Z-add:3,2,2,3": [
+   "HALTED",
+   72,
+   18,
+   0,
+   18
+  ],
+  "Z-mul:3,2,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   53
+  ],
+  "Z-eq:3,2,2,3": [
+   "HALTED",
+   95,
+   18,
+   false,
+   18
+  ],
+  "Z-add:3,2,3,0": [
+   "HALTED",
+   68,
+   16,
+   4,
+   16
+  ],
+  "Z-mul:3,2,3,0": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Z-eq:3,2,3,0": [
+   "HALTED",
+   93,
+   17,
+   false,
+   17
+  ],
+  "Z-add:3,2,3,1": [
+   "HALTED",
+   69,
+   17,
+   3,
+   17
+  ],
+  "Z-mul:3,2,3,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Z-eq:3,2,3,1": [
+   "HALTED",
+   99,
+   18,
+   false,
+   18
+  ],
+  "Z-add:3,2,3,2": [
+   "HALTED",
+   72,
+   18,
+   2,
+   18
+  ],
+  "Z-mul:3,2,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   53
+  ],
+  "Z-eq:3,2,3,2": [
+   "HALTED",
+   107,
+   19,
+   true,
+   19
+  ],
+  "Z-add:3,2,3,3": [
+   "HALTED",
+   75,
+   19,
+   1,
+   19
+  ],
+  "Z-mul:3,2,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   62
+  ],
+  "Z-eq:3,2,3,3": [
+   "HALTED",
+   109,
+   20,
+   false,
+   20
+  ],
+  "Z-add:3,3,0,0": [
+   "HALTED",
+   70,
+   15,
+   0,
+   15
+  ],
+  "Z-mul:3,3,0,0": [
+   "HALTED",
+   106,
+   9,
+   0,
+   9
+  ],
+  "Z-eq:3,3,0,0": [
+   "HALTED",
+   71,
+   12,
+   true,
+   12
+  ],
+  "Z-add:3,3,0,1": [
+   "HALTED",
+   71,
+   16,
+   -1,
+   16
+  ],
+  "Z-mul:3,3,0,1": [
+   "HALTED",
+   161,
+   19,
+   0,
+   19
+  ],
+  "Z-eq:3,3,0,1": [
+   "HALTED",
+   71,
+   13,
+   false,
+   13
+  ],
+  "Z-add:3,3,0,2": [
+   "HALTED",
+   74,
+   17,
+   -2,
+   17
+  ],
+  "Z-mul:3,3,0,2": [
+   "HALTED",
+   218,
+   29,
+   0,
+   29
+  ],
+  "Z-eq:3,3,0,2": [
+   "HALTED",
+   74,
+   14,
+   false,
+   14
+  ],
+  "Z-add:3,3,0,3": [
+   "HALTED",
+   77,
+   18,
+   -3,
+   18
+  ],
+  "Z-mul:3,3,0,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Z-eq:3,3,0,3": [
+   "HALTED",
+   77,
+   15,
+   false,
+   15
+  ],
+  "Z-add:3,3,1,0": [
+   "HALTED",
+   71,
+   16,
+   1,
+   16
+  ],
+  "Z-mul:3,3,1,0": [
+   "HALTED",
+   161,
+   19,
+   0,
+   19
+  ],
+  "Z-eq:3,3,1,0": [
+   "HALTED",
+   78,
+   14,
+   false,
+   14
+  ],
+  "Z-add:3,3,1,1": [
+   "HALTED",
+   72,
+   17,
+   0,
+   17
+  ],
+  "Z-mul:3,3,1,1": [
+   "HALTED",
+   216,
+   29,
+   0,
+   29
+  ],
+  "Z-eq:3,3,1,1": [
+   "HALTED",
+   84,
+   15,
+   true,
+   15
+  ],
+  "Z-add:3,3,1,2": [
+   "HALTED",
+   75,
+   18,
+   -1,
+   18
+  ],
+  "Z-mul:3,3,1,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Z-eq:3,3,1,2": [
+   "HALTED",
+   86,
+   16,
+   false,
+   16
+  ],
+  "Z-add:3,3,1,3": [
+   "HALTED",
+   78,
+   19,
+   -2,
+   19
+  ],
+  "Z-mul:3,3,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   49
+  ],
+  "Z-eq:3,3,1,3": [
+   "HALTED",
+   89,
+   17,
+   false,
+   17
+  ],
+  "Z-add:3,3,2,0": [
+   "HALTED",
+   74,
+   17,
+   2,
+   17
+  ],
+  "Z-mul:3,3,2,0": [
+   "HALTED",
+   218,
+   29,
+   0,
+   29
+  ],
+  "Z-eq:3,3,2,0": [
+   "HALTED",
+   87,
+   16,
+   false,
+   16
+  ],
+  "Z-add:3,3,2,1": [
+   "HALTED",
+   75,
+   18,
+   1,
+   18
+  ],
+  "Z-mul:3,3,2,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Z-eq:3,3,2,1": [
+   "HALTED",
+   93,
+   17,
+   false,
+   17
+  ],
+  "Z-add:3,3,2,2": [
+   "HALTED",
+   78,
+   19,
+   0,
+   19
+  ],
+  "Z-mul:3,3,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   49
+  ],
+  "Z-eq:3,3,2,2": [
+   "HALTED",
+   101,
+   18,
+   true,
+   18
+  ],
+  "Z-add:3,3,2,3": [
+   "HALTED",
+   81,
+   20,
+   -1,
+   20
+  ],
+  "Z-mul:3,3,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   59
+  ],
+  "Z-eq:3,3,2,3": [
+   "HALTED",
+   103,
+   19,
+   false,
+   19
+  ],
+  "Z-add:3,3,3,0": [
+   "HALTED",
+   77,
+   18,
+   3,
+   18
+  ],
+  "Z-mul:3,3,3,0": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Z-eq:3,3,3,0": [
+   "HALTED",
+   96,
+   18,
+   false,
+   18
+  ],
+  "Z-add:3,3,3,1": [
+   "HALTED",
+   78,
+   19,
+   2,
+   19
+  ],
+  "Z-mul:3,3,3,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   49
+  ],
+  "Z-eq:3,3,3,1": [
+   "HALTED",
+   102,
+   19,
+   false,
+   19
+  ],
+  "Z-add:3,3,3,2": [
+   "HALTED",
+   81,
+   20,
+   1,
+   20
+  ],
+  "Z-mul:3,3,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   59
+  ],
+  "Z-eq:3,3,3,2": [
+   "HALTED",
+   110,
+   20,
+   false,
+   20
+  ],
+  "Z-add:3,3,3,3": [
+   "HALTED",
+   84,
+   21,
+   0,
+   21
+  ],
+  "Z-mul:3,3,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   69
+  ],
+  "Z-eq:3,3,3,3": [
+   "HALTED",
+   118,
+   21,
+   true,
+   21
+  ],
+  "Q-add:0,1,0,1": [
+   "HALTED",
+   39,
+   6,
+   [
+    0,
+    1
+   ],
+   6
+  ],
+  "Q-mul:0,1,0,1": [
+   "HALTED",
+   33,
+   6,
+   [
+    0,
+    1
+   ],
+   6
+  ],
+  "Q-eq:0,1,0,1": [
+   "HALTED",
+   26,
+   5,
+   true,
+   5
+  ],
+  "Q-add:0,1,0,2": [
+   "HALTED",
+   48,
+   8,
+   [
+    0,
+    2
+   ],
+   8
+  ],
+  "Q-mul:0,1,0,2": [
+   "HALTED",
+   42,
+   8,
+   [
+    0,
+    2
+   ],
+   8
+  ],
+  "Q-eq:0,1,0,2": [
+   "HALTED",
+   29,
+   6,
+   true,
+   6
+  ],
+  "Q-add:0,1,0,3": [
+   "HALTED",
+   57,
+   10,
+   [
+    0,
+    3
+   ],
+   10
+  ],
+  "Q-mul:0,1,0,3": [
+   "HALTED",
+   51,
+   10,
+   [
+    0,
+    3
+   ],
+   10
+  ],
+  "Q-eq:0,1,0,3": [
+   "HALTED",
+   32,
+   7,
+   true,
+   7
+  ],
+  "Q-add:0,1,0,4": [
+   "HALTED",
+   66,
+   12,
+   [
+    0,
+    4
+   ],
+   12
+  ],
+  "Q-mul:0,1,0,4": [
+   "HALTED",
+   60,
+   12,
+   [
+    0,
+    4
+   ],
+   12
+  ],
+  "Q-eq:0,1,0,4": [
+   "HALTED",
+   35,
+   8,
+   true,
+   8
+  ],
+  "Q-add:0,1,1,1": [
+   "HALTED",
+   51,
+   8,
+   [
+    1,
+    1
+   ],
+   8
+  ],
+  "Q-mul:0,1,1,1": [
+   "HALTED",
+   34,
+   7,
+   [
+    0,
+    1
+   ],
+   7
+  ],
+  "Q-eq:0,1,1,1": [
+   "HALTED",
+   38,
+   7,
+   false,
+   7
+  ],
+  "Q-add:0,1,1,2": [
+   "HALTED",
+   60,
+   10,
+   [
+    1,
+    2
+   ],
+   10
+  ],
+  "Q-mul:0,1,1,2": [
+   "HALTED",
+   43,
+   9,
+   [
+    0,
+    2
+   ],
+   9
+  ],
+  "Q-eq:0,1,1,2": [
+   "HALTED",
+   41,
+   8,
+   false,
+   8
+  ],
+  "Q-add:0,1,1,3": [
+   "HALTED",
+   69,
+   12,
+   [
+    1,
+    3
+   ],
+   12
+  ],
+  "Q-mul:0,1,1,3": [
+   "HALTED",
+   52,
+   11,
+   [
+    0,
+    3
+   ],
+   11
+  ],
+  "Q-eq:0,1,1,3": [
+   "HALTED",
+   44,
+   9,
+   false,
+   9
+  ],
+  "Q-add:0,1,1,4": [
+   "HALTED",
+   78,
+   14,
+   [
+    1,
+    4
+   ],
+   14
+  ],
+  "Q-mul:0,1,1,4": [
+   "HALTED",
+   61,
+   13,
+   [
+    0,
+    4
+   ],
+   13
+  ],
+  "Q-eq:0,1,1,4": [
+   "HALTED",
+   47,
+   10,
+   false,
+   10
+  ],
+  "Q-add:0,1,2,1": [
+   "HALTED",
+   65,
+   10,
+   [
+    2,
+    1
+   ],
+   10
+  ],
+  "Q-mul:0,1,2,1": [
+   "HALTED",
+   37,
+   8,
+   [
+    0,
+    1
+   ],
+   8
+  ],
+  "Q-eq:0,1,2,1": [
+   "HALTED",
+   52,
+   9,
+   false,
+   9
+  ],
+  "Q-add:0,1,2,2": [
+   "HALTED",
+   74,
+   12,
+   [
+    2,
+    2
+   ],
+   12
+  ],
+  "Q-mul:0,1,2,2": [
+   "HALTED",
+   46,
+   10,
+   [
+    0,
+    2
+   ],
+   10
+  ],
+  "Q-eq:0,1,2,2": [
+   "HALTED",
+   55,
+   10,
+   false,
+   10
+  ],
+  "Q-add:0,1,2,3": [
+   "HALTED",
+   83,
+   14,
+   [
+    2,
+    3
+   ],
+   14
+  ],
+  "Q-mul:0,1,2,3": [
+   "HALTED",
+   55,
+   12,
+   [
+    0,
+    3
+   ],
+   12
+  ],
+  "Q-eq:0,1,2,3": [
+   "HALTED",
+   58,
+   11,
+   false,
+   11
+  ],
+  "Q-add:0,1,2,4": [
+   "HALTED",
+   92,
+   16,
+   [
+    2,
+    4
+   ],
+   16
+  ],
+  "Q-mul:0,1,2,4": [
+   "HALTED",
+   64,
+   14,
+   [
+    0,
+    4
+   ],
+   14
+  ],
+  "Q-eq:0,1,2,4": [
+   "HALTED",
+   61,
+   12,
+   false,
+   12
+  ],
+  "Q-add:0,1,3,1": [
+   "HALTED",
+   79,
+   12,
+   [
+    3,
+    1
+   ],
+   12
+  ],
+  "Q-mul:0,1,3,1": [
+   "HALTED",
+   40,
+   9,
+   [
+    0,
+    1
+   ],
+   9
+  ],
+  "Q-eq:0,1,3,1": [
+   "HALTED",
+   66,
+   11,
+   false,
+   11
+  ],
+  "Q-add:0,1,3,2": [
+   "HALTED",
+   88,
+   14,
+   [
+    3,
+    2
+   ],
+   14
+  ],
+  "Q-mul:0,1,3,2": [
+   "HALTED",
+   49,
+   11,
+   [
+    0,
+    2
+   ],
+   11
+  ],
+  "Q-eq:0,1,3,2": [
+   "HALTED",
+   69,
+   12,
+   false,
+   12
+  ],
+  "Q-add:0,1,3,3": [
+   "HALTED",
+   97,
+   16,
+   [
+    3,
+    3
+   ],
+   16
+  ],
+  "Q-mul:0,1,3,3": [
+   "HALTED",
+   58,
+   13,
+   [
+    0,
+    3
+   ],
+   13
+  ],
+  "Q-eq:0,1,3,3": [
+   "HALTED",
+   72,
+   13,
+   false,
+   13
+  ],
+  "Q-add:0,1,3,4": [
+   "HALTED",
+   106,
+   18,
+   [
+    3,
+    4
+   ],
+   18
+  ],
+  "Q-mul:0,1,3,4": [
+   "HALTED",
+   67,
+   15,
+   [
+    0,
+    4
+   ],
+   15
+  ],
+  "Q-eq:0,1,3,4": [
+   "HALTED",
+   75,
+   14,
+   false,
+   14
+  ],
+  "Q-add:0,2,0,1": [
+   "HALTED",
+   53,
+   8,
+   [
+    0,
+    2
+   ],
+   8
+  ],
+  "Q-mul:0,2,0,1": [
+   "HALTED",
+   47,
+   8,
+   [
+    0,
+    2
+   ],
+   8
+  ],
+  "Q-eq:0,2,0,1": [
+   "HALTED",
+   29,
+   6,
+   true,
+   6
+  ],
+  "Q-add:0,2,0,2": [
+   "HALTED",
+   68,
+   11,
+   [
+    0,
+    4
+   ],
+   11
+  ],
+  "Q-mul:0,2,0,2": [
+   "HALTED",
+   62,
+   11,
+   [
+    0,
+    4
+   ],
+   11
+  ],
+  "Q-eq:0,2,0,2": [
+   "HALTED",
+   32,
+   7,
+   true,
+   7
+  ],
+  "Q-add:0,2,0,3": [
+   "HALTED",
+   83,
+   14,
+   [
+    0,
+    6
+   ],
+   14
+  ],
+  "Q-mul:0,2,0,3": [
+   "HALTED",
+   77,
+   14,
+   [
+    0,
+    6
+   ],
+   14
+  ],
+  "Q-eq:0,2,0,3": [
+   "HALTED",
+   35,
+   8,
+   true,
+   8
+  ],
+  "Q-add:0,2,0,4": [
+   "HALTED",
+   98,
+   17,
+   [
+    0,
+    8
+   ],
+   17
+  ],
+  "Q-mul:0,2,0,4": [
+   "HALTED",
+   92,
+   17,
+   [
+    0,
+    8
+   ],
+   17
+  ],
+  "Q-eq:0,2,0,4": [
+   "HALTED",
+   38,
+   9,
+   true,
+   9
+  ],
+  "Q-add:0,2,1,1": [
+   "HALTED",
+   71,
+   11,
+   [
+    2,
+    2
+   ],
+   11
+  ],
+  "Q-mul:0,2,1,1": [
+   "HALTED",
+   48,
+   9,
+   [
+    0,
+    2
+   ],
+   9
+  ],
+  "Q-eq:0,2,1,1": [
+   "HALTED",
+   47,
+   9,
+   false,
+   9
+  ],
+  "Q-add:0,2,1,2": [
+   "HALTED",
+   86,
+   14,
+   [
+    2,
+    4
+   ],
+   14
+  ],
+  "Q-mul:0,2,1,2": [
+   "HALTED",
+   63,
+   12,
+   [
+    0,
+    4
+   ],
+   12
+  ],
+  "Q-eq:0,2,1,2": [
+   "HALTED",
+   50,
+   10,
+   false,
+   10
+  ],
+  "Q-add:0,2,1,3": [
+   "HALTED",
+   101,
+   17,
+   [
+    2,
+    6
+   ],
+   17
+  ],
+  "Q-mul:0,2,1,3": [
+   "HALTED",
+   78,
+   15,
+   [
+    0,
+    6
+   ],
+   15
+  ],
+  "Q-eq:0,2,1,3": [
+   "HALTED",
+   53,
+   11,
+   false,
+   11
+  ],
+  "Q-add:0,2,1,4": [
+   "HALTED",
+   116,
+   20,
+   [
+    2,
+    8
+   ],
+   20
+  ],
+  "Q-mul:0,2,1,4": [
+   "HALTED",
+   93,
+   18,
+   [
+    0,
+    8
+   ],
+   18
+  ],
+  "Q-eq:0,2,1,4": [
+   "HALTED",
+   56,
+   12,
+   false,
+   12
+  ],
+  "Q-add:0,2,2,1": [
+   "HALTED",
+   91,
+   14,
+   [
+    4,
+    2
+   ],
+   14
+  ],
+  "Q-mul:0,2,2,1": [
+   "HALTED",
+   51,
+   10,
+   [
+    0,
+    2
+   ],
+   10
+  ],
+  "Q-eq:0,2,2,1": [
+   "HALTED",
+   67,
+   12,
+   false,
+   12
+  ],
+  "Q-add:0,2,2,2": [
+   "HALTED",
+   106,
+   17,
+   [
+    4,
+    4
+   ],
+   17
+  ],
+  "Q-mul:0,2,2,2": [
+   "HALTED",
+   66,
+   13,
+   [
+    0,
+    4
+   ],
+   13
+  ],
+  "Q-eq:0,2,2,2": [
+   "HALTED",
+   70,
+   13,
+   false,
+   13
+  ],
+  "Q-add:0,2,2,3": [
+   "HALTED",
+   121,
+   20,
+   [
+    4,
+    6
+   ],
+   20
+  ],
+  "Q-mul:0,2,2,3": [
+   "HALTED",
+   81,
+   16,
+   [
+    0,
+    6
+   ],
+   16
+  ],
+  "Q-eq:0,2,2,3": [
+   "HALTED",
+   73,
+   14,
+   false,
+   14
+  ],
+  "Q-add:0,2,2,4": [
+   "HALTED",
+   136,
+   23,
+   [
+    4,
+    8
+   ],
+   23
+  ],
+  "Q-mul:0,2,2,4": [
+   "HALTED",
+   96,
+   19,
+   [
+    0,
+    8
+   ],
+   19
+  ],
+  "Q-eq:0,2,2,4": [
+   "HALTED",
+   76,
+   15,
+   false,
+   15
+  ],
+  "Q-add:0,2,3,1": [
+   "HALTED",
+   111,
+   17,
+   [
+    6,
+    2
+   ],
+   17
+  ],
+  "Q-mul:0,2,3,1": [
+   "HALTED",
+   54,
+   11,
+   [
+    0,
+    2
+   ],
+   11
+  ],
+  "Q-eq:0,2,3,1": [
+   "HALTED",
+   87,
+   15,
+   false,
+   15
+  ],
+  "Q-add:0,2,3,2": [
+   "HALTED",
+   126,
+   20,
+   [
+    6,
+    4
+   ],
+   20
+  ],
+  "Q-mul:0,2,3,2": [
+   "HALTED",
+   69,
+   14,
+   [
+    0,
+    4
+   ],
+   14
+  ],
+  "Q-eq:0,2,3,2": [
+   "HALTED",
+   90,
+   16,
+   false,
+   16
+  ],
+  "Q-add:0,2,3,3": [
+   "HALTED",
+   141,
+   23,
+   [
+    6,
+    6
+   ],
+   23
+  ],
+  "Q-mul:0,2,3,3": [
+   "HALTED",
+   84,
+   17,
+   [
+    0,
+    6
+   ],
+   17
+  ],
+  "Q-eq:0,2,3,3": [
+   "HALTED",
+   93,
+   17,
+   false,
+   17
+  ],
+  "Q-add:0,2,3,4": [
+   "HALTED",
+   156,
+   26,
+   [
+    6,
+    8
+   ],
+   26
+  ],
+  "Q-mul:0,2,3,4": [
+   "HALTED",
+   99,
+   20,
+   [
+    0,
+    8
+   ],
+   20
+  ],
+  "Q-eq:0,2,3,4": [
+   "HALTED",
+   96,
+   18,
+   false,
+   18
+  ],
+  "Q-add:0,3,0,1": [
+   "HALTED",
+   67,
+   10,
+   [
+    0,
+    3
+   ],
+   10
+  ],
+  "Q-mul:0,3,0,1": [
+   "HALTED",
+   61,
+   10,
+   [
+    0,
+    3
+   ],
+   10
+  ],
+  "Q-eq:0,3,0,1": [
+   "HALTED",
+   32,
+   7,
+   true,
+   7
+  ],
+  "Q-add:0,3,0,2": [
+   "HALTED",
+   88,
+   14,
+   [
+    0,
+    6
+   ],
+   14
+  ],
+  "Q-mul:0,3,0,2": [
+   "HALTED",
+   82,
+   14,
+   [
+    0,
+    6
+   ],
+   14
+  ],
+  "Q-eq:0,3,0,2": [
+   "HALTED",
+   35,
+   8,
+   true,
+   8
+  ],
+  "Q-add:0,3,0,3": [
+   "HALTED",
+   109,
+   18,
+   [
+    0,
+    9
+   ],
+   18
+  ],
+  "Q-mul:0,3,0,3": [
+   "HALTED",
+   103,
+   18,
+   [
+    0,
+    9
+   ],
+   18
+  ],
+  "Q-eq:0,3,0,3": [
+   "HALTED",
+   38,
+   9,
+   true,
+   9
+  ],
+  "Q-add:0,3,0,4": [
+   "HALTED",
+   130,
+   22,
+   [
+    0,
+    12
+   ],
+   22
+  ],
+  "Q-mul:0,3,0,4": [
+   "HALTED",
+   124,
+   22,
+   [
+    0,
+    12
+   ],
+   22
+  ],
+  "Q-eq:0,3,0,4": [
+   "HALTED",
+   41,
+   10,
+   true,
+   10
+  ],
+  "Q-add:0,3,1,1": [
+   "HALTED",
+   91,
+   14,
+   [
+    3,
+    3
+   ],
+   14
+  ],
+  "Q-mul:0,3,1,1": [
+   "HALTED",
+   62,
+   11,
+   [
+    0,
+    3
+   ],
+   11
+  ],
+  "Q-eq:0,3,1,1": [
+   "HALTED",
+   56,
+   11,
+   false,
+   11
+  ],
+  "Q-add:0,3,1,2": [
+   "HALTED",
+   112,
+   18,
+   [
+    3,
+    6
+   ],
+   18
+  ],
+  "Q-mul:0,3,1,2": [
+   "HALTED",
+   83,
+   15,
+   [
+    0,
+    6
+   ],
+   15
+  ],
+  "Q-eq:0,3,1,2": [
+   "HALTED",
+   59,
+   12,
+   false,
+   12
+  ],
+  "Q-add:0,3,1,3": [
+   "HALTED",
+   133,
+   22,
+   [
+    3,
+    9
+   ],
+   22
+  ],
+  "Q-mul:0,3,1,3": [
+   "HALTED",
+   104,
+   19,
+   [
+    0,
+    9
+   ],
+   19
+  ],
+  "Q-eq:0,3,1,3": [
+   "HALTED",
+   62,
+   13,
+   false,
+   13
+  ],
+  "Q-add:0,3,1,4": [
+   "HALTED",
+   154,
+   26,
+   [
+    3,
+    12
+   ],
+   26
+  ],
+  "Q-mul:0,3,1,4": [
+   "HALTED",
+   125,
+   23,
+   [
+    0,
+    12
+   ],
+   23
+  ],
+  "Q-eq:0,3,1,4": [
+   "HALTED",
+   65,
+   14,
+   false,
+   14
+  ],
+  "Q-add:0,3,2,1": [
+   "HALTED",
+   117,
+   18,
+   [
+    6,
+    3
+   ],
+   18
+  ],
+  "Q-mul:0,3,2,1": [
+   "HALTED",
+   65,
+   12,
+   [
+    0,
+    3
+   ],
+   12
+  ],
+  "Q-eq:0,3,2,1": [
+   "HALTED",
+   82,
+   15,
+   false,
+   15
+  ],
+  "Q-add:0,3,2,2": [
+   "HALTED",
+   138,
+   22,
+   [
+    6,
+    6
+   ],
+   22
+  ],
+  "Q-mul:0,3,2,2": [
+   "HALTED",
+   86,
+   16,
+   [
+    0,
+    6
+   ],
+   16
+  ],
+  "Q-eq:0,3,2,2": [
+   "HALTED",
+   85,
+   16,
+   false,
+   16
+  ],
+  "Q-add:0,3,2,3": [
+   "HALTED",
+   159,
+   26,
+   [
+    6,
+    9
+   ],
+   26
+  ],
+  "Q-mul:0,3,2,3": [
+   "HALTED",
+   107,
+   20,
+   [
+    0,
+    9
+   ],
+   20
+  ],
+  "Q-eq:0,3,2,3": [
+   "HALTED",
+   88,
+   17,
+   false,
+   17
+  ],
+  "Q-add:0,3,2,4": [
+   "HALTED",
+   180,
+   30,
+   [
+    6,
+    12
+   ],
+   30
+  ],
+  "Q-mul:0,3,2,4": [
+   "HALTED",
+   128,
+   24,
+   [
+    0,
+    12
+   ],
+   24
+  ],
+  "Q-eq:0,3,2,4": [
+   "HALTED",
+   91,
+   18,
+   false,
+   18
+  ],
+  "Q-add:0,3,3,1": [
+   "HALTED",
+   143,
+   22,
+   [
+    9,
+    3
+   ],
+   22
+  ],
+  "Q-mul:0,3,3,1": [
+   "HALTED",
+   68,
+   13,
+   [
+    0,
+    3
+   ],
+   13
+  ],
+  "Q-eq:0,3,3,1": [
+   "HALTED",
+   108,
+   19,
+   false,
+   19
+  ],
+  "Q-add:0,3,3,2": [
+   "HALTED",
+   164,
+   26,
+   [
+    9,
+    6
+   ],
+   26
+  ],
+  "Q-mul:0,3,3,2": [
+   "HALTED",
+   89,
+   17,
+   [
+    0,
+    6
+   ],
+   17
+  ],
+  "Q-eq:0,3,3,2": [
+   "HALTED",
+   111,
+   20,
+   false,
+   20
+  ],
+  "Q-add:0,3,3,3": [
+   "HALTED",
+   185,
+   30,
+   [
+    9,
+    9
+   ],
+   30
+  ],
+  "Q-mul:0,3,3,3": [
+   "HALTED",
+   110,
+   21,
+   [
+    0,
+    9
+   ],
+   21
+  ],
+  "Q-eq:0,3,3,3": [
+   "HALTED",
+   114,
+   21,
+   false,
+   21
+  ],
+  "Q-add:0,3,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Q-mul:0,3,3,4": [
+   "HALTED",
+   131,
+   25,
+   [
+    0,
+    12
+   ],
+   25
+  ],
+  "Q-eq:0,3,3,4": [
+   "HALTED",
+   117,
+   22,
+   false,
+   22
+  ],
+  "Q-add:0,4,0,1": [
+   "HALTED",
+   81,
+   12,
+   [
+    0,
+    4
+   ],
+   12
+  ],
+  "Q-mul:0,4,0,1": [
+   "HALTED",
+   75,
+   12,
+   [
+    0,
+    4
+   ],
+   12
+  ],
+  "Q-eq:0,4,0,1": [
+   "HALTED",
+   35,
+   8,
+   true,
+   8
+  ],
+  "Q-add:0,4,0,2": [
+   "HALTED",
+   108,
+   17,
+   [
+    0,
+    8
+   ],
+   17
+  ],
+  "Q-mul:0,4,0,2": [
+   "HALTED",
+   102,
+   17,
+   [
+    0,
+    8
+   ],
+   17
+  ],
+  "Q-eq:0,4,0,2": [
+   "HALTED",
+   38,
+   9,
+   true,
+   9
+  ],
+  "Q-add:0,4,0,3": [
+   "HALTED",
+   135,
+   22,
+   [
+    0,
+    12
+   ],
+   22
+  ],
+  "Q-mul:0,4,0,3": [
+   "HALTED",
+   129,
+   22,
+   [
+    0,
+    12
+   ],
+   22
+  ],
+  "Q-eq:0,4,0,3": [
+   "HALTED",
+   41,
+   10,
+   true,
+   10
+  ],
+  "Q-add:0,4,0,4": [
+   "HALTED",
+   162,
+   27,
+   [
+    0,
+    16
+   ],
+   27
+  ],
+  "Q-mul:0,4,0,4": [
+   "HALTED",
+   156,
+   27,
+   [
+    0,
+    16
+   ],
+   27
+  ],
+  "Q-eq:0,4,0,4": [
+   "HALTED",
+   44,
+   11,
+   true,
+   11
+  ],
+  "Q-add:0,4,1,1": [
+   "HALTED",
+   111,
+   17,
+   [
+    4,
+    4
+   ],
+   17
+  ],
+  "Q-mul:0,4,1,1": [
+   "HALTED",
+   76,
+   13,
+   [
+    0,
+    4
+   ],
+   13
+  ],
+  "Q-eq:0,4,1,1": [
+   "HALTED",
+   65,
+   13,
+   false,
+   13
+  ],
+  "Q-add:0,4,1,2": [
+   "HALTED",
+   138,
+   22,
+   [
+    4,
+    8
+   ],
+   22
+  ],
+  "Q-mul:0,4,1,2": [
+   "HALTED",
+   103,
+   18,
+   [
+    0,
+    8
+   ],
+   18
+  ],
+  "Q-eq:0,4,1,2": [
+   "HALTED",
+   68,
+   14,
+   false,
+   14
+  ],
+  "Q-add:0,4,1,3": [
+   "HALTED",
+   165,
+   27,
+   [
+    4,
+    12
+   ],
+   27
+  ],
+  "Q-mul:0,4,1,3": [
+   "HALTED",
+   130,
+   23,
+   [
+    0,
+    12
+   ],
+   23
+  ],
+  "Q-eq:0,4,1,3": [
+   "HALTED",
+   71,
+   15,
+   false,
+   15
+  ],
+  "Q-add:0,4,1,4": [
+   "HALTED",
+   192,
+   32,
+   [
+    4,
+    16
+   ],
+   32
+  ],
+  "Q-mul:0,4,1,4": [
+   "HALTED",
+   157,
+   28,
+   [
+    0,
+    16
+   ],
+   28
+  ],
+  "Q-eq:0,4,1,4": [
+   "HALTED",
+   74,
+   16,
+   false,
+   16
+  ],
+  "Q-add:0,4,2,1": [
+   "HALTED",
+   143,
+   22,
+   [
+    8,
+    4
+   ],
+   22
+  ],
+  "Q-mul:0,4,2,1": [
+   "HALTED",
+   79,
+   14,
+   [
+    0,
+    4
+   ],
+   14
+  ],
+  "Q-eq:0,4,2,1": [
+   "HALTED",
+   97,
+   18,
+   false,
+   18
+  ],
+  "Q-add:0,4,2,2": [
+   "HALTED",
+   170,
+   27,
+   [
+    8,
+    8
+   ],
+   27
+  ],
+  "Q-mul:0,4,2,2": [
+   "HALTED",
+   106,
+   19,
+   [
+    0,
+    8
+   ],
+   19
+  ],
+  "Q-eq:0,4,2,2": [
+   "HALTED",
+   100,
+   19,
+   false,
+   19
+  ],
+  "Q-add:0,4,2,3": [
+   "HALTED",
+   197,
+   32,
+   [
+    8,
+    12
+   ],
+   32
+  ],
+  "Q-mul:0,4,2,3": [
+   "HALTED",
+   133,
+   24,
+   [
+    0,
+    12
+   ],
+   24
+  ],
+  "Q-eq:0,4,2,3": [
+   "HALTED",
+   103,
+   20,
+   false,
+   20
+  ],
+  "Q-add:0,4,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:0,4,2,4": [
+   "HALTED",
+   160,
+   29,
+   [
+    0,
+    16
+   ],
+   29
+  ],
+  "Q-eq:0,4,2,4": [
+   "HALTED",
+   106,
+   21,
+   false,
+   21
+  ],
+  "Q-add:0,4,3,1": [
+   "HALTED",
+   175,
+   27,
+   [
+    12,
+    4
+   ],
+   27
+  ],
+  "Q-mul:0,4,3,1": [
+   "HALTED",
+   82,
+   15,
+   [
+    0,
+    4
+   ],
+   15
+  ],
+  "Q-eq:0,4,3,1": [
+   "HALTED",
+   129,
+   23,
+   false,
+   23
+  ],
+  "Q-add:0,4,3,2": [
+   "HALTED",
+   202,
+   32,
+   [
+    12,
+    8
+   ],
+   32
+  ],
+  "Q-mul:0,4,3,2": [
+   "HALTED",
+   109,
+   20,
+   [
+    0,
+    8
+   ],
+   20
+  ],
+  "Q-eq:0,4,3,2": [
+   "HALTED",
+   132,
+   24,
+   false,
+   24
+  ],
+  "Q-add:0,4,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:0,4,3,3": [
+   "HALTED",
+   136,
+   25,
+   [
+    0,
+    12
+   ],
+   25
+  ],
+  "Q-eq:0,4,3,3": [
+   "HALTED",
+   135,
+   25,
+   false,
+   25
+  ],
+  "Q-add:0,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   42
+  ],
+  "Q-mul:0,4,3,4": [
+   "HALTED",
+   163,
+   30,
+   [
+    0,
+    16
+   ],
+   30
+  ],
+  "Q-eq:0,4,3,4": [
+   "HALTED",
+   138,
+   26,
+   false,
+   26
+  ],
+  "Q-add:1,1,0,1": [
+   "HALTED",
+   57,
+   9,
+   [
+    1,
+    1
+   ],
+   9
+  ],
+  "Q-mul:1,1,0,1": [
+   "HALTED",
+   39,
+   7,
+   [
+    0,
+    1
+   ],
+   7
+  ],
+  "Q-eq:1,1,0,1": [
+   "HALTED",
+   37,
+   7,
+   false,
+   7
+  ],
+  "Q-add:1,1,0,2": [
+   "HALTED",
+   78,
+   13,
+   [
+    2,
+    2
+   ],
+   13
+  ],
+  "Q-mul:1,1,0,2": [
+   "HALTED",
+   48,
+   9,
+   [
+    0,
+    2
+   ],
+   9
+  ],
+  "Q-eq:1,1,0,2": [
+   "HALTED",
+   46,
+   9,
+   false,
+   9
+  ],
+  "Q-add:1,1,0,3": [
+   "HALTED",
+   99,
+   17,
+   [
+    3,
+    3
+   ],
+   17
+  ],
+  "Q-mul:1,1,0,3": [
+   "HALTED",
+   57,
+   11,
+   [
+    0,
+    3
+   ],
+   11
+  ],
+  "Q-eq:1,1,0,3": [
+   "HALTED",
+   55,
+   11,
+   false,
+   11
+  ],
+  "Q-add:1,1,0,4": [
+   "HALTED",
+   120,
+   21,
+   [
+    4,
+    4
+   ],
+   21
+  ],
+  "Q-mul:1,1,0,4": [
+   "HALTED",
+   66,
+   13,
+   [
+    0,
+    4
+   ],
+   13
+  ],
+  "Q-eq:1,1,0,4": [
+   "HALTED",
+   64,
+   13,
+   false,
+   13
+  ],
+  "Q-add:1,1,1,1": [
+   "HALTED",
+   69,
+   11,
+   [
+    2,
+    1
+   ],
+   11
+  ],
+  "Q-mul:1,1,1,1": [
+   "HALTED",
+   46,
+   9,
+   [
+    1,
+    1
+   ],
+   9
+  ],
+  "Q-eq:1,1,1,1": [
+   "HALTED",
+   55,
+   9,
+   true,
+   9
+  ],
+  "Q-add:1,1,1,2": [
+   "HALTED",
+   90,
+   15,
+   [
+    3,
+    2
+   ],
+   15
+  ],
+  "Q-mul:1,1,1,2": [
+   "HALTED",
+   55,
+   11,
+   [
+    1,
+    2
+   ],
+   11
+  ],
+  "Q-eq:1,1,1,2": [
+   "HALTED",
+   63,
+   11,
+   false,
+   11
+  ],
+  "Q-add:1,1,1,3": [
+   "HALTED",
+   111,
+   19,
+   [
+    4,
+    3
+   ],
+   19
+  ],
+  "Q-mul:1,1,1,3": [
+   "HALTED",
+   64,
+   13,
+   [
+    1,
+    3
+   ],
+   13
+  ],
+  "Q-eq:1,1,1,3": [
+   "HALTED",
+   72,
+   13,
+   false,
+   13
+  ],
+  "Q-add:1,1,1,4": [
+   "HALTED",
+   132,
+   23,
+   [
+    5,
+    4
+   ],
+   23
+  ],
+  "Q-mul:1,1,1,4": [
+   "HALTED",
+   73,
+   15,
+   [
+    1,
+    4
+   ],
+   15
+  ],
+  "Q-eq:1,1,1,4": [
+   "HALTED",
+   81,
+   15,
+   false,
+   15
+  ],
+  "Q-add:1,1,2,1": [
+   "HALTED",
+   83,
+   13,
+   [
+    3,
+    1
+   ],
+   13
+  ],
+  "Q-mul:1,1,2,1": [
+   "HALTED",
+   55,
+   11,
+   [
+    2,
+    1
+   ],
+   11
+  ],
+  "Q-eq:1,1,2,1": [
+   "HALTED",
+   69,
+   11,
+   false,
+   11
+  ],
+  "Q-add:1,1,2,2": [
+   "HALTED",
+   104,
+   17,
+   [
+    4,
+    2
+   ],
+   17
+  ],
+  "Q-mul:1,1,2,2": [
+   "HALTED",
+   64,
+   13,
+   [
+    2,
+    2
+   ],
+   13
+  ],
+  "Q-eq:1,1,2,2": [
+   "HALTED",
+   83,
+   13,
+   true,
+   13
+  ],
+  "Q-add:1,1,2,3": [
+   "HALTED",
+   125,
+   21,
+   [
+    5,
+    3
+   ],
+   21
+  ],
+  "Q-mul:1,1,2,3": [
+   "HALTED",
+   73,
+   15,
+   [
+    2,
+    3
+   ],
+   15
+  ],
+  "Q-eq:1,1,2,3": [
+   "HALTED",
+   91,
+   15,
+   false,
+   15
+  ],
+  "Q-add:1,1,2,4": [
+   "HALTED",
+   146,
+   25,
+   [
+    6,
+    4
+   ],
+   25
+  ],
+  "Q-mul:1,1,2,4": [
+   "HALTED",
+   82,
+   17,
+   [
+    2,
+    4
+   ],
+   17
+  ],
+  "Q-eq:1,1,2,4": [
+   "HALTED",
+   100,
+   17,
+   false,
+   17
+  ],
+  "Q-add:1,1,3,1": [
+   "HALTED",
+   97,
+   15,
+   [
+    4,
+    1
+   ],
+   15
+  ],
+  "Q-mul:1,1,3,1": [
+   "HALTED",
+   64,
+   13,
+   [
+    3,
+    1
+   ],
+   13
+  ],
+  "Q-eq:1,1,3,1": [
+   "HALTED",
+   83,
+   13,
+   false,
+   13
+  ],
+  "Q-add:1,1,3,2": [
+   "HALTED",
+   118,
+   19,
+   [
+    5,
+    2
+   ],
+   19
+  ],
+  "Q-mul:1,1,3,2": [
+   "HALTED",
+   73,
+   15,
+   [
+    3,
+    2
+   ],
+   15
+  ],
+  "Q-eq:1,1,3,2": [
+   "HALTED",
+   97,
+   15,
+   false,
+   15
+  ],
+  "Q-add:1,1,3,3": [
+   "HALTED",
+   139,
+   23,
+   [
+    6,
+    3
+   ],
+   23
+  ],
+  "Q-mul:1,1,3,3": [
+   "HALTED",
+   82,
+   17,
+   [
+    3,
+    3
+   ],
+   17
+  ],
+  "Q-eq:1,1,3,3": [
+   "HALTED",
+   111,
+   17,
+   true,
+   17
+  ],
+  "Q-add:1,1,3,4": [
+   "HALTED",
+   160,
+   27,
+   [
+    7,
+    4
+   ],
+   27
+  ],
+  "Q-mul:1,1,3,4": [
+   "HALTED",
+   91,
+   19,
+   [
+    3,
+    4
+   ],
+   19
+  ],
+  "Q-eq:1,1,3,4": [
+   "HALTED",
+   119,
+   19,
+   false,
+   19
+  ],
+  "Q-add:1,2,0,1": [
+   "HALTED",
+   71,
+   11,
+   [
+    1,
+    2
+   ],
+   11
+  ],
+  "Q-mul:1,2,0,1": [
+   "HALTED",
+   53,
+   9,
+   [
+    0,
+    2
+   ],
+   9
+  ],
+  "Q-eq:1,2,0,1": [
+   "HALTED",
+   40,
+   8,
+   false,
+   8
+  ],
+  "Q-add:1,2,0,2": [
+   "HALTED",
+   98,
+   16,
+   [
+    2,
+    4
+   ],
+   16
+  ],
+  "Q-mul:1,2,0,2": [
+   "HALTED",
+   68,
+   12,
+   [
+    0,
+    4
+   ],
+   12
+  ],
+  "Q-eq:1,2,0,2": [
+   "HALTED",
+   49,
+   10,
+   false,
+   10
+  ],
+  "Q-add:1,2,0,3": [
+   "HALTED",
+   125,
+   21,
+   [
+    3,
+    6
+   ],
+   21
+  ],
+  "Q-mul:1,2,0,3": [
+   "HALTED",
+   83,
+   15,
+   [
+    0,
+    6
+   ],
+   15
+  ],
+  "Q-eq:1,2,0,3": [
+   "HALTED",
+   58,
+   12,
+   false,
+   12
+  ],
+  "Q-add:1,2,0,4": [
+   "HALTED",
+   152,
+   26,
+   [
+    4,
+    8
+   ],
+   26
+  ],
+  "Q-mul:1,2,0,4": [
+   "HALTED",
+   98,
+   18,
+   [
+    0,
+    8
+   ],
+   18
+  ],
+  "Q-eq:1,2,0,4": [
+   "HALTED",
+   67,
+   14,
+   false,
+   14
+  ],
+  "Q-add:1,2,1,1": [
+   "HALTED",
+   89,
+   14,
+   [
+    3,
+    2
+   ],
+   14
+  ],
+  "Q-mul:1,2,1,1": [
+   "HALTED",
+   60,
+   11,
+   [
+    1,
+    2
+   ],
+   11
+  ],
+  "Q-eq:1,2,1,1": [
+   "HALTED",
+   64,
+   11,
+   false,
+   11
+  ],
+  "Q-add:1,2,1,2": [
+   "HALTED",
+   116,
+   19,
+   [
+    4,
+    4
+   ],
+   19
+  ],
+  "Q-mul:1,2,1,2": [
+   "HALTED",
+   75,
+   14,
+   [
+    1,
+    4
+   ],
+   14
+  ],
+  "Q-eq:1,2,1,2": [
+   "HALTED",
+   78,
+   13,
+   true,
+   13
+  ],
+  "Q-add:1,2,1,3": [
+   "HALTED",
+   143,
+   24,
+   [
+    5,
+    6
+   ],
+   24
+  ],
+  "Q-mul:1,2,1,3": [
+   "HALTED",
+   90,
+   17,
+   [
+    1,
+    6
+   ],
+   17
+  ],
+  "Q-eq:1,2,1,3": [
+   "HALTED",
+   86,
+   15,
+   false,
+   15
+  ],
+  "Q-add:1,2,1,4": [
+   "HALTED",
+   170,
+   29,
+   [
+    6,
+    8
+   ],
+   29
+  ],
+  "Q-mul:1,2,1,4": [
+   "HALTED",
+   105,
+   20,
+   [
+    1,
+    8
+   ],
+   20
+  ],
+  "Q-eq:1,2,1,4": [
+   "HALTED",
+   95,
+   17,
+   false,
+   17
+  ],
+  "Q-add:1,2,2,1": [
+   "HALTED",
+   109,
+   17,
+   [
+    5,
+    2
+   ],
+   17
+  ],
+  "Q-mul:1,2,2,1": [
+   "HALTED",
+   69,
+   13,
+   [
+    2,
+    2
+   ],
+   13
+  ],
+  "Q-eq:1,2,2,1": [
+   "HALTED",
+   84,
+   14,
+   false,
+   14
+  ],
+  "Q-add:1,2,2,2": [
+   "HALTED",
+   136,
+   22,
+   [
+    6,
+    4
+   ],
+   22
+  ],
+  "Q-mul:1,2,2,2": [
+   "HALTED",
+   84,
+   16,
+   [
+    2,
+    4
+   ],
+   16
+  ],
+  "Q-eq:1,2,2,2": [
+   "HALTED",
+   98,
+   16,
+   false,
+   16
+  ],
+  "Q-add:1,2,2,3": [
+   "HALTED",
+   163,
+   27,
+   [
+    7,
+    6
+   ],
+   27
+  ],
+  "Q-mul:1,2,2,3": [
+   "HALTED",
+   99,
+   19,
+   [
+    2,
+    6
+   ],
+   19
+  ],
+  "Q-eq:1,2,2,3": [
+   "HALTED",
+   112,
+   18,
+   false,
+   18
+  ],
+  "Q-add:1,2,2,4": [
+   "HALTED",
+   190,
+   32,
+   [
+    8,
+    8
+   ],
+   32
+  ],
+  "Q-mul:1,2,2,4": [
+   "HALTED",
+   114,
+   22,
+   [
+    2,
+    8
+   ],
+   22
+  ],
+  "Q-eq:1,2,2,4": [
+   "HALTED",
+   126,
+   20,
+   true,
+   20
+  ],
+  "Q-add:1,2,3,1": [
+   "HALTED",
+   129,
+   20,
+   [
+    7,
+    2
+   ],
+   20
+  ],
+  "Q-mul:1,2,3,1": [
+   "HALTED",
+   78,
+   15,
+   [
+    3,
+    2
+   ],
+   15
+  ],
+  "Q-eq:1,2,3,1": [
+   "HALTED",
+   104,
+   17,
+   false,
+   17
+  ],
+  "Q-add:1,2,3,2": [
+   "HALTED",
+   156,
+   25,
+   [
+    8,
+    4
+   ],
+   25
+  ],
+  "Q-mul:1,2,3,2": [
+   "HALTED",
+   93,
+   18,
+   [
+    3,
+    4
+   ],
+   18
+  ],
+  "Q-eq:1,2,3,2": [
+   "HALTED",
+   118,
+   19,
+   false,
+   19
+  ],
+  "Q-add:1,2,3,3": [
+   "HALTED",
+   183,
+   30,
+   [
+    9,
+    6
+   ],
+   30
+  ],
+  "Q-mul:1,2,3,3": [
+   "HALTED",
+   108,
+   21,
+   [
+    3,
+    6
+   ],
+   21
+  ],
+  "Q-eq:1,2,3,3": [
+   "HALTED",
+   132,
+   21,
+   false,
+   21
+  ],
+  "Q-add:1,2,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Q-mul:1,2,3,4": [
+   "HALTED",
+   123,
+   24,
+   [
+    3,
+    8
+   ],
+   24
+  ],
+  "Q-eq:1,2,3,4": [
+   "HALTED",
+   146,
+   23,
+   false,
+   23
+  ],
+  "Q-add:1,3,0,1": [
+   "HALTED",
+   85,
+   13,
+   [
+    1,
+    3
+   ],
+   13
+  ],
+  "Q-mul:1,3,0,1": [
+   "HALTED",
+   67,
+   11,
+   [
+    0,
+    3
+   ],
+   11
+  ],
+  "Q-eq:1,3,0,1": [
+   "HALTED",
+   43,
+   9,
+   false,
+   9
+  ],
+  "Q-add:1,3,0,2": [
+   "HALTED",
+   118,
+   19,
+   [
+    2,
+    6
+   ],
+   19
+  ],
+  "Q-mul:1,3,0,2": [
+   "HALTED",
+   88,
+   15,
+   [
+    0,
+    6
+   ],
+   15
+  ],
+  "Q-eq:1,3,0,2": [
+   "HALTED",
+   52,
+   11,
+   false,
+   11
+  ],
+  "Q-add:1,3,0,3": [
+   "HALTED",
+   151,
+   25,
+   [
+    3,
+    9
+   ],
+   25
+  ],
+  "Q-mul:1,3,0,3": [
+   "HALTED",
+   109,
+   19,
+   [
+    0,
+    9
+   ],
+   19
+  ],
+  "Q-eq:1,3,0,3": [
+   "HALTED",
+   61,
+   13,
+   false,
+   13
+  ],
+  "Q-add:1,3,0,4": [
+   "HALTED",
+   184,
+   31,
+   [
+    4,
+    12
+   ],
+   31
+  ],
+  "Q-mul:1,3,0,4": [
+   "HALTED",
+   130,
+   23,
+   [
+    0,
+    12
+   ],
+   23
+  ],
+  "Q-eq:1,3,0,4": [
+   "HALTED",
+   70,
+   15,
+   false,
+   15
+  ],
+  "Q-add:1,3,1,1": [
+   "HALTED",
+   109,
+   17,
+   [
+    4,
+    3
+   ],
+   17
+  ],
+  "Q-mul:1,3,1,1": [
+   "HALTED",
+   74,
+   13,
+   [
+    1,
+    3
+   ],
+   13
+  ],
+  "Q-eq:1,3,1,1": [
+   "HALTED",
+   73,
+   13,
+   false,
+   13
+  ],
+  "Q-add:1,3,1,2": [
+   "HALTED",
+   142,
+   23,
+   [
+    5,
+    6
+   ],
+   23
+  ],
+  "Q-mul:1,3,1,2": [
+   "HALTED",
+   95,
+   17,
+   [
+    1,
+    6
+   ],
+   17
+  ],
+  "Q-eq:1,3,1,2": [
+   "HALTED",
+   87,
+   15,
+   false,
+   15
+  ],
+  "Q-add:1,3,1,3": [
+   "HALTED",
+   175,
+   29,
+   [
+    6,
+    9
+   ],
+   29
+  ],
+  "Q-mul:1,3,1,3": [
+   "HALTED",
+   116,
+   21,
+   [
+    1,
+    9
+   ],
+   21
+  ],
+  "Q-eq:1,3,1,3": [
+   "HALTED",
+   101,
+   17,
+   true,
+   17
+  ],
+  "Q-add:1,3,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Q-mul:1,3,1,4": [
+   "HALTED",
+   137,
+   25,
+   [
+    1,
+    12
+   ],
+   25
+  ],
+  "Q-eq:1,3,1,4": [
+   "HALTED",
+   109,
+   19,
+   false,
+   19
+  ],
+  "Q-add:1,3,2,1": [
+   "HALTED",
+   135,
+   21,
+   [
+    7,
+    3
+   ],
+   21
+  ],
+  "Q-mul:1,3,2,1": [
+   "HALTED",
+   83,
+   15,
+   [
+    2,
+    3
+   ],
+   15
+  ],
+  "Q-eq:1,3,2,1": [
+   "HALTED",
+   99,
+   17,
+   false,
+   17
+  ],
+  "Q-add:1,3,2,2": [
+   "HALTED",
+   168,
+   27,
+   [
+    8,
+    6
+   ],
+   27
+  ],
+  "Q-mul:1,3,2,2": [
+   "HALTED",
+   104,
+   19,
+   [
+    2,
+    6
+   ],
+   19
+  ],
+  "Q-eq:1,3,2,2": [
+   "HALTED",
+   113,
+   19,
+   false,
+   19
+  ],
+  "Q-add:1,3,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-mul:1,3,2,3": [
+   "HALTED",
+   125,
+   23,
+   [
+    2,
+    9
+   ],
+   23
+  ],
+  "Q-eq:1,3,2,3": [
+   "HALTED",
+   127,
+   21,
+   false,
+   21
+  ],
+  "Q-add:1,3,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Q-mul:1,3,2,4": [
+   "HALTED",
+   146,
+   27,
+   [
+    2,
+    12
+   ],
+   27
+  ],
+  "Q-eq:1,3,2,4": [
+   "HALTED",
+   141,
+   23,
+   false,
+   23
+  ],
+  "Q-add:1,3,3,1": [
+   "HALTED",
+   161,
+   25,
+   [
+    10,
+    3
+   ],
+   25
+  ],
+  "Q-mul:1,3,3,1": [
+   "HALTED",
+   92,
+   17,
+   [
+    3,
+    3
+   ],
+   17
+  ],
+  "Q-eq:1,3,3,1": [
+   "HALTED",
+   125,
+   21,
+   false,
+   21
+  ],
+  "Q-add:1,3,3,2": [
+   "HALTED",
+   194,
+   31,
+   [
+    11,
+    6
+   ],
+   31
+  ],
+  "Q-mul:1,3,3,2": [
+   "HALTED",
+   113,
+   21,
+   [
+    3,
+    6
+   ],
+   21
+  ],
+  "Q-eq:1,3,3,2": [
+   "HALTED",
+   139,
+   23,
+   false,
+   23
+  ],
+  "Q-add:1,3,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:1,3,3,3": [
+   "HALTED",
+   134,
+   25,
+   [
+    3,
+    9
+   ],
+   25
+  ],
+  "Q-eq:1,3,3,3": [
+   "HALTED",
+   153,
+   25,
+   false,
+   25
+  ],
+  "Q-add:1,3,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   43
+  ],
+  "Q-mul:1,3,3,4": [
+   "HALTED",
+   155,
+   29,
+   [
+    3,
+    12
+   ],
+   29
+  ],
+  "Q-eq:1,3,3,4": [
+   "HALTED",
+   167,
+   27,
+   false,
+   27
+  ],
+  "Q-add:1,4,0,1": [
+   "HALTED",
+   99,
+   15,
+   [
+    1,
+    4
+   ],
+   15
+  ],
+  "Q-mul:1,4,0,1": [
+   "HALTED",
+   81,
+   13,
+   [
+    0,
+    4
+   ],
+   13
+  ],
+  "Q-eq:1,4,0,1": [
+   "HALTED",
+   46,
+   10,
+   false,
+   10
+  ],
+  "Q-add:1,4,0,2": [
+   "HALTED",
+   138,
+   22,
+   [
+    2,
+    8
+   ],
+   22
+  ],
+  "Q-mul:1,4,0,2": [
+   "HALTED",
+   108,
+   18,
+   [
+    0,
+    8
+   ],
+   18
+  ],
+  "Q-eq:1,4,0,2": [
+   "HALTED",
+   55,
+   12,
+   false,
+   12
+  ],
+  "Q-add:1,4,0,3": [
+   "HALTED",
+   177,
+   29,
+   [
+    3,
+    12
+   ],
+   29
+  ],
+  "Q-mul:1,4,0,3": [
+   "HALTED",
+   135,
+   23,
+   [
+    0,
+    12
+   ],
+   23
+  ],
+  "Q-eq:1,4,0,3": [
+   "HALTED",
+   64,
+   14,
+   false,
+   14
+  ],
+  "Q-add:1,4,0,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Q-mul:1,4,0,4": [
+   "HALTED",
+   162,
+   28,
+   [
+    0,
+    16
+   ],
+   28
+  ],
+  "Q-eq:1,4,0,4": [
+   "HALTED",
+   73,
+   16,
+   false,
+   16
+  ],
+  "Q-add:1,4,1,1": [
+   "HALTED",
+   129,
+   20,
+   [
+    5,
+    4
+   ],
+   20
+  ],
+  "Q-mul:1,4,1,1": [
+   "HALTED",
+   88,
+   15,
+   [
+    1,
+    4
+   ],
+   15
+  ],
+  "Q-eq:1,4,1,1": [
+   "HALTED",
+   82,
+   15,
+   false,
+   15
+  ],
+  "Q-add:1,4,1,2": [
+   "HALTED",
+   168,
+   27,
+   [
+    6,
+    8
+   ],
+   27
+  ],
+  "Q-mul:1,4,1,2": [
+   "HALTED",
+   115,
+   20,
+   [
+    1,
+    8
+   ],
+   20
+  ],
+  "Q-eq:1,4,1,2": [
+   "HALTED",
+   96,
+   17,
+   false,
+   17
+  ],
+  "Q-add:1,4,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Q-mul:1,4,1,3": [
+   "HALTED",
+   142,
+   25,
+   [
+    1,
+    12
+   ],
+   25
+  ],
+  "Q-eq:1,4,1,3": [
+   "HALTED",
+   110,
+   19,
+   false,
+   19
+  ],
+  "Q-add:1,4,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "Q-mul:1,4,1,4": [
+   "HALTED",
+   169,
+   30,
+   [
+    1,
+    16
+   ],
+   30
+  ],
+  "Q-eq:1,4,1,4": [
+   "HALTED",
+   124,
+   21,
+   true,
+   21
+  ],
+  "Q-add:1,4,2,1": [
+   "HALTED",
+   161,
+   25,
+   [
+    9,
+    4
+   ],
+   25
+  ],
+  "Q-mul:1,4,2,1": [
+   "HALTED",
+   97,
+   17,
+   [
+    2,
+    4
+   ],
+   17
+  ],
+  "Q-eq:1,4,2,1": [
+   "HALTED",
+   114,
+   20,
+   false,
+   20
+  ],
+  "Q-add:1,4,2,2": [
+   "HALTED",
+   200,
+   32,
+   [
+    10,
+    8
+   ],
+   32
+  ],
+  "Q-mul:1,4,2,2": [
+   "HALTED",
+   124,
+   22,
+   [
+    2,
+    8
+   ],
+   22
+  ],
+  "Q-eq:1,4,2,2": [
+   "HALTED",
+   128,
+   22,
+   false,
+   22
+  ],
+  "Q-add:1,4,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Q-mul:1,4,2,3": [
+   "HALTED",
+   151,
+   27,
+   [
+    2,
+    12
+   ],
+   27
+  ],
+  "Q-eq:1,4,2,3": [
+   "HALTED",
+   142,
+   24,
+   false,
+   24
+  ],
+  "Q-add:1,4,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   46
+  ],
+  "Q-mul:1,4,2,4": [
+   "HALTED",
+   178,
+   32,
+   [
+    2,
+    16
+   ],
+   32
+  ],
+  "Q-eq:1,4,2,4": [
+   "HALTED",
+   156,
+   26,
+   false,
+   26
+  ],
+  "Q-add:1,4,3,1": [
+   "HALTED",
+   193,
+   30,
+   [
+    13,
+    4
+   ],
+   30
+  ],
+  "Q-mul:1,4,3,1": [
+   "HALTED",
+   106,
+   19,
+   [
+    3,
+    4
+   ],
+   19
+  ],
+  "Q-eq:1,4,3,1": [
+   "HALTED",
+   146,
+   25,
+   false,
+   25
+  ],
+  "Q-add:1,4,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:1,4,3,2": [
+   "HALTED",
+   133,
+   24,
+   [
+    3,
+    8
+   ],
+   24
+  ],
+  "Q-eq:1,4,3,2": [
+   "HALTED",
+   160,
+   27,
+   false,
+   27
+  ],
+  "Q-add:1,4,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Q-mul:1,4,3,3": [
+   "HALTED",
+   160,
+   29,
+   [
+    3,
+    12
+   ],
+   29
+  ],
+  "Q-eq:1,4,3,3": [
+   "HALTED",
+   174,
+   29,
+   false,
+   29
+  ],
+  "Q-add:1,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   51
+  ],
+  "Q-mul:1,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Q-eq:1,4,3,4": [
+   "HALTED",
+   188,
+   31,
+   false,
+   31
+  ],
+  "Q-add:2,1,0,1": [
+   "HALTED",
+   77,
+   12,
+   [
+    2,
+    1
+   ],
+   12
+  ],
+  "Q-mul:2,1,0,1": [
+   "HALTED",
+   47,
+   8,
+   [
+    0,
+    1
+   ],
+   8
+  ],
+  "Q-eq:2,1,0,1": [
+   "HALTED",
+   51,
+   9,
+   false,
+   9
+  ],
+  "Q-add:2,1,0,2": [
+   "HALTED",
+   110,
+   18,
+   [
+    4,
+    2
+   ],
+   18
+  ],
+  "Q-mul:2,1,0,2": [
+   "HALTED",
+   56,
+   10,
+   [
+    0,
+    2
+   ],
+   10
+  ],
+  "Q-eq:2,1,0,2": [
+   "HALTED",
+   66,
+   12,
+   false,
+   12
+  ],
+  "Q-add:2,1,0,3": [
+   "HALTED",
+   143,
+   24,
+   [
+    6,
+    3
+   ],
+   24
+  ],
+  "Q-mul:2,1,0,3": [
+   "HALTED",
+   65,
+   12,
+   [
+    0,
+    3
+   ],
+   12
+  ],
+  "Q-eq:2,1,0,3": [
+   "HALTED",
+   81,
+   15,
+   false,
+   15
+  ],
+  "Q-add:2,1,0,4": [
+   "HALTED",
+   176,
+   30,
+   [
+    8,
+    4
+   ],
+   30
+  ],
+  "Q-mul:2,1,0,4": [
+   "HALTED",
+   74,
+   14,
+   [
+    0,
+    4
+   ],
+   14
+  ],
+  "Q-eq:2,1,0,4": [
+   "HALTED",
+   96,
+   18,
+   false,
+   18
+  ],
+  "Q-add:2,1,1,1": [
+   "HALTED",
+   89,
+   14,
+   [
+    3,
+    1
+   ],
+   14
+  ],
+  "Q-mul:2,1,1,1": [
+   "HALTED",
+   60,
+   11,
+   [
+    2,
+    1
+   ],
+   11
+  ],
+  "Q-eq:2,1,1,1": [
+   "HALTED",
+   68,
+   11,
+   false,
+   11
+  ],
+  "Q-add:2,1,1,2": [
+   "HALTED",
+   122,
+   20,
+   [
+    5,
+    2
+   ],
+   20
+  ],
+  "Q-mul:2,1,1,2": [
+   "HALTED",
+   69,
+   13,
+   [
+    2,
+    2
+   ],
+   13
+  ],
+  "Q-eq:2,1,1,2": [
+   "HALTED",
+   83,
+   14,
+   false,
+   14
+  ],
+  "Q-add:2,1,1,3": [
+   "HALTED",
+   155,
+   26,
+   [
+    7,
+    3
+   ],
+   26
+  ],
+  "Q-mul:2,1,1,3": [
+   "HALTED",
+   78,
+   15,
+   [
+    2,
+    3
+   ],
+   15
+  ],
+  "Q-eq:2,1,1,3": [
+   "HALTED",
+   98,
+   17,
+   false,
+   17
+  ],
+  "Q-add:2,1,1,4": [
+   "HALTED",
+   188,
+   32,
+   [
+    9,
+    4
+   ],
+   32
+  ],
+  "Q-mul:2,1,1,4": [
+   "HALTED",
+   87,
+   17,
+   [
+    2,
+    4
+   ],
+   17
+  ],
+  "Q-eq:2,1,1,4": [
+   "HALTED",
+   113,
+   20,
+   false,
+   20
+  ],
+  "Q-add:2,1,2,1": [
+   "HALTED",
+   103,
+   16,
+   [
+    4,
+    1
+   ],
+   16
+  ],
+  "Q-mul:2,1,2,1": [
+   "HALTED",
+   75,
+   14,
+   [
+    4,
+    1
+   ],
+   14
+  ],
+  "Q-eq:2,1,2,1": [
+   "HALTED",
+   88,
+   13,
+   true,
+   13
+  ],
+  "Q-add:2,1,2,2": [
+   "HALTED",
+   136,
+   22,
+   [
+    6,
+    2
+   ],
+   22
+  ],
+  "Q-mul:2,1,2,2": [
+   "HALTED",
+   84,
+   16,
+   [
+    4,
+    2
+   ],
+   16
+  ],
+  "Q-eq:2,1,2,2": [
+   "HALTED",
+   102,
+   16,
+   false,
+   16
+  ],
+  "Q-add:2,1,2,3": [
+   "HALTED",
+   169,
+   28,
+   [
+    8,
+    3
+   ],
+   28
+  ],
+  "Q-mul:2,1,2,3": [
+   "HALTED",
+   93,
+   18,
+   [
+    4,
+    3
+   ],
+   18
+  ],
+  "Q-eq:2,1,2,3": [
+   "HALTED",
+   117,
+   19,
+   false,
+   19
+  ],
+  "Q-add:2,1,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Q-mul:2,1,2,4": [
+   "HALTED",
+   102,
+   20,
+   [
+    4,
+    4
+   ],
+   20
+  ],
+  "Q-eq:2,1,2,4": [
+   "HALTED",
+   132,
+   22,
+   false,
+   22
+  ],
+  "Q-add:2,1,3,1": [
+   "HALTED",
+   117,
+   18,
+   [
+    5,
+    1
+   ],
+   18
+  ],
+  "Q-mul:2,1,3,1": [
+   "HALTED",
+   90,
+   17,
+   [
+    6,
+    1
+   ],
+   17
+  ],
+  "Q-eq:2,1,3,1": [
+   "HALTED",
+   102,
+   15,
+   false,
+   15
+  ],
+  "Q-add:2,1,3,2": [
+   "HALTED",
+   150,
+   24,
+   [
+    7,
+    2
+   ],
+   24
+  ],
+  "Q-mul:2,1,3,2": [
+   "HALTED",
+   99,
+   19,
+   [
+    6,
+    2
+   ],
+   19
+  ],
+  "Q-eq:2,1,3,2": [
+   "HALTED",
+   121,
+   18,
+   false,
+   18
+  ],
+  "Q-add:2,1,3,3": [
+   "HALTED",
+   183,
+   30,
+   [
+    9,
+    3
+   ],
+   30
+  ],
+  "Q-mul:2,1,3,3": [
+   "HALTED",
+   108,
+   21,
+   [
+    6,
+    3
+   ],
+   21
+  ],
+  "Q-eq:2,1,3,3": [
+   "HALTED",
+   136,
+   21,
+   false,
+   21
+  ],
+  "Q-add:2,1,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Q-mul:2,1,3,4": [
+   "HALTED",
+   117,
+   23,
+   [
+    6,
+    4
+   ],
+   23
+  ],
+  "Q-eq:2,1,3,4": [
+   "HALTED",
+   151,
+   24,
+   false,
+   24
+  ],
+  "Q-add:2,2,0,1": [
+   "HALTED",
+   91,
+   14,
+   [
+    2,
+    2
+   ],
+   14
+  ],
+  "Q-mul:2,2,0,1": [
+   "HALTED",
+   61,
+   10,
+   [
+    0,
+    2
+   ],
+   10
+  ],
+  "Q-eq:2,2,0,1": [
+   "HALTED",
+   54,
+   10,
+   false,
+   10
+  ],
+  "Q-add:2,2,0,2": [
+   "HALTED",
+   130,
+   21,
+   [
+    4,
+    4
+   ],
+   21
+  ],
+  "Q-mul:2,2,0,2": [
+   "HALTED",
+   76,
+   13,
+   [
+    0,
+    4
+   ],
+   13
+  ],
+  "Q-eq:2,2,0,2": [
+   "HALTED",
+   69,
+   13,
+   false,
+   13
+  ],
+  "Q-add:2,2,0,3": [
+   "HALTED",
+   169,
+   28,
+   [
+    6,
+    6
+   ],
+   28
+  ],
+  "Q-mul:2,2,0,3": [
+   "HALTED",
+   91,
+   16,
+   [
+    0,
+    6
+   ],
+   16
+  ],
+  "Q-eq:2,2,0,3": [
+   "HALTED",
+   84,
+   16,
+   false,
+   16
+  ],
+  "Q-add:2,2,0,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Q-mul:2,2,0,4": [
+   "HALTED",
+   106,
+   19,
+   [
+    0,
+    8
+   ],
+   19
+  ],
+  "Q-eq:2,2,0,4": [
+   "HALTED",
+   99,
+   19,
+   false,
+   19
+  ],
+  "Q-add:2,2,1,1": [
+   "HALTED",
+   109,
+   17,
+   [
+    4,
+    2
+   ],
+   17
+  ],
+  "Q-mul:2,2,1,1": [
+   "HALTED",
+   74,
+   13,
+   [
+    2,
+    2
+   ],
+   13
+  ],
+  "Q-eq:2,2,1,1": [
+   "HALTED",
+   83,
+   13,
+   true,
+   13
+  ],
+  "Q-add:2,2,1,2": [
+   "HALTED",
+   148,
+   24,
+   [
+    6,
+    4
+   ],
+   24
+  ],
+  "Q-mul:2,2,1,2": [
+   "HALTED",
+   89,
+   16,
+   [
+    2,
+    4
+   ],
+   16
+  ],
+  "Q-eq:2,2,1,2": [
+   "HALTED",
+   97,
+   16,
+   false,
+   16
+  ],
+  "Q-add:2,2,1,3": [
+   "HALTED",
+   187,
+   31,
+   [
+    8,
+    6
+   ],
+   31
+  ],
+  "Q-mul:2,2,1,3": [
+   "HALTED",
+   104,
+   19,
+   [
+    2,
+    6
+   ],
+   19
+  ],
+  "Q-eq:2,2,1,3": [
+   "HALTED",
+   112,
+   19,
+   false,
+   19
+  ],
+  "Q-add:2,2,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   38
+  ],
+  "Q-mul:2,2,1,4": [
+   "HALTED",
+   119,
+   22,
+   [
+    2,
+    8
+   ],
+   22
+  ],
+  "Q-eq:2,2,1,4": [
+   "HALTED",
+   127,
+   22,
+   false,
+   22
+  ],
+  "Q-add:2,2,2,1": [
+   "HALTED",
+   129,
+   20,
+   [
+    6,
+    2
+   ],
+   20
+  ],
+  "Q-mul:2,2,2,1": [
+   "HALTED",
+   89,
+   16,
+   [
+    4,
+    2
+   ],
+   16
+  ],
+  "Q-eq:2,2,2,1": [
+   "HALTED",
+   103,
+   16,
+   false,
+   16
+  ],
+  "Q-add:2,2,2,2": [
+   "HALTED",
+   168,
+   27,
+   [
+    8,
+    4
+   ],
+   27
+  ],
+  "Q-mul:2,2,2,2": [
+   "HALTED",
+   104,
+   19,
+   [
+    4,
+    4
+   ],
+   19
+  ],
+  "Q-eq:2,2,2,2": [
+   "HALTED",
+   128,
+   19,
+   true,
+   19
+  ],
+  "Q-add:2,2,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Q-mul:2,2,2,3": [
+   "HALTED",
+   119,
+   22,
+   [
+    4,
+    6
+   ],
+   22
+  ],
+  "Q-eq:2,2,2,3": [
+   "HALTED",
+   142,
+   22,
+   false,
+   22
+  ],
+  "Q-add:2,2,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "Q-mul:2,2,2,4": [
+   "HALTED",
+   134,
+   25,
+   [
+    4,
+    8
+   ],
+   25
+  ],
+  "Q-eq:2,2,2,4": [
+   "HALTED",
+   157,
+   25,
+   false,
+   25
+  ],
+  "Q-add:2,2,3,1": [
+   "HALTED",
+   149,
+   23,
+   [
+    8,
+    2
+   ],
+   23
+  ],
+  "Q-mul:2,2,3,1": [
+   "HALTED",
+   104,
+   19,
+   [
+    6,
+    2
+   ],
+   19
+  ],
+  "Q-eq:2,2,3,1": [
+   "HALTED",
+   123,
+   19,
+   false,
+   19
+  ],
+  "Q-add:2,2,3,2": [
+   "HALTED",
+   188,
+   30,
+   [
+    10,
+    4
+   ],
+   30
+  ],
+  "Q-mul:2,2,3,2": [
+   "HALTED",
+   119,
+   22,
+   [
+    6,
+    4
+   ],
+   22
+  ],
+  "Q-eq:2,2,3,2": [
+   "HALTED",
+   148,
+   22,
+   false,
+   22
+  ],
+  "Q-add:2,2,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:2,2,3,3": [
+   "HALTED",
+   134,
+   25,
+   [
+    6,
+    6
+   ],
+   25
+  ],
+  "Q-eq:2,2,3,3": [
+   "HALTED",
+   173,
+   25,
+   true,
+   25
+  ],
+  "Q-add:2,2,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Q-mul:2,2,3,4": [
+   "HALTED",
+   149,
+   28,
+   [
+    6,
+    8
+   ],
+   28
+  ],
+  "Q-eq:2,2,3,4": [
+   "HALTED",
+   187,
+   28,
+   false,
+   28
+  ],
+  "Q-add:2,3,0,1": [
+   "HALTED",
+   105,
+   16,
+   [
+    2,
+    3
+   ],
+   16
+  ],
+  "Q-mul:2,3,0,1": [
+   "HALTED",
+   75,
+   12,
+   [
+    0,
+    3
+   ],
+   12
+  ],
+  "Q-eq:2,3,0,1": [
+   "HALTED",
+   57,
+   11,
+   false,
+   11
+  ],
+  "Q-add:2,3,0,2": [
+   "HALTED",
+   150,
+   24,
+   [
+    4,
+    6
+   ],
+   24
+  ],
+  "Q-mul:2,3,0,2": [
+   "HALTED",
+   96,
+   16,
+   [
+    0,
+    6
+   ],
+   16
+  ],
+  "Q-eq:2,3,0,2": [
+   "HALTED",
+   72,
+   14,
+   false,
+   14
+  ],
+  "Q-add:2,3,0,3": [
+   "HALTED",
+   195,
+   32,
+   [
+    6,
+    9
+   ],
+   32
+  ],
+  "Q-mul:2,3,0,3": [
+   "HALTED",
+   117,
+   20,
+   [
+    0,
+    9
+   ],
+   20
+  ],
+  "Q-eq:2,3,0,3": [
+   "HALTED",
+   87,
+   17,
+   false,
+   17
+  ],
+  "Q-add:2,3,0,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   40
+  ],
+  "Q-mul:2,3,0,4": [
+   "HALTED",
+   138,
+   24,
+   [
+    0,
+    12
+   ],
+   24
+  ],
+  "Q-eq:2,3,0,4": [
+   "HALTED",
+   102,
+   20,
+   false,
+   20
+  ],
+  "Q-add:2,3,1,1": [
+   "HALTED",
+   129,
+   20,
+   [
+    5,
+    3
+   ],
+   20
+  ],
+  "Q-mul:2,3,1,1": [
+   "HALTED",
+   88,
+   15,
+   [
+    2,
+    3
+   ],
+   15
+  ],
+  "Q-eq:2,3,1,1": [
+   "HALTED",
+   92,
+   15,
+   false,
+   15
+  ],
+  "Q-add:2,3,1,2": [
+   "HALTED",
+   174,
+   28,
+   [
+    7,
+    6
+   ],
+   28
+  ],
+  "Q-mul:2,3,1,2": [
+   "HALTED",
+   109,
+   19,
+   [
+    2,
+    6
+   ],
+   19
+  ],
+  "Q-eq:2,3,1,2": [
+   "HALTED",
+   111,
+   18,
+   false,
+   18
+  ],
+  "Q-add:2,3,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Q-mul:2,3,1,3": [
+   "HALTED",
+   130,
+   23,
+   [
+    2,
+    9
+   ],
+   23
+  ],
+  "Q-eq:2,3,1,3": [
+   "HALTED",
+   126,
+   21,
+   false,
+   21
+  ],
+  "Q-add:2,3,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Q-mul:2,3,1,4": [
+   "HALTED",
+   151,
+   27,
+   [
+    2,
+    12
+   ],
+   27
+  ],
+  "Q-eq:2,3,1,4": [
+   "HALTED",
+   141,
+   24,
+   false,
+   24
+  ],
+  "Q-add:2,3,2,1": [
+   "HALTED",
+   155,
+   24,
+   [
+    8,
+    3
+   ],
+   24
+  ],
+  "Q-mul:2,3,2,1": [
+   "HALTED",
+   103,
+   18,
+   [
+    4,
+    3
+   ],
+   18
+  ],
+  "Q-eq:2,3,2,1": [
+   "HALTED",
+   118,
+   19,
+   false,
+   19
+  ],
+  "Q-add:2,3,2,2": [
+   "HALTED",
+   200,
+   32,
+   [
+    10,
+    6
+   ],
+   32
+  ],
+  "Q-mul:2,3,2,2": [
+   "HALTED",
+   124,
+   22,
+   [
+    4,
+    6
+   ],
+   22
+  ],
+  "Q-eq:2,3,2,2": [
+   "HALTED",
+   143,
+   22,
+   false,
+   22
+  ],
+  "Q-add:2,3,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   40
+  ],
+  "Q-mul:2,3,2,3": [
+   "HALTED",
+   145,
+   26,
+   [
+    4,
+    9
+   ],
+   26
+  ],
+  "Q-eq:2,3,2,3": [
+   "HALTED",
+   168,
+   25,
+   true,
+   25
+  ],
+  "Q-add:2,3,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   48
+  ],
+  "Q-mul:2,3,2,4": [
+   "HALTED",
+   166,
+   30,
+   [
+    4,
+    12
+   ],
+   30
+  ],
+  "Q-eq:2,3,2,4": [
+   "HALTED",
+   182,
+   28,
+   false,
+   28
+  ],
+  "Q-add:2,3,3,1": [
+   "HALTED",
+   181,
+   28,
+   [
+    11,
+    3
+   ],
+   28
+  ],
+  "Q-mul:2,3,3,1": [
+   "HALTED",
+   118,
+   21,
+   [
+    6,
+    3
+   ],
+   21
+  ],
+  "Q-eq:2,3,3,1": [
+   "HALTED",
+   144,
+   23,
+   false,
+   23
+  ],
+  "Q-add:2,3,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Q-mul:2,3,3,2": [
+   "HALTED",
+   139,
+   25,
+   [
+    6,
+    6
+   ],
+   25
+  ],
+  "Q-eq:2,3,3,2": [
+   "HALTED",
+   169,
+   26,
+   false,
+   26
+  ],
+  "Q-add:2,3,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Q-mul:2,3,3,3": [
+   "HALTED",
+   160,
+   29,
+   [
+    6,
+    9
+   ],
+   29
+  ],
+  "Q-eq:2,3,3,3": [
+   "HALTED",
+   194,
+   29,
+   false,
+   29
+  ],
+  "Q-add:2,3,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   52
+  ],
+  "Q-mul:2,3,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-eq:2,3,3,4": [
+   "HALTED",
+   219,
+   32,
+   false,
+   32
+  ],
+  "Q-add:2,4,0,1": [
+   "HALTED",
+   119,
+   18,
+   [
+    2,
+    4
+   ],
+   18
+  ],
+  "Q-mul:2,4,0,1": [
+   "HALTED",
+   89,
+   14,
+   [
+    0,
+    4
+   ],
+   14
+  ],
+  "Q-eq:2,4,0,1": [
+   "HALTED",
+   60,
+   12,
+   false,
+   12
+  ],
+  "Q-add:2,4,0,2": [
+   "HALTED",
+   170,
+   27,
+   [
+    4,
+    8
+   ],
+   27
+  ],
+  "Q-mul:2,4,0,2": [
+   "HALTED",
+   116,
+   19,
+   [
+    0,
+    8
+   ],
+   19
+  ],
+  "Q-eq:2,4,0,2": [
+   "HALTED",
+   75,
+   15,
+   false,
+   15
+  ],
+  "Q-add:2,4,0,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Q-mul:2,4,0,3": [
+   "HALTED",
+   143,
+   24,
+   [
+    0,
+    12
+   ],
+   24
+  ],
+  "Q-eq:2,4,0,3": [
+   "HALTED",
+   90,
+   18,
+   false,
+   18
+  ],
+  "Q-add:2,4,0,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   45
+  ],
+  "Q-mul:2,4,0,4": [
+   "HALTED",
+   170,
+   29,
+   [
+    0,
+    16
+   ],
+   29
+  ],
+  "Q-eq:2,4,0,4": [
+   "HALTED",
+   105,
+   21,
+   false,
+   21
+  ],
+  "Q-add:2,4,1,1": [
+   "HALTED",
+   149,
+   23,
+   [
+    6,
+    4
+   ],
+   23
+  ],
+  "Q-mul:2,4,1,1": [
+   "HALTED",
+   102,
+   17,
+   [
+    2,
+    4
+   ],
+   17
+  ],
+  "Q-eq:2,4,1,1": [
+   "HALTED",
+   101,
+   17,
+   false,
+   17
+  ],
+  "Q-add:2,4,1,2": [
+   "HALTED",
+   200,
+   32,
+   [
+    8,
+    8
+   ],
+   32
+  ],
+  "Q-mul:2,4,1,2": [
+   "HALTED",
+   129,
+   22,
+   [
+    2,
+    8
+   ],
+   22
+  ],
+  "Q-eq:2,4,1,2": [
+   "HALTED",
+   126,
+   20,
+   true,
+   20
+  ],
+  "Q-add:2,4,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "Q-mul:2,4,1,3": [
+   "HALTED",
+   156,
+   27,
+   [
+    2,
+    12
+   ],
+   27
+  ],
+  "Q-eq:2,4,1,3": [
+   "HALTED",
+   140,
+   23,
+   false,
+   23
+  ],
+  "Q-add:2,4,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   50
+  ],
+  "Q-mul:2,4,1,4": [
+   "HALTED",
+   183,
+   32,
+   [
+    2,
+    16
+   ],
+   32
+  ],
+  "Q-eq:2,4,1,4": [
+   "HALTED",
+   155,
+   26,
+   false,
+   26
+  ],
+  "Q-add:2,4,2,1": [
+   "HALTED",
+   181,
+   28,
+   [
+    10,
+    4
+   ],
+   28
+  ],
+  "Q-mul:2,4,2,1": [
+   "HALTED",
+   117,
+   20,
+   [
+    4,
+    4
+   ],
+   20
+  ],
+  "Q-eq:2,4,2,1": [
+   "HALTED",
+   133,
+   22,
+   false,
+   22
+  ],
+  "Q-add:2,4,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:2,4,2,2": [
+   "HALTED",
+   144,
+   25,
+   [
+    4,
+    8
+   ],
+   25
+  ],
+  "Q-eq:2,4,2,2": [
+   "HALTED",
+   158,
+   25,
+   false,
+   25
+  ],
+  "Q-add:2,4,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   46
+  ],
+  "Q-mul:2,4,2,3": [
+   "HALTED",
+   171,
+   30,
+   [
+    4,
+    12
+   ],
+   30
+  ],
+  "Q-eq:2,4,2,3": [
+   "HALTED",
+   183,
+   28,
+   false,
+   28
+  ],
+  "Q-add:2,4,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   55
+  ],
+  "Q-mul:2,4,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Q-eq:2,4,2,4": [
+   "HALTED",
+   208,
+   31,
+   true,
+   31
+  ],
+  "Q-add:2,4,3,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-mul:2,4,3,1": [
+   "HALTED",
+   132,
+   23,
+   [
+    6,
+    4
+   ],
+   23
+  ],
+  "Q-eq:2,4,3,1": [
+   "HALTED",
+   165,
+   27,
+   false,
+   27
+  ],
+  "Q-add:2,4,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   42
+  ],
+  "Q-mul:2,4,3,2": [
+   "HALTED",
+   159,
+   28,
+   [
+    6,
+    8
+   ],
+   28
+  ],
+  "Q-eq:2,4,3,2": [
+   "HALTED",
+   190,
+   30,
+   false,
+   30
+  ],
+  "Q-add:2,4,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   51
+  ],
+  "Q-mul:2,4,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-eq:2,4,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-add:2,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   60
+  ],
+  "Q-mul:2,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   38
+  ],
+  "Q-eq:2,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Q-add:3,1,0,1": [
+   "HALTED",
+   97,
+   15,
+   [
+    3,
+    1
+   ],
+   15
+  ],
+  "Q-mul:3,1,0,1": [
+   "HALTED",
+   55,
+   9,
+   [
+    0,
+    1
+   ],
+   9
+  ],
+  "Q-eq:3,1,0,1": [
+   "HALTED",
+   65,
+   11,
+   false,
+   11
+  ],
+  "Q-add:3,1,0,2": [
+   "HALTED",
+   142,
+   23,
+   [
+    6,
+    2
+   ],
+   23
+  ],
+  "Q-mul:3,1,0,2": [
+   "HALTED",
+   64,
+   11,
+   [
+    0,
+    2
+   ],
+   11
+  ],
+  "Q-eq:3,1,0,2": [
+   "HALTED",
+   86,
+   15,
+   false,
+   15
+  ],
+  "Q-add:3,1,0,3": [
+   "HALTED",
+   187,
+   31,
+   [
+    9,
+    3
+   ],
+   31
+  ],
+  "Q-mul:3,1,0,3": [
+   "HALTED",
+   73,
+   13,
+   [
+    0,
+    3
+   ],
+   13
+  ],
+  "Q-eq:3,1,0,3": [
+   "HALTED",
+   107,
+   19,
+   false,
+   19
+  ],
+  "Q-add:3,1,0,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Q-mul:3,1,0,4": [
+   "HALTED",
+   82,
+   15,
+   [
+    0,
+    4
+   ],
+   15
+  ],
+  "Q-eq:3,1,0,4": [
+   "HALTED",
+   128,
+   23,
+   false,
+   23
+  ],
+  "Q-add:3,1,1,1": [
+   "HALTED",
+   109,
+   17,
+   [
+    4,
+    1
+   ],
+   17
+  ],
+  "Q-mul:3,1,1,1": [
+   "HALTED",
+   74,
+   13,
+   [
+    3,
+    1
+   ],
+   13
+  ],
+  "Q-eq:3,1,1,1": [
+   "HALTED",
+   82,
+   13,
+   false,
+   13
+  ],
+  "Q-add:3,1,1,2": [
+   "HALTED",
+   154,
+   25,
+   [
+    7,
+    2
+   ],
+   25
+  ],
+  "Q-mul:3,1,1,2": [
+   "HALTED",
+   83,
+   15,
+   [
+    3,
+    2
+   ],
+   15
+  ],
+  "Q-eq:3,1,1,2": [
+   "HALTED",
+   103,
+   17,
+   false,
+   17
+  ],
+  "Q-add:3,1,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-mul:3,1,1,3": [
+   "HALTED",
+   92,
+   17,
+   [
+    3,
+    3
+   ],
+   17
+  ],
+  "Q-eq:3,1,1,3": [
+   "HALTED",
+   124,
+   21,
+   false,
+   21
+  ],
+  "Q-add:3,1,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "Q-mul:3,1,1,4": [
+   "HALTED",
+   101,
+   19,
+   [
+    3,
+    4
+   ],
+   19
+  ],
+  "Q-eq:3,1,1,4": [
+   "HALTED",
+   145,
+   25,
+   false,
+   25
+  ],
+  "Q-add:3,1,2,1": [
+   "HALTED",
+   123,
+   19,
+   [
+    5,
+    1
+   ],
+   19
+  ],
+  "Q-mul:3,1,2,1": [
+   "HALTED",
+   95,
+   17,
+   [
+    6,
+    1
+   ],
+   17
+  ],
+  "Q-eq:3,1,2,1": [
+   "HALTED",
+   101,
+   15,
+   false,
+   15
+  ],
+  "Q-add:3,1,2,2": [
+   "HALTED",
+   168,
+   27,
+   [
+    8,
+    2
+   ],
+   27
+  ],
+  "Q-mul:3,1,2,2": [
+   "HALTED",
+   104,
+   19,
+   [
+    6,
+    2
+   ],
+   19
+  ],
+  "Q-eq:3,1,2,2": [
+   "HALTED",
+   122,
+   19,
+   false,
+   19
+  ],
+  "Q-add:3,1,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Q-mul:3,1,2,3": [
+   "HALTED",
+   113,
+   21,
+   [
+    6,
+    3
+   ],
+   21
+  ],
+  "Q-eq:3,1,2,3": [
+   "HALTED",
+   143,
+   23,
+   false,
+   23
+  ],
+  "Q-add:3,1,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   43
+  ],
+  "Q-mul:3,1,2,4": [
+   "HALTED",
+   122,
+   23,
+   [
+    6,
+    4
+   ],
+   23
+  ],
+  "Q-eq:3,1,2,4": [
+   "HALTED",
+   164,
+   27,
+   false,
+   27
+  ],
+  "Q-add:3,1,3,1": [
+   "HALTED",
+   137,
+   21,
+   [
+    6,
+    1
+   ],
+   21
+  ],
+  "Q-mul:3,1,3,1": [
+   "HALTED",
+   116,
+   21,
+   [
+    9,
+    1
+   ],
+   21
+  ],
+  "Q-eq:3,1,3,1": [
+   "HALTED",
+   121,
+   17,
+   true,
+   17
+  ],
+  "Q-add:3,1,3,2": [
+   "HALTED",
+   182,
+   29,
+   [
+    9,
+    2
+   ],
+   29
+  ],
+  "Q-mul:3,1,3,2": [
+   "HALTED",
+   125,
+   23,
+   [
+    9,
+    2
+   ],
+   23
+  ],
+  "Q-eq:3,1,3,2": [
+   "HALTED",
+   141,
+   21,
+   false,
+   21
+  ],
+  "Q-add:3,1,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:3,1,3,3": [
+   "HALTED",
+   134,
+   25,
+   [
+    9,
+    3
+   ],
+   25
+  ],
+  "Q-eq:3,1,3,3": [
+   "HALTED",
+   162,
+   25,
+   false,
+   25
+  ],
+  "Q-add:3,1,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   45
+  ],
+  "Q-mul:3,1,3,4": [
+   "HALTED",
+   143,
+   27,
+   [
+    9,
+    4
+   ],
+   27
+  ],
+  "Q-eq:3,1,3,4": [
+   "HALTED",
+   183,
+   29,
+   false,
+   29
+  ],
+  "Q-add:3,2,0,1": [
+   "HALTED",
+   111,
+   17,
+   [
+    3,
+    2
+   ],
+   17
+  ],
+  "Q-mul:3,2,0,1": [
+   "HALTED",
+   69,
+   11,
+   [
+    0,
+    2
+   ],
+   11
+  ],
+  "Q-eq:3,2,0,1": [
+   "HALTED",
+   68,
+   12,
+   false,
+   12
+  ],
+  "Q-add:3,2,0,2": [
+   "HALTED",
+   162,
+   26,
+   [
+    6,
+    4
+   ],
+   26
+  ],
+  "Q-mul:3,2,0,2": [
+   "HALTED",
+   84,
+   14,
+   [
+    0,
+    4
+   ],
+   14
+  ],
+  "Q-eq:3,2,0,2": [
+   "HALTED",
+   89,
+   16,
+   false,
+   16
+  ],
+  "Q-add:3,2,0,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Q-mul:3,2,0,3": [
+   "HALTED",
+   99,
+   17,
+   [
+    0,
+    6
+   ],
+   17
+  ],
+  "Q-eq:3,2,0,3": [
+   "HALTED",
+   110,
+   20,
+   false,
+   20
+  ],
+  "Q-add:3,2,0,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Q-mul:3,2,0,4": [
+   "HALTED",
+   114,
+   20,
+   [
+    0,
+    8
+   ],
+   20
+  ],
+  "Q-eq:3,2,0,4": [
+   "HALTED",
+   131,
+   24,
+   false,
+   24
+  ],
+  "Q-add:3,2,1,1": [
+   "HALTED",
+   129,
+   20,
+   [
+    5,
+    2
+   ],
+   20
+  ],
+  "Q-mul:3,2,1,1": [
+   "HALTED",
+   88,
+   15,
+   [
+    3,
+    2
+   ],
+   15
+  ],
+  "Q-eq:3,2,1,1": [
+   "HALTED",
+   96,
+   15,
+   false,
+   15
+  ],
+  "Q-add:3,2,1,2": [
+   "HALTED",
+   180,
+   29,
+   [
+    8,
+    4
+   ],
+   29
+  ],
+  "Q-mul:3,2,1,2": [
+   "HALTED",
+   103,
+   18,
+   [
+    3,
+    4
+   ],
+   18
+  ],
+  "Q-eq:3,2,1,2": [
+   "HALTED",
+   117,
+   19,
+   false,
+   19
+  ],
+  "Q-add:3,2,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   38
+  ],
+  "Q-mul:3,2,1,3": [
+   "HALTED",
+   118,
+   21,
+   [
+    3,
+    6
+   ],
+   21
+  ],
+  "Q-eq:3,2,1,3": [
+   "HALTED",
+   138,
+   23,
+   false,
+   23
+  ],
+  "Q-add:3,2,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "Q-mul:3,2,1,4": [
+   "HALTED",
+   133,
+   24,
+   [
+    3,
+    8
+   ],
+   24
+  ],
+  "Q-eq:3,2,1,4": [
+   "HALTED",
+   159,
+   27,
+   false,
+   27
+  ],
+  "Q-add:3,2,2,1": [
+   "HALTED",
+   149,
+   23,
+   [
+    7,
+    2
+   ],
+   23
+  ],
+  "Q-mul:3,2,2,1": [
+   "HALTED",
+   109,
+   19,
+   [
+    6,
+    2
+   ],
+   19
+  ],
+  "Q-eq:3,2,2,1": [
+   "HALTED",
+   122,
+   18,
+   false,
+   18
+  ],
+  "Q-add:3,2,2,2": [
+   "HALTED",
+   200,
+   32,
+   [
+    10,
+    4
+   ],
+   32
+  ],
+  "Q-mul:3,2,2,2": [
+   "HALTED",
+   124,
+   22,
+   [
+    6,
+    4
+   ],
+   22
+  ],
+  "Q-eq:3,2,2,2": [
+   "HALTED",
+   147,
+   22,
+   false,
+   22
+  ],
+  "Q-add:3,2,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "Q-mul:3,2,2,3": [
+   "HALTED",
+   139,
+   25,
+   [
+    6,
+    6
+   ],
+   25
+  ],
+  "Q-eq:3,2,2,3": [
+   "HALTED",
+   168,
+   26,
+   false,
+   26
+  ],
+  "Q-add:3,2,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   50
+  ],
+  "Q-mul:3,2,2,4": [
+   "HALTED",
+   154,
+   28,
+   [
+    6,
+    8
+   ],
+   28
+  ],
+  "Q-eq:3,2,2,4": [
+   "HALTED",
+   189,
+   30,
+   false,
+   30
+  ],
+  "Q-add:3,2,3,1": [
+   "HALTED",
+   169,
+   26,
+   [
+    9,
+    2
+   ],
+   26
+  ],
+  "Q-mul:3,2,3,1": [
+   "HALTED",
+   130,
+   23,
+   [
+    9,
+    2
+   ],
+   23
+  ],
+  "Q-eq:3,2,3,1": [
+   "HALTED",
+   142,
+   21,
+   false,
+   21
+  ],
+  "Q-add:3,2,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   35
+  ],
+  "Q-mul:3,2,3,2": [
+   "HALTED",
+   145,
+   26,
+   [
+    9,
+    4
+   ],
+   26
+  ],
+  "Q-eq:3,2,3,2": [
+   "HALTED",
+   178,
+   25,
+   true,
+   25
+  ],
+  "Q-add:3,2,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   44
+  ],
+  "Q-mul:3,2,3,3": [
+   "HALTED",
+   160,
+   29,
+   [
+    9,
+    6
+   ],
+   29
+  ],
+  "Q-eq:3,2,3,3": [
+   "HALTED",
+   198,
+   29,
+   false,
+   29
+  ],
+  "Q-add:3,2,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   53
+  ],
+  "Q-mul:3,2,3,4": [
+   "HALTED",
+   175,
+   32,
+   [
+    9,
+    8
+   ],
+   32
+  ],
+  "Q-eq:3,2,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-add:3,3,0,1": [
+   "HALTED",
+   125,
+   19,
+   [
+    3,
+    3
+   ],
+   19
+  ],
+  "Q-mul:3,3,0,1": [
+   "HALTED",
+   83,
+   13,
+   [
+    0,
+    3
+   ],
+   13
+  ],
+  "Q-eq:3,3,0,1": [
+   "HALTED",
+   71,
+   13,
+   false,
+   13
+  ],
+  "Q-add:3,3,0,2": [
+   "HALTED",
+   182,
+   29,
+   [
+    6,
+    6
+   ],
+   29
+  ],
+  "Q-mul:3,3,0,2": [
+   "HALTED",
+   104,
+   17,
+   [
+    0,
+    6
+   ],
+   17
+  ],
+  "Q-eq:3,3,0,2": [
+   "HALTED",
+   92,
+   17,
+   false,
+   17
+  ],
+  "Q-add:3,3,0,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   39
+  ],
+  "Q-mul:3,3,0,3": [
+   "HALTED",
+   125,
+   21,
+   [
+    0,
+    9
+   ],
+   21
+  ],
+  "Q-eq:3,3,0,3": [
+   "HALTED",
+   113,
+   21,
+   false,
+   21
+  ],
+  "Q-add:3,3,0,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   49
+  ],
+  "Q-mul:3,3,0,4": [
+   "HALTED",
+   146,
+   25,
+   [
+    0,
+    12
+   ],
+   25
+  ],
+  "Q-eq:3,3,0,4": [
+   "HALTED",
+   134,
+   25,
+   false,
+   25
+  ],
+  "Q-add:3,3,1,1": [
+   "HALTED",
+   149,
+   23,
+   [
+    6,
+    3
+   ],
+   23
+  ],
+  "Q-mul:3,3,1,1": [
+   "HALTED",
+   102,
+   17,
+   [
+    3,
+    3
+   ],
+   17
+  ],
+  "Q-eq:3,3,1,1": [
+   "HALTED",
+   111,
+   17,
+   true,
+   17
+  ],
+  "Q-add:3,3,1,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-mul:3,3,1,2": [
+   "HALTED",
+   123,
+   21,
+   [
+    3,
+    6
+   ],
+   21
+  ],
+  "Q-eq:3,3,1,2": [
+   "HALTED",
+   131,
+   21,
+   false,
+   21
+  ],
+  "Q-add:3,3,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   43
+  ],
+  "Q-mul:3,3,1,3": [
+   "HALTED",
+   144,
+   25,
+   [
+    3,
+    9
+   ],
+   25
+  ],
+  "Q-eq:3,3,1,3": [
+   "HALTED",
+   152,
+   25,
+   false,
+   25
+  ],
+  "Q-add:3,3,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   53
+  ],
+  "Q-mul:3,3,1,4": [
+   "HALTED",
+   165,
+   29,
+   [
+    3,
+    12
+   ],
+   29
+  ],
+  "Q-eq:3,3,1,4": [
+   "HALTED",
+   173,
+   29,
+   false,
+   29
+  ],
+  "Q-add:3,3,2,1": [
+   "HALTED",
+   175,
+   27,
+   [
+    9,
+    3
+   ],
+   27
+  ],
+  "Q-mul:3,3,2,1": [
+   "HALTED",
+   123,
+   21,
+   [
+    6,
+    3
+   ],
+   21
+  ],
+  "Q-eq:3,3,2,1": [
+   "HALTED",
+   137,
+   21,
+   false,
+   21
+  ],
+  "Q-add:3,3,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:3,3,2,2": [
+   "HALTED",
+   144,
+   25,
+   [
+    6,
+    6
+   ],
+   25
+  ],
+  "Q-eq:3,3,2,2": [
+   "HALTED",
+   173,
+   25,
+   true,
+   25
+  ],
+  "Q-add:3,3,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "Q-mul:3,3,2,3": [
+   "HALTED",
+   165,
+   29,
+   [
+    6,
+    9
+   ],
+   29
+  ],
+  "Q-eq:3,3,2,3": [
+   "HALTED",
+   193,
+   29,
+   false,
+   29
+  ],
+  "Q-add:3,3,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   57
+  ],
+  "Q-mul:3,3,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-eq:3,3,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-add:3,3,3,1": [
+   "HALTED",
+   201,
+   31,
+   [
+    12,
+    3
+   ],
+   31
+  ],
+  "Q-mul:3,3,3,1": [
+   "HALTED",
+   144,
+   25,
+   [
+    9,
+    3
+   ],
+   25
+  ],
+  "Q-eq:3,3,3,1": [
+   "HALTED",
+   163,
+   25,
+   false,
+   25
+  ],
+  "Q-add:3,3,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ],
+  "Q-mul:3,3,3,2": [
+   "HALTED",
+   165,
+   29,
+   [
+    9,
+    6
+   ],
+   29
+  ],
+  "Q-eq:3,3,3,2": [
+   "HALTED",
+   199,
+   29,
+   false,
+   29
+  ],
+  "Q-add:3,3,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   51
+  ],
+  "Q-mul:3,3,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-eq:3,3,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-add:3,3,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   61
+  ],
+  "Q-mul:3,3,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-eq:3,3,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-add:3,4,0,1": [
+   "HALTED",
+   139,
+   21,
+   [
+    3,
+    4
+   ],
+   21
+  ],
+  "Q-mul:3,4,0,1": [
+   "HALTED",
+   97,
+   15,
+   [
+    0,
+    4
+   ],
+   15
+  ],
+  "Q-eq:3,4,0,1": [
+   "HALTED",
+   74,
+   14,
+   false,
+   14
+  ],
+  "Q-add:3,4,0,2": [
+   "HALTED",
+   202,
+   32,
+   [
+    6,
+    8
+   ],
+   32
+  ],
+  "Q-mul:3,4,0,2": [
+   "HALTED",
+   124,
+   20,
+   [
+    0,
+    8
+   ],
+   20
+  ],
+  "Q-eq:3,4,0,2": [
+   "HALTED",
+   95,
+   18,
+   false,
+   18
+  ],
+  "Q-add:3,4,0,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   43
+  ],
+  "Q-mul:3,4,0,3": [
+   "HALTED",
+   151,
+   25,
+   [
+    0,
+    12
+   ],
+   25
+  ],
+  "Q-eq:3,4,0,3": [
+   "HALTED",
+   116,
+   22,
+   false,
+   22
+  ],
+  "Q-add:3,4,0,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   54
+  ],
+  "Q-mul:3,4,0,4": [
+   "HALTED",
+   178,
+   30,
+   [
+    0,
+    16
+   ],
+   30
+  ],
+  "Q-eq:3,4,0,4": [
+   "HALTED",
+   137,
+   26,
+   false,
+   26
+  ],
+  "Q-add:3,4,1,1": [
+   "HALTED",
+   169,
+   26,
+   [
+    7,
+    4
+   ],
+   26
+  ],
+  "Q-mul:3,4,1,1": [
+   "HALTED",
+   116,
+   19,
+   [
+    3,
+    4
+   ],
+   19
+  ],
+  "Q-eq:3,4,1,1": [
+   "HALTED",
+   120,
+   19,
+   false,
+   19
+  ],
+  "Q-add:3,4,1,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-mul:3,4,1,2": [
+   "HALTED",
+   143,
+   24,
+   [
+    3,
+    8
+   ],
+   24
+  ],
+  "Q-eq:3,4,1,2": [
+   "HALTED",
+   145,
+   23,
+   false,
+   23
+  ],
+  "Q-add:3,4,1,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   48
+  ],
+  "Q-mul:3,4,1,3": [
+   "HALTED",
+   170,
+   29,
+   [
+    3,
+    12
+   ],
+   29
+  ],
+  "Q-eq:3,4,1,3": [
+   "HALTED",
+   166,
+   27,
+   false,
+   27
+  ],
+  "Q-add:3,4,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   59
+  ],
+  "Q-mul:3,4,1,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   34
+  ],
+  "Q-eq:3,4,1,4": [
+   "HALTED",
+   187,
+   31,
+   false,
+   31
+  ],
+  "Q-add:3,4,2,1": [
+   "HALTED",
+   201,
+   31,
+   [
+    11,
+    4
+   ],
+   31
+  ],
+  "Q-mul:3,4,2,1": [
+   "HALTED",
+   137,
+   23,
+   [
+    6,
+    4
+   ],
+   23
+  ],
+  "Q-eq:3,4,2,1": [
+   "HALTED",
+   152,
+   24,
+   false,
+   24
+  ],
+  "Q-add:3,4,2,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   42
+  ],
+  "Q-mul:3,4,2,2": [
+   "HALTED",
+   164,
+   28,
+   [
+    6,
+    8
+   ],
+   28
+  ],
+  "Q-eq:3,4,2,2": [
+   "HALTED",
+   188,
+   28,
+   false,
+   28
+  ],
+  "Q-add:3,4,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   53
+  ],
+  "Q-mul:3,4,2,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-eq:3,4,2,3": [
+   "HALTED",
+   218,
+   32,
+   false,
+   32
+  ],
+  "Q-add:3,4,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   64
+  ],
+  "Q-mul:3,4,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   38
+  ],
+  "Q-eq:3,4,2,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Q-add:3,4,3,1": [
+   "FAILED",
+   null,
+   null,
+   null,
+   36
+  ],
+  "Q-mul:3,4,3,1": [
+   "HALTED",
+   158,
+   27,
+   [
+    9,
+    4
+   ],
+   27
+  ],
+  "Q-eq:3,4,3,1": [
+   "HALTED",
+   184,
+   29,
+   false,
+   29
+  ],
+  "Q-add:3,4,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   47
+  ],
+  "Q-mul:3,4,3,2": [
+   "HALTED",
+   185,
+   32,
+   [
+    9,
+    8
+   ],
+   32
+  ],
+  "Q-eq:3,4,3,2": [
+   "FAILED",
+   null,
+   null,
+   null,
+   33
+  ],
+  "Q-add:3,4,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   58
+  ],
+  "Q-mul:3,4,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-eq:3,4,3,3": [
+   "FAILED",
+   null,
+   null,
+   null,
+   37
+  ],
+  "Q-add:3,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   69
+  ],
+  "Q-mul:3,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   42
+  ],
+  "Q-eq:3,4,3,4": [
+   "FAILED",
+   null,
+   null,
+   null,
+   41
+  ]
+ },
+ "summary": {
+  "N-add": {
+   "runs": 169,
+   "halted": 163,
+   "oom": 6,
+   "executed_in_total_of_halted": 11395,
+   "smallest_failing_by_demand": [
+    [
+     33,
+     "11,11"
+    ],
+    [
+     33,
+     "12,9"
+    ],
+    [
+     34,
+     "11,12"
+    ]
+   ]
+  },
+  "N-eq": {
+   "runs": 169,
+   "halted": 169,
+   "oom": 0,
+   "executed_in_total_of_halted": 9984,
+   "smallest_failing_by_demand": []
+  },
+  "N-le": {
+   "runs": 169,
+   "halted": 169,
+   "oom": 0,
+   "executed_in_total_of_halted": 9893,
+   "smallest_failing_by_demand": []
+  },
+  "N-mul": {
+   "runs": 169,
+   "halted": 77,
+   "oom": 92,
+   "executed_in_total_of_halted": 6593,
+   "smallest_failing_by_demand": [
+    [
+     34,
+     "4,6"
+    ],
+    [
+     34,
+     "6,4"
+    ],
+    [
+     35,
+     "11,2"
+    ]
+   ]
+  },
+  "Q-add": {
+   "runs": 256,
+   "halted": 172,
+   "oom": 84,
+   "executed_in_total_of_halted": 22846,
+   "smallest_failing_by_demand": [
+    [
+     33,
+     "1,3,2,3"
+    ],
+    [
+     33,
+     "2,4,3,1"
+    ],
+    [
+     33,
+     "3,1,1,3"
+    ]
+   ]
+  },
+  "Q-eq": {
+   "runs": 256,
+   "halted": 246,
+   "oom": 10,
+   "executed_in_total_of_halted": 25711,
+   "smallest_failing_by_demand": [
+    [
+     33,
+     "2,4,3,3"
+    ],
+    [
+     33,
+     "3,2,3,4"
+    ],
+    [
+     33,
+     "3,3,2,4"
+    ]
+   ]
+  },
+  "Q-mul": {
+   "runs": 256,
+   "halted": 243,
+   "oom": 13,
+   "executed_in_total_of_halted": 25047,
+   "smallest_failing_by_demand": [
+    [
+     33,
+     "2,3,3,4"
+    ],
+    [
+     33,
+     "2,4,3,3"
+    ],
+    [
+     33,
+     "3,3,2,4"
+    ]
+   ]
+  },
+  "Z-add": {
+   "runs": 256,
+   "halted": 256,
+   "oom": 0,
+   "executed_in_total_of_halted": 12800,
+   "smallest_failing_by_demand": []
+  },
+  "Z-eq": {
+   "runs": 256,
+   "halted": 256,
+   "oom": 0,
+   "executed_in_total_of_halted": 16418,
+   "smallest_failing_by_demand": []
+  },
+  "Z-mul": {
+   "runs": 256,
+   "halted": 204,
+   "oom": 52,
+   "executed_in_total_of_halted": 24990,
+   "smallest_failing_by_demand": [
+    [
+     34,
+     "3,0,1,3"
+    ],
+    [
+     34,
+     "3,0,2,2"
+    ],
+    [
+     34,
+     "3,0,3,1"
+    ]
+   ]
+  }
+ },
+ "counted_not_run": {
+  "inputs sharing one chain": "if every natural of a case were a pointer into one chain of M entities, the inputs of a product x*y would cost max(x, y) entities and not x + y; the number of the 169 products that would then fit is 82, against 77 without it"
+ },
+ "seed": "none"
+}

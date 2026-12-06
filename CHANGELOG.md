@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.6.0 (2026-12-06)
+
+- [against] The core carries exact arithmetic, but only of classroom size (C-0013 to C-0015). Naturals as chains of entities, integers as differences and positive rationals as pairs were added, multiplied and compared by loops of the core's own instructions in 2,212 runs, every outcome and every instruction count as predicted, with no wrong value; and a product of x and y needs x + y + xy entities, so only 77 of 169 products below 13 fit, and 1/3 + 2/3 does not. This restricts what part 2 can reach: arithmetic of a quantity of physical size cannot be done on the core and has to be outside it, shown and counted, as the formulation already allows. It leaves the calculator option of T-0004 failing; the choice between a ledger and a larger core is the author's. Nothing was refuted, and the formulation is unchanged.
+
 ## 0.5.0 (2026-12-06)
 
 - [for] The first test of part 1 passed, on the case drafted for it and with every number written before the run (C-0010 to C-0012). The 18 worlds of mass, speed and charge were held as a tree on the pinned core, four observations cut it, and in all 120 states of the 24 orders of the observations unknown, exact, contradictory, inapplicable and absent were read apart; a charge that was not given was never read as zero, and the answer did not depend on the order. Nothing was overturned. The test could have failed on three counts and did not, but the observations here only remove worlds, so they commute by construction; whether the form keeps this when a change of the system and a change of knowledge are mixed is Q-0007. A first negative control did not see a fault because the reference shared code with the reading; it was fixed before the claims were recorded.
