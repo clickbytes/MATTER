@@ -44,6 +44,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
+## Q-0017 · Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0017.md)
+
+**What would close it.** The missing data found in a search result and written into `references.bib` and the source records, with the reading level left at `secondary` and the limits unchanged.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 43: 2 assumed, 12 reported, 25 checked, 4 derived |
-| Questions | 5 open or proposed, of 16 |
+| Questions | 6 open or proposed, of 17 |
 | Decisions | 6 in force, 0 superseded |
 | Iterations | 16: 16 closed |
 | Sources | 27: 27 secondary |
@@ -75,6 +75,7 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0017](../questions/Q-0017.md) | Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? | proposed | data | The missing data found in a search result and written into `references.bib` and the source records, with the reading level left at `secondary` and the limits unchanged. |
 
 ## Iterations under way
 
