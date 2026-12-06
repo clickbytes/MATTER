@@ -6,5 +6,21 @@ This file is the authority on whether each review was acted on. One row per revi
 
 | Review | Date | From | Acted on | Where |
 | --- | --- | --- | --- | --- |
+| [NOVA / REL: a possible evolution of the computational model](2026-12-06-nova-rel-evolution-handoff.md) | 2026-12-06 | A research handoff written in another conversation about NOVA, pasted by the author; a secondary source. Checked against what it cites on 2026-12-06: NOVA's branch `research/rel-processor` exists at bed7ee6, four commits ahead of main at 5e6eeb9, with the four files it names; `OBSERVABLE_EXECUTION.md` was read as an extract and holds the contract and the experiment O1 as described. Nothing else in it was compared. | in part | see below |
+
+### 2026-12-06, the NOVA / REL handoff, point by point
+
+Corrections first, gaps second, additions last; judgements go to the author.
+
+| Point of the review | Sort | Acted on | Where |
+| --- | --- | --- | --- |
+| The check of ASM-002 had not been reproduced outside NOVA | correction, to the review and to `docs/UPSTREAM.md` | yes | T-0002 reproduced NOVA's own check on 2026-12-06 with the counts the review quotes; `docs/UPSTREAM.md` now says so, and says it is a rerun of NOVA's harness and not an independent test |
+| The exact condition for a reduction that keeps an observable (Q = q o R, R o T = U o R), and its prior art | gap | recorded | Q-0013 |
+| O1, finite automata, as the first experiment on reductions | judgement for the author | recorded | T-0003 |
+| A layered or modular REL; numerical units beside the relational core | judgement for the author | recorded | T-0004 |
+| A gain must survive comparison with a baseline that uses the same reduction | gap, in the wording of what would refute the whole | not yet | it is a criterion, so it enters by a decision when the formulation is next narrowed; noted in T-0003 and Q-0013 |
+| Processor family, RTL, synthesis, the hardware Resolution Engine | addition | no | NOVA's, not MATTER's: no UI and no hardware are in scope here, and the first result here is limited by representation, not by speed |
+| URF, a universal format, and the hypotheses of 80% coverage over 24 categories | addition | no | NOVA's. Its metadata (units, tolerances, sources) overlaps part 1 and is covered by Q-0003 and Q-0006 |
+| REL-DELTA (incremental execution) and REL-REFINE (adaptive resolution) | addition | no | outside the three parts of the formulation as adopted |
 
 A review is integrated corrections first, additions second (skill `integrate-review`). The project re-reads itself for errors, drift and overclaims before every change to the formulation.

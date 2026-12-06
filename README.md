@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.2.0**, released 2026-12-06.
+**Version 0.3.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0002](iterations/I-0002.md) What is the hypothesis, stated so that an observation could refute it?
-  - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
-  - Decision: D-0002: the formulation is adopted as a direction, with `formulation: changed`.
+- Last closed iteration: [I-0003](iterations/I-0003.md) Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?
+  - Question: [Q-0002](questions/Q-0002.md) Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?
+  - Decision: Part 2 of the formulation passed its smallest test and is not narrowed: the case could have failed, and the counterexample would have been the smallest failing tuple.
   - Direction of its changes: neutral
-- Recommended next: [Q-0002](questions/Q-0002.md) Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?
+- Recommended next: [Q-0012](questions/Q-0012.md) Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities?
   - Needs: data
-  - To be worked on the branch `version/0.3`
+  - To be worked on the branch `version/0.4`
 
 ## What has been overturned
 
@@ -35,24 +35,29 @@ Nothing has been refuted yet.
 
 ## What stands
 
-2 claims stand: 2 assumed.
+6 claims stand: 2 assumed, 4 checked.
 
 No claim is derived yet.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
+- [C-0003](claims/C-0003.md) · computation, checked · On 2026-12-06, for each of the 31 ordered tuples of arity 0 to 4 over the two identities A and B, a program written by the direct encoding (a tuple is one entity; argument i is the identity at relation label i) was run on the pinned core i…
+- [C-0004](claims/C-0004.md) · computation, checked · On 2026-12-06, a single program that allocates A and B and then one tuple entity for each of the 31 tuples in turn, writing its arguments, failed on the pinned core with status FAILED and error out-of-memory at the allocation of the 31st t…
+- [C-0005](claims/C-0005.md) · computation, checked · On 2026-12-06, a program that writes relation label 4 of a tuple entity, as a tuple of arity 5 would need under the direct encoding, was refused by the pinned core's own loader before any run started, with the field `b` and the reason `rel…
+- [C-0006](claims/C-0006.md) · computation, checked · The direct encoding writes an argument to the relation label of its position, and an unset label reads as null.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it?<br>Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?<br>Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>T-0002 Build and run NOVA at the pinned revision here, and record the commands, the environment and what its own tests report |
-| author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?<br>Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0012 Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
+| author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.3.0 | 2026-12-06 | [I-0003](iterations/I-0003.md) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? | Part 2 of the formulation passed its smallest test and is not narrowed: the case could have failed, and the counterexample would have been the smallest failing tuple. | no | neutral | [v0.3.0](https://github.com/clickbytes/MATTER/tree/v0.3.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-06 | [I-0002](iterations/I-0002.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | D-0002: the formulation is adopted as a direction, with `formulation: changed`. | yes | neutral | [v0.2.0](https://github.com/clickbytes/MATTER/tree/v0.2.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-06 | [I-0001](iterations/I-0001.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | The iteration closes without a formulation, by the branch of the prediction that says to leave the question open rather than restrict the scope: the draft is not yet bounded enough for a restriction to mean anything. | no | neutral | [v0.1.0](https://github.com/clickbytes/MATTER/tree/v0.1.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.1.0) |
 

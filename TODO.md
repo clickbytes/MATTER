@@ -6,11 +6,13 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Needs a decision
 
-Nothing.
+- [T-0003](tasks/T-0003.md) · Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control · needs author · raised in 0.3.0
+- [T-0004](tasks/T-0004.md) · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend · needs author · raised in 0.3.0
+- [T-0005](tasks/T-0005.md) · Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project · needs author · raised in 0.3.0
 
 ## Work the project can do unaided
 
-- [T-0002](tasks/T-0002.md) · Build and run NOVA at the pinned revision here, and record the commands, the environment and what its own tests report · needs data · raised in 0.2.0
+Nothing.
 
 ## Work that needs someone or something outside
 
@@ -22,4 +24,4 @@ Nothing.
 
 ## Closed
 
-1 done.
+2 done.
