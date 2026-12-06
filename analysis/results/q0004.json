@@ -1,0 +1,587 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-D, the numbers half",
+ "checks": [
+  {
+   "check": "N-add: runs",
+   "expected": 169,
+   "observed": 169,
+   "ok": true
+  },
+  {
+   "check": "N-add: halted",
+   "expected": 163,
+   "observed": 163,
+   "ok": true
+  },
+  {
+   "check": "N-add: out of memory at entity 32",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  },
+  {
+   "check": "N-add: instructions executed by the halted runs",
+   "expected": 11395,
+   "observed": 11395,
+   "ok": true
+  },
+  {
+   "check": "N-add: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-add: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-add: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "N-eq: runs",
+   "expected": 169,
+   "observed": 169,
+   "ok": true
+  },
+  {
+   "check": "N-eq: halted",
+   "expected": 169,
+   "observed": 169,
+   "ok": true
+  },
+  {
+   "check": "N-eq: out of memory at entity 32",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-eq: instructions executed by the halted runs",
+   "expected": 9984,
+   "observed": 9984,
+   "ok": true
+  },
+  {
+   "check": "N-eq: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-eq: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-eq: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "N-le: runs",
+   "expected": 169,
+   "observed": 169,
+   "ok": true
+  },
+  {
+   "check": "N-le: halted",
+   "expected": 169,
+   "observed": 169,
+   "ok": true
+  },
+  {
+   "check": "N-le: out of memory at entity 32",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-le: instructions executed by the halted runs",
+   "expected": 9893,
+   "observed": 9893,
+   "ok": true
+  },
+  {
+   "check": "N-le: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-le: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-le: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "N-mul: runs",
+   "expected": 169,
+   "observed": 169,
+   "ok": true
+  },
+  {
+   "check": "N-mul: halted",
+   "expected": 77,
+   "observed": 77,
+   "ok": true
+  },
+  {
+   "check": "N-mul: out of memory at entity 32",
+   "expected": 92,
+   "observed": 92,
+   "ok": true
+  },
+  {
+   "check": "N-mul: instructions executed by the halted runs",
+   "expected": 6593,
+   "observed": 6593,
+   "ok": true
+  },
+  {
+   "check": "N-mul: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-mul: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "N-mul: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "Q-add: runs",
+   "expected": 256,
+   "observed": 256,
+   "ok": true
+  },
+  {
+   "check": "Q-add: halted",
+   "expected": 172,
+   "observed": 172,
+   "ok": true
+  },
+  {
+   "check": "Q-add: out of memory at entity 32",
+   "expected": 84,
+   "observed": 84,
+   "ok": true
+  },
+  {
+   "check": "Q-add: instructions executed by the halted runs",
+   "expected": 22846,
+   "observed": 22846,
+   "ok": true
+  },
+  {
+   "check": "Q-add: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Q-add: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Q-add: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "Q-eq: runs",
+   "expected": 256,
+   "observed": 256,
+   "ok": true
+  },
+  {
+   "check": "Q-eq: halted",
+   "expected": 246,
+   "observed": 246,
+   "ok": true
+  },
+  {
+   "check": "Q-eq: out of memory at entity 32",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "check": "Q-eq: instructions executed by the halted runs",
+   "expected": 25711,
+   "observed": 25711,
+   "ok": true
+  },
+  {
+   "check": "Q-eq: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Q-eq: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Q-eq: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "Q-mul: runs",
+   "expected": 256,
+   "observed": 256,
+   "ok": true
+  },
+  {
+   "check": "Q-mul: halted",
+   "expected": 243,
+   "observed": 243,
+   "ok": true
+  },
+  {
+   "check": "Q-mul: out of memory at entity 32",
+   "expected": 13,
+   "observed": 13,
+   "ok": true
+  },
+  {
+   "check": "Q-mul: instructions executed by the halted runs",
+   "expected": 25047,
+   "observed": 25047,
+   "ok": true
+  },
+  {
+   "check": "Q-mul: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Q-mul: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Q-mul: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "Z-add: runs",
+   "expected": 256,
+   "observed": 256,
+   "ok": true
+  },
+  {
+   "check": "Z-add: halted",
+   "expected": 256,
+   "observed": 256,
+   "ok": true
+  },
+  {
+   "check": "Z-add: out of memory at entity 32",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Z-add: instructions executed by the halted runs",
+   "expected": 12800,
+   "observed": 12800,
+   "ok": true
+  },
+  {
+   "check": "Z-add: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Z-add: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Z-add: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "Z-eq: runs",
+   "expected": 256,
+   "observed": 256,
+   "ok": true
+  },
+  {
+   "check": "Z-eq: halted",
+   "expected": 256,
+   "observed": 256,
+   "ok": true
+  },
+  {
+   "check": "Z-eq: out of memory at entity 32",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Z-eq: instructions executed by the halted runs",
+   "expected": 16418,
+   "observed": 16418,
+   "ok": true
+  },
+  {
+   "check": "Z-eq: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Z-eq: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Z-eq: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "Z-mul: runs",
+   "expected": 256,
+   "observed": 256,
+   "ok": true
+  },
+  {
+   "check": "Z-mul: halted",
+   "expected": 204,
+   "observed": 204,
+   "ok": true
+  },
+  {
+   "check": "Z-mul: out of memory at entity 32",
+   "expected": 52,
+   "observed": 52,
+   "ok": true
+  },
+  {
+   "check": "Z-mul: instructions executed by the halted runs",
+   "expected": 24990,
+   "observed": 24990,
+   "ok": true
+  },
+  {
+   "check": "Z-mul: halted runs with a wrong value",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Z-mul: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "Z-mul: runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "probe N-mul:4,5: status",
+   "expected": "HALTED",
+   "observed": "HALTED",
+   "ok": true
+  },
+  {
+   "check": "probe N-mul:4,5: value",
+   "expected": 20,
+   "observed": 20,
+   "ok": true
+  },
+  {
+   "check": "probe N-mul:4,6: status",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  },
+  {
+   "check": "probe N-add:11,10: status",
+   "expected": "HALTED",
+   "observed": "HALTED",
+   "ok": true
+  },
+  {
+   "check": "probe N-add:11,10: value",
+   "expected": 21,
+   "observed": 21,
+   "ok": true
+  },
+  {
+   "check": "probe N-add:11,11: status",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  },
+  {
+   "check": "probe Z-mul:3,0,1,3: status",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  },
+  {
+   "check": "probe Q-add:1,2,1,3: status",
+   "expected": "HALTED",
+   "observed": "HALTED",
+   "ok": true
+  },
+  {
+   "check": "probe Q-add:1,2,1,3: value",
+   "expected": [
+    5,
+    6
+   ],
+   "observed": [
+    5,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "check": "probe Q-add:1,3,2,3: status",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "question": "Q-0004",
+ "runs_in_all": 2212,
+ "totals": {
+  "N-add": {
+   "backend_divergences": 0,
+   "executed": 11395,
+   "halted": 163,
+   "oom": 6,
+   "other_failure": 0,
+   "runs": 169,
+   "wrong_value": 0
+  },
+  "N-eq": {
+   "backend_divergences": 0,
+   "executed": 9984,
+   "halted": 169,
+   "oom": 0,
+   "other_failure": 0,
+   "runs": 169,
+   "wrong_value": 0
+  },
+  "N-le": {
+   "backend_divergences": 0,
+   "executed": 9893,
+   "halted": 169,
+   "oom": 0,
+   "other_failure": 0,
+   "runs": 169,
+   "wrong_value": 0
+  },
+  "N-mul": {
+   "backend_divergences": 0,
+   "executed": 6593,
+   "halted": 77,
+   "oom": 92,
+   "other_failure": 0,
+   "runs": 169,
+   "wrong_value": 0
+  },
+  "Q-add": {
+   "backend_divergences": 0,
+   "executed": 22846,
+   "halted": 172,
+   "oom": 84,
+   "other_failure": 0,
+   "runs": 256,
+   "wrong_value": 0
+  },
+  "Q-eq": {
+   "backend_divergences": 0,
+   "executed": 25711,
+   "halted": 246,
+   "oom": 10,
+   "other_failure": 0,
+   "runs": 256,
+   "wrong_value": 0
+  },
+  "Q-mul": {
+   "backend_divergences": 0,
+   "executed": 25047,
+   "halted": 243,
+   "oom": 13,
+   "other_failure": 0,
+   "runs": 256,
+   "wrong_value": 0
+  },
+  "Z-add": {
+   "backend_divergences": 0,
+   "executed": 12800,
+   "halted": 256,
+   "oom": 0,
+   "other_failure": 0,
+   "runs": 256,
+   "wrong_value": 0
+  },
+  "Z-eq": {
+   "backend_divergences": 0,
+   "executed": 16418,
+   "halted": 256,
+   "oom": 0,
+   "other_failure": 0,
+   "runs": 256,
+   "wrong_value": 0
+  },
+  "Z-mul": {
+   "backend_divergences": 0,
+   "executed": 24990,
+   "halted": 204,
+   "oom": 52,
+   "other_failure": 0,
+   "runs": 256,
+   "wrong_value": 0
+  }
+ }
+}
