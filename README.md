@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.11.0**, released 2026-12-06.
+**Version 0.12.0**, in progress, draft: this is not a release. The last released version is 0.11.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0008](questions/Q-0008.md) Can a reduction state its own loss on the two-spin control?
   - Decision: Q-0008 is **answered, yes, on this control**: the form can state, as a result of the reduction, that two states are not told apart by the one-spin description and by how much, and does not return one energy.
   - Direction of its changes: neutral
+- Under way: [I-0012](iterations/I-0012.md) Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? · running · on the branch `version/0.12`
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.12`
+  - To be worked on the branch `version/0.13`
 
 ## What has been overturned
 
