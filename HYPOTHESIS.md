@@ -49,12 +49,11 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
 
-1. **Q-0005**, the four states of knowledge on a finite world. It decides part 1. It was blocked by Q-0012, answered in 0.4.0: null can be kept apart by a marker or by a tree, each at a stated price.
-2. **Q-0003**, what existing formalisms already do for part 1, and **Q-0013**, what established methods already do for the reductions of part 3. Neither needs the core and both can run beside Q-0005 on a `research/` branch; they set the novelty of every claim after them.
-3. **Q-0004**, exact numbers on the core, then **Q-0006**, quantities with units and a frame.
-4. **Q-0007**, a change of a system against a change of knowledge.
-5. **Q-0008**, the two-spin reduction that states its loss. It is the first case for part 3.
-6. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule.
-7. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
+1. **Q-0004**, exact numbers on the core, then **Q-0006**, quantities with units and a frame. It unblocks the chain to part 3, and it puts numbers on what the core is for (T-0004). Q-0005, answered in 0.5.0, passed on a case where the energy was a table given to the core.
+2. **Q-0007**, a change of a system against a change of knowledge. It is the first case where an observation does more than remove worlds, so it is where the order independence seen in 0.5.0 can fail.
+3. **Q-0003**, what existing formalisms already do for part 1, and **Q-0013**, what established methods already do for the reductions of part 3. Neither needs the core and both can run beside any of the others on a `research/` branch; they set the novelty of every claim, and it is `unknown` for all of C-0003 to C-0012, so they are due with the next consolidation.
+4. **Q-0008**, the two-spin reduction that states its loss. It is the first case for part 3, unless the author takes the finite-automaton case first (T-0003).
+5. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule.
+6. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
 
 About every third iteration consolidates: after the first three iterations of this queue, claims that are `checked` are turned into `derived` where a proof exists, and the claims whose novelty is `unknown` are searched in the literature. The condition under which the direction is judged empty is under *What would refute it*.

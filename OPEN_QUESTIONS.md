@@ -20,16 +20,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A manifest and a prediction committed first, then a comparison of the core's result with exact fractions computed by a reference sharing no code with the encoder (C-0002), over an enumerated range of small integers and ratios. It is answered *yes* with the largest range that fits and the entities it uses, or *no* with the smallest operation that fails. Host arithmetic is reported separately and is never counted as the core's.
 
-## Q-0005 · Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0005.md)
-
-**Blocked by:** Q-0002, Q-0012
-
-**Blocks:** Q-0007
-
-**What would close it.** The prediction is already written in the protocol: v=2 leaves 6 worlds, adding E=4 leaves 3, adding q=0 leaves 1, adding m=1 leaves 0, which is a contradiction. All 16 subsets and all 24 orderings of the four observations are run, and the reference is direct enumeration. It is answered *yes* if every query returns the exact set, the unconstrained charge stays unknown after mass and speed are inferred, the contradiction is reported as a contradiction, and the answer does not depend on the order. It is answered *no* by the first case where it does.
-
 ## Q-0006 · Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0006.md)
@@ -96,4 +86,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
 - [Q-0002](questions/Q-0002.md) · Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? · answered by I-0003, C-0003
+- [Q-0005](questions/Q-0005.md) · Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? · answered by I-0005, C-0010
 - [Q-0012](questions/Q-0012.md) · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · answered by I-0004, C-0008

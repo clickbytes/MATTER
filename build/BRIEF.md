@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 9: 2 assumed, 7 checked |
-| Questions | 10 open or proposed, of 13 |
-| Decisions | 4 in force, 0 superseded |
-| Iterations | 5: 1 running, 4 closed |
+| Claims | 12: 2 assumed, 10 checked |
+| Questions | 9 open or proposed, of 13 |
+| Decisions | 5 in force, 0 superseded |
+| Iterations | 5: 5 closed |
 | Sources | 0: none |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
-| Changes, by the way each cut | 1 against, 2 for, 5 neutral |
+| Changes, by the way each cut | 1 against, 3 for, 5 neutral |
 
 ## What has been overturned
 
@@ -31,6 +31,9 @@ Nothing yet.
 - [C-0007](../claims/C-0007.md) · computation, checked · On 2026-12-06, with A, B and a marker entity for an explicit null as the first three entities and one further entity per tuple, each of the 121 tuples of arity 0 to 4 over A, B and null, run alone on the pinned core, halted, equalled the reference table and r…
 - [C-0008](../claims/C-0008.md) · computation, checked · On 2026-12-06, a tree in which no identity is an entity and each tuple is a node, reached by following relation labels from a root (the child for appending A at label 0, for B at label 1), held all 31 tuples of arity 0 to 4 over A and B in 31 entities, writte…
 - [C-0009](../claims/C-0009.md) · computation, checked · On 2026-12-06, the same tree with null as the third child (label 2) held the 13 tuples of arity 0 to 2 over A, B and null in 13 entities, as 13 different nodes, so the empty tuple and the tuple of one null, and (A) and (A, null), are kept apart, and all 13 we…
+- [C-0010](../claims/C-0010.md) · computation, checked · On 2026-12-06, with the 18 worlds held as a tree of 18 entities on the pinned core and each of four observations (speed is 2, energy is 4, charge is 0, mass is 1) applied as cuts of links by the core, 18, 6, 3, 1 and 0 worlds remained after 0 to 4 observation…
+- [C-0011](../claims/C-0011.md) · computation, checked · On the same world, run and classification as C-0010, a charge not given was classified UNKNOWN over -1, 0 and +1 after the observations speed is 2 and energy is 4, and not EXACT 0; a state in which no world remained was classified CONTRADICTION in every query…
+- [C-0012](../claims/C-0012.md) · computation, checked · On 2026-12-06 the whole case, building the 18 worlds and applying the four observations in the canonical order, took 18 entities (of 32), 86 executed instructions (the program writes 87 with the one skipped), 18 allocations, 55 relation writes and 61 searches…
 
 ## Open questions
 
@@ -38,7 +41,6 @@ Nothing yet.
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | proposed | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
 | [Q-0004](../questions/Q-0004.md) | Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? | proposed | data | A manifest and a prediction committed first, then a comparison of the core's result with exact fractions computed by a reference sharing no code with the encoder (C-0002), over an enumerated range of small integers and… |
-| [Q-0005](../questions/Q-0005.md) | Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? | proposed | data | The prediction is already written in the protocol: v=2 leaves 6 worlds, adding E=4 leaves 3, adding q=0 leaves 1, adding m=1 leaves 0, which is a contradiction. All 16 subsets and all 24 orderings of the four observatio… |
 | [Q-0006](../questions/Q-0006.md) | Can quantities with units and a frame be carried so that a dimension error is refused and not computed? | proposed | data | The CTX-D case: conversions, an affine temperature, dimension errors, division by zero and a law that can be inverted in two ways, compared with exact fractions and with a reference that shares no code with the candidat… |
 | [Q-0007](../questions/Q-0007.md) | Can a change of a system and a change of what is known about it be kept apart in one description? | proposed | data | The CTX-E regression cases (a constant-acceleration control and a balanced-friction case with x=0, v=2, m=1, net force 0, dt=3 giving x=6), plus a pair that differs only in whether a step was a change or an observation,… |
 | [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |
@@ -49,7 +51,7 @@ Nothing yet.
 
 ## Iterations under way
 
-- [I-0005](../iterations/I-0005.md) · running · Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? · on Q-0005
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -59,6 +61,6 @@ Nothing yet.
 
 ## Latest released changes
 
-**0.4.0 (2026-12-06)**
+**0.5.0 (2026-12-06)**
 
-- [for] Both limits found in 0.3 have a way round, each at a stated price, on the same pinned core (C-0007 to C-0009). A marker entity keeps an explicit null apart from a missing argument in all 121 tuples of arity 0 to 4 over A, B and null, and costs one tuple of room. A tree in which a tuple is a node holds all 31 tuples in 31 entities, where the direct encoding held 30, and each is found by a lookup run on the core. No encoding tried holds the 121 tuples at once, which is a bound by counting. Nothing was overturned; this tests part 2 again on one small domain and is not evidence for parts 1 or 3.
+- [for] The first test of part 1 passed, on the case drafted for it and with every number written before the run (C-0010 to C-0012). The 18 worlds of mass, speed and charge were held as a tree on the pinned core, four observations cut it, and in all 120 states of the 24 orders of the observations unknown, exact, contradictory, inapplicable and absent were read apart; a charge that was not given was never read as zero, and the answer did not depend on the order. Nothing was overturned. The test could have failed on three counts and did not, but the observations here only remove worlds, so they commute by construction; whether the form keeps this when a change of the system and a change of knowledge are mixed is Q-0007. A first negative control did not see a fault because the reference shared code with the reading; it was fixed before the claims were recorded.
