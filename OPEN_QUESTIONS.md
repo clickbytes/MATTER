@@ -44,6 +44,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
+## Q-0015 · Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0015.md)
+
+**What would close it.** A frozen manifest of one six-state automaton and five candidate partitions, a reference that shares no code with the encoder, the prediction committed first. Answered *yes* if each candidate gets the outcome of the reference, and *no* by the first candidate that is reported lossless while it merges states of different behaviour. The established counterpart is partition refinement, so novelty is `known`; the claim is that the form can hold it.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

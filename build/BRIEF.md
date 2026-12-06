@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 36: 2 assumed, 9 reported, 22 checked, 3 derived |
-| Questions | 5 open or proposed, of 14 |
+| Questions | 6 open or proposed, of 15 |
 | Decisions | 5 in force, 0 superseded |
 | Iterations | 13: 13 closed |
 | Sources | 24: 24 secondary |
@@ -68,6 +68,7 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0015](../questions/Q-0015.md) | Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? | proposed | data | A frozen manifest of one six-state automaton and five candidate partitions, a reference that shares no code with the encoder, the prediction committed first. Answered *yes* if each candidate gets the outcome of the refe… |
 
 ## Iterations under way
 
