@@ -17,16 +17,15 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.6.0**, in progress, draft: this is not a release. The last released version is 0.5.0, on 2026-12-06.
+**Version 0.6.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0005](iterations/I-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
-  - Question: [Q-0005](questions/Q-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
-  - Decision: Q-0005 is answered: *yes*, on this world.
-  - Direction of its changes: for
-- Under way: [I-0006](iterations/I-0006.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? · running · on the branch `version/0.6`
-- Recommended next: [Q-0006](questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
+- Last closed iteration: [I-0006](iterations/I-0006.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
+  - Question: [Q-0004](questions/Q-0004.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
+  - Decision: Q-0004 is answered: *yes, for classroom numbers*.
+  - Direction of its changes: against
+- Recommended next: [Q-0007](questions/Q-0007.md) Can a change of a system and a change of what is known about it be kept apart in one description?
   - Needs: data
   - To be worked on the branch `version/0.7`
 
@@ -36,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-12 claims stand: 2 assumed, 10 checked.
+15 claims stand: 2 assumed, 13 checked.
 
 No claim is derived yet.
 
@@ -52,23 +51,28 @@ No claim is derived yet.
 - [C-0010](claims/C-0010.md) · computation, checked · On 2026-12-06, with the 18 worlds held as a tree of 18 entities on the pinned core and each of four observations (speed is 2, energy is 4, charge is 0, mass is 1) applied as cuts of links by the core, 18, 6, 3, 1 and 0 worlds remained afte…
 - [C-0011](claims/C-0011.md) · computation, checked · On the same world, run and classification as C-0010, a charge not given was classified UNKNOWN over -1, 0 and +1 after the observations speed is 2 and energy is 4, and not EXACT 0; a state in which no world remained was classified CONTRADI…
 - [C-0012](claims/C-0012.md) · computation, checked · On 2026-12-06 the whole case, building the 18 worlds and applying the four observations in the canonical order, took 18 entities (of 32), 86 executed instructions (the program writes 87 with the one skipped), 18 allocations, 55 relation wr…
+- [C-0013](claims/C-0013.md) · computation, checked · On 2026-12-06, with a natural number n held as a chain of n entities (label 0 to the next, zero as null), loops of the core's own instructions added, multiplied, tested for equality and ordered every pair x, y in 0..12: of 169 pairs, addit…
+- [C-0014](claims/C-0014.md) · computation, checked · On the same runs, with an integer held as a pair of naturals (p, n) meaning p - n and a positive rational as a pair (numerator, denominator), neither reduced, the core added, multiplied and compared them by loops of its own instructions: i…
+- [C-0015](claims/C-0015.md) · computation, checked · On the same runs the numbers that fit on the core are of classroom size.
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0007 Can a change of a system and a change of what is known about it be kept apart in one description?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.6.0 | 2026-12-06 | [I-0006](iterations/I-0006.md) | Q-0004 Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? | Q-0004 is answered: *yes, for classroom numbers*. | no | against | [v0.6.0](https://github.com/clickbytes/MATTER/tree/v0.6.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.6.0) |
 | 0.5.0 | 2026-12-06 | [I-0005](iterations/I-0005.md) | Q-0005 Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? | Q-0005 is answered: *yes*, on this world. | no | for | [v0.5.0](https://github.com/clickbytes/MATTER/tree/v0.5.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.5.0) |
 | 0.4.0 | 2026-12-06 | [I-0004](iterations/I-0004.md) | Q-0012 Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? | Q-0012 is answered: *yes*, by the tree, for the 31 tuples held at once; null is kept apart by the marker for all 121 tuples and by the tree for those that fit, each at a stated price; and no encoding tried holds 121 tuples in 32 entities,… | no | for | [v0.4.0](https://github.com/clickbytes/MATTER/tree/v0.4.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.4.0) |
 | 0.3.0 | 2026-12-06 | [I-0003](iterations/I-0003.md) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? | Part 2 of the formulation passed its smallest test and is not narrowed: the case could have failed, and the counterexample would have been the smallest failing tuple. | no | neutral | [v0.3.0](https://github.com/clickbytes/MATTER/tree/v0.3.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-06 | [I-0002](iterations/I-0002.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | D-0002: the formulation is adopted as a direction, with `formulation: changed`. | yes | neutral | [v0.2.0](https://github.com/clickbytes/MATTER/tree/v0.2.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.2.0) |
-| 0.1.0 | 2026-12-06 | [I-0001](iterations/I-0001.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | The iteration closes without a formulation, by the branch of the prediction that says to leave the question open rather than restrict the scope: the draft is not yet bounded enough for a restriction to mean anything. | no | neutral | [v0.1.0](https://github.com/clickbytes/MATTER/tree/v0.1.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.1.0) |
+
+The 5 newest of 6. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
