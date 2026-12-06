@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.10.0** · a research programme, not peer reviewed
+**Version 0.11.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 27: 2 assumed, 6 reported, 19 checked |
 | Questions | 6 open or proposed, of 13 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 10: 10 closed |
+| Iterations | 11: 1 running, 10 closed |
 | Sources | 19: 19 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
 | Changes, by the way each cut | 4 against, 4 for, 6 neutral |
@@ -63,7 +63,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0011](../iterations/I-0011.md) · running · Can a reduction state its own loss on the two-spin control? · on Q-0008
 
 ## What waits for a decision or for someone outside
 

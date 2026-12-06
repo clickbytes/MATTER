@@ -1,0 +1,212 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-F, the two-spin half",
+ "question": "Q-0008",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c, unchanged; the add and chain helpers of analysis/q0004/run.py",
+ "world_model": [
+  "H = J/4 (XX + YY + ZZ), J = 1 declared",
+  "states in the span of 01 and 10, with entries of v in {-1, 0, 1}; singlet S = (0,1,-1,0), triplet T = (0,1,1,0), U = (0,1,0,0), V = (0,0,1,0)",
+  "rho = v v^T unnormalised; the unit of an energy is 1/8 of J and holds for vectors of squared norm 2",
+  "the one-spin state is the partial trace over the second spin; with the vectors in the span it is the diagonal of the block, labels 0 and 3"
+ ],
+ "states": {
+  "S": {
+   "vector": [
+    0,
+    1,
+    -1,
+    0
+   ],
+   "rho_block_signs": [
+    1,
+    -1,
+    -1,
+    1
+   ],
+   "one_spin_state": [
+    [
+     "1/2",
+     "0"
+    ],
+    [
+     "0",
+     "1/2"
+    ]
+   ],
+   "energy_in_J": "-3/4"
+  },
+  "T": {
+   "vector": [
+    0,
+    1,
+    1,
+    0
+   ],
+   "rho_block_signs": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "one_spin_state": [
+    [
+     "1/2",
+     "0"
+    ],
+    [
+     "0",
+     "1/2"
+    ]
+   ],
+   "energy_in_J": "1/4"
+  },
+  "U": {
+   "vector": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "rho_block_signs": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "one_spin_state": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "0"
+    ]
+   ],
+   "energy_in_J": null
+  },
+  "V": {
+   "vector": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "rho_block_signs": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "one_spin_state": [
+    [
+     "0",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ]
+   ],
+   "energy_in_J": null
+  }
+ },
+ "operators_block_signs": {
+  "XX": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "YY": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "ZZ": [
+   -1,
+   0,
+   0,
+   -1
+  ]
+ },
+ "encoding": "a block is an entity whose label 2r+c holds the sign token of the element (r, c) of the 2x2 block on (01, 10), null for zero; the tokens are two entities PLUS and MINUS. The core compares the one-spin states, checks the symmetry of each block, forms every product sign of an operator element and a state element, counts the units into two chains (A: plus on the right state and minus on the left, B the reverse), walks the two chains together to the difference and halves it. Outcome: a marker entity, label 0 the sign token if the one-spin states are equal, label 1 if both blocks are symmetric, label 2 the chain of the bound, label 3 the token if the single value is refused",
+ "host_work": "writing the tokens, the blocks of the states and of the operators, and reading the outcome",
+ "pairs": {
+  "ST": {
+   "left": "S",
+   "right": "T",
+   "expected": {
+    "same_one_spin_state": true,
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 4,
+    "single_value_refused": true
+   }
+  },
+  "TS": {
+   "left": "T",
+   "right": "S",
+   "expected": {
+    "same_one_spin_state": true,
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 4,
+    "single_value_refused": true
+   }
+  },
+  "SS": {
+   "left": "S",
+   "right": "S",
+   "expected": {
+    "same_one_spin_state": true,
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "single_value_refused": false
+   }
+  },
+  "TT": {
+   "left": "T",
+   "right": "T",
+   "expected": {
+    "same_one_spin_state": true,
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "single_value_refused": false
+   }
+  },
+  "SU": {
+   "left": "S",
+   "right": "U",
+   "expected": {
+    "same_one_spin_state": false,
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "single_value_refused": false
+   }
+  },
+  "UV": {
+   "left": "U",
+   "right": "V",
+   "expected": {
+    "same_one_spin_state": false,
+    "hermitian": true,
+    "loss_bound_in_eighths_of_J": 0,
+    "single_value_refused": false
+   }
+  }
+ },
+ "not_tested": [
+  "positivity and trace in the core (the vectors are real and rho = v v^T, positive by construction, which is not a check)",
+  "complex amplitudes and a J other than 1",
+  "states outside the span of 01 and 10, and entries other than -1, 0, 1",
+  "the second half of CTX-F, two states with the same density and opposite currents in a periodic box"
+ ],
+ "seed": "none"
+}

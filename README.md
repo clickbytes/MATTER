@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.10.0**, released 2026-12-06.
+**Version 0.11.0**, in progress, draft: this is not a release. The last released version is 0.10.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0006](questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
   - Decision: Q-0006 is **answered, yes, on this small case**: the form can hold dimension, unit and frame and refuse the ill-formed inputs, with the limits above.
   - Direction of its changes: neutral
-- Recommended next: [Q-0008](questions/Q-0008.md) Can a reduction state its own loss on the two-spin control?
+- Under way: [I-0011](iterations/I-0011.md) Can a reduction state its own loss on the two-spin control? · running · on the branch `version/0.11`
+- Recommended next: [Q-0003](questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
   - Needs: data
-  - To be worked on the branch `version/0.11`
+  - To be worked on the branch `version/0.12`
 
 ## What has been overturned
 
