@@ -16,7 +16,7 @@ Nothing.
 
 ## Work that needs someone or something outside
 
-Nothing.
+- [T-0006](tasks/T-0006.md) · Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 · needs access · raised in 0.8.0
 
 ## Blocked
 

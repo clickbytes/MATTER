@@ -66,6 +66,7 @@ No claim is derived yet.
 | Needs | Open |
 | --- | --- |
 | data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0006 Can quantities with units and a frame be carried so that a dimension error is refused and not computed?<br>Q-0008 Can a reduction state its own loss on the two-spin control?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
+| access | T-0006 Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
 ## Recent versions

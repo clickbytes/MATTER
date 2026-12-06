@@ -62,4 +62,6 @@ flowchart LR
 
 ## Other open tasks
 
-None.
+| Task | What |
+| --- | --- |
+| [T-0006](../tasks/T-0006.md) | Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
