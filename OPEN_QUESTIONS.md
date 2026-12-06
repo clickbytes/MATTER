@@ -44,6 +44,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
+## Q-0018 · Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0018.md)
+
+**What would close it.** The same runs as 0.18 in a bit-chain encoding, a prediction first: the lines in one common unit, the table of three levels with one and with all three line checks, the orbital counts and the spin counts for n = 1 to 6. Answered *yes, to a stated level* when the table fits and the counts reach a stated n, and *no* if the demand formulas are wrong or the sums need more than the closed form says.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

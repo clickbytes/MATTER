@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 46: 2 assumed, 12 reported, 28 checked, 4 derived |
-| Questions | 5 open or proposed, of 17 |
+| Questions | 6 open or proposed, of 18 |
 | Decisions | 6 in force, 0 superseded |
 | Iterations | 18: 18 closed |
 | Sources | 27: 27 secondary |
@@ -78,6 +78,7 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0018](../questions/Q-0018.md) | Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop? | open | data | The same runs as 0.18 in a bit-chain encoding, a prediction first: the lines in one common unit, the table of three levels with one and with all three line checks, the orbital counts and the spin counts for n = 1 to 6.… |
 
 ## Iterations under way
 
