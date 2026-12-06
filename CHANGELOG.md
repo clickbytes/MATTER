@@ -6,6 +6,12 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.3.0 (2026-12-06)
+
+- [for] The smallest test of part 2 of the formulation passed: each of the 31 ordered tuples of arity 0 to 4 over two identities was written to the pinned core, read back from its final state and found equal to the reference, with the C and the assembly executor in agreement and nothing done outside the core between its first instruction and its last (C-0003). It is a case that could have failed, for one encoding, and is not evidence for parts 1 or 3. Nothing was overturned.
+
+- [against] The direct encoding of a tuple is restricted three ways, none of which refutes a part of the formulation: holding the 31 tuples at once fails at the 31st on the 32-entity limit (C-0004), arity 5 is refused by the loader (C-0005), and a trailing null is the same as an absent argument, 121 tuples giving 81 encodings (C-0006). The last counts against the encoding for part 1, which needs the two kept apart; the remedy is Q-0012. The pinned core was also built and reproduced its own reported check (T-0002).
+
 ## 0.2.0 (2026-12-06)
 
 - [neutral] The hypothesis has its first formulation, loose on purpose (D-0002): relations in context as the form of what is known about a system, one small fixed core that stores and transforms such descriptions with all outside work shown, and reductions across scales that say what they keep and lose. Each part carries what would count against it, and the direction has a condition under which it is judged empty. Nothing was tested. Q-0001 is answered; the assumptions are C-0001 and C-0002; The queue is recorded as ten questions and one task, with their blockers, Q-0002 first. Nothing was overturned: I-0001 had left the question open for want of a bounded formulation, and this answers it the other way, with a loose one.

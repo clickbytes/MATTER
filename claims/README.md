@@ -8,3 +8,7 @@ One file per claim. A claim changes status, never statement; a wrong claim stays
 | --- | --- | --- | --- | --- | --- |
 | [C-0001](../claims/C-0001.md) | MATTER takes the NOVA relational machine at one pinned revision as its fixed core, with the limits NOVA reports | assumption | assumed | unknown | not compared |
 | [C-0002](../claims/C-0002.md) | Every MATTER test case is finite and is decided by a reference that shares no code with the candidate | assumption | assumed | unknown | not compared |
+| [C-0003](../claims/C-0003.md) | Each of the 31 ordered tuples of arity 0 to 4 over two identities, written to the pinned core, is read back unchanged and the 31 encodings are distinct | computation | checked | unknown | not compared |
+| [C-0004](../claims/C-0004.md) | Holding two identities and all 31 tuples in the pinned core at once fails with out-of-memory at the 31st tuple, because 33 entities are needed and the limit is 32 | computation | checked | unknown | not compared |
+| [C-0005](../claims/C-0005.md) | The pinned core's loader refuses a write to relation label 4, so a tuple of arity 5 cannot be written by the direct encoding | computation | checked | unknown | not compared |
+| [C-0006](../claims/C-0006.md) | The direct encoding cannot keep an explicit null argument apart from a shorter tuple: 121 tuples over A, B and null give 81 label vectors | computation | checked | unknown | not compared |

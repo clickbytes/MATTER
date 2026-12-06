@@ -6,7 +6,8 @@ One row per released version, newest first. Computed from `CHANGELOG.md`, the it
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.3.0 | 2026-12-06 | [I-0003](iterations/I-0003.md) | Q-0002 Can ordered tuples of arity 0 to 4 be written to the pinned core and read back with no work hidden outside it? | Part 2 of the formulation passed its smallest test and is not narrowed: the case could have failed, and the counterexample would have been the smallest failing tuple. | no | neutral | [v0.3.0](https://github.com/clickbytes/MATTER/tree/v0.3.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.3.0) |
 | 0.2.0 | 2026-12-06 | [I-0002](iterations/I-0002.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | D-0002: the formulation is adopted as a direction, with `formulation: changed`. | yes | neutral | [v0.2.0](https://github.com/clickbytes/MATTER/tree/v0.2.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.2.0) |
 | 0.1.0 | 2026-12-06 | [I-0001](iterations/I-0001.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | The iteration closes without a formulation, by the branch of the prediction that says to leave the question open rather than restrict the scope: the draft is not yet bounded enough for a restriction to mean anything. | no | neutral | [v0.1.0](https://github.com/clickbytes/MATTER/tree/v0.1.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.1.0) |
 
-In progress: version 0.3.0, on the branch `version/0.3`; not released.
+No version is in progress.
