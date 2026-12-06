@@ -50,7 +50,7 @@ class Q0008(unittest.TestCase):
 
     def test_the_saved_result_is_what_the_script_writes(self):
         code, result = self.run_with("clean")
-        self.assertEqual(code, 1)        # four runs of the manifest were not loaded by the core: not as predicted
+        self.assertEqual(code, 0)        # since 0.22: the four runs of levels 63 and 64 are loaded (the driver's buffer was enlarged)
         with open(SAVED, encoding="utf-8") as f:
             self.assertEqual(json.load(f), result)
 
@@ -69,10 +69,13 @@ class Q0008(unittest.TestCase):
                 else:
                     self.assertEqual((got["status"], got["error"]), ("FAILED", "OOM"), (op, n))
 
-    def test_the_longest_programs_are_not_loaded(self):
-        _, result = self.run_with("loader")
-        for key in ("IP1:63", "IP1:64", "IP2:63", "IP2:64"):
-            self.assertEqual(result["observed"][key]["status"], "NOT LOADED")
+    def test_the_limit_at_level_64_is_where_the_formula_puts_it(self):
+        _, result = self.run_with("level64")
+        obs = result["observed"]
+        self.assertEqual((obs["IP2:63"]["status"], obs["IP2:63"]["allocations"], obs["IP2:63"]["value"]), ("HALTED", 32, True))
+        self.assertEqual((obs["IP2:64"]["status"], obs["IP2:64"]["error"]), ("FAILED", "OOM"))
+        for key in ("IP1:63", "IP1:64"):
+            self.assertEqual(obs[key]["status"], "FAILED")
 
     def test_a_rewrite_that_leaves_old_bits_is_seen(self):
         _, result = self.run_with("stale", STALE_BITS=True)

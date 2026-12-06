@@ -1,0 +1,110 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-H4, the orbital count by a loop that ends on the answer",
+ "checks": [
+  {
+   "check": "runs",
+   "expected": 11,
+   "observed": 11,
+   "ok": true
+  },
+  {
+   "check": "halted",
+   "expected": 9,
+   "observed": 9,
+   "ok": true
+  },
+  {
+   "check": "out of memory at entity 32",
+   "expected": 2,
+   "observed": 2,
+   "ok": true
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "the highest level counted by the loop",
+   "expected": 45,
+   "observed": 45,
+   "ok": true
+  },
+  {
+   "check": "runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "observed": {
+  "IP4:1": {
+   "allocations": 6,
+   "entities": 6,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP4:16": {
+   "allocations": 26,
+   "entities": 26,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP4:2": {
+   "allocations": 11,
+   "entities": 11,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP4:3": {
+   "allocations": 14,
+   "entities": 14,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP4:4": {
+   "allocations": 16,
+   "entities": 16,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP4:40": {
+   "allocations": 32,
+   "entities": 32,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP4:44": {
+   "allocations": 32,
+   "entities": 32,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP4:45": {
+   "allocations": 32,
+   "entities": 32,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP4:46": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "IP4:47": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "IP4:8": {
+   "allocations": 21,
+   "entities": 21,
+   "status": "HALTED",
+   "value": true
+  }
+ },
+ "question": "Q-0021"
+}

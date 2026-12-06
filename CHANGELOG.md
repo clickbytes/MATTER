@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.22.0 (2026-12-06)
+
+- [against] **A correction to 0.21.** The refusal of the programs for levels 63 and 64, which 0.21 attributed to the core, was the 64 KiB line buffer of the test driver of this repository (Q-0021, C-0055); C-0053 is withdrawn. With the buffer enlarged every earlier result regenerates unchanged, the frozen prediction of Q-0020 holds (the count with a rewritten addend halts at level 63 in 32 entities and fails at 64, C-0056) and a loop that ends on the answer reaches level 45 (C-0057). So capacity does not stop the hydrogen levels before level 45; what stops Q-0009 is a multiplication and a ratio on bit chains (T-0007). Formulation unchanged.
+
 ## 0.21.0 (2026-12-06)
 
 - [against] The limit on the orbital counts was the routine's and not the core's (Q-0020, C-0052 to C-0054). A sum done in place counts to level 6 on the 32-entity core, a rewritten addend to at least level 24 and a looped routine to level 16, where the fresh sums of 0.19 stopped at level 4. **C-0049, which put the limit in the core's lack of deallocation, is refuted in that half.** The run is not as predicted: the core refused the programs for levels 63 and 64 (a program-length cap between 1,612 and 2,182 instructions, not foreseen), so the limit at level 64 is untested; the looped runs were added after the first run and are flagged. Formulation unchanged.

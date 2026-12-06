@@ -4,7 +4,7 @@
 
 The next steps as a graph, computed from the questions' `blocks` and `blocked_by` and from *What remains* in [HYPOTHESIS.md](../HYPOTHESIS.md). An arrow runs from a question to what it blocks. Green is answered, yellow is ready now, grey waits for a blocker, and a double border waits for the author. It is regenerated at the end of every iteration.
 
-Version 0.21.0, released. The next iteration is `version/0.22`.
+Version 0.22.0, released. The next iteration is `version/0.23`.
 
 ## Graph
 
@@ -60,3 +60,4 @@ flowchart LR
 | Task | What |
 | --- | --- |
 | [T-0006](../tasks/T-0006.md) | Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
+| [T-0007](../tasks/T-0007.md) | Write a multiplication on bit chains and a ratio of two bit chains, so that the radial probability and the reduced mass of Q-0009 can be carried as exact rationals with squares |

@@ -41,7 +41,7 @@ static void print_state(const RelState *s) {
 }
 
 int main(void) {
-    static char line[1 << 16];
+    static char line[1 << 20];
     while (fgets(line, sizeof line, stdin)) {
         char *name = strtok(line, " \t\r\n");
         char *hex = strtok(NULL, " \t\r\n");
