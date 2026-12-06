@@ -57,3 +57,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0014](questions/Q-0014.md) · Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? · answered by I-0012
 - [Q-0015](questions/Q-0015.md) · Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? · answered by I-0014
 - [Q-0016](questions/Q-0016.md) · Which checked claims of 0.13 to 0.15 have a proof for every input? · answered by I-0016
+- [Q-0017](questions/Q-0017.md) · Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? · answered by I-0017

@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.16.0** · a research programme, not peer reviewed
+**Version 0.17.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
 | Claims | 43: 2 assumed, 12 reported, 25 checked, 4 derived |
-| Questions | 5 open or proposed, of 16 |
+| Questions | 5 open or proposed, of 17 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 16: 16 closed |
+| Iterations | 17: 17 closed |
 | Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 6 against, 4 for, 10 neutral |
+| Changes, by the way each cut | 6 against, 4 for, 11 neutral |
 
 ## What has been overturned
 
@@ -89,6 +89,6 @@ None.
 
 ## Latest released changes
 
-**0.16.0 (2026-12-06)**
+**0.17.0 (2026-12-06)**
 
-- [neutral] Consolidation after 0.13 to 0.15 (Q-0016, C-0043). The condition behind the automaton case, that a partition whose blocks agree on acceptance and on the block of each successor keeps the language, now has a proof for every automaton and an exhaustive test over the 203 partitions of the six states; it is sufficient and not necessary (one partition keeps the language without meeting it). The other results since 0.12 are facts about cases or readings and have no general proof. No novelty was changed. Nothing was refuted.
+- [neutral] The missing bibliographic data of three sources were found (Q-0017): the authors and venue of S-0019, the title and venue of S-0024 and the authors of one paper behind S-0025. Their reading level stays `secondary`, no claim changed, and the data come from search results and were not checked against the publishers. Nothing was refuted.

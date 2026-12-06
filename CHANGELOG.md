@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.17.0 (2026-12-06)
+
+- [neutral] The missing bibliographic data of three sources were found (Q-0017): the authors and venue of S-0019, the title and venue of S-0024 and the authors of one paper behind S-0025. Their reading level stays `secondary`, no claim changed, and the data come from search results and were not checked against the publishers. Nothing was refuted.
+
 ## 0.16.0 (2026-12-06)
 
 - [neutral] Consolidation after 0.13 to 0.15 (Q-0016, C-0043). The condition behind the automaton case, that a partition whose blocks agree on acceptance and on the block of each successor keeps the language, now has a proof for every automaton and an exhaustive test over the 203 partitions of the six states; it is sufficient and not necessary (one partition keeps the language without meeting it). The other results since 0.12 are facts about cases or readings and have no general proof. No novelty was changed. Nothing was refuted.

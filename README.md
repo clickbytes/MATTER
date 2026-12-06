@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.16.0**, released 2026-12-06.
+**Version 0.17.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0016](iterations/I-0016.md) Which checked claims of 0.13 to 0.15 have a proof for every input?
-  - Question: [Q-0016](questions/Q-0016.md) Which checked claims of 0.13 to 0.15 have a proof for every input?
-  - Decision: Q-0016 is answered: one theorem derived, the rest stay `checked` or `reported`.
+- Last closed iteration: [I-0017](iterations/I-0017.md) Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them?
+  - Question: [Q-0017](questions/Q-0017.md) Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them?
+  - Decision: Q-0017 is answered.
   - Direction of its changes: neutral
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.17`
+  - To be worked on the branch `version/0.18`
 
 ## What has been overturned
 
@@ -93,13 +93,13 @@ Nothing has been refuted yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.17.0 | 2026-12-06 | [I-0017](iterations/I-0017.md) | Q-0017 Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? | Q-0017 is answered. | no | neutral | [v0.17.0](https://github.com/clickbytes/MATTER/tree/v0.17.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.17.0) |
 | 0.16.0 | 2026-12-06 | [I-0016](iterations/I-0016.md) | Q-0016 Which checked claims of 0.13 to 0.15 have a proof for every input? | Q-0016 is answered: one theorem derived, the rest stay `checked` or `reported`. | no | neutral | [v0.16.0](https://github.com/clickbytes/MATTER/tree/v0.16.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.16.0) |
 | 0.15.0 | 2026-12-06 | [I-0015](iterations/I-0015.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 17 works; there is no further pass to make without the full texts (T-0006), and the next search would add summaries to summaries. | no | against | [v0.15.0](https://github.com/clickbytes/MATTER/tree/v0.15.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.15.0) |
 | 0.14.0 | 2026-12-06 | [I-0014](iterations/I-0014.md) | Q-0015 Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? | Q-0015 is **answered, yes, on this automaton**: the form can check a reduction by its own instructions and say what breaks, in the same description as what is kept. | no | neutral | [v0.14.0](https://github.com/clickbytes/MATTER/tree/v0.14.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.14.0) |
 | 0.13.0 | 2026-12-06 | [I-0013](iterations/I-0013.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 14 works. | no | against | [v0.13.0](https://github.com/clickbytes/MATTER/tree/v0.13.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.13.0) |
-| 0.12.0 | 2026-12-06 | [I-0012](iterations/I-0012.md) | Q-0014 Which checked claims of the programme have a proof, and which claims of unknown novelty are covered by the literature already searched? | Q-0014 is answered: three claims are derived, the rest stay `checked`, and no novelty is changed before the full texts are read. | no | neutral | [v0.12.0](https://github.com/clickbytes/MATTER/tree/v0.12.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.12.0) |
 
-The 5 newest of 16. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 17. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
