@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.19.0** · a research programme, not peer reviewed
+**Version 0.20.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -80,6 +80,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0047](../claims/C-0047.md) | On the pinned core, a number stored as a chain of its bits holds the three lowest hydrogen levels in one unit (36, 9, 4) in 14 entities, where the unary chains needed 49, and with the line 2-3 checked 21 entities; the lines 1-2 and 1-3 check in the unit 36 in 22 entities each | computation | checked | known | not compared |
 | [C-0048](../claims/C-0048.md) | On the pinned core, with the bit-chain encoding the table with all three lines checked (44 entities) and the orbital counts of level 5 (36) and 6 (47), with or without spin, still end in out of memory at entity 32; the counts by successive sums reach level 4 (27 entities, 28 with spin) where the unary counts reached level 3 | computation | checked | known | not compared |
 | [C-0049](../claims/C-0049.md) | The capacity that limits the hydrogen runs on the core is the absence of deallocation as much as the encoding of a number: changing the encoding of a number from unary to bits moved the table of three levels into reach and moved the counts by one level, because each sum allocates a new chain and none is freed | observation | checked | known | not compared |
+| [C-0050](../claims/C-0050.md) | On a core of 32 entities that frees none, the count of the orbitals of level n by successive sums needs more than 32 entities for every n >= 4 with a number stored as a chain of n entities (3n^2 + n entities, 3n^2 - 1 for the states with spin), given the allocation counts of the routines | theorem | derived | known | not compared |
+| [C-0051](../claims/C-0051.md) | On a core of 32 entities that frees none, the count of the orbitals of level n by successive sums needs more than 32 entities for every n >= 5 with a number stored as a chain of its bits (36 entities at n = 5, 37 for the states with spin, increasing in n), given the allocation counts of the routines | theorem | derived | known | not compared |
 
 ## 3. What is open
 
@@ -92,4 +94,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0019](../questions/Q-0019.md) | Consolidation after 0.17 to 0.19: which of the checked claims added since state a fact that a short proof gives for every input and not only for the cases run? | open | data | A proof in `proofs/` for a new claim of type `theorem`, status `derived`, with a test of the formula it uses, for each fact that has one; the list of what has none. No novelty is changed while every source is `secondary… |
