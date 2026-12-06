@@ -8,4 +8,4 @@ One row per released version, newest first. Computed from `CHANGELOG.md`, the it
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0.1.0 | 2026-12-06 | [I-0001](iterations/I-0001.md) | Q-0001 What is the hypothesis, stated so that an observation could refute it? | The iteration closes without a formulation, by the branch of the prediction that says to leave the question open rather than restrict the scope: the draft is not yet bounded enough for a restriction to mean anything. | no | neutral | [v0.1.0](https://github.com/clickbytes/MATTER/tree/v0.1.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.1.0) |
 
-No version is in progress.
+In progress: version 0.2.0, on the branch `version/0.2`; not released.

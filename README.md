@@ -11,7 +11,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.1.0**, released 2026-12-06.
+**Version 0.2.0**, in progress, draft: this is not a release. The last released version is 0.1.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -19,9 +19,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
   - Decision: The iteration closes without a formulation, by the branch of the prediction that says to leave the question open rather than restrict the scope: the draft is not yet bounded enough for a restriction to mean anything.
   - Direction of its changes: neutral
-- Recommended next: [Q-0001](questions/Q-0001.md) What is the hypothesis, stated so that an observation could refute it?
-  - Needs: author
-  - To be worked on the branch `version/0.2`
+- Under way: [I-0002](iterations/I-0002.md) What is the hypothesis, stated so that an observation could refute it? · running · on the branch `version/0.2`
+- No question is open to be taken next.
 
 ## What has been overturned
 
