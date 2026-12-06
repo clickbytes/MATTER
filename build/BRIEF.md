@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.18.0** · a research programme, not peer reviewed
+**Version 0.19.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 46: 2 assumed, 12 reported, 28 checked, 4 derived |
-| Questions | 6 open or proposed, of 18 |
+| Claims | 49: 2 assumed, 12 reported, 31 checked, 4 derived |
+| Questions | 5 open or proposed, of 18 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 18: 18 closed |
+| Iterations | 19: 19 closed |
 | Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 6 against, 4 for, 12 neutral |
+| Changes, by the way each cut | 6 against, 4 for, 13 neutral |
 
 ## What has been overturned
 
@@ -68,6 +68,9 @@ Nothing yet.
 - [C-0044](../claims/C-0044.md) · computation, checked · The lines 1-2 (1 + 3 = 4 in Ry/4), 1-3 (1 + 8 = 9 in Ry/9) and 2-3 (4 + 5 = 9 in Ry/36) check on the core as sums of chains, a line of 2 units against 4 is refused, and the orbitals of levels 1, 2 and 3 counted as 1 + 3 + ... + (2n - 1) equal n*n (1, 4, 9) wi…
 - [C-0045](../claims/C-0045.md) · computation, checked · The three levels n = 1, 2, 3 in the one unit 36 (chains of 36, 9 and 4: 49 entities), the orbitals of level 4 counted as in C-0044 (52 entities) and the same with spin (47) each end in out of memory at entity 32 on the core, as the demand formulas predicted;…
 - [C-0046](../claims/C-0046.md) · observation, checked · This pass carries the discrete levels of hydrogen as a law, a unit and a count, and the manifest states five things the description leaves out: the splitting of levels of equal n (the model gives 2s and 2p one energy), hyperfine structure, the finite mass of…
+- [C-0047](../claims/C-0047.md) · computation, checked · Held as chains of bits, least significant first, the levels 36, 9 and 4 take 14 entities with the token (unary: 49, out of memory), 21 with the line 2-3 checked (4 + 5 = 9), and the lines 1-2 (9 + 27 = 36) and 1-3 (4 + 32 = 36) check in 22 entities each; the…
+- [C-0048](../claims/C-0048.md) · computation, checked · With the bit-chain encoding the table with all three lines checked (44 entities), the orbital counts of level 5 (36) and level 6 (47), and the same with spin (37, 48) each end in out of memory at entity 32. The counts by successive sums halt up to level 4 (27…
+- [C-0049](../claims/C-0049.md) · observation, checked · Changing the encoding of a number from unary to bits moved the table of three levels from out of memory (49 entities) to 14 and so within reach, but moved the successive-sum counts by one level (3 to 4), because every sum allocates a new chain and none is fre…
 
 ## Open questions
 
@@ -78,7 +81,6 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0018](../questions/Q-0018.md) | Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop? | open | data | The same runs as 0.18 in a bit-chain encoding, a prediction first: the lines in one common unit, the table of three levels with one and with all three line checks, the orbital counts and the spin counts for n = 1 to 6.… |
 
 ## Iterations under way
 
@@ -93,6 +95,6 @@ None.
 
 ## Latest released changes
 
-**0.18.0 (2026-12-06)**
+**0.19.0 (2026-12-06)**
 
-- [neutral] First pass on the hydrogen atom (Q-0009, C-0044 to C-0046), the discrete levels only. On the core, three lines of the formula E_n = -1/n^2 check exactly (1 + 3 = 4, 1 + 8 = 9, 4 + 5 = 9, each in its own unit), a wrong line is refused, and the orbitals of levels 1 to 3 are 1, 4, 9 (2, 8, 18 with spin). The table of the three levels in one unit (49 entities) and level 4 (52 entities) do not fit in 32; the cause is the unary encoding of a number, not hydrogen. The law and the unit are the host's, the reference is the formula and not a measured spectrum, and five omissions are stated. The prediction held in every field, instruction counts included. Q-0009 is advanced, not answered. The earlier forecast that Q-0009 had to wait for T-0004 was too strong. Nothing was refuted.
+- [neutral] A bit-chain encoding of numbers on the core (Q-0018, C-0047 to C-0049): the table of the three lowest hydrogen levels in one unit now fits (14 entities, unary 49) and a line checks beside it (21), but all three lines (44) and the orbital counts of levels 5 and 6 still do not. The counts reach level 4 where the unary counts reached 3. The remaining limit is that the core frees nothing, so the encoding alone does not carry the atom. Prediction held in every field; instruction counts were not predicted. Nothing was refuted; the formulation is unchanged.
