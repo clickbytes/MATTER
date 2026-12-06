@@ -94,6 +94,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Two encodings tried on the manifest of Q-0002 and its null probe, predictions committed first: a marker entity for null, and a count of the arguments stored in the tuple. For each: the number of distinct vectors the 121 tuples give (121 is the aim), the number of tuples that fit at once, and the instructions and entities it spends. It is answered *yes* by the cheapest encoding that gives 121 distinct encodings and holds all 31 tuples, *in part* by one that gives either, and *no* by a bound on what a core of 32 entities and 4 labels can hold, with the counting that shows it. The chain of cells that arity 5 needs is the same experiment.
 
+## Q-0013 · Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0013.md)
+
+**What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

@@ -6,7 +6,8 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Needs a decision
 
-Nothing.
+- [T-0003](tasks/T-0003.md) · Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control · needs author · raised in 0.3.0
+- [T-0004](tasks/T-0004.md) · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend · needs author · raised in 0.3.0
 
 ## Work the project can do unaided
 

@@ -9,12 +9,12 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 6: 2 assumed, 4 checked |
-| Questions | 10 open or proposed, of 12 |
+| Questions | 11 open or proposed, of 13 |
 | Decisions | 3 in force, 0 superseded |
 | Iterations | 3: 3 closed |
 | Sources | 0: none |
-| Open tasks | 0, of which 0 wait for a decision or for someone outside |
-| Changes, by the way each cut | 1 against, 1 for, 4 neutral |
+| Open tasks | 2, of which 2 wait for a decision or for someone outside |
+| Changes, by the way each cut | 1 against, 1 for, 5 neutral |
 
 ## What has been overturned
 
@@ -43,6 +43,7 @@ Nothing yet.
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0012](../questions/Q-0012.md) | Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? | proposed | data | Two encodings tried on the manifest of Q-0002 and its null probe, predictions committed first: a marker entity for null, and a count of the arguments stored in the tuple. For each: the number of distinct vectors the 121… |
+| [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | proposed | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
 
 ## Iterations under way
 
@@ -50,11 +51,13 @@ None.
 
 ## What waits for a decision or for someone outside
 
-Nothing.
+- [T-0003](../tasks/T-0003.md) · decide · needs author · Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control
+- [T-0004](../tasks/T-0004.md) · decide · needs author · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend
 
 ## Latest released changes
 
 **0.3.0 (2026-12-06)**
 
 - [for] The smallest test of part 2 of the formulation passed: each of the 31 ordered tuples of arity 0 to 4 over two identities was written to the pinned core, read back from its final state and found equal to the reference, with the C and the assembly executor in agreement and nothing done outside the core between its first instruction and its last (C-0003). It is a case that could have failed, for one encoding, and is not evidence for parts 1 or 3. Nothing was overturned.
+- [neutral] An outside handoff about NOVA was filed as a review and integrated: it opens Q-0013, on what established methods already do for reductions that keep an observable, and puts two choices to the author, whether to take the finite-automaton case first for part 3 (T-0003) and what the small core is for once numbers do not fit on it (T-0004). Nothing was overturned and nothing in it was adopted.
 - [against] The direct encoding of a tuple is restricted three ways, none of which refutes a part of the formulation: holding the 31 tuples at once fails at the 31st on the 32-entity limit (C-0004), arity 5 is refused by the loader (C-0005), and a trailing null is the same as an absent argument, 121 tuples giving 81 encodings (C-0006). The last counts against the encoding for part 1, which needs the two kept apart; the remedy is Q-0012. The pinned core was also built and reproduced its own reported check (T-0002).
