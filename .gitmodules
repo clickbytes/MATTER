@@ -1,0 +1,3 @@
+[submodule "vendor/NOVA"]
+	path = vendor/NOVA
+	url = https://github.com/clickbytes/NOVA.git
