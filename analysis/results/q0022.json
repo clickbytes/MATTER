@@ -1,0 +1,187 @@
+{
+ "all_as_predicted": false,
+ "case": "CTX-H5, the Kramers relations on bit chains",
+ "checks": [
+  {
+   "check": "runs",
+   "expected": 23,
+   "observed": 23,
+   "ok": true
+  },
+  {
+   "check": "halted",
+   "expected": 17,
+   "observed": 18,
+   "ok": false
+  },
+  {
+   "check": "out of memory at entity 32",
+   "expected": 6,
+   "observed": 5,
+   "ok": false
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "K1 and K2a hold for the six states",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "K2b does not fit for any state",
+   "expected": true,
+   "observed": false,
+   "ok": false
+  },
+  {
+   "check": "runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [
+    "K2b:1,0"
+   ],
+   "ok": false
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "observed": {
+  "K1:1,0": {
+   "allocations": 7,
+   "entities": 7,
+   "status": "HALTED",
+   "value": true
+  },
+  "K1:2,0": {
+   "allocations": 13,
+   "entities": 13,
+   "status": "HALTED",
+   "value": true
+  },
+  "K1:2,1": {
+   "allocations": 15,
+   "entities": 15,
+   "status": "HALTED",
+   "value": true
+  },
+  "K1:3,0": {
+   "allocations": 16,
+   "entities": 16,
+   "status": "HALTED",
+   "value": true
+  },
+  "K1:3,1": {
+   "allocations": 18,
+   "entities": 18,
+   "status": "HALTED",
+   "value": true
+  },
+  "K1:3,2": {
+   "allocations": 19,
+   "entities": 19,
+   "status": "HALTED",
+   "value": true
+  },
+  "K2a:1,0": {
+   "allocations": 11,
+   "entities": 11,
+   "status": "HALTED",
+   "value": true
+  },
+  "K2a:2,0": {
+   "allocations": 25,
+   "entities": 25,
+   "status": "HALTED",
+   "value": true
+  },
+  "K2a:2,1": {
+   "allocations": 22,
+   "entities": 22,
+   "status": "HALTED",
+   "value": true
+  },
+  "K2a:3,0": {
+   "allocations": 32,
+   "entities": 32,
+   "status": "HALTED",
+   "value": true
+  },
+  "K2a:3,1": {
+   "allocations": 32,
+   "entities": 32,
+   "status": "HALTED",
+   "value": true
+  },
+  "K2a:3,2": {
+   "allocations": 29,
+   "entities": 29,
+   "status": "HALTED",
+   "value": true
+  },
+  "K2b:1,0": {
+   "allocations": 30,
+   "entities": 30,
+   "status": "HALTED",
+   "value": true
+  },
+  "K2b:2,0": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "K2b:2,1": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "K2b:3,0": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "K2b:3,1": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "K2b:3,2": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "M:1,1": {
+   "allocations": 4,
+   "entities": 4,
+   "status": "HALTED",
+   "value": 1
+  },
+  "M:12,13": {
+   "allocations": 20,
+   "entities": 20,
+   "status": "HALTED",
+   "value": 156
+  },
+  "M:3,5": {
+   "allocations": 11,
+   "entities": 11,
+   "status": "HALTED",
+   "value": 15
+  },
+  "M:45,45": {
+   "allocations": 29,
+   "entities": 29,
+   "status": "HALTED",
+   "value": 2025
+  },
+  "M:7,9": {
+   "allocations": 16,
+   "entities": 16,
+   "status": "HALTED",
+   "value": 63
+  }
+ },
+ "question": "Q-0022"
+}

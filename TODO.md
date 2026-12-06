@@ -12,7 +12,7 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Work the project can do unaided
 
-- [T-0007](tasks/T-0007.md) · Write a multiplication on bit chains and a ratio of two bit chains, so that the radial probability and the reduced mass of Q-0009 can be carried as exact rationals with squares · needs data · raised in 0.22.0
+Nothing.
 
 ## Work that needs someone or something outside
 
@@ -24,4 +24,4 @@ Nothing.
 
 ## Closed
 
-2 done.
+3 done.

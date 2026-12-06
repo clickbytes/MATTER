@@ -44,12 +44,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
-## Q-0022 · Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop?
-
-**Status:** open · **Needs:** data · [record](questions/Q-0022.md)
-
-**What would close it.** A product routine with its demand formula first, then the relations A + q = 3p and 3S + 4pq = p(5A + 3) for the states (n, l) of levels 1 to 3, a prediction before the run of which states fit in 32 entities. Answered with the states that check, the first that does not fit and the cost per product, and *no* if the identities fail for a state, which would be an error in the formulas I wrote from memory and not in hydrogen.
-
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
@@ -68,3 +62,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0019](questions/Q-0019.md) · Consolidation after 0.17 to 0.19: which of the checked claims added since state a fact that a short proof gives for every input and not only for the cases run? · answered by I-0020
 - [Q-0020](questions/Q-0020.md) · Is the limit on the orbital counts of 0.19 the routine's or the core's: does a sum done in place, on the chain it adds to, count further without deallocation? · answered by I-0021
 - [Q-0021](questions/Q-0021.md) · After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45? · answered by I-0022
+- [Q-0022](questions/Q-0022.md) · Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop? · answered by I-0023

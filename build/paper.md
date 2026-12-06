@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.22.0** · a research programme, not peer reviewed
+**Version 0.23.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -88,6 +88,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0055](../claims/C-0055.md) | The refusal of programs above about 2,000 instructions in 0.21 came from the 64 KiB line buffer of the test driver of this repository (line 44 of analysis/q0002/tuple_driver.c, 2,046 instructions of 16 bytes as hex), not from the core; with the buffer at 1 MiB the program of 2,182 instructions loads and halts, and every earlier result regenerates unchanged | computation | checked | known | not compared |
 | [C-0056](../claims/C-0056.md) | On the pinned core the in-place count with a rewritten addend halts at level 63 in 32 entities and fails out of memory at level 64 (34 demanded), as the frozen prediction of Q-0020 said, with the demand 1 + 2 b(n^2) + b(2n - 1) for every level run from 1 to 63; the fresh in-place sums fail at both | computation | checked | known | not compared |
 | [C-0057](../claims/C-0057.md) | On the pinned core a count by a loop that stores no target and ends when the accumulator equals the answer halts for levels 1 to 45 (32 entities at 45, 1 + 2 b(n^2) + b(2n - 1) + 2) and fails at 46 (34): the loop costs two entities, the constant 2, where the loop with a stored target (C-0054) stopped at level 16 | computation | checked | known | not compared |
+| [C-0058](../claims/C-0058.md) | On the pinned core a shift-and-add product on bit chains (the destination one entity without a bit, the chain of y shared and shifted by one new entity per bit of x, the in-place sum accumulating) gives the right value for five pairs up to 45 times 45 = 2,025, in b(xy) + b(x) - 1 entities beyond the inputs, as the ledger predicted: 4, 11, 16, 20 and 29 entities for 1x1, 3x5, 7x9, 12x13 and 45x45 | computation | checked | known | not compared |
+| [C-0059](../claims/C-0059.md) | On the pinned core, with the formulas A = 2<r> = 3n^2 - l(l+1) and S = 2<r^2> = n^2 (5n^2 + 1 - 3 l(l+1)) written from memory and not compared with a source, the identities A + q = 3p (K1) and p s = S (K2a) check, each in its own run, for the six states of levels 1 to 3, in 7 to 19 and 11 to 32 entities; a wrong expectation is refused | computation | checked | known | not compared |
+| [C-0060](../claims/C-0060.md) | On the pinned core the Kramers identity of order 2, 3s + 4q = 5A + 3 (K2b), which needs two products, shifts and sums, holds for the state 1s in 30 entities and does not fit in 32 entities for any of the five other states of levels 2 and 3 (44 to 56 predicted); the prediction that it did not fit for 1s was wrong by a sum that the program omits when q is zero | computation | checked | known | not compared |
 
 ## 3. What is open
 
@@ -100,4 +103,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0022](../questions/Q-0022.md) | Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop? | open | data | A product routine with its demand formula first, then the relations A + q = 3p and 3S + 4pq = p(5A + 3) for the states (n, l) of levels 1 to 3, a prediction before the run of which states fit in 32 entities. Answered wi… |
