@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.10.0** · a research programme, not peer reviewed
+**Version 0.11.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 27: 2 assumed, 6 reported, 19 checked |
-| Questions | 6 open or proposed, of 13 |
+| Claims | 30: 2 assumed, 6 reported, 22 checked |
+| Questions | 5 open or proposed, of 13 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 10: 10 closed |
+| Iterations | 11: 11 closed |
 | Sources | 19: 19 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 4 against, 4 for, 6 neutral |
+| Changes, by the way each cut | 4 against, 4 for, 7 neutral |
 
 ## What has been overturned
 
@@ -49,13 +49,15 @@ Nothing yet.
 - [C-0025](../claims/C-0025.md) · computation, checked · Of 21 cases (11 sums, 6 comparisons, 4 divisions) frozen in analysis/q0006/manifest.json before the run, all 21 halt and each gives the manifest's outcome on the core at 5e6eeb9, in both executors. The refusals are 10: 4 dimension, 1 kind (two absolute temper…
 - [C-0026](../claims/C-0026.md) · computation, checked · On the same 21 cases, a sum or comparison across yards and feet is converted by the core by the factor 3 held as a chain: 2 yd + 3 ft and 3 ft + 2 yd give 9 ft, 2 yd = 6 ft and 6 ft = 2 yd are true, 2 yd = 5 ft is false.
 - [C-0027](../claims/C-0027.md) · computation, checked · The checks of the Q-0006 run fail when the core's behaviour is wrong: a program that skips the dimension check computes cases that the manifest refuses, and a program that defaults a missing frame gives outcomes that differ from the manifest.
+- [C-0028](../claims/C-0028.md) · computation, checked · Pairs S-T and T-S of the manifest (singlet (0,1,-1,0), triplet (0,1,1,0), H = J/4 (XX+YY+ZZ), J = 1): the core finds the one-spin states equal, both blocks symmetric, refuses a single value and reports the bound 4 in units of 1/8 of J, that is J/2. The refere…
+- [C-0029](../claims/C-0029.md) · computation, checked · Pairs S-U (|01> against the singlet) and U-V (|01> against |10>): the core finds the one-spin states different and reports no bound; pairs S-S and T-T: equal one-spin states with no gap, so no loss is reported and no single value is refused.
+- [C-0030](../claims/C-0030.md) · computation, checked · The checks of the Q-0008 run fail when the reduction is wrong: with the reporting of the loss removed the pair S-T differs from the manifest, and with the comparison of one-spin states always equal the pair S-U differs.
 
 ## Open questions
 
 | Id | Question | Status | Needs | What would close it |
 | --- | --- | --- | --- | --- |
 | [Q-0003](../questions/Q-0003.md) | Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | open | data | A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability… |
-| [Q-0008](../questions/Q-0008.md) | Can a reduction state its own loss on the two-spin control? | proposed | data | The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound \|J\|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduc… |
 | [Q-0009](../questions/Q-0009.md) | What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | proposed | data | A frozen case manifest with the units, the basis, the tolerance and the source of the reference levels, read as a source record; the prediction committed first; then the run against the analytic levels. It is answered *… |
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
@@ -74,6 +76,6 @@ None.
 
 ## Latest released changes
 
-**0.10.0 (2026-12-06)**
+**0.11.0 (2026-12-06)**
 
-- [neutral] Quantities with a dimension, a unit and a frame can be held on the core (Q-0006, C-0025 to C-0027). Of 21 frozen cases all gave the predicted outcome: dimension, kind, frame, missing-frame and zero-divisor inputs were refused, and a conversion by a whole factor was exact. The rules are written by the host as labels, so this shows that the form can hold them, not that it derives them, and the idea is established (S-0007). An affine scale with an offset does not fit 32 entities. Nothing was refuted.
+- [neutral] A reduction on the core can state its loss (Q-0008, C-0028 to C-0030). For the singlet and the m=0 triplet of two spins, which have the same one-spin state and energies -3J/4 and J/4, the reduction found the states equal, refused a single energy and reported the bound J/2, in both orders; where the one-spin states differ it claimed no bound. It is a control with real states in a two-dimensional block and J = 1, the bound is an elementary fact and established work, and the rule is the host's. Complex amplitudes, positivity checked in the core and the periodic-box half are not tested. Nothing was refuted.

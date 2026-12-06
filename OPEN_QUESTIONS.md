@@ -10,16 +10,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search whose queries, dates and databases are recorded in a source record for each work read, with its reading level, and a table of the formalisms above against the four states and against fixed-core implementability, filled only from what was read. It is answered by naming, for each of the four states, the formalisms that already keep it apart and the one thing, if any, that none of them does. If nothing is left, the answer is *nothing*, and part 1 is recorded as a reformulation of known work and not as a hypothesis of its own. It sets the `novelty` of every later claim and no claim may carry `new` before it.
 
-## Q-0008 · Can a reduction state its own loss on the two-spin control?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0008.md)
-
-**Blocked by:** Q-0004
-
-**Blocks:** Q-0009
-
-**What would close it.** The CTX-F case: both states, the Hamiltonian, trace, hermiticity and positivity checked, the joint correlators, and the lower bound |J|/2, against an exact matrix or analytic reference. It is answered *yes* if the reduction reports a loss no smaller than the bound and the joint correlators separate the two states, and *no* if it returns a single value for both. Two states with the same density and opposite currents in a periodic box are the second half and state their gauge and normalisation.
-
 ## Q-0009 · What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0009.md)
@@ -62,4 +52,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0005](questions/Q-0005.md) · Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states? · answered by I-0005, C-0010
 - [Q-0006](questions/Q-0006.md) · Can quantities with units and a frame be carried so that a dimension error is refused and not computed? · answered by I-0010
 - [Q-0007](questions/Q-0007.md) · Can a change of a system and a change of what is known about it be kept apart in one description? · answered by I-0007, C-0017
+- [Q-0008](questions/Q-0008.md) · Can a reduction state its own loss on the two-spin control? · answered by I-0011
 - [Q-0012](questions/Q-0012.md) · Which encoding keeps an explicit null apart from a missing argument and holds all 31 tuples at once within the 32 entities? · answered by I-0004, C-0008

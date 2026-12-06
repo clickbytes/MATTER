@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.11.0 (2026-12-06)
+
+- [neutral] A reduction on the core can state its loss (Q-0008, C-0028 to C-0030). For the singlet and the m=0 triplet of two spins, which have the same one-spin state and energies -3J/4 and J/4, the reduction found the states equal, refused a single energy and reported the bound J/2, in both orders; where the one-spin states differ it claimed no bound. It is a control with real states in a two-dimensional block and J = 1, the bound is an elementary fact and established work, and the rule is the host's. Complex amplitudes, positivity checked in the core and the periodic-box half are not tested. Nothing was refuted.
+
 ## 0.10.0 (2026-12-06)
 
 - [neutral] Quantities with a dimension, a unit and a frame can be held on the core (Q-0006, C-0025 to C-0027). Of 21 frozen cases all gave the predicted outcome: dimension, kind, frame, missing-frame and zero-divisor inputs were refused, and a conversion by a whole factor was exact. The rules are written by the host as labels, so this shows that the form can hold them, not that it derives them, and the idea is established (S-0007). An affine scale with an offset does not fit 32 entities. Nothing was refuted.
