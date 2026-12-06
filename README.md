@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.18.0**, released 2026-12-06.
+**Version 0.19.0**, released 2026-12-06.
 
 ## What is happening now
 
-- Last closed iteration: [I-0018](iterations/I-0018.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
-  - Question: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
-  - Decision: Q-0009 is **advanced, not answered**: the discrete levels, their counts and three lines are carried exactly and the omissions are stated, but the question asks for a normalised radial probability, a reduced mass and a tolerance against mea…
+- Last closed iteration: [I-0019](iterations/I-0019.md) Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop?
+  - Question: [Q-0018](questions/Q-0018.md) Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop?
+  - Decision: Q-0018 is answered: *yes, to a stated level*.
   - Direction of its changes: neutral
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.19`
+  - To be worked on the branch `version/0.20`
 
 ## What has been overturned
 
@@ -35,7 +35,7 @@ Nothing has been refuted yet.
 
 ## What stands
 
-46 claims stand: 2 assumed, 12 reported, 28 checked, 4 derived.
+49 claims stand: 2 assumed, 12 reported, 31 checked, 4 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -83,12 +83,15 @@ Nothing has been refuted yet.
 - [C-0044](claims/C-0044.md) · computation, checked · The lines 1-2 (1 + 3 = 4 in Ry/4), 1-3 (1 + 8 = 9 in Ry/9) and 2-3 (4 + 5 = 9 in Ry/36) check on the core as sums of chains, a line of 2 units against 4 is refused, and the orbitals of levels 1, 2 and 3 counted as 1 + 3 + ...
 - [C-0045](claims/C-0045.md) · computation, checked · The three levels n = 1, 2, 3 in the one unit 36 (chains of 36, 9 and 4: 49 entities), the orbitals of level 4 counted as in C-0044 (52 entities) and the same with spin (47) each end in out of memory at entity 32 on the core, as the demand…
 - [C-0046](claims/C-0046.md) · observation, checked · This pass carries the discrete levels of hydrogen as a law, a unit and a count, and the manifest states five things the description leaves out: the splitting of levels of equal n (the model gives 2s and 2p one energy), hyperfine structure,…
+- [C-0047](claims/C-0047.md) · computation, checked · Held as chains of bits, least significant first, the levels 36, 9 and 4 take 14 entities with the token (unary: 49, out of memory), 21 with the line 2-3 checked (4 + 5 = 9), and the lines 1-2 (9 + 27 = 36) and 1-3 (4 + 32 = 36) check in 22…
+- [C-0048](claims/C-0048.md) · computation, checked · With the bit-chain encoding the table with all three lines checked (44 entities), the orbital counts of level 5 (36) and level 6 (47), and the same with spin (37, 48) each end in out of memory at entity 32.
+- [C-0049](claims/C-0049.md) · observation, checked · Changing the encoding of a number from unary to bits moved the table of three levels from out of memory (49 entities) to 14 and so within reach, but moved the successive-sum counts by one level (3 to 4), because every sum allocates a new c…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0018 Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? |
 | access | T-0006 Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0003 Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
@@ -96,13 +99,13 @@ Nothing has been refuted yet.
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.19.0 | 2026-12-06 | [I-0019](iterations/I-0019.md) | Q-0018 Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop? | Q-0018 is answered: *yes, to a stated level*. | no | neutral | [v0.19.0](https://github.com/clickbytes/MATTER/tree/v0.19.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.19.0) |
 | 0.18.0 | 2026-12-06 | [I-0018](iterations/I-0018.md) | Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | Q-0009 is **advanced, not answered**: the discrete levels, their counts and three lines are carried exactly and the omissions are stated, but the question asks for a normalised radial probability, a reduced mass and a tolerance against mea… | no | neutral | [v0.18.0](https://github.com/clickbytes/MATTER/tree/v0.18.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.18.0) |
 | 0.17.0 | 2026-12-06 | [I-0017](iterations/I-0017.md) | Q-0017 Can the bibliographic data missing from sources S-0019, S-0024 and S-0025 be found, without changing what was read of them? | Q-0017 is answered. | no | neutral | [v0.17.0](https://github.com/clickbytes/MATTER/tree/v0.17.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.17.0) |
 | 0.16.0 | 2026-12-06 | [I-0016](iterations/I-0016.md) | Q-0016 Which checked claims of 0.13 to 0.15 have a proof for every input? | Q-0016 is answered: one theorem derived, the rest stay `checked` or `reported`. | no | neutral | [v0.16.0](https://github.com/clickbytes/MATTER/tree/v0.16.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.16.0) |
 | 0.15.0 | 2026-12-06 | [I-0015](iterations/I-0015.md) | Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | Q-0013 stays `open`, advanced and not answered, now with 17 works; there is no further pass to make without the full texts (T-0006), and the next search would add summaries to summaries. | no | against | [v0.15.0](https://github.com/clickbytes/MATTER/tree/v0.15.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.15.0) |
-| 0.14.0 | 2026-12-06 | [I-0014](iterations/I-0014.md) | Q-0015 Can a reduction of a finite automaton on the core keep the language and state its loss as a witness, when a candidate partition merges states that behave differently? | Q-0015 is **answered, yes, on this automaton**: the form can check a reduction by its own instructions and say what breaks, in the same description as what is kept. | no | neutral | [v0.14.0](https://github.com/clickbytes/MATTER/tree/v0.14.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.14.0) |
 
-The 5 newest of 18. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 19. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

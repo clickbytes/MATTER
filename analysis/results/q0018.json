@@ -1,0 +1,233 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-H2, the hydrogen levels in a bit-chain encoding",
+ "checks": [
+  {
+   "check": "runs",
+   "expected": 21,
+   "observed": 21,
+   "ok": true
+  },
+  {
+   "check": "halted",
+   "expected": 16,
+   "observed": 16,
+   "ok": true
+  },
+  {
+   "check": "out of memory at entity 32",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "the table of three levels fits in one unit",
+   "expected": "HALTED",
+   "observed": "HALTED",
+   "ok": true
+  },
+  {
+   "check": "the table with one line checked fits and checks",
+   "expected": [
+    true,
+    "HALTED"
+   ],
+   "observed": [
+    true,
+    "HALTED"
+   ],
+   "ok": true
+  },
+  {
+   "check": "the table with all three lines checked does not fit",
+   "expected": "FAILED",
+   "observed": "FAILED",
+   "ok": true
+  },
+  {
+   "check": "the highest level whose orbitals are counted",
+   "expected": 4,
+   "observed": 4,
+   "ok": true
+  },
+  {
+   "check": "the highest level whose spin states are counted",
+   "expected": 4,
+   "observed": 4,
+   "ok": true
+  },
+  {
+   "check": "line LB:1,3,4 checks",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "line LB:1,8,9 checks",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "line LB:4,5,9 checks",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "line LB:9,27,36 checks",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "line LB:4,32,36 checks",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "a wrong line is refused",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "runs that differ from the manifest in any field",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "observed": {
+  "GB:1": {
+   "allocations": 3,
+   "entities": 3,
+   "status": "HALTED",
+   "value": true
+  },
+  "GB:2": {
+   "allocations": 10,
+   "entities": 10,
+   "status": "HALTED",
+   "value": true
+  },
+  "GB:3": {
+   "allocations": 18,
+   "entities": 18,
+   "status": "HALTED",
+   "value": true
+  },
+  "GB:4": {
+   "allocations": 27,
+   "entities": 27,
+   "status": "HALTED",
+   "value": true
+  },
+  "GB:5": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "GB:6": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "LB:1,2,4": {
+   "allocations": 9,
+   "entities": 9,
+   "status": "HALTED",
+   "value": false
+  },
+  "LB:1,3,4": {
+   "allocations": 10,
+   "entities": 10,
+   "status": "HALTED",
+   "value": true
+  },
+  "LB:1,8,9": {
+   "allocations": 14,
+   "entities": 14,
+   "status": "HALTED",
+   "value": true
+  },
+  "LB:4,32,36": {
+   "allocations": 22,
+   "entities": 22,
+   "status": "HALTED",
+   "value": true
+  },
+  "LB:4,5,9": {
+   "allocations": 15,
+   "entities": 15,
+   "status": "HALTED",
+   "value": true
+  },
+  "LB:9,27,36": {
+   "allocations": 22,
+   "entities": 22,
+   "status": "HALTED",
+   "value": true
+  },
+  "SB:1": {
+   "allocations": 4,
+   "entities": 4,
+   "status": "HALTED",
+   "value": 2
+  },
+  "SB:2": {
+   "allocations": 11,
+   "entities": 11,
+   "status": "HALTED",
+   "value": 8
+  },
+  "SB:3": {
+   "allocations": 19,
+   "entities": 19,
+   "status": "HALTED",
+   "value": 18
+  },
+  "SB:4": {
+   "allocations": 28,
+   "entities": 28,
+   "status": "HALTED",
+   "value": 32
+  },
+  "SB:5": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "SB:6": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "TB:all": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "TB:levels": {
+   "allocations": 14,
+   "entities": 14,
+   "status": "HALTED",
+   "value": true
+  },
+  "TB:one": {
+   "allocations": 21,
+   "entities": 21,
+   "status": "HALTED",
+   "value": true
+  }
+ },
+ "question": "Q-0018"
+}

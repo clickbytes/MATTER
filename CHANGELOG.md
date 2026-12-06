@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.19.0 (2026-12-06)
+
+- [neutral] A bit-chain encoding of numbers on the core (Q-0018, C-0047 to C-0049): the table of the three lowest hydrogen levels in one unit now fits (14 entities, unary 49) and a line checks beside it (21), but all three lines (44) and the orbital counts of levels 5 and 6 still do not. The counts reach level 4 where the unary counts reached 3. The remaining limit is that the core frees nothing, so the encoding alone does not carry the atom. Prediction held in every field; instruction counts were not predicted. Nothing was refuted; the formulation is unchanged.
+
 ## 0.18.0 (2026-12-06)
 
 - [neutral] First pass on the hydrogen atom (Q-0009, C-0044 to C-0046), the discrete levels only. On the core, three lines of the formula E_n = -1/n^2 check exactly (1 + 3 = 4, 1 + 8 = 9, 4 + 5 = 9, each in its own unit), a wrong line is refused, and the orbitals of levels 1 to 3 are 1, 4, 9 (2, 8, 18 with spin). The table of the three levels in one unit (49 entities) and level 4 (52 entities) do not fit in 32; the cause is the unary encoding of a number, not hydrogen. The law and the unit are the host's, the reference is the formula and not a measured spectrum, and five omissions are stated. The prediction held in every field, instruction counts included. Q-0009 is advanced, not answered. The earlier forecast that Q-0009 had to wait for T-0004 was too strong. Nothing was refuted.

@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.18.0** · a research programme, not peer reviewed
+**Version 0.19.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -77,6 +77,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0044](../claims/C-0044.md) | On the pinned core, three lines of hydrogen and the orbital counts of the levels 1 to 3 check exactly against E_n = -1/n^2 in whole units of one common unit, and a wrong line is refused; the law and the unit are the host's | computation | checked | known | not compared |
 | [C-0045](../claims/C-0045.md) | On the pinned core, the table of the three lowest levels in one common unit (36, 9, 4) and the orbitals of level 4, with or without spin, do not fit in 32 entities: each ends in out of memory at entity 32, where each line and each count to level 3 halts | computation | checked | known | not compared |
 | [C-0046](../claims/C-0046.md) | The description of hydrogen carried in this pass is a law, a unit and a count, with five omissions stated in the manifest: the splitting of levels of equal n, hyperfine structure, the finite nuclear mass, the continuum with the radial probability, and the complex amplitudes; it carries no state vector and is not compared with a measured spectrum | observation | checked | known | not compared |
+| [C-0047](../claims/C-0047.md) | On the pinned core, a number stored as a chain of its bits holds the three lowest hydrogen levels in one unit (36, 9, 4) in 14 entities, where the unary chains needed 49, and with the line 2-3 checked 21 entities; the lines 1-2 and 1-3 check in the unit 36 in 22 entities each | computation | checked | known | not compared |
+| [C-0048](../claims/C-0048.md) | On the pinned core, with the bit-chain encoding the table with all three lines checked (44 entities) and the orbital counts of level 5 (36) and 6 (47), with or without spin, still end in out of memory at entity 32; the counts by successive sums reach level 4 (27 entities, 28 with spin) where the unary counts reached level 3 | computation | checked | known | not compared |
+| [C-0049](../claims/C-0049.md) | The capacity that limits the hydrogen runs on the core is the absence of deallocation as much as the encoding of a number: changing the encoding of a number from unary to bits moved the table of three levels into reach and moved the counts by one level, because each sum allocates a new chain and none is freed | observation | checked | known | not compared |
 
 ## 3. What is open
 
@@ -89,4 +92,3 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0018](../questions/Q-0018.md) | Does a positional encoding of numbers on the core (a chain of bits) carry the hydrogen table and the orbital counts that the unary encoding of 0.18 could not, and where does it stop? | open | data | The same runs as 0.18 in a bit-chain encoding, a prediction first: the lines in one common unit, the table of three levels with one and with all three line checks, the orbital counts and the spin counts for n = 1 to 6.… |
