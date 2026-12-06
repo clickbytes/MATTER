@@ -1,0 +1,100 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-H4, the orbital count by a loop that ends on the answer",
+ "question": "Q-0021",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c with its line buffer enlarged (the correction of this iteration); Prog of analysis/q0004; the bit chains of analysis/q0018 and the in-place sum of analysis/q0020",
+ "first_failing_level": 46,
+ "per_run": {
+  "IP4:1": [
+   "HALTED",
+   6,
+   6,
+   true
+  ],
+  "IP4:2": [
+   "HALTED",
+   11,
+   11,
+   true
+  ],
+  "IP4:3": [
+   "HALTED",
+   14,
+   14,
+   true
+  ],
+  "IP4:4": [
+   "HALTED",
+   16,
+   16,
+   true
+  ],
+  "IP4:8": [
+   "HALTED",
+   21,
+   21,
+   true
+  ],
+  "IP4:16": [
+   "HALTED",
+   26,
+   26,
+   true
+  ],
+  "IP4:40": [
+   "HALTED",
+   32,
+   32,
+   true
+  ],
+  "IP4:44": [
+   "HALTED",
+   32,
+   32,
+   true
+  ],
+  "IP4:45": [
+   "HALTED",
+   32,
+   32,
+   true
+  ],
+  "IP4:46": [
+   "FAILED",
+   null,
+   34,
+   null
+  ],
+  "IP4:47": [
+   "FAILED",
+   null,
+   34,
+   null
+  ]
+ },
+ "key": "[status, entities, allocations, value]; FAILED means out of memory at entity 32",
+ "expectation": {
+  "halted": [
+   "IP4:1",
+   "IP4:16",
+   "IP4:2",
+   "IP4:3",
+   "IP4:4",
+   "IP4:40",
+   "IP4:44",
+   "IP4:45",
+   "IP4:8"
+  ],
+  "failed": [
+   "IP4:46",
+   "IP4:47"
+  ]
+ }
+}
