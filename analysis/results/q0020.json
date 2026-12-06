@@ -1,0 +1,223 @@
+{
+ "all_as_predicted": false,
+ "case": "CTX-H3, the orbital counts with a sum done in place",
+ "checks": [
+  {
+   "check": "runs after the first run, added by the author of the run, that differ",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  },
+  {
+   "check": "runs of the manifest",
+   "expected": 20,
+   "observed": 20,
+   "ok": true
+  },
+  {
+   "check": "runs of the manifest that halted",
+   "expected": 15,
+   "observed": 14,
+   "ok": false
+  },
+  {
+   "check": "runs of the manifest out of memory at entity 32",
+   "expected": 5,
+   "observed": 2,
+   "ok": false
+  },
+  {
+   "check": "runs the core did not load",
+   "expected": [],
+   "observed": [
+    "IP1:63",
+    "IP1:64",
+    "IP2:63",
+    "IP2:64"
+   ],
+   "ok": false
+  },
+  {
+   "check": "backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "IP1: the highest level counted",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  },
+  {
+   "check": "IP2: the highest level counted",
+   "expected": 63,
+   "observed": 24,
+   "ok": false
+  },
+  {
+   "check": "runs of the manifest that differ in any field",
+   "expected": [],
+   "observed": [
+    "IP1:63",
+    "IP1:64",
+    "IP2:63",
+    "IP2:64"
+   ],
+   "ok": false
+  }
+ ],
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "observed": {
+  "IP1:1": {
+   "allocations": 3,
+   "entities": 3,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP1:16": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "IP1:2": {
+   "allocations": 9,
+   "entities": 9,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP1:24": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "IP1:3": {
+   "allocations": 14,
+   "entities": 14,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP1:4": {
+   "allocations": 19,
+   "entities": 19,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP1:5": {
+   "allocations": 23,
+   "entities": 23,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP1:6": {
+   "allocations": 29,
+   "entities": 29,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP1:63": {
+   "reason": "file length does not match instruction count",
+   "status": "NOT LOADED"
+  },
+  "IP1:64": {
+   "reason": "file length does not match instruction count",
+   "status": "NOT LOADED"
+  },
+  "IP1:7": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "IP1:8": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "IP2:1": {
+   "allocations": 3,
+   "entities": 3,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:16": {
+   "allocations": 24,
+   "entities": 24,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:2": {
+   "allocations": 9,
+   "entities": 9,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:24": {
+   "allocations": 27,
+   "entities": 27,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:3": {
+   "allocations": 12,
+   "entities": 12,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:4": {
+   "allocations": 14,
+   "entities": 14,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:5": {
+   "allocations": 15,
+   "entities": 15,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:6": {
+   "allocations": 17,
+   "entities": 17,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:63": {
+   "reason": "file length does not match instruction count",
+   "status": "NOT LOADED"
+  },
+  "IP2:64": {
+   "reason": "file length does not match instruction count",
+   "status": "NOT LOADED"
+  },
+  "IP2:7": {
+   "allocations": 17,
+   "entities": 17,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP2:8": {
+   "allocations": 19,
+   "entities": 19,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP3:16": {
+   "allocations": 31,
+   "entities": 31,
+   "status": "HALTED",
+   "value": true
+  },
+  "IP3:17": {
+   "entities": 32,
+   "error": "OOM",
+   "status": "FAILED"
+  },
+  "IP3:8": {
+   "allocations": 25,
+   "entities": 25,
+   "status": "HALTED",
+   "value": true
+  }
+ },
+ "question": "Q-0020"
+}
