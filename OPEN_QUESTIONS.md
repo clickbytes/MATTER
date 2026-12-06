@@ -44,6 +44,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
+## Q-0021 · After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45?
+
+**Status:** open · **Needs:** data · [record](questions/Q-0021.md)
+
+**What would close it.** The frozen runs of Q-0020 at levels 63 and 64, and a looped count of Q-0021 at levels 40 to 46, each with its demand formula written first. Answered *yes* if both hold at the formulas, and *no* with the first level where the entities differ.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
