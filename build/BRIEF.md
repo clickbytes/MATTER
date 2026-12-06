@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.5.0** · a research programme, not peer reviewed
+**Version 0.6.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 12: 2 assumed, 10 checked |
 | Questions | 9 open or proposed, of 13 |
 | Decisions | 5 in force, 0 superseded |
-| Iterations | 5: 5 closed |
+| Iterations | 6: 1 running, 5 closed |
 | Sources | 0: none |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
 | Changes, by the way each cut | 1 against, 3 for, 5 neutral |
@@ -51,7 +51,7 @@ Nothing yet.
 
 ## Iterations under way
 
-None.
+- [I-0006](../iterations/I-0006.md) · running · Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? · on Q-0004
 
 ## What waits for a decision or for someone outside
 

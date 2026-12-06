@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.5.0**, released 2026-12-06.
+**Version 0.6.0**, in progress, draft: this is not a release. The last released version is 0.5.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0005](questions/Q-0005.md) Does the form keep unknown, absent, inapplicable and contradictory apart on a finite world of 18 states?
   - Decision: Q-0005 is answered: *yes*, on this world.
   - Direction of its changes: for
-- Recommended next: [Q-0004](questions/Q-0004.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take?
+- Under way: [I-0006](iterations/I-0006.md) Can exact integers and rationals be carried on the pinned core, and how much of its capacity do they take? · running · on the branch `version/0.6`
+- Recommended next: [Q-0006](questions/Q-0006.md) Can quantities with units and a frame be carried so that a dimension error is refused and not computed?
   - Needs: data
-  - To be worked on the branch `version/0.6`
+  - To be worked on the branch `version/0.7`
 
 ## What has been overturned
 
