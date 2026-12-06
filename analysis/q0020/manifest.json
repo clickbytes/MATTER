@@ -1,0 +1,170 @@
+{
+ "format": "matter-case-manifest/1",
+ "case": "CTX-H3, the orbital counts with a sum done in place",
+ "question": "Q-0020",
+ "frozen": "2026-12-06, before any result of this case was obtained",
+ "core": {
+  "revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+  "entity_limit": 32,
+  "labels_per_entity": 4,
+  "registers": 16
+ },
+ "driver": "analysis/q0002/tuple_driver.c, unchanged; Prog of analysis/q0004/run.py; the bit-chain representation of analysis/q0018",
+ "first_failing_level": {
+  "IP1": 7,
+  "IP2": 64
+ },
+ "reference_levels_of_0_19": {
+  "unary": 3,
+  "bits": 4
+ },
+ "per_run": {
+  "IP1:1": [
+   "HALTED",
+   3,
+   3,
+   true
+  ],
+  "IP2:1": [
+   "HALTED",
+   3,
+   3,
+   true
+  ],
+  "IP1:2": [
+   "HALTED",
+   9,
+   9,
+   true
+  ],
+  "IP2:2": [
+   "HALTED",
+   9,
+   9,
+   true
+  ],
+  "IP1:3": [
+   "HALTED",
+   14,
+   14,
+   true
+  ],
+  "IP2:3": [
+   "HALTED",
+   12,
+   12,
+   true
+  ],
+  "IP1:4": [
+   "HALTED",
+   19,
+   19,
+   true
+  ],
+  "IP2:4": [
+   "HALTED",
+   14,
+   14,
+   true
+  ],
+  "IP1:5": [
+   "HALTED",
+   23,
+   23,
+   true
+  ],
+  "IP2:5": [
+   "HALTED",
+   15,
+   15,
+   true
+  ],
+  "IP1:6": [
+   "HALTED",
+   29,
+   29,
+   true
+  ],
+  "IP2:6": [
+   "HALTED",
+   17,
+   17,
+   true
+  ],
+  "IP1:7": [
+   "FAILED",
+   null,
+   33,
+   null
+  ],
+  "IP2:7": [
+   "HALTED",
+   17,
+   17,
+   true
+  ],
+  "IP1:8": [
+   "FAILED",
+   null,
+   39,
+   null
+  ],
+  "IP2:8": [
+   "HALTED",
+   19,
+   19,
+   true
+  ],
+  "IP1:63": [
+   "FAILED",
+   null,
+   402,
+   null
+  ],
+  "IP2:63": [
+   "HALTED",
+   32,
+   32,
+   true
+  ],
+  "IP1:64": [
+   "FAILED",
+   null,
+   411,
+   null
+  ],
+  "IP2:64": [
+   "FAILED",
+   null,
+   34,
+   null
+  ]
+ },
+ "key": "[status, entities, allocations, value]; FAILED means out of memory at entity 32; the value is that the accumulator equals the host's n*n",
+ "expectation": {
+  "halted": [
+   "IP1:1",
+   "IP1:2",
+   "IP1:3",
+   "IP1:4",
+   "IP1:5",
+   "IP1:6",
+   "IP2:1",
+   "IP2:2",
+   "IP2:3",
+   "IP2:4",
+   "IP2:5",
+   "IP2:6",
+   "IP2:63",
+   "IP2:7",
+   "IP2:8"
+  ],
+  "failed": [
+   "IP1:63",
+   "IP1:64",
+   "IP1:7",
+   "IP1:8",
+   "IP2:64"
+  ]
+ }
+}
