@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.26.0**, released 2026-12-07.
+**Version 0.27.0**, in progress, draft: this is not a release. The last released version is 0.26.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0025](questions/Q-0025.md) Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives?
   - Decision: No change of the formulation.
   - Direction of its changes: neutral
+- Under way: [I-0027](iterations/I-0027.md) Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? · running · on the branch `version/0.27`
 - Recommended next: [Q-0023](questions/Q-0023.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
   - Needs: data
-  - To be worked on the branch `version/0.27`
+  - To be worked on the branch `version/0.28`
 
 ## What has been overturned
 

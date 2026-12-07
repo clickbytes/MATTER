@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.26.0** · a research programme, not peer reviewed
+**Version 0.27.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 65: 2 assumed, 14 reported, 41 checked, 6 derived, 1 refuted, 1 withdrawn |
 | Questions | 8 open or proposed, of 25 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 26: 26 closed |
+| Iterations | 27: 1 running, 26 closed |
 | Sources | 30: 6 fulltext, 24 secondary |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
 | Changes, by the way each cut | 8 against, 4 for, 18 neutral |
@@ -102,7 +102,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0027](../iterations/I-0027.md) · running · Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? · on Q-0024
 
 ## What waits for a decision or for someone outside
 
