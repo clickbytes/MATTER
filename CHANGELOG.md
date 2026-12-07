@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.25.0 (2026-12-07)
+
 - [neutral] **Three of the four texts that the literature claims rested on were read** (Q-0003, I-0025, C-0063, C-0064; T-0006 narrowed to Belnap 1977). Imielinski and Lipski 1984, Codd 1986 and Reiter (the report TR 77-16, not the 1978 chapter) were found open; three sources go from `secondary` to `fulltext`, C-0019 to C-0021 are compared in part and none is changed, and no claim is `new`. **What the reading overturned:** the simplest reading of 'Codd keeps inapplicable apart from unknown'. He does as marks, but a comparison with either has the truth value MAYBE, and he declines a four-valued logic (C-0063); and Reiter's closed world step is not only a way of saying 'absent': on a stored disjunction it creates a contradiction (C-0064), a case no run of this programme has tried. No change of the formulation.
 
 ## 0.24.0 (2026-12-07)
