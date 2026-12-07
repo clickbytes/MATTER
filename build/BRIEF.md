@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.25.0** · a research programme, not peer reviewed
+**Version 0.26.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 64: 2 assumed, 14 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
-| Questions | 7 open or proposed, of 24 |
+| Claims | 65: 2 assumed, 14 reported, 41 checked, 6 derived, 1 refuted, 1 withdrawn |
+| Questions | 8 open or proposed, of 25 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 25: 25 closed |
-| Sources | 27: 3 fulltext, 24 secondary |
+| Iterations | 26: 26 closed |
+| Sources | 30: 6 fulltext, 24 secondary |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 4 for, 17 neutral |
+| Changes, by the way each cut | 8 against, 4 for, 18 neutral |
 
 ## What has been overturned
 
@@ -85,6 +85,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0062](../claims/C-0062.md) · computation, checked · On 2026-12-07, none of the 13 tested sharpenings of 0.23.0 (C-0061) is on part 2 as `HYPOTHESIS.md` states it, that everything done outside the core is shown and counted. The cost records (C-0004, C-0012, C-0031, C-0032) count the entities and the instruction…
 - [C-0063](../claims/C-0063.md) · observation, reported · In Codd's 1986 article in SIGMOD Record, a missing value is marked A (missing but applicable) or I (missing and inapplicable), so the two kinds are kept apart as marks; but whenever an I-mark is equated to a value or to a mark, the truth value of the conditio…
 - [C-0064](../claims/C-0064.md) · observation, reported · In Reiter's report TR 77-16 (October 1977), under the closed world assumption a positive ground literal with no proof is taken as false, and the report's example 5.1 shows that this can turn a consistent database into an inconsistent one: for the database 'Pa…
+- [C-0065](../claims/C-0065.md) · computation, checked · On 2026-12-07, over the rationals and for each of the 78 states (n, l) of levels 1 to 12, solving the Kramers relation of S-0029 (page 13, with a = Z = 1, <r^0> = 1 and <r^-1> = 1/n^2) at s = 0 and s = 1 gives <r> = (3n^2 - l(l+1))/2 and <r^2> = n^2 (5n^2 + 1…
 
 ## Open questions
 
@@ -97,6 +98,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
 | [Q-0023](../questions/Q-0023.md) | Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | proposed | data | First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts… |
 | [Q-0024](../questions/Q-0024.md) | Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | proposed | data | Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard… |
+| [Q-0025](../questions/Q-0025.md) | Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? | proposed | data | A comparison, page by page, of each formula with the open notes of one author (Suzuki, SUNY Binghamton: the hydrogen operators and energy, the Kramers method, two spins of one half), read as page images because the text… |
 
 ## Iterations under way
 
@@ -110,6 +112,6 @@ None.
 
 ## Latest released changes
 
-**0.25.0 (2026-12-07)**
+**0.26.0 (2026-12-07)**
 
-- [neutral] **Three of the four texts that the literature claims rested on were read** (Q-0003, I-0025, C-0063, C-0064; T-0006 narrowed to Belnap 1977). Imielinski and Lipski 1984, Codd 1986 and Reiter (the report TR 77-16, not the 1978 chapter) were found open; three sources go from `secondary` to `fulltext`, C-0019 to C-0021 are compared in part and none is changed, and no claim is `new`. **What the reading overturned:** the simplest reading of 'Codd keeps inapplicable apart from unknown'. He does as marks, but a comparison with either has the truth value MAYBE, and he declines a four-valued logic (C-0063); and Reiter's closed world step is not only a way of saying 'absent': on a stored disjunction it creates a contradiction (C-0064), a case no run of this programme has tried. No change of the formulation.
+- [neutral] **The formulas of the hydrogen thread and of the two-spin control were compared with an open source** (Q-0025, C-0065; S-0028 to S-0030). E_n with the range of l, the Kramers relation, <r> and <r^2>, and the eigenvalues -3 and +1 of sigma1.sigma2 were found in three lecture notes of one author, and the identities that the core checked in 0.23 (C-0059, C-0060) are the source's relation at s = 0 and s = 1, exactly, in 78 states of levels 1 to 12 (the prediction, 0 of 78, held). **What this overturned:** the standing remark of 0.18 to 0.23 that these formulas were written from memory and compared with no source; four claims are now `found in part` (what the core did is not in a source). It does not make the core's check a check of the source, and the notes are not refereed. The comparison of the formulas with the pages has no prediction: the pages were read before the iteration was opened. No change of the formulation.

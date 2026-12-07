@@ -4,7 +4,7 @@
 
 The next steps as a graph, computed from the questions' `blocks` and `blocked_by` and from *What remains* in [HYPOTHESIS.md](../HYPOTHESIS.md). An arrow runs from a question to what it blocks. Green is answered, yellow is ready now, grey waits for a blocker, and a double border waits for the author. It is regenerated at the end of every iteration.
 
-Version 0.25.0, released. The next iteration is `version/0.26`.
+Version 0.26.0, released. The next iteration is `version/0.27`.
 
 ## Graph
 
@@ -19,6 +19,7 @@ flowchart LR
   Q0013["Q-0013<br/>Which established methods already give reductions that ke…"]
   Q0023["Q-0023<br/>Is any recorded and tested claim sharper than the formula…"]
   Q0024["Q-0024<br/>Does any method that already exists do the cases done on…"]
+  Q0025["Q-0025<br/>Do the formulas of the hydrogen and two-spin cases, writt…"]
   Q0006 --> Q0009
   Q0008 --> Q0009
   Q0009 --> Q0010
@@ -27,7 +28,7 @@ flowchart LR
   classDef ready fill:#fff3bf,stroke:#c9a400
   classDef wait fill:#eeeeee,stroke:#999999,color:#555555
   class Q0006,Q0008 done
-  class Q0023,Q0009,Q0003,Q0013,Q0024 ready
+  class Q0023,Q0009,Q0003,Q0013,Q0024,Q0025 ready
   class Q0010,Q0011 wait
 ```
 
@@ -40,6 +41,7 @@ flowchart LR
 | 3 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
 | 4 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
 | 5 | [Q-0024](../questions/Q-0024.md) Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | data |
+| 6 | [Q-0025](../questions/Q-0025.md) Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? | data |
 
 **Recommended next:** Q-0023.
 
