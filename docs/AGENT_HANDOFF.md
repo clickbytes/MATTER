@@ -1,5 +1,7 @@
 # Agent handoff
 
+> **Historical (2026-12-06, the first day).** The first task it names (present the formulation and falsifiers to the author) was done in 0.2.0 and D-0002. The current procedures are in `AGENTS.md` and the skills under `.claude/skills/`.
+
 Begin with AGENTS.md, build/BRIEF.md, python research.py work, git status --short --branch. Read HYPOTHESIS.md, docs/RESEARCH_PLAN.md, SEMANTICS.md, BENCHMARK_PROTOCOL.md, ROADMAP.md, PHYSICS.md and UPSTREAM.md, then exact task records. The boilerplate is authoritative for records, branches, generated files, tests and release. This document adds domain-specific constraints only.
 
 First task: present the proposed formulation and falsifiers to the author; do not label it adopted or confirmed. Use Q-0001 and T-0001. Once approved, record assumptions as claims, create a decision and close the iteration according to AGENTS.md. Record questions for the technical queue via research.py. Do not allocate IDs by hand except through the framework's own mechanism. Reserve IDs on the open version branch before parallel work. Each claim's status and novelty must match evidence; no invented citations or results. The author decides formulation and release unless explicit delegation is recorded.
