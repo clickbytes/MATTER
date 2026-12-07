@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 64: 2 assumed, 14 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
-| Questions | 7 open or proposed, of 24 |
+| Questions | 8 open or proposed, of 25 |
 | Decisions | 6 in force, 0 superseded |
 | Iterations | 25: 25 closed |
 | Sources | 27: 3 fulltext, 24 secondary |
@@ -97,6 +97,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
 | [Q-0023](../questions/Q-0023.md) | Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | proposed | data | First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts… |
 | [Q-0024](../questions/Q-0024.md) | Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | proposed | data | Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard… |
+| [Q-0025](../questions/Q-0025.md) | Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? | proposed | data | A comparison, page by page, of each formula with the open notes of one author (Suzuki, SUNY Binghamton: the hydrogen operators and energy, the Kramers method, two spins of one half), read as page images because the text… |
 
 ## Iterations under way
 

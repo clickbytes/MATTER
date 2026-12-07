@@ -56,6 +56,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard library), plain Python with a table of units and factors, and Python sets of worlds. Fixed before the run: the list of distinctions each case asks for (unknown against zero, absent against not applicable, contradiction against unknown, dimension error against a wrong value, the loss of a merge as a witness); a prediction of which distinctions each method keeps and which it loses; and the count of the host's operations, which the core's runs do not give (C-0062). Decided: if all distinctions are kept by some baseline at a cost within a factor the author names, nothing is gained on that case; if one is lost by every baseline and kept on the core, it is gained.
 
+## Q-0025 · Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0025.md)
+
+**What would close it.** A comparison, page by page, of each formula with the open notes of one author (Suzuki, SUNY Binghamton: the hydrogen operators and energy, the Kramers method, two spins of one half), read as page images because the text of the files loses the symbols; and an exact check, over the rationals and for every state of levels 1 to 12, that the identities of C-0059 and C-0060 are the relation of the source at s = 0 and s = 1. Decided: a formula that differs, or an identity that is not the source's, is corrected by status and a new claim; all agreeing, the claims are compared and the hydrogen thread stands on a source.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
