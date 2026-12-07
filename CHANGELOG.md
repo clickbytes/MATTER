@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.27.0 (2026-12-07)
+
 - [against] **The cases done on the core were done again by methods that exist, and on three of them nothing is gained** (Q-0024, Q-0023 answered, C-0066 to C-0069, T-0008). An SQL record with NULLs and a Python dict with None collapse the unknown, the contradiction and the inapplicable (3 of 10 pairs); a table or a list of the 18 worlds collapses none; a minimal units layer matches 14 of 21 quantity outcomes and reaches 21 with the three rules the core's program also needed from the host; the standard check of a partition gives the verdicts of the automaton case and the shortest distinguishing word that the core did not compute. By the rule written before the run, the second branch of criterion 4 is met on the three baselined cases. **What it overturned:** the working assumption of 0.2 to 0.26 that the cases done on the core showed something that plain methods do not; on these three they do not. **What it does not do:** it does not cover the order of observations, the step against the observation, the tuples and the null, or the two spins, which were not baselined, and the units layer is mine and not a library. The direction is not judged empty by the project: the choice between baselining the rest, narrowing the parts, stopping, and continuing on part 2 alone is the author's (T-0008). No change of the formulation.
 
 ## 0.26.0 (2026-12-07)
