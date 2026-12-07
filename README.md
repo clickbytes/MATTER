@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.26.0**, released 2026-12-07.
+**Version 0.27.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0026](iterations/I-0026.md) Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives?
-  - Question: [Q-0025](questions/Q-0025.md) Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives?
-  - Decision: No change of the formulation.
-  - Direction of its changes: neutral
-- Recommended next: [Q-0023](questions/Q-0023.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
+- Last closed iteration: [I-0027](iterations/I-0027.md) Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)?
+  - Question: [Q-0024](questions/Q-0024.md) Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)?
+  - Decision: **A result against the direction as formulated, on three cases, and the author's to weigh.** Criterion 4 says that when every tested case is done as well by an existing method with nothing gained in what is made explicit, the direction is…
+  - Direction of its changes: against
+- Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.27`
+  - To be worked on the branch `version/0.28`
 
 ## What has been overturned
 
@@ -36,7 +36,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What stands
 
-63 claims stand: 2 assumed, 14 reported, 41 checked, 6 derived.
+67 claims stand: 2 assumed, 14 reported, 45 checked, 6 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -101,26 +101,30 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 - [C-0063](claims/C-0063.md) · observation, reported · In Codd's 1986 article in SIGMOD Record, a missing value is marked A (missing but applicable) or I (missing and inapplicable), so the two kinds are kept apart as marks; but whenever an I-mark is equated to a value or to a mark, the truth v…
 - [C-0064](claims/C-0064.md) · observation, reported · In Reiter's report TR 77-16 (October 1977), under the closed world assumption a positive ground literal with no proof is taken as false, and the report's example 5.1 shows that this can turn a consistent database into an inconsistent one:…
 - [C-0065](claims/C-0065.md) · computation, checked · On 2026-12-07, over the rationals and for each of the 78 states (n, l) of levels 1 to 12, solving the Kramers relation of S-0029 (page 13, with a = Z = 1, <r^0> = 1 and <r^-1> = 1/n^2) at s = 0 and s = 1 gives <r> = (3n^2 - l(l+1))/2 and <…
+- [C-0066](claims/C-0066.md) · computation, checked · On 2026-12-07, for five situations of CTX-C (the unknown charge, the charge after q = 0, the charge after v = 2, E = 4 and m = 1, the inapplicable pressure, the absent field r), an SQL record with NULLs (sqlite3) and a Python dict with Non…
+- [C-0067](claims/C-0067.md) · computation, checked · On 2026-12-07, a minimal units layer written for this case (a value as a fraction, a dimension, a unit, one yard as three feet; a sum or an equality of different dimensions refused; any division allowed; no frames; one dimension for an abs…
+- [C-0068](claims/C-0068.md) · computation, checked · On 2026-12-07, the standard check of a partition of a deterministic automaton (acceptance and the successors, with the first pair of a block whose states differ and the shortest word that separates them, by breadth-first search over pairs)…
+- [C-0069](claims/C-0069.md) · computation, checked · By the rule written in I-0027 before the run, nothing is gained over the best baseline on each of the three cases baselined: on the states of knowledge, a table of worlds collapses no pair (C-0066); on the quantities, the layer reaches the…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0023 Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?<br>Q-0024 Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)?<br>Q-0025 Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0025 Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? |
 | access | T-0006 Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
-| author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
+| author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project<br>T-0008 Decide what follows from the second branch of criterion 4 being met on the three baselined cases: baseline the rest, narrow the parts, or stop |
 
 ## Recent versions
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.27.0 | 2026-12-07 | [I-0027](iterations/I-0027.md) | Q-0024 Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | **A result against the direction as formulated, on three cases, and the author's to weigh.** Criterion 4 says that when every tested case is done as well by an existing method with nothing gained in what is made explicit, the direction is… | no | against | [v0.27.0](https://github.com/clickbytes/MATTER/tree/v0.27.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.27.0) |
 | 0.26.0 | 2026-12-07 | [I-0026](iterations/I-0026.md) | Q-0025 Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? | No change of the formulation. | no | neutral | [v0.26.0](https://github.com/clickbytes/MATTER/tree/v0.26.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.26.0) |
 | 0.25.0 | 2026-12-07 | [I-0025](iterations/I-0025.md) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | No change of the formulation. | no | neutral | [v0.25.0](https://github.com/clickbytes/MATTER/tree/v0.25.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.25.0) |
 | 0.24.0 | 2026-12-07 | [I-0024](iterations/I-0024.md) | Q-0023 Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | Criterion 4 is not met on its first branch: **no change of the formulation** and no decision with `formulation: changed`. | no | neutral | [v0.24.0](https://github.com/clickbytes/MATTER/tree/v0.24.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.24.0) |
 | 0.23.0 | 2026-12-06 | [I-0023](iterations/I-0023.md) | Q-0022 Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop? | Q-0022 is answered in part: the product exists on bit chains and the exact expectation values <r> and <r^2> of hydrogen are carried as identities on the core for the states of levels 1 to 3, with the relation of order 2 whole only for 1s. | no | neutral | [v0.23.0](https://github.com/clickbytes/MATTER/tree/v0.23.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.23.0) |
-| 0.22.0 | 2026-12-06 | [I-0022](iterations/I-0022.md) | Q-0021 After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45? | Q-0021 is answered, *yes*. | no | against | [v0.22.0](https://github.com/clickbytes/MATTER/tree/v0.22.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.22.0) |
 
-The 5 newest of 26. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 27. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

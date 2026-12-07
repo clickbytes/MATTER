@@ -1,6 +1,6 @@
 # MATTER: the hypothesis
 
-**Version:** 0.26.0
+**Version:** 0.27.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -49,7 +49,7 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
 
-1. **Q-0023**, the second branch of criterion 4: the cases already done on the core, done again by a method that exists (SQL with NULL, plain Python with units, sets of worlds), with what each makes explicit measured and fixed before the run. It comes first because it decides whether the rest is worth doing. The first branch, an audit of the claims, is answered: the direction is not empty on it, and no tested claim bears on part 2 (C-0061, C-0062).
+1. **T-0008**, the author's: the second branch of criterion 4 is met on three baselined cases (C-0069), and the first was not met against the direction (C-0061). The options are to baseline the rest (the order of observations and the step against the observation first, which are where the form might add something), to narrow the parts, to stop, or to continue on part 2 alone; it is taken together with T-0004. Until it is decided no iteration that builds on the form beyond these results is started.
 2. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule. What stops Q-0009 is not capacity, which reaches level 45 (C-0057), but rationals with squares and complex amplitudes, and the formulas of the observables, which agree with an open source in the pages read (C-0065). What the core is for (T-0004) comes before the rest. **Q-0003** was advanced by reading three of the texts (0.25) and waits for Belnap 1977 and the works of the second search; **Q-0013** is advanced on summaries (T-0006). No claim of the programme may be `new` until they are read.
 3. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
 

@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.26.0** · a research programme, not peer reviewed
+**Version 0.27.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -96,6 +96,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0063](../claims/C-0063.md) | Codd 1986 keeps missing-and-applicable and missing-and-inapplicable apart as two marks but gives a comparison with either the truth value MAYBE, and does not adopt a four-valued logic | observation | reported | known | found |
 | [C-0064](../claims/C-0064.md) | In Reiter's report TR 77-16 the closed world assumption can turn a consistent database into an inconsistent one: absence taken as falsity contradicts a stored disjunction | observation | reported | known | found |
 | [C-0065](../claims/C-0065.md) | The identities A + q = 3p, p s = S and 3s + 4q = 5A + 3 of C-0059 and C-0060 are the Kramers relation of the source at s = 0 and s = 1, exactly, in each of the 78 states of levels 1 to 12 | computation | checked | known | found in part |
+| [C-0066](../claims/C-0066.md) | On the states of knowledge of CTX-C, an SQL record with NULLs and a Python dict with None give equal native outputs for the unknown, the contradiction and the inapplicable (3 of 10 pairs of situations collapsed), and a table or a list of the 18 worlds collapses none | computation | checked | known | not compared |
+| [C-0067](../claims/C-0067.md) | A minimal units layer, with dimension and unit and no frame and no kind, gives the outcome of the manifest of Q-0006 in 14 of the 21 cases, and the seven it misses are the frame, the kind of a temperature and two divisions | computation | checked | known | not compared |
+| [C-0068](../claims/C-0068.md) | A standard check of a partition of an automaton, with the shortest distinguishing word, gives the five verdicts and the first bad pair of Q-0015 and a witness that carries the reason the core reported, which the core did not compute as a word | computation | checked | known | not compared |
+| [C-0069](../claims/C-0069.md) | By the rule fixed in I-0027, nothing is gained over the best baseline on the three cases baselined (the states of knowledge, the quantities, the automaton), so the second branch of criterion 4 is met for those three cases and says nothing of the others | computation | checked | known | not compared |
 
 ## 3. What is open
 
@@ -108,6 +112,4 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0023](../questions/Q-0023.md) | Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | proposed | data | First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts… |
-| [Q-0024](../questions/Q-0024.md) | Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | proposed | data | Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard… |
 | [Q-0025](../questions/Q-0025.md) | Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? | proposed | data | A comparison, page by page, of each formula with the open notes of one author (Suzuki, SUNY Binghamton: the hydrogen operators and energy, the Kramers method, two spins of one half), read as page images because the text… |
