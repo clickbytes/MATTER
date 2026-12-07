@@ -44,18 +44,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
-## Q-0023 · Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0023.md)
-
-**What would close it.** First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts as sharper only if it is `checked` or `derived`, names a case the formulation does not name, and could have come out the other way (its *What would end it* is real). Second step: the baselines, in their own iteration, with the measure of what each method makes explicit fixed before the run. Decided in the first branch: at least one such claim, the direction is not empty on this branch; none, empty. Decided in the second: every case done as well and with nothing gained, empty; at least one case where the form makes explicit what the baseline does not, not empty on this branch.
-
-## Q-0024 · Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0024.md)
-
-**What would close it.** Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard library), plain Python with a table of units and factors, and Python sets of worlds. Fixed before the run: the list of distinctions each case asks for (unknown against zero, absent against not applicable, contradiction against unknown, dimension error against a wrong value, the loss of a merge as a witness); a prediction of which distinctions each method keeps and which it loses; and the count of the host's operations, which the core's runs do not give (C-0062). Decided: if all distinctions are kept by some baseline at a cost within a factor the author names, nothing is gained on that case; if one is lost by every baseline and kept on the core, it is gained.
-
 ## Q-0025 · Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0025.md)
@@ -81,3 +69,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0020](questions/Q-0020.md) · Is the limit on the orbital counts of 0.19 the routine's or the core's: does a sum done in place, on the chain it adds to, count further without deallocation? · answered by I-0021
 - [Q-0021](questions/Q-0021.md) · After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45? · answered by I-0022
 - [Q-0022](questions/Q-0022.md) · Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop? · answered by I-0023
+- [Q-0023](questions/Q-0023.md) · Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? · answered by I-0024, I-0027
+- [Q-0024](questions/Q-0024.md) · Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? · answered by I-0027

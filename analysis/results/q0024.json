@@ -1,0 +1,749 @@
+{
+ "A": {
+  "collapsed_pairs": {
+   "PY-dict": 3,
+   "PY-worlds": 0,
+   "SQL-record": 3,
+   "SQL-worlds": 0
+  },
+  "collapsed_which": {
+   "PY-dict": [
+    "contradiction~inapplicable",
+    "contradiction~unknown",
+    "inapplicable~unknown"
+   ],
+   "PY-worlds": [],
+   "SQL-record": [
+    "contradiction~inapplicable",
+    "contradiction~unknown",
+    "inapplicable~unknown"
+   ],
+   "SQL-worlds": []
+  },
+  "core_classes": {
+   "absent": "ABSENT",
+   "contradiction": "CONTRADICTION",
+   "exact_zero": "EXACT:0",
+   "inapplicable": "INAPPLICABLE",
+   "unknown": "UNKNOWN:-1,0,1"
+  },
+  "core_collapsed_pairs": 0,
+  "core_note": "the situations of the core are the prefixes of the canonical order v=2, E=4, q=0, m=1 (prefix 3 for the exact zero, 4 for the contradiction), not the exact observation sets above; the classes are the same",
+  "host_work": {
+   "PY-dict": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 9,
+    "law": 0,
+    "search": 0,
+    "total": 9
+   },
+   "PY-worlds": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 90,
+    "law": 90,
+    "search": 4,
+    "total": 184
+   },
+   "SQL-record": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 9,
+    "law": 0,
+    "search": 0,
+    "total": 9
+   },
+   "SQL-worlds": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 90,
+    "law": 90,
+    "search": 0,
+    "total": 180
+   }
+  },
+  "outputs": {
+   "PY-dict": {
+    "absent": "ERR:KeyError",
+    "contradiction": "None",
+    "exact_zero": "0",
+    "inapplicable": "None",
+    "unknown": "None"
+   },
+   "PY-worlds": {
+    "absent": "ERR:KeyError",
+    "contradiction": "[]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[-1,0,1]"
+   },
+   "SQL-record": {
+    "absent": "ERR:OperationalError",
+    "contradiction": "[None]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[None]"
+   },
+   "SQL-worlds": {
+    "absent": "ERR:OperationalError",
+    "contradiction": "[]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[-1,0,1]"
+   }
+  }
+ },
+ "B": {
+  "by_code": {
+   "DIM": [
+    2,
+    4
+   ],
+   "FRAME": [
+    1,
+    1
+   ],
+   "KIND": [
+    1,
+    1
+   ],
+   "MISSING_FRAME": [
+    3,
+    3
+   ],
+   "ZERO": [
+    0,
+    1
+   ]
+  },
+  "cases": {
+   "add 2 yd + 1 yd": {
+    "got": [
+     "value",
+     "9"
+    ],
+    "ok": true
+   },
+   "add 2 yd + 3 ft": {
+    "got": [
+     "value",
+     "9"
+    ],
+    "ok": true
+   },
+   "add 3 ft + 2 yd": {
+    "got": [
+     "value",
+     "9"
+    ],
+    "ok": true
+   },
+   "add absolute + absolute": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": false
+   },
+   "add absolute + difference": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": true
+   },
+   "add difference + absolute": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": true
+   },
+   "add difference + difference": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": true
+   },
+   "add frame missing in both": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": false
+   },
+   "add frame missing in one": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": false
+   },
+   "add length + time": {
+    "got": [
+     "refused",
+     "DIM"
+    ],
+    "ok": true
+   },
+   "add other frames": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": false
+   },
+   "div 6 ft / 2 time": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": true
+   },
+   "div by zero": {
+    "got": [
+     "refused",
+     "ZERO"
+    ],
+    "ok": true
+   },
+   "div length / length": {
+    "got": [
+     "value",
+     "3"
+    ],
+    "ok": false
+   },
+   "div time / length": {
+    "got": [
+     "value",
+     "1/3"
+    ],
+    "ok": false
+   },
+   "eq 2 time = 2 time": {
+    "got": [
+     "bool",
+     "True"
+    ],
+    "ok": true
+   },
+   "eq 2 yd = 5 ft": {
+    "got": [
+     "bool",
+     "False"
+    ],
+    "ok": true
+   },
+   "eq 2 yd = 6 ft": {
+    "got": [
+     "bool",
+     "True"
+    ],
+    "ok": true
+   },
+   "eq 6 ft = 2 yd": {
+    "got": [
+     "bool",
+     "True"
+    ],
+    "ok": true
+   },
+   "eq frame missing": {
+    "got": [
+     "bool",
+     "True"
+    ],
+    "ok": false
+   },
+   "eq length = time": {
+    "got": [
+     "refused",
+     "DIM"
+    ],
+    "ok": true
+   }
+  },
+  "core_21_of_21": true,
+  "limit": "the layer is a minimal one written for this case, not a named library; pint was not run",
+  "matches": 14,
+  "mismatches": [
+   "add absolute + absolute",
+   "add other frames",
+   "add frame missing in one",
+   "add frame missing in both",
+   "eq frame missing",
+   "div time / length",
+   "div length / length"
+  ]
+ },
+ "C": {
+  "accepting with the sink": {
+   "baseline_word_carries_the_core_reason": true,
+   "core_breaks": "acceptance",
+   "core_lossless": false,
+   "core_pair": [
+    3,
+    5
+   ],
+   "lossless": false,
+   "pair": [
+    3,
+    5
+   ],
+   "word": ""
+  },
+  "identity": {
+   "baseline_word_carries_the_core_reason": null,
+   "core_breaks": null,
+   "core_lossless": true,
+   "core_pair": null,
+   "lossless": true,
+   "pair": null,
+   "word": null
+  },
+  "minimal": {
+   "baseline_word_carries_the_core_reason": null,
+   "core_breaks": null,
+   "core_lossless": true,
+   "core_pair": null,
+   "lossless": true,
+   "pair": null,
+   "word": null
+  },
+  "one successor to the sink": {
+   "baseline_word_carries_the_core_reason": true,
+   "core_breaks": "letter a",
+   "core_lossless": false,
+   "core_pair": [
+    1,
+    5
+   ],
+   "lossless": false,
+   "pair": [
+    1,
+    5
+   ],
+   "word": "a"
+  },
+  "start with its successors": {
+   "baseline_word_carries_the_core_reason": true,
+   "core_breaks": "letter a",
+   "core_lossless": false,
+   "core_pair": [
+    0,
+    1
+   ],
+   "lossless": false,
+   "pair": [
+    0,
+    1
+   ],
+   "word": "a"
+  }
+ },
+ "all_as_predicted": true,
+ "case": "baselines of CTX-C, CTX-D and the automaton control",
+ "checks": [
+  {
+   "check": "A PY-dict: native outputs",
+   "expected": {
+    "absent": "ERR:KeyError",
+    "contradiction": "None",
+    "exact_zero": "0",
+    "inapplicable": "None",
+    "unknown": "None"
+   },
+   "observed": {
+    "absent": "ERR:KeyError",
+    "contradiction": "None",
+    "exact_zero": "0",
+    "inapplicable": "None",
+    "unknown": "None"
+   },
+   "ok": true
+  },
+  {
+   "check": "A PY-dict: collapsed pairs",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "A PY-worlds: native outputs",
+   "expected": {
+    "absent": "ERR:KeyError",
+    "contradiction": "[]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[-1,0,1]"
+   },
+   "observed": {
+    "absent": "ERR:KeyError",
+    "contradiction": "[]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[-1,0,1]"
+   },
+   "ok": true
+  },
+  {
+   "check": "A PY-worlds: collapsed pairs",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "A SQL-record: native outputs",
+   "expected": {
+    "absent": "ERR:OperationalError",
+    "contradiction": "[None]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[None]"
+   },
+   "observed": {
+    "absent": "ERR:OperationalError",
+    "contradiction": "[None]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[None]"
+   },
+   "ok": true
+  },
+  {
+   "check": "A SQL-record: collapsed pairs",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "A SQL-worlds: native outputs",
+   "expected": {
+    "absent": "ERR:OperationalError",
+    "contradiction": "[]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[-1,0,1]"
+   },
+   "observed": {
+    "absent": "ERR:OperationalError",
+    "contradiction": "[]",
+    "exact_zero": "[0]",
+    "inapplicable": "[None]",
+    "unknown": "[-1,0,1]"
+   },
+   "ok": true
+  },
+  {
+   "check": "A SQL-worlds: collapsed pairs",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "A SQL-record: which pairs",
+   "expected": [
+    "contradiction~inapplicable",
+    "contradiction~unknown",
+    "inapplicable~unknown"
+   ],
+   "observed": [
+    "contradiction~inapplicable",
+    "contradiction~unknown",
+    "inapplicable~unknown"
+   ],
+   "ok": true
+  },
+  {
+   "check": "A PY-dict: which pairs",
+   "expected": [
+    "contradiction~inapplicable",
+    "contradiction~unknown",
+    "inapplicable~unknown"
+   ],
+   "observed": [
+    "contradiction~inapplicable",
+    "contradiction~unknown",
+    "inapplicable~unknown"
+   ],
+   "ok": true
+  },
+  {
+   "check": "A core: collapsed pairs",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "B matches",
+   "expected": 14,
+   "observed": 14,
+   "ok": true
+  },
+  {
+   "check": "B mismatches",
+   "expected": [
+    "add absolute + absolute",
+    "add frame missing in both",
+    "add frame missing in one",
+    "add other frames",
+    "div length / length",
+    "div time / length",
+    "eq frame missing"
+   ],
+   "observed": [
+    "add absolute + absolute",
+    "add frame missing in both",
+    "add frame missing in one",
+    "add other frames",
+    "div length / length",
+    "div time / length",
+    "eq frame missing"
+   ],
+   "ok": true
+  },
+  {
+   "check": "B mismatches by refusal code",
+   "expected": {
+    "DIM": [
+     2,
+     4
+    ],
+    "FRAME": [
+     1,
+     1
+    ],
+    "KIND": [
+     1,
+     1
+    ],
+    "MISSING_FRAME": [
+     3,
+     3
+    ],
+    "ZERO": [
+     0,
+     1
+    ]
+   },
+   "observed": {
+    "DIM": [
+     2,
+     4
+    ],
+    "FRAME": [
+     1,
+     1
+    ],
+    "KIND": [
+     1,
+     1
+    ],
+    "MISSING_FRAME": [
+     3,
+     3
+    ],
+    "ZERO": [
+     0,
+     1
+    ]
+   },
+   "ok": true
+  },
+  {
+   "check": "B core: 21 of 21",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "C accepting with the sink: verdict, pair and word",
+   "expected": {
+    "lossless": false,
+    "pair": [
+     3,
+     5
+    ],
+    "word": ""
+   },
+   "observed": {
+    "lossless": false,
+    "pair": [
+     3,
+     5
+    ],
+    "word": ""
+   },
+   "ok": true
+  },
+  {
+   "check": "C accepting with the sink: verdict and pair as the core's",
+   "expected": [
+    false,
+    [
+     3,
+     5
+    ]
+   ],
+   "observed": [
+    false,
+    [
+     3,
+     5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "C accepting with the sink: the word carries the core's reason",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "C identity: verdict, pair and word",
+   "expected": {
+    "lossless": true,
+    "pair": null,
+    "word": null
+   },
+   "observed": {
+    "lossless": true,
+    "pair": null,
+    "word": null
+   },
+   "ok": true
+  },
+  {
+   "check": "C identity: verdict and pair as the core's",
+   "expected": [
+    true,
+    null
+   ],
+   "observed": [
+    true,
+    null
+   ],
+   "ok": true
+  },
+  {
+   "check": "C minimal: verdict, pair and word",
+   "expected": {
+    "lossless": true,
+    "pair": null,
+    "word": null
+   },
+   "observed": {
+    "lossless": true,
+    "pair": null,
+    "word": null
+   },
+   "ok": true
+  },
+  {
+   "check": "C minimal: verdict and pair as the core's",
+   "expected": [
+    true,
+    null
+   ],
+   "observed": [
+    true,
+    null
+   ],
+   "ok": true
+  },
+  {
+   "check": "C one successor to the sink: verdict, pair and word",
+   "expected": {
+    "lossless": false,
+    "pair": [
+     1,
+     5
+    ],
+    "word": "a"
+   },
+   "observed": {
+    "lossless": false,
+    "pair": [
+     1,
+     5
+    ],
+    "word": "a"
+   },
+   "ok": true
+  },
+  {
+   "check": "C one successor to the sink: verdict and pair as the core's",
+   "expected": [
+    false,
+    [
+     1,
+     5
+    ]
+   ],
+   "observed": [
+    false,
+    [
+     1,
+     5
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "C one successor to the sink: the word carries the core's reason",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "C start with its successors: verdict, pair and word",
+   "expected": {
+    "lossless": false,
+    "pair": [
+     0,
+     1
+    ],
+    "word": "a"
+   },
+   "observed": {
+    "lossless": false,
+    "pair": [
+     0,
+     1
+    ],
+    "word": "a"
+   },
+   "ok": true
+  },
+  {
+   "check": "C start with its successors: verdict and pair as the core's",
+   "expected": [
+    false,
+    [
+     0,
+     1
+    ]
+   ],
+   "observed": [
+    false,
+    [
+     0,
+     1
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "C start with its successors: the word carries the core's reason",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  }
+ ],
+ "core_runs": 0,
+ "question": "Q-0024"
+}

@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 65: 2 assumed, 14 reported, 41 checked, 6 derived, 1 refuted, 1 withdrawn |
-| Questions | 8 open or proposed, of 25 |
+| Claims | 69: 2 assumed, 14 reported, 45 checked, 6 derived, 1 refuted, 1 withdrawn |
+| Questions | 6 open or proposed, of 25 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 27: 1 running, 26 closed |
+| Iterations | 27: 27 closed |
 | Sources | 30: 6 fulltext, 24 secondary |
-| Open tasks | 3, of which 3 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 4 for, 18 neutral |
+| Open tasks | 4, of which 4 wait for a decision or for someone outside |
+| Changes, by the way each cut | 9 against, 4 for, 18 neutral |
 
 ## What has been overturned
 
@@ -86,6 +86,10 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0063](../claims/C-0063.md) · observation, reported · In Codd's 1986 article in SIGMOD Record, a missing value is marked A (missing but applicable) or I (missing and inapplicable), so the two kinds are kept apart as marks; but whenever an I-mark is equated to a value or to a mark, the truth value of the conditio…
 - [C-0064](../claims/C-0064.md) · observation, reported · In Reiter's report TR 77-16 (October 1977), under the closed world assumption a positive ground literal with no proof is taken as false, and the report's example 5.1 shows that this can turn a consistent database into an inconsistent one: for the database 'Pa…
 - [C-0065](../claims/C-0065.md) · computation, checked · On 2026-12-07, over the rationals and for each of the 78 states (n, l) of levels 1 to 12, solving the Kramers relation of S-0029 (page 13, with a = Z = 1, <r^0> = 1 and <r^-1> = 1/n^2) at s = 0 and s = 1 gives <r> = (3n^2 - l(l+1))/2 and <r^2> = n^2 (5n^2 + 1…
+- [C-0066](../claims/C-0066.md) · computation, checked · On 2026-12-07, for five situations of CTX-C (the unknown charge, the charge after q = 0, the charge after v = 2, E = 4 and m = 1, the inapplicable pressure, the absent field r), an SQL record with NULLs (sqlite3) and a Python dict with None give equal native…
+- [C-0067](../claims/C-0067.md) · computation, checked · On 2026-12-07, a minimal units layer written for this case (a value as a fraction, a dimension, a unit, one yard as three feet; a sum or an equality of different dimensions refused; any division allowed; no frames; one dimension for an absolute temperature an…
+- [C-0068](../claims/C-0068.md) · computation, checked · On 2026-12-07, the standard check of a partition of a deterministic automaton (acceptance and the successors, with the first pair of a block whose states differ and the shortest word that separates them, by breadth-first search over pairs) gives, for the five…
+- [C-0069](../claims/C-0069.md) · computation, checked · By the rule written in I-0027 before the run, nothing is gained over the best baseline on each of the three cases baselined: on the states of knowledge, a table of worlds collapses no pair (C-0066); on the quantities, the layer reaches the 21 with the three r…
 
 ## Open questions
 
@@ -96,19 +100,18 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0023](../questions/Q-0023.md) | Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | proposed | data | First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts… |
-| [Q-0024](../questions/Q-0024.md) | Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | proposed | data | Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard… |
 | [Q-0025](../questions/Q-0025.md) | Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? | proposed | data | A comparison, page by page, of each formula with the open notes of one author (Suzuki, SUNY Binghamton: the hydrogen operators and energy, the Kramers method, two spins of one half), read as page images because the text… |
 
 ## Iterations under way
 
-- [I-0027](../iterations/I-0027.md) · running · Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? · on Q-0024
+None.
 
 ## What waits for a decision or for someone outside
 
 - [T-0004](../tasks/T-0004.md) · decide · needs author · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend
 - [T-0005](../tasks/T-0005.md) · decide · needs author · Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project
 - [T-0006](../tasks/T-0006.md) · work · needs access · Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021
+- [T-0008](../tasks/T-0008.md) · decide · needs author · Decide what follows from the second branch of criterion 4 being met on the three baselined cases: baseline the rest, narrow the parts, or stop
 
 ## Latest released changes
 
