@@ -4,7 +4,7 @@
 
 The next steps as a graph, computed from the questions' `blocks` and `blocked_by` and from *What remains* in [HYPOTHESIS.md](../HYPOTHESIS.md). An arrow runs from a question to what it blocks. Green is answered, yellow is ready now, grey waits for a blocker, and a double border waits for the author. It is regenerated at the end of every iteration.
 
-Version 0.23.0, released. The next iteration is `version/0.24`.
+Version 0.24.0, released. The next iteration is `version/0.25`.
 
 ## Graph
 
@@ -17,6 +17,8 @@ flowchart LR
   Q0010["Q-0010<br/>Can the atom and the molecule be connected by a reduction…"]
   Q0011[["Q-0011<br/>Is the form worth carrying below the atom, to the nucleus…"]]
   Q0013["Q-0013<br/>Which established methods already give reductions that ke…"]
+  Q0023["Q-0023<br/>Is any recorded and tested claim sharper than the formula…"]
+  Q0024["Q-0024<br/>Does any method that already exists do the cases done on…"]
   Q0006 --> Q0009
   Q0008 --> Q0009
   Q0009 --> Q0010
@@ -25,7 +27,7 @@ flowchart LR
   classDef ready fill:#fff3bf,stroke:#c9a400
   classDef wait fill:#eeeeee,stroke:#999999,color:#555555
   class Q0006,Q0008 done
-  class Q0009,Q0003,Q0013 ready
+  class Q0023,Q0009,Q0003,Q0013,Q0024 ready
   class Q0010,Q0011 wait
 ```
 
@@ -33,11 +35,13 @@ flowchart LR
 
 | Order | Question | Needs |
 | --- | --- | --- |
-| 1 | [Q-0009](../questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | data |
-| 2 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
-| 3 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
+| 1 | [Q-0023](../questions/Q-0023.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | data |
+| 2 | [Q-0009](../questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | data |
+| 3 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
+| 4 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
+| 5 | [Q-0024](../questions/Q-0024.md) Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | data |
 
-**Recommended next:** Q-0009.
+**Recommended next:** Q-0023.
 
 ## Waiting for a blocker
 
@@ -51,7 +55,6 @@ flowchart LR
 | Record | What |
 | --- | --- |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? |
-| [T-0003](../tasks/T-0003.md) | Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control |
 | [T-0004](../tasks/T-0004.md) | Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend |
 | [T-0005](../tasks/T-0005.md) | Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 

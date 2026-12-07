@@ -6,6 +6,10 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.24.0 (2026-12-07)
+
+- [neutral] **The first audit of criterion 4 (emptiness), which was due and never made** (Q-0023, C-0061, C-0062). Of the 60 claims of 0.23.0, 13 are tested sharpenings of the formulation by a rule written before the sorting: 8 on part 1 (the states of knowledge, a step against an observation, quantities), 5 on part 3 (reductions that state their loss). The direction is therefore not judged empty on the first branch of the criterion; none of the 13 is `new`, so this is not evidence that the form adds anything, which is the second branch (Q-0024, the same cases by SQL with NULL, plain Python with units and sets of worlds). **What it overturned:** the impression that part 2 had been tested along with the others. None of the 60 claims bears on part 2 as stated, that the work outside the core is shown and counted: costs count the core's entities and instructions, and the host's operations are counted nowhere (C-0062). The abstract of the manuscript, which said that nothing had been tested, is corrected; *What remains* in `HYPOTHESIS.md` is cut to the queue without the history of 0.18 to 0.23; T-0003 is closed on the author's instruction, as moot since D-0006. No change of the formulation.
+
 ## 0.23.0 (2026-12-06)
 
 - [neutral] A product on bit chains and the first two radial moments of hydrogen (Q-0022, C-0058 to C-0060). The product is right for five pairs up to 45 times 45. The identities A + q = 3p and p s = S, with A = 2<r> and S = 2<r^2> written from memory and not compared with a source, check on the core for the six states of levels 1 to 3, each in its own run; the relation of order 2, which needs two products, holds whole only for 1s (30 entities) and not in 32 for the five others. One prediction was wrong, K2b for 1s, by a sum the ledger counted and the program omits; the run exits 1 and says so. **A stale statement is corrected:** HYPOTHESIS said that approximate bisimulation had not been searched; it was, in 0.13 (S-0020 to S-0024). Formulation unchanged.

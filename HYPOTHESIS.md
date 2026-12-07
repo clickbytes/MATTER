@@ -1,6 +1,6 @@
 # MATTER: the hypothesis
 
-**Version:** 0.23.0
+**Version:** 0.24.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -49,7 +49,8 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
 
-1. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule. A first pass (0.18) carried the discrete levels, their counts and three lines, and found the table of three levels and level 4 beyond 32 entities in the unary encoding (C-0045); the radial probability, the reduced mass and the complex amplitudes still need rationals with squares, a measured level read at full text and more room, so what the core is for (T-0004) comes before the rest. A bit-chain encoding (0.19) brought the table into reach and the counts one level further; in-place routines (0.21) then reached level 6, 24 and 16 on the same core, so the limit was the routines' and not the absence of deallocation (C-0049 refuted in that half). The refusal at level 63 of 0.21 was the test driver's buffer and not the core (C-0055): the count reaches level 63 unrolled and level 45 looped (0.22), so capacity does not stop the hydrogen levels before level 45 and what stops Q-0009 is the missing rationals with squares (T-0007). A product on bit chains (0.23) then carried the first two radial moments of hydrogen as identities for the states of levels 1 to 3, each in its own run, with the relation of order 2 whole only for 1s (C-0058 to C-0060); the formulas are from memory and not compared with a source. What the core is for (T-0004) has six inputs. **Q-0003** and **Q-0013**, advanced on summaries, wait for the full texts (T-0006); approximate bisimulation was searched in 0.13 (S-0020 to S-0024), and no claim of the programme may be `new` until the full texts are read.
-2. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
+1. **Q-0023**, the second branch of criterion 4: the cases already done on the core, done again by a method that exists (SQL with NULL, plain Python with units, sets of worlds), with what each makes explicit measured and fixed before the run. It comes first because it decides whether the rest is worth doing. The first branch, an audit of the claims, is answered: the direction is not empty on it, and no tested claim bears on part 2 (C-0061, C-0062).
+2. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule. What stops Q-0009 is not capacity, which reaches level 45 (C-0057), but rationals with squares and complex amplitudes, and the formulas of the observables, written from memory and compared with no source (C-0044, C-0059). What the core is for (T-0004) comes before the rest. **Q-0003** and **Q-0013**, advanced on summaries, wait for the full texts (T-0006); no claim of the programme may be `new` until they are read.
+3. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
 
 About every third iteration consolidates: after the first three iterations of this queue, claims that are `checked` are turned into `derived` where a proof exists, and the claims whose novelty is `unknown` are searched in the literature. The condition under which the direction is judged empty is under *What would refute it*.

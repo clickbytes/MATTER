@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.23.0** · a research programme, not peer reviewed
+**Version 0.24.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 60: 2 assumed, 12 reported, 38 checked, 6 derived, 1 refuted, 1 withdrawn |
-| Questions | 5 open or proposed, of 22 |
+| Claims | 62: 2 assumed, 12 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
+| Questions | 7 open or proposed, of 24 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 23: 23 closed |
+| Iterations | 24: 24 closed |
 | Sources | 27: 27 secondary |
-| Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 4 for, 15 neutral |
+| Open tasks | 3, of which 3 wait for a decision or for someone outside |
+| Changes, by the way each cut | 8 against, 4 for, 16 neutral |
 
 ## What has been overturned
 
@@ -81,6 +81,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0058](../claims/C-0058.md) · computation, checked · A product on bit chains, with the destination one entity without a bit, the chain of y shared and shifted by one new entity per bit of x and the in-place sum accumulating, gives the right value for 1x1, 3x5, 7x9, 12x13 and 45x45 = 2,025, in 4, 11, 16, 20 and…
 - [C-0059](../claims/C-0059.md) · computation, checked · With A = 2<r> = 3n^2 - l(l+1) and S = 2<r^2> = n^2 (5n^2 + 1 - 3 l(l+1)), written from memory, the identities A + q = 3p and p s = S (s = 5p + 1 - 3q, p = n^2, q = l(l+1)) check on the core, each in its own run, for the six states of levels 1 to 3, in 7 to 19…
 - [C-0060](../claims/C-0060.md) · computation, checked · The identity of order 2, 3s + 4q = 5A + 3, which needs two products, shifts and sums in one run, holds on the core for the state 1s in 30 entities and does not fit in 32 for any of the five states of levels 2 and 3 (out of memory at entity 32; 44 to 56 predic…
+- [C-0061](../claims/C-0061.md) · computation, checked · On 2026-12-07, of the 60 claim records of 0.23.0, 13 are tested sharpenings of the formulation by the rule written in I-0024 before the sorting: C-0006, C-0007, C-0010, C-0011, C-0016, C-0017, C-0018, C-0025 (part 1) and C-0028, C-0029, C-0037, C-0038, C-0046…
+- [C-0062](../claims/C-0062.md) · computation, checked · On 2026-12-07, none of the 13 tested sharpenings of 0.23.0 (C-0061) is on part 2 as `HYPOTHESIS.md` states it, that everything done outside the core is shown and counted. The cost records (C-0004, C-0012, C-0031, C-0032) count the entities and the instruction…
 
 ## Open questions
 
@@ -91,6 +93,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0023](../questions/Q-0023.md) | Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | proposed | data | First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts… |
+| [Q-0024](../questions/Q-0024.md) | Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | proposed | data | Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard… |
 
 ## Iterations under way
 
@@ -98,13 +102,12 @@ None.
 
 ## What waits for a decision or for someone outside
 
-- [T-0003](../tasks/T-0003.md) · decide · needs author · Decide whether MATTER takes the finite-automaton case as its first case for part 3, ahead of the two-spin control
 - [T-0004](../tasks/T-0004.md) · decide · needs author · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend
 - [T-0005](../tasks/T-0005.md) · decide · needs author · Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project
 - [T-0006](../tasks/T-0006.md) · work · needs access · Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021
 
 ## Latest released changes
 
-**0.23.0 (2026-12-06)**
+**0.24.0 (2026-12-07)**
 
-- [neutral] A product on bit chains and the first two radial moments of hydrogen (Q-0022, C-0058 to C-0060). The product is right for five pairs up to 45 times 45. The identities A + q = 3p and p s = S, with A = 2<r> and S = 2<r^2> written from memory and not compared with a source, check on the core for the six states of levels 1 to 3, each in its own run; the relation of order 2, which needs two products, holds whole only for 1s (30 entities) and not in 32 for the five others. One prediction was wrong, K2b for 1s, by a sum the ledger counted and the program omits; the run exits 1 and says so. **A stale statement is corrected:** HYPOTHESIS said that approximate bisimulation had not been searched; it was, in 0.13 (S-0020 to S-0024). Formulation unchanged.
+- [neutral] **The first audit of criterion 4 (emptiness), which was due and never made** (Q-0023, C-0061, C-0062). Of the 60 claims of 0.23.0, 13 are tested sharpenings of the formulation by a rule written before the sorting: 8 on part 1 (the states of knowledge, a step against an observation, quantities), 5 on part 3 (reductions that state their loss). The direction is therefore not judged empty on the first branch of the criterion; none of the 13 is `new`, so this is not evidence that the form adds anything, which is the second branch (Q-0024, the same cases by SQL with NULL, plain Python with units and sets of worlds). **What it overturned:** the impression that part 2 had been tested along with the others. None of the 60 claims bears on part 2 as stated, that the work outside the core is shown and counted: costs count the core's entities and instructions, and the host's operations are counted nowhere (C-0062). The abstract of the manuscript, which said that nothing had been tested, is corrected; *What remains* in `HYPOTHESIS.md` is cut to the queue without the history of 0.18 to 0.23; T-0003 is closed on the author's instruction, as moot since D-0006. No change of the formulation.

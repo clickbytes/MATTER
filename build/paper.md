@@ -4,11 +4,11 @@
 
 clickbytes
 
-**Version 0.23.0** · a research programme, not peer reviewed
+**Version 0.24.0** · a research programme, not peer reviewed
 
 ## Abstract
 
-MATTER asks whether what is known about a system, matter at different scales included, can be written as relations in context and computed with on one small fixed relational core, with everything done outside that core shown and counted. The formulation is loose on purpose and is to be narrowed by results. Nothing has been tested yet: the records hold the formulation, its assumptions and what would count against each of its parts, and no claim for or against it. The tables below are rendered from those records.
+MATTER asks whether what is known about a system, matter at different scales included, can be written as relations in context and computed with on one small fixed relational core, with everything done outside that core shown and counted. The formulation is loose on purpose and is to be narrowed by results. The records hold the formulation, its assumptions, what would count against each of its parts, and claims tested on the core for and against them, among them claims that were refuted or withdrawn. What the form adds beyond the methods that already do the same has not yet been measured. The tables below are rendered from those records.
 
 ## 1. The hypothesis
 
@@ -91,6 +91,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0058](../claims/C-0058.md) | On the pinned core a shift-and-add product on bit chains (the destination one entity without a bit, the chain of y shared and shifted by one new entity per bit of x, the in-place sum accumulating) gives the right value for five pairs up to 45 times 45 = 2,025, in b(xy) + b(x) - 1 entities beyond the inputs, as the ledger predicted: 4, 11, 16, 20 and 29 entities for 1x1, 3x5, 7x9, 12x13 and 45x45 | computation | checked | known | not compared |
 | [C-0059](../claims/C-0059.md) | On the pinned core, with the formulas A = 2<r> = 3n^2 - l(l+1) and S = 2<r^2> = n^2 (5n^2 + 1 - 3 l(l+1)) written from memory and not compared with a source, the identities A + q = 3p (K1) and p s = S (K2a) check, each in its own run, for the six states of levels 1 to 3, in 7 to 19 and 11 to 32 entities; a wrong expectation is refused | computation | checked | known | not compared |
 | [C-0060](../claims/C-0060.md) | On the pinned core the Kramers identity of order 2, 3s + 4q = 5A + 3 (K2b), which needs two products, shifts and sums, holds for the state 1s in 30 entities and does not fit in 32 entities for any of the five other states of levels 2 and 3 (44 to 56 predicted); the prediction that it did not fit for 1s was wrong by a sum that the program omits when q is zero | computation | checked | known | not compared |
+| [C-0061](../claims/C-0061.md) | Of the 60 claims of 0.23.0, 13 are tested sharpenings of the formulation by the rule fixed in I-0024 (8 on part 1, 5 on part 3), so the first branch of criterion 4 does not judge the direction empty | computation | checked | unknown | not compared |
+| [C-0062](../claims/C-0062.md) | No tested claim of 0.23.0 bears on part 2 as part 2 states it: the work done outside the core is shown and counted nowhere, and the cost records count the core's entities and instructions only | computation | checked | unknown | not compared |
 
 ## 3. What is open
 
@@ -103,3 +105,5 @@ The questions this work has not settled, each with what would close it and what 
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0023](../questions/Q-0023.md) | Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | proposed | data | First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts… |
+| [Q-0024](../questions/Q-0024.md) | Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? | proposed | data | Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard… |
