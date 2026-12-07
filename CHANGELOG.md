@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.26.0 (2026-12-07)
+
 - [neutral] **The formulas of the hydrogen thread and of the two-spin control were compared with an open source** (Q-0025, C-0065; S-0028 to S-0030). E_n with the range of l, the Kramers relation, <r> and <r^2>, and the eigenvalues -3 and +1 of sigma1.sigma2 were found in three lecture notes of one author, and the identities that the core checked in 0.23 (C-0059, C-0060) are the source's relation at s = 0 and s = 1, exactly, in 78 states of levels 1 to 12 (the prediction, 0 of 78, held). **What this overturned:** the standing remark of 0.18 to 0.23 that these formulas were written from memory and compared with no source; four claims are now `found in part` (what the core did is not in a source). It does not make the core's check a check of the source, and the notes are not refereed. The comparison of the formulas with the pages has no prediction: the pages were read before the iteration was opened. No change of the formulation.
 
 ## 0.25.0 (2026-12-07)
