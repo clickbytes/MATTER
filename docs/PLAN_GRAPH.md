@@ -130,6 +130,12 @@ flowchart TD
   G1 -.-> H
 ```
 
+## Done since this was written
+
+- A1 in 0.24.0 (with the first branch of the emptiness audit, C1: Q-0023, C-0061, C-0062).
+- A2 in part, as tooling: `analysis/lib/routines.py` is one versioned door with pinned hashes; the chain of imports between the old runs is not moved, because moving a definition moves the flags that the tests set and risks the saved results.
+- A3, the counter itself: `analysis/lib/hostwork.py`; it is used from the next run on, and the earlier runs are not rewritten.
+
 ## The steps, with what each needs and what ends it
 
 | Step | Kind | Needs | Ends when | Branches |
