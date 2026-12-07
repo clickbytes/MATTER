@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.25.0** · a research programme, not peer reviewed
+**Version 0.26.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 64: 2 assumed, 14 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
 | Questions | 8 open or proposed, of 25 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 25: 25 closed |
+| Iterations | 26: 1 running, 25 closed |
 | Sources | 27: 3 fulltext, 24 secondary |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
 | Changes, by the way each cut | 8 against, 4 for, 17 neutral |
@@ -101,7 +101,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0026](../iterations/I-0026.md) · running · Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? · on Q-0025
 
 ## What waits for a decision or for someone outside
 
