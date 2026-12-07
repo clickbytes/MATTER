@@ -17,7 +17,6 @@ flowchart LR
   Q0010["Q-0010<br/>Can the atom and the molecule be connected by a reduction…"]
   Q0011[["Q-0011<br/>Is the form worth carrying below the atom, to the nucleus…"]]
   Q0013["Q-0013<br/>Which established methods already give reductions that ke…"]
-  Q0025["Q-0025<br/>Do the formulas of the hydrogen and two-spin cases, writt…"]
   Q0006 --> Q0009
   Q0008 --> Q0009
   Q0009 --> Q0010
@@ -26,7 +25,7 @@ flowchart LR
   classDef ready fill:#fff3bf,stroke:#c9a400
   classDef wait fill:#eeeeee,stroke:#999999,color:#555555
   class Q0006,Q0008 done
-  class Q0009,Q0003,Q0013,Q0025 ready
+  class Q0009,Q0003,Q0013 ready
   class Q0010,Q0011 wait
 ```
 
@@ -37,7 +36,6 @@ flowchart LR
 | 1 | [Q-0009](../questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | data |
 | 2 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
 | 3 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
-| 4 | [Q-0025](../questions/Q-0025.md) Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? | data |
 
 **Recommended next:** Q-0009.
 
