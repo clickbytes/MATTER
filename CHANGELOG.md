@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.24.0 (2026-12-07)
+
 - [neutral] **The first audit of criterion 4 (emptiness), which was due and never made** (Q-0023, C-0061, C-0062). Of the 60 claims of 0.23.0, 13 are tested sharpenings of the formulation by a rule written before the sorting: 8 on part 1 (the states of knowledge, a step against an observation, quantities), 5 on part 3 (reductions that state their loss). The direction is therefore not judged empty on the first branch of the criterion; none of the 13 is `new`, so this is not evidence that the form adds anything, which is the second branch (Q-0024, the same cases by SQL with NULL, plain Python with units and sets of worlds). **What it overturned:** the impression that part 2 had been tested along with the others. None of the 60 claims bears on part 2 as stated, that the work outside the core is shown and counted: costs count the core's entities and instructions, and the host's operations are counted nowhere (C-0062). The abstract of the manuscript, which said that nothing had been tested, is corrected; *What remains* in `HYPOTHESIS.md` is cut to the queue without the history of 0.18 to 0.23; T-0003 is closed on the author's instruction, as moot since D-0006. No change of the formulation.
 
 ## 0.23.0 (2026-12-06)
