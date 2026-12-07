@@ -1,5 +1,7 @@
 # Proposed formulation for Q-0001
 
+> **Superseded (2026-12-06).** This was the proposal for Q-0001, offered for approval before D-0002. The formulation adopted as a loose direction is in `HYPOTHESIS.md`; D-0002 records the adoption.
+
 This text is offered for author approval, not an adopted formulation.
 
 ## Statement

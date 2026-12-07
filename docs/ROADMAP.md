@@ -1,5 +1,7 @@
 # Proposed roadmap and gates
 
+> **Historical (2026-12-06, the first day).** This roadmap was proposed before D-0002 and the iterations 0.1 to 0.23. It is not the plan: the plan is `docs/PLAN.md`, generated from the records. Its 24 packages were never adopted.
+
 Each of the 24 work packages below is a proposed equal-weight unit; progress = closed gates / 24 only after adoption. Maintain separate implementation and independent validation flags for each gate, neither inferred from the other. Initial state: all unassessed/unclosed; no numerical progress credit for documentation, upstream tests or visualisation. A completed negative experiment may close a research gate, with its outcome marked negative; a failed implementation acceptance is not a passed implementation. The gate registry and its denominator must be frozen by decision before reporting percentages. One iteration may address only one registered question. Approximately every third iteration consolidate. Queue may change by a recorded decision, not by retuning test conditions.
 
 | ID | Package | Proposed exit evidence |

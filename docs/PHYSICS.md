@@ -1,5 +1,7 @@
 # Physics application track — MATTER
 
+> **Historical (2026-12-06).** The physics track as first proposed. Its reference cases are now in `analysis/` (hydrogen, Q-0009 and Q-0022, with what they do not carry stated there); this text does not describe the state of the work.
+
 Status: prospective, not a physical solver. No UI. Start with exactly solvable systems and a reference implementation independent of REL.
 
 | Scale | Candidate reference and required observables |

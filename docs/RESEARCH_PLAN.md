@@ -1,5 +1,7 @@
 # MATTER — Research programme (draft)
 
+> **Historical (2026-12-06, the first day).** A draft written before the formulation was adopted as a loose direction (D-0002). The current state is in `HYPOTHESIS.md` and the records; this file is kept for the reasoning at the start.
+
 Multiscale Architecture for Transfer, Transformation and Effective Representation. The author requested an independent, headless investigation, based on the clickbytes research framework, of contextual relational computation and the representation of matter. REL-CTX is the experimental semantic layer; REL-PHYS is a future domain library; MATTER is the research programme. The expansion of the name is working terminology. This plan is not a finding or an adopted physical theory.
 
 ## Motivation and scope
