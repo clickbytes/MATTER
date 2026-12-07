@@ -44,6 +44,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
+## Q-0023 · Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0023.md)
+
+**What would close it.** First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts as sharper only if it is `checked` or `derived`, names a case the formulation does not name, and could have come out the other way (its *What would end it* is real). Second step: the baselines, in their own iteration, with the measure of what each method makes explicit fixed before the run. Decided in the first branch: at least one such claim, the direction is not empty on this branch; none, empty. Decided in the second: every case done as well and with nothing gained, empty; at least one case where the form makes explicit what the baseline does not, not empty on this branch.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
