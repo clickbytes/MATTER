@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 64: 2 assumed, 14 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
+| Claims | 65: 2 assumed, 14 reported, 41 checked, 6 derived, 1 refuted, 1 withdrawn |
 | Questions | 8 open or proposed, of 25 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 26: 1 running, 25 closed |
-| Sources | 27: 3 fulltext, 24 secondary |
+| Iterations | 26: 26 closed |
+| Sources | 30: 6 fulltext, 24 secondary |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 4 for, 17 neutral |
+| Changes, by the way each cut | 8 against, 4 for, 18 neutral |
 
 ## What has been overturned
 
@@ -85,6 +85,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0062](../claims/C-0062.md) · computation, checked · On 2026-12-07, none of the 13 tested sharpenings of 0.23.0 (C-0061) is on part 2 as `HYPOTHESIS.md` states it, that everything done outside the core is shown and counted. The cost records (C-0004, C-0012, C-0031, C-0032) count the entities and the instruction…
 - [C-0063](../claims/C-0063.md) · observation, reported · In Codd's 1986 article in SIGMOD Record, a missing value is marked A (missing but applicable) or I (missing and inapplicable), so the two kinds are kept apart as marks; but whenever an I-mark is equated to a value or to a mark, the truth value of the conditio…
 - [C-0064](../claims/C-0064.md) · observation, reported · In Reiter's report TR 77-16 (October 1977), under the closed world assumption a positive ground literal with no proof is taken as false, and the report's example 5.1 shows that this can turn a consistent database into an inconsistent one: for the database 'Pa…
+- [C-0065](../claims/C-0065.md) · computation, checked · On 2026-12-07, over the rationals and for each of the 78 states (n, l) of levels 1 to 12, solving the Kramers relation of S-0029 (page 13, with a = Z = 1, <r^0> = 1 and <r^-1> = 1/n^2) at s = 0 and s = 1 gives <r> = (3n^2 - l(l+1))/2 and <r^2> = n^2 (5n^2 + 1…
 
 ## Open questions
 
@@ -101,7 +102,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-- [I-0026](../iterations/I-0026.md) · running · Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? · on Q-0025
+None.
 
 ## What waits for a decision or for someone outside
 

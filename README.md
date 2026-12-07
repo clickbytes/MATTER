@@ -21,11 +21,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What is happening now
 
-- Last closed iteration: [I-0025](iterations/I-0025.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
-  - Question: [Q-0003](questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
+- Last closed iteration: [I-0026](iterations/I-0026.md) Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives?
+  - Question: [Q-0025](questions/Q-0025.md) Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives?
   - Decision: No change of the formulation.
   - Direction of its changes: neutral
-- Under way: [I-0026](iterations/I-0026.md) Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? · running · on the branch `version/0.26`
 - Recommended next: [Q-0023](questions/Q-0023.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
   - Needs: data
   - To be worked on the branch `version/0.27`
@@ -37,7 +36,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What stands
 
-62 claims stand: 2 assumed, 14 reported, 40 checked, 6 derived.
+63 claims stand: 2 assumed, 14 reported, 41 checked, 6 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -101,6 +100,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 - [C-0062](claims/C-0062.md) · computation, checked · On 2026-12-07, none of the 13 tested sharpenings of 0.23.0 (C-0061) is on part 2 as `HYPOTHESIS.md` states it, that everything done outside the core is shown and counted.
 - [C-0063](claims/C-0063.md) · observation, reported · In Codd's 1986 article in SIGMOD Record, a missing value is marked A (missing but applicable) or I (missing and inapplicable), so the two kinds are kept apart as marks; but whenever an I-mark is equated to a value or to a mark, the truth v…
 - [C-0064](claims/C-0064.md) · observation, reported · In Reiter's report TR 77-16 (October 1977), under the closed world assumption a positive ground literal with no proof is taken as false, and the report's example 5.1 shows that this can turn a consistent database into an inconsistent one:…
+- [C-0065](claims/C-0065.md) · computation, checked · On 2026-12-07, over the rationals and for each of the 78 states (n, l) of levels 1 to 12, solving the Kramers relation of S-0029 (page 13, with a = Z = 1, <r^0> = 1 and <r^-1> = 1/n^2) at s = 0 and s = 1 gives <r> = (3n^2 - l(l+1))/2 and <…
 
 ## What is open, and who has to move it
 

@@ -134,6 +134,7 @@ flowchart TD
 
 - A1 in 0.24.0 (with the first branch of the emptiness audit, C1: Q-0023, C-0061, C-0062).
 - A2 in part, as tooling: `analysis/lib/routines.py` is one versioned door with pinned hashes; the chain of imports between the old runs is not moved, because moving a definition moves the flags that the tests set and risks the saved results.
+- A4 in 0.25.0 (three of the four T-0006 texts found open and read) and A5 in 0.26.0 (the hydrogen and two-spin formulas compared with an open source, C-0065); Belnap 1977 stays unread.
 - A3, the counter itself: `analysis/lib/hostwork.py`; it is used from the next run on, and the earlier runs are not rewritten.
 
 ## The steps, with what each needs and what ends it
