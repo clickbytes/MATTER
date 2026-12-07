@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.24.0**, released 2026-12-07.
+**Version 0.25.0**, in progress, draft: this is not a release. The last released version is 0.24.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0023](questions/Q-0023.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
   - Decision: Criterion 4 is not met on its first branch: **no change of the formulation** and no decision with `formulation: changed`.
   - Direction of its changes: neutral
+- Under way: [I-0025](iterations/I-0025.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? · running · on the branch `version/0.25`
 - Recommended next: [Q-0023](questions/Q-0023.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
   - Needs: data
-  - To be worked on the branch `version/0.25`
+  - To be worked on the branch `version/0.26`
 
 ## What has been overturned
 
