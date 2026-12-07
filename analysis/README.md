@@ -8,6 +8,8 @@ How a reader reproduces each number. Every calculation the records or the manusc
 - **A table is written by its script and never typed.** A test regenerates it and compares it with the saved file; where a second implementation can check the result, it checks the newly generated table, not the saved one.
 - **A figure that displays data is generated from the data**, not drawn.
 - **An input records where it came from**: its source, its version or access date, and a checksum. Inputs that are not committed are listed in [`data/inputs.tsv`](../data/inputs.tsv).
+- **Every run from 0.25 on saves what the host did outside the core**, as a `host_work` block from a `HostLedger` ([`analysis/lib/hostwork.py`](lib/hostwork.py)): the operations by kind (law, encode, decode, compare, search) and their total, beside the core's entities and instructions. Runs before 0.25 do not carry it and are not rewritten, so that their saved results stay byte-identical (C-0062 records that gap).
+- **New work takes the routines from [`analysis/lib/routines.py`](lib/routines.py)**, which has a version and the hash of each source it comes from; a changed source is named by `tests/test_lib.py` before a result moves.
 - **A number is quoted with its denominator, its unit and its date.** A number with a time in it names what the time was.
 - **Examples and self-tests are labelled as such**, and a missing input is named, not worked around.
 
