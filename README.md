@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.23.0**, released 2026-12-06.
+**Version 0.24.0**, in progress, draft: this is not a release. The last released version is 0.23.0, on 2026-12-06.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0022](questions/Q-0022.md) Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop?
   - Decision: Q-0022 is answered in part: the product exists on bit chains and the exact expectation values <r> and <r^2> of hydrogen are carried as identities on the core for the states of levels 1 to 3, with the relation of order 2 whole only for 1s.
   - Direction of its changes: neutral
+- Under way: [I-0024](iterations/I-0024.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? · running · on the branch `version/0.24`
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.24`
+  - To be worked on the branch `version/0.25`
 
 ## What has been overturned
 

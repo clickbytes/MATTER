@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.23.0** · a research programme, not peer reviewed
+**Version 0.24.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 60: 2 assumed, 12 reported, 38 checked, 6 derived, 1 refuted, 1 withdrawn |
 | Questions | 6 open or proposed, of 23 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 23: 23 closed |
+| Iterations | 24: 1 running, 23 closed |
 | Sources | 27: 27 secondary |
 | Open tasks | 4, of which 4 wait for a decision or for someone outside |
 | Changes, by the way each cut | 8 against, 4 for, 15 neutral |
@@ -95,7 +95,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0024](../iterations/I-0024.md) · running · Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? · on Q-0023
 
 ## What waits for a decision or for someone outside
 
