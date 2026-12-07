@@ -50,6 +50,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** First step: an audit of all 60 claims, each placed against the three parts and sorted as a tested sharpening of the formulation, a control, a limit found, a literature record or a repair, with the reason; a claim counts as sharper only if it is `checked` or `derived`, names a case the formulation does not name, and could have come out the other way (its *What would end it* is real). Second step: the baselines, in their own iteration, with the measure of what each method makes explicit fixed before the run. Decided in the first branch: at least one such claim, the direction is not empty on this branch; none, empty. Decided in the second: every case done as well and with nothing gained, empty; at least one case where the form makes explicit what the baseline does not, not empty on this branch.
 
+## Q-0024 · Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0024.md)
+
+**What would close it.** Three cases, chosen from those done (the 18 worlds of C-0010 and C-0011; the quantity cases of C-0025; a reduction with its loss, C-0037 and C-0038), each written by three methods: SQL with NULL in sqlite (the standard library), plain Python with a table of units and factors, and Python sets of worlds. Fixed before the run: the list of distinctions each case asks for (unknown against zero, absent against not applicable, contradiction against unknown, dimension error against a wrong value, the loss of a merge as a witness); a prediction of which distinctions each method keeps and which it loses; and the count of the host's operations, which the core's runs do not give (C-0062). Decided: if all distinctions are kept by some baseline at a cost within a factor the author names, nothing is gained on that case; if one is lost by every baseline and kept on the core, it is gained.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002

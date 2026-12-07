@@ -1,0 +1,61 @@
+claim	status	novelty	part	a	b	c	d	ends	sort	qualifies	reason
+C-0001	assumed	unknown	0	0	0	0	0	1	assumption	0	the core is an input
+C-0002	assumed	unknown	0	0	0	0	0	1	assumption	0	the scoring rule is an input
+C-0003	checked	unknown	2	1	0	1	0	1	control	0	the tuples round-trip: a precondition of every later case, not a test of a part
+C-0004	checked	unknown	2	1	1	1	1	1	limit	0	33 entities against 32: capacity of the machine
+C-0005	checked	unknown	2	1	1	1	1	1	limit	0	the loader refuses label 4: a limit of the machine
+C-0006	checked	unknown	1	1	1	1	0	1	sharpening	1	the direct encoding collapses null and a shorter tuple (121 tuples, 81 vectors): shows what keeping states apart needs
+C-0007	checked	unknown	1	1	1	1	0	1	sharpening	1	a marker keeps null apart from missing in all 121 tuples: the part 1 distinction made on the core
+C-0008	checked	unknown	2	1	1	1	0	1	control	0	the tree holds the 31 tuples: feasibility of an encoding, no part tested
+C-0009	checked	unknown	2	1	1	1	1	1	limit	0	121 tuples do not fit: capacity
+C-0010	checked	unknown	1	1	1	1	0	1	sharpening	1	observations as cuts, all 16 subsets against enumeration: knowledge narrowed exactly
+C-0011	checked	unknown	1	1	1	1	0	1	sharpening	1	unknown is not zero, an empty set of worlds is a contradiction: two of the four states on the core
+C-0012	checked	unknown	2	1	1	1	1	1	limit	0	18 entities and 86 instructions: a cost, with no host work counted
+C-0013	checked	reformulation	2	1	0	1	0	1	control	0	exact arithmetic by loops on chains: a routine
+C-0014	checked	reformulation	2	1	0	1	0	1	control	0	integers and rationals unreduced: a routine
+C-0015	checked	unknown	2	1	1	1	1	1	limit	0	classroom-sized numbers: capacity
+C-0016	checked	unknown	1	1	1	1	0	1	sharpening	1	the order of observations does not matter in 66 swaps: a property of knowledge, not of a routine
+C-0017	checked	unknown	1	1	1	1	0	1	sharpening	1	a step and an observation kept apart in one description
+C-0018	checked	unknown	1	1	1	1	0	1	sharpening	1	an encoding that mixes them fails in all 33 sequences: the separation is needed, not a choice
+C-0019	reported	known	0	0	0	0	0	1	literature	0	a record of what established formalisms keep apart
+C-0020	reported	known	0	0	0	0	0	1	literature	0	a record of conditions, provenance, types, reduction
+C-0021	reported	unknown	0	0	0	0	0	1	literature	0	a record of what was not found
+C-0022	reported	known	0	0	0	0	0	1	literature	0	exact reduction in established methods
+C-0023	reported	known	0	0	0	0	0	1	literature	0	stated loss in established methods
+C-0024	reported	unknown	0	0	0	0	0	1	literature	0	a record of what was not found
+C-0025	checked	known	1	1	1	1	0	1	sharpening	1	21 quantity cases: dimension, kind, frame and missing frame refused
+C-0026	checked	known	1	1	0	1	0	1	control	0	the whole factor 3 ft per yd is supplied by the host
+C-0027	checked	known	1	1	0	1	0	1	control	0	the checks of Q-0006 can fail: validates C-0025
+C-0028	checked	known	3	1	1	1	0	1	sharpening	1	equal one-spin states, different energies: the reduction refuses one value and states the loss
+C-0029	checked	known	3	1	1	1	0	1	sharpening	1	no bound claimed, no loss reported when the one-spin states differ: no false loss
+C-0030	checked	known	3	1	0	1	0	1	control	0	the checks of Q-0008 can fail: validates C-0028 and C-0029
+C-0031	derived	known	2	1	1	1	1	1	limit	0	entities of a product: capacity of a routine
+C-0032	derived	known	2	1	1	1	1	1	limit	0	33 entities needed: capacity
+C-0033	derived	known	3	1	0	0	0	1	control	0	the known two-spin energies and the bound: the proof behind C-0028
+C-0034	reported	known	0	0	0	0	0	1	literature	0	approximate bisimulation
+C-0035	reported	known	0	0	0	0	0	1	literature	0	abstract interpretation
+C-0036	reported	unknown	0	0	0	0	0	1	literature	0	a record of what was not found, second pass
+C-0037	checked	known	3	1	1	1	0	1	sharpening	1	a partition is reported lossless exactly when it keeps the language
+C-0038	checked	known	3	1	1	1	0	1	sharpening	1	a merge of different behaviour states its loss as a witness
+C-0039	checked	known	3	1	0	1	0	1	control	0	the checks of Q-0015 can fail: validates C-0037 and C-0038
+C-0040	reported	known	0	0	0	0	0	1	literature	0	Mori-Zwanzig
+C-0041	reported	known	0	0	0	0	0	1	literature	0	renormalisation and the information bottleneck
+C-0042	reported	unknown	0	0	0	0	0	1	literature	0	a record of what was not found, third pass
+C-0043	derived	known	3	1	0	0	0	1	control	0	the proof behind C-0037: known mathematics
+C-0044	checked	known	3	1	0	1	0	1	control	0	lines and counts of hydrogen: the law and the unit are the host's, written from memory
+C-0045	checked	known	2	1	1	1	1	1	limit	0	table and level 4 do not fit in 32 entities
+C-0046	checked	known	3	1	1	1	0	1	sharpening	1	the description of hydrogen carries a law, a unit, a count and five omissions stated in the manifest
+C-0047	checked	known	2	1	1	1	1	1	limit	0	bit chains hold the levels in 14 entities: a routine
+C-0048	checked	known	2	1	1	1	1	1	limit	0	levels 5 and 6 in bit chains: capacity
+C-0049	refuted	known	0	0	0	0	0	1	refuted	0	refuted
+C-0050	derived	known	2	1	1	0	1	1	limit	0	no deallocation: a count limit for unary chains
+C-0051	derived	known	2	1	1	0	1	1	limit	0	no deallocation: a count limit for bit chains
+C-0052	checked	known	2	1	1	1	1	1	limit	0	the in-place sum: a routine
+C-0053	withdrawn	known	0	0	0	0	0	1	withdrawn	0	withdrawn
+C-0054	checked	known	2	1	1	1	1	1	limit	0	the looped count: a routine
+C-0055	checked	known	2	1	0	1	1	1	repair	0	the 2,000-instruction refusal was the driver's buffer
+C-0056	checked	known	2	1	1	1	1	1	limit	0	level 63 in 32 entities: a routine
+C-0057	checked	known	2	1	1	1	1	1	limit	0	the loop ending on the answer, level 45: a routine
+C-0058	checked	known	2	1	1	1	1	1	limit	0	a product on bit chains: a routine
+C-0059	checked	known	3	1	0	1	0	1	control	0	K1 and K2a check, with the formulas from memory: the host's arithmetic
+C-0060	checked	known	2	1	1	1	1	1	limit	0	K2b holds only for 1s: capacity
