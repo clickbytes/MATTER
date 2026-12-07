@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 62: 2 assumed, 12 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
+| Claims | 64: 2 assumed, 14 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
 | Questions | 7 open or proposed, of 24 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 25: 1 running, 24 closed |
-| Sources | 27: 27 secondary |
+| Iterations | 25: 25 closed |
+| Sources | 27: 3 fulltext, 24 secondary |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 4 for, 16 neutral |
+| Changes, by the way each cut | 8 against, 4 for, 17 neutral |
 
 ## What has been overturned
 
@@ -83,6 +83,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0060](../claims/C-0060.md) · computation, checked · The identity of order 2, 3s + 4q = 5A + 3, which needs two products, shifts and sums in one run, holds on the core for the state 1s in 30 entities and does not fit in 32 for any of the five states of levels 2 and 3 (out of memory at entity 32; 44 to 56 predic…
 - [C-0061](../claims/C-0061.md) · computation, checked · On 2026-12-07, of the 60 claim records of 0.23.0, 13 are tested sharpenings of the formulation by the rule written in I-0024 before the sorting: C-0006, C-0007, C-0010, C-0011, C-0016, C-0017, C-0018, C-0025 (part 1) and C-0028, C-0029, C-0037, C-0038, C-0046…
 - [C-0062](../claims/C-0062.md) · computation, checked · On 2026-12-07, none of the 13 tested sharpenings of 0.23.0 (C-0061) is on part 2 as `HYPOTHESIS.md` states it, that everything done outside the core is shown and counted. The cost records (C-0004, C-0012, C-0031, C-0032) count the entities and the instruction…
+- [C-0063](../claims/C-0063.md) · observation, reported · In Codd's 1986 article in SIGMOD Record, a missing value is marked A (missing but applicable) or I (missing and inapplicable), so the two kinds are kept apart as marks; but whenever an I-mark is equated to a value or to a mark, the truth value of the conditio…
+- [C-0064](../claims/C-0064.md) · observation, reported · In Reiter's report TR 77-16 (October 1977), under the closed world assumption a positive ground literal with no proof is taken as false, and the report's example 5.1 shows that this can turn a consistent database into an inconsistent one: for the database 'Pa…
 
 ## Open questions
 
@@ -98,7 +100,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-- [I-0025](../iterations/I-0025.md) · running · Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? · on Q-0003
+None.
 
 ## What waits for a decision or for someone outside
 
