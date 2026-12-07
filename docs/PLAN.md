@@ -4,7 +4,7 @@
 
 The next steps as a graph, computed from the questions' `blocks` and `blocked_by` and from *What remains* in [HYPOTHESIS.md](../HYPOTHESIS.md). An arrow runs from a question to what it blocks. Green is answered, yellow is ready now, grey waits for a blocker, and a double border waits for the author. It is regenerated at the end of every iteration.
 
-Version 0.24.0, released. The next iteration is `version/0.25`.
+Version 0.25.0, released. The next iteration is `version/0.26`.
 
 ## Graph
 

@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.24.0** · a research programme, not peer reviewed
+**Version 0.25.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 62: 2 assumed, 12 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
+| Claims | 64: 2 assumed, 14 reported, 40 checked, 6 derived, 1 refuted, 1 withdrawn |
 | Questions | 7 open or proposed, of 24 |
 | Decisions | 6 in force, 0 superseded |
-| Iterations | 24: 24 closed |
-| Sources | 27: 27 secondary |
+| Iterations | 25: 25 closed |
+| Sources | 27: 3 fulltext, 24 secondary |
 | Open tasks | 3, of which 3 wait for a decision or for someone outside |
-| Changes, by the way each cut | 8 against, 4 for, 16 neutral |
+| Changes, by the way each cut | 8 against, 4 for, 17 neutral |
 
 ## What has been overturned
 
@@ -83,6 +83,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0060](../claims/C-0060.md) · computation, checked · The identity of order 2, 3s + 4q = 5A + 3, which needs two products, shifts and sums in one run, holds on the core for the state 1s in 30 entities and does not fit in 32 for any of the five states of levels 2 and 3 (out of memory at entity 32; 44 to 56 predic…
 - [C-0061](../claims/C-0061.md) · computation, checked · On 2026-12-07, of the 60 claim records of 0.23.0, 13 are tested sharpenings of the formulation by the rule written in I-0024 before the sorting: C-0006, C-0007, C-0010, C-0011, C-0016, C-0017, C-0018, C-0025 (part 1) and C-0028, C-0029, C-0037, C-0038, C-0046…
 - [C-0062](../claims/C-0062.md) · computation, checked · On 2026-12-07, none of the 13 tested sharpenings of 0.23.0 (C-0061) is on part 2 as `HYPOTHESIS.md` states it, that everything done outside the core is shown and counted. The cost records (C-0004, C-0012, C-0031, C-0032) count the entities and the instruction…
+- [C-0063](../claims/C-0063.md) · observation, reported · In Codd's 1986 article in SIGMOD Record, a missing value is marked A (missing but applicable) or I (missing and inapplicable), so the two kinds are kept apart as marks; but whenever an I-mark is equated to a value or to a mark, the truth value of the conditio…
+- [C-0064](../claims/C-0064.md) · observation, reported · In Reiter's report TR 77-16 (October 1977), under the closed world assumption a positive ground literal with no proof is taken as false, and the report's example 5.1 shows that this can turn a consistent database into an inconsistent one: for the database 'Pa…
 
 ## Open questions
 
@@ -108,6 +110,6 @@ None.
 
 ## Latest released changes
 
-**0.24.0 (2026-12-07)**
+**0.25.0 (2026-12-07)**
 
-- [neutral] **The first audit of criterion 4 (emptiness), which was due and never made** (Q-0023, C-0061, C-0062). Of the 60 claims of 0.23.0, 13 are tested sharpenings of the formulation by a rule written before the sorting: 8 on part 1 (the states of knowledge, a step against an observation, quantities), 5 on part 3 (reductions that state their loss). The direction is therefore not judged empty on the first branch of the criterion; none of the 13 is `new`, so this is not evidence that the form adds anything, which is the second branch (Q-0024, the same cases by SQL with NULL, plain Python with units and sets of worlds). **What it overturned:** the impression that part 2 had been tested along with the others. None of the 60 claims bears on part 2 as stated, that the work outside the core is shown and counted: costs count the core's entities and instructions, and the host's operations are counted nowhere (C-0062). The abstract of the manuscript, which said that nothing had been tested, is corrected; *What remains* in `HYPOTHESIS.md` is cut to the queue without the history of 0.18 to 0.23; T-0003 is closed on the author's instruction, as moot since D-0006. No change of the formulation.
+- [neutral] **Three of the four texts that the literature claims rested on were read** (Q-0003, I-0025, C-0063, C-0064; T-0006 narrowed to Belnap 1977). Imielinski and Lipski 1984, Codd 1986 and Reiter (the report TR 77-16, not the 1978 chapter) were found open; three sources go from `secondary` to `fulltext`, C-0019 to C-0021 are compared in part and none is changed, and no claim is `new`. **What the reading overturned:** the simplest reading of 'Codd keeps inapplicable apart from unknown'. He does as marks, but a comparison with either has the truth value MAYBE, and he declines a four-valued logic (C-0063); and Reiter's closed world step is not only a way of saying 'absent': on a stored disjunction it creates a contradiction (C-0064), a case no run of this programme has tried. No change of the formulation.

@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.24.0** · a research programme, not peer reviewed
+**Version 0.25.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -49,9 +49,9 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0016](../claims/C-0016.md) | On the four-world balanced-friction system, the same observations in another order gave the same description in all 66 adjacent swaps of two observations, and a step commuted with the speed observation in all 22 swaps and did not commute with an observation of the position in 14 of 22 swaps each | computation | checked | unknown | not compared |
 | [C-0017](../claims/C-0017.md) | A step and an observation are kept apart in one description: the step is computed by the core and recorded as a clock on the root and leaves the prior position readable, an observation only excludes worlds, and a contradiction is not removed by a later step | computation | checked | unknown | not compared |
 | [C-0018](../claims/C-0018.md) | An encoding in which an observation cuts a world from the tree that a later step walks fails, with an execution error of the core, in all 33 sequences that have a step after an observation, and an encoding that marks the world excluded does not | computation | checked | unknown | not compared |
-| [C-0019](../claims/C-0019.md) | Established formalisms already keep each of three of the four states apart from the others: contradiction from unknown by Belnap's four values, an inapplicable from an applicable missing value by Codd's two kinds, and unknown from absent by the open and closed world assumptions | observation | reported | known | not compared |
-| [C-0020](../claims/C-0020.md) | Established work also covers conditions on incomplete tuples, the provenance of derived facts, the refusal of dimension errors by types, the reduction of a description to an abstraction that keeps chosen properties, and acausal connection of equation-based components | observation | reported | known | not compared |
-| [C-0021](../claims/C-0021.md) | No work among those found was described, in the summaries that were reached, as keeping unknown, absent, inapplicable and contradictory apart in one structure with one rule, or as running on a fixed core of six instructions | observation | reported | unknown | not compared |
+| [C-0019](../claims/C-0019.md) | Established formalisms already keep each of three of the four states apart from the others: contradiction from unknown by Belnap's four values, an inapplicable from an applicable missing value by Codd's two kinds, and unknown from absent by the open and closed world assumptions | observation | reported | known | found in part |
+| [C-0020](../claims/C-0020.md) | Established work also covers conditions on incomplete tuples, the provenance of derived facts, the refusal of dimension errors by types, the reduction of a description to an abstraction that keeps chosen properties, and acausal connection of equation-based components | observation | reported | known | found in part |
+| [C-0021](../claims/C-0021.md) | No work among those found was described, in the summaries that were reached, as keeping unknown, absent, inapplicable and contradictory apart in one structure with one rule, or as running on a fixed core of six instructions | observation | reported | unknown | found in part |
 | [C-0022](../claims/C-0022.md) | Established methods keep an observable exactly by a reduction of the state that is stable under the dynamics: partition refinement for automata and for bisimulation, lumpability for Markov chains, and sufficiency for statistics | observation | reported | known | not compared |
 | [C-0023](../claims/C-0023.md) | Established work also states what is lost when an observable cannot be kept exactly, as a degree or a bound: near lumpability for Markov chains, an a priori error bound for balanced truncation, goal-oriented error estimates, and formal error bounds for the reduction of Markov chains | observation | reported | known | not compared |
 | [C-0024](../claims/C-0024.md) | No work among those found was described, in the summaries that were reached, as keeping an observable, stating the loss and holding both in one description on a fixed core of six instructions | observation | reported | unknown | not compared |
@@ -93,6 +93,8 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0060](../claims/C-0060.md) | On the pinned core the Kramers identity of order 2, 3s + 4q = 5A + 3 (K2b), which needs two products, shifts and sums, holds for the state 1s in 30 entities and does not fit in 32 entities for any of the five other states of levels 2 and 3 (44 to 56 predicted); the prediction that it did not fit for 1s was wrong by a sum that the program omits when q is zero | computation | checked | known | not compared |
 | [C-0061](../claims/C-0061.md) | Of the 60 claims of 0.23.0, 13 are tested sharpenings of the formulation by the rule fixed in I-0024 (8 on part 1, 5 on part 3), so the first branch of criterion 4 does not judge the direction empty | computation | checked | unknown | not compared |
 | [C-0062](../claims/C-0062.md) | No tested claim of 0.23.0 bears on part 2 as part 2 states it: the work done outside the core is shown and counted nowhere, and the cost records count the core's entities and instructions only | computation | checked | unknown | not compared |
+| [C-0063](../claims/C-0063.md) | Codd 1986 keeps missing-and-applicable and missing-and-inapplicable apart as two marks but gives a comparison with either the truth value MAYBE, and does not adopt a four-valued logic | observation | reported | known | found |
+| [C-0064](../claims/C-0064.md) | In Reiter's report TR 77-16 the closed world assumption can turn a consistent database into an inconsistent one: absence taken as falsity contradicts a stored disjunction | observation | reported | known | found |
 
 ## 3. What is open
 

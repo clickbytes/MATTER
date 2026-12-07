@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.24.0**, released 2026-12-07.
+**Version 0.25.0**, released 2026-12-07.
 
 ## What is happening now
 
-- Last closed iteration: [I-0024](iterations/I-0024.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
-  - Question: [Q-0023](questions/Q-0023.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
-  - Decision: Criterion 4 is not met on its first branch: **no change of the formulation** and no decision with `formulation: changed`.
+- Last closed iteration: [I-0025](iterations/I-0025.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
+  - Question: [Q-0003](questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?
+  - Decision: No change of the formulation.
   - Direction of its changes: neutral
 - Recommended next: [Q-0023](questions/Q-0023.md) Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)?
   - Needs: data
-  - To be worked on the branch `version/0.25`
+  - To be worked on the branch `version/0.26`
 
 ## What has been overturned
 
@@ -36,7 +36,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What stands
 
-60 claims stand: 2 assumed, 12 reported, 40 checked, 6 derived.
+62 claims stand: 2 assumed, 14 reported, 40 checked, 6 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -98,6 +98,8 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 - [C-0060](claims/C-0060.md) · computation, checked · The identity of order 2, 3s + 4q = 5A + 3, which needs two products, shifts and sums in one run, holds on the core for the state 1s in 30 entities and does not fit in 32 for any of the five states of levels 2 and 3 (out of memory at entity…
 - [C-0061](claims/C-0061.md) · computation, checked · On 2026-12-07, of the 60 claim records of 0.23.0, 13 are tested sharpenings of the formulation by the rule written in I-0024 before the sorting: C-0006, C-0007, C-0010, C-0011, C-0016, C-0017, C-0018, C-0025 (part 1) and C-0028, C-0029, C-…
 - [C-0062](claims/C-0062.md) · computation, checked · On 2026-12-07, none of the 13 tested sharpenings of 0.23.0 (C-0061) is on part 2 as `HYPOTHESIS.md` states it, that everything done outside the core is shown and counted.
+- [C-0063](claims/C-0063.md) · observation, reported · In Codd's 1986 article in SIGMOD Record, a missing value is marked A (missing but applicable) or I (missing and inapplicable), so the two kinds are kept apart as marks; but whenever an I-mark is equated to a value or to a mark, the truth v…
+- [C-0064](claims/C-0064.md) · observation, reported · In Reiter's report TR 77-16 (October 1977), under the closed world assumption a positive ground literal with no proof is taken as false, and the report's example 5.1 shows that this can turn a consistent database into an inconsistent one:…
 
 ## What is open, and who has to move it
 
@@ -111,13 +113,13 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.25.0 | 2026-12-07 | [I-0025](iterations/I-0025.md) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | No change of the formulation. | no | neutral | [v0.25.0](https://github.com/clickbytes/MATTER/tree/v0.25.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.25.0) |
 | 0.24.0 | 2026-12-07 | [I-0024](iterations/I-0024.md) | Q-0023 Is any recorded and tested claim sharper than the formulation itself, and is any tested case done as well by an existing method with nothing gained in what is made explicit (criterion 4, emptiness)? | Criterion 4 is not met on its first branch: **no change of the formulation** and no decision with `formulation: changed`. | no | neutral | [v0.24.0](https://github.com/clickbytes/MATTER/tree/v0.24.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.24.0) |
 | 0.23.0 | 2026-12-06 | [I-0023](iterations/I-0023.md) | Q-0022 Can a shift-and-add product on bit chains let the core check the Kramers relations of hydrogen (the exact expectation values of r and r squared) for the states of levels 1 to 3, and where does it stop? | Q-0022 is answered in part: the product exists on bit chains and the exact expectation values <r> and <r^2> of hydrogen are carried as identities on the core for the states of levels 1 to 3, with the relation of order 2 whole only for 1s. | no | neutral | [v0.23.0](https://github.com/clickbytes/MATTER/tree/v0.23.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.23.0) |
 | 0.22.0 | 2026-12-06 | [I-0022](iterations/I-0022.md) | Q-0021 After correcting the cause of the refused programs of 0.21 (the line buffer of the test driver, not the core), does the frozen prediction of Q-0020 hold at levels 63 and 64, and does a loop that ends on the answer instead of a stored target reach level 45? | Q-0021 is answered, *yes*. | no | against | [v0.22.0](https://github.com/clickbytes/MATTER/tree/v0.22.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.22.0) |
 | 0.21.0 | 2026-12-06 | [I-0021](iterations/I-0021.md) | Q-0020 Is the limit on the orbital counts of 0.19 the routine's or the core's: does a sum done in place, on the chain it adds to, count further without deallocation? | Q-0020 is answered, in part: the limit of 0.19 (level 4) was **the routine's and not the core's**; an in-place sum reaches level 6, a rewritten addend at least level 24, a looped routine level 16, all on the same core that frees nothing. | no | against | [v0.21.0](https://github.com/clickbytes/MATTER/tree/v0.21.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.21.0) |
-| 0.20.0 | 2026-12-06 | [I-0020](iterations/I-0020.md) | Q-0019 Consolidation after 0.17 to 0.19: which of the checked claims added since state a fact that a short proof gives for every input and not only for the cases run? | Q-0019 is answered. | no | neutral | [v0.20.0](https://github.com/clickbytes/MATTER/tree/v0.20.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.20.0) |
 
-The 5 newest of 24. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 25. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
