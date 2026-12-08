@@ -139,6 +139,18 @@ The 5 newest of 27. All of them: [VERSIONS.md](VERSIONS.md).
 | [`VERSIONS.md`](VERSIONS.md) | every released version, with its iteration and decision |
 | [`CHANGELOG.md`](CHANGELOG.md) | what changed by version, and which way each change cut |
 
+<!-- related:start · generated from the relations registry of clickbytes/clickbytes; do not edit -->
+## Related projects
+
+Projects of the same lab that this one continues, uses or is used by. The list is generated from [`relations.toml`](https://github.com/clickbytes/clickbytes/blob/main/relations.toml); the terms are in the [glossary](https://github.com/clickbytes/clickbytes/blob/main/GLOSSARY.md).
+
+| Project | Relation | What it means here |
+|---|---|---|
+| [REL (NOVA)](https://github.com/clickbytes/NOVA) | depends on | Uses NOVA's bounded relational machine as a pinned submodule (vendor/NOVA) and does not test it. |
+| [NOVA-X](https://github.com/clickbytes/NOVA-X) | sibling of | A division of responsibility: MATTER holds contextual physical representations, NOVA-X the cheaper execution. |
+
+<!-- related:end -->
+
 ## Reproducing the numbers
 
 Each number is produced by a command listed in the [analysis guide](analysis/README.md). `python research.py context ID` prints one record and what it rests on; `python research.py check ID` runs the tests a claim names as its evidence.
