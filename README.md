@@ -8,7 +8,7 @@ This is a research compendium. What the project knows is held in records, one fi
 The formulation is loose on purpose (D-0002). It gives the programme a direction, and the iterations are meant to narrow it; it is not yet a prediction with a threshold.
 
 1. **Relations in context.** What is known about a system can be written as relations between things together with their context: the conditions under which each relation holds, its units and frame, how it is known and from where, and whether a value is unknown, absent, inapplicable or contradictory.
-2. **One small core.** Such descriptions can be stored and transformed by one small, fixed relational core that has no operation made for a particular domain, with every piece of work done outside the core shown and counted.
+2. **One small core, used as a ledger.** Such descriptions can be stored by one small, fixed relational core that has no operation made for a particular domain. Numerical work is done by declared modules outside it, and every call is written to the core with its inputs, outputs, units and error, so that all work outside the core is shown and counted. A concept enters the core only when two independent domains need it (D-0007, D-0009).
 3. **Across scales.** Descriptions of matter at different scales can be connected in that form by reductions that say which observables they keep and which they lose.
 
 It does not say that any of this is new, that it is better or cheaper than existing tools, that it is universal, or that it is a physical theory. Which precise version of parts 1 to 3 is true, false or empty is what the first iterations are to find out.
@@ -21,12 +21,11 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What is happening now
 
-- Last closed iteration: [I-0027](iterations/I-0027.md) Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)?
-  - Question: [Q-0024](questions/Q-0024.md) Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)?
-  - Decision: **A result against the direction as formulated, on three cases, and the author's to weigh.** Criterion 4 says that when every tested case is done as well by an existing method with nothing gained in what is made explicit, the direction is…
-  - Direction of its changes: against
-- Under way: [I-0028](iterations/I-0028.md) What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? · running · on the branch `version/0.28`
-- Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
+- Last closed iteration: [I-0028](iterations/I-0028.md) What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)?
+  - Question: [Q-0026](questions/Q-0026.md) What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)?
+  - Decision: The formulation changes in part 2 (D-0007, D-0009): the core is asked to store and not to compute, and a concept enters it only when two independent domains need it.
+  - Direction of its changes: neutral
+- Recommended next: [Q-0027](questions/Q-0027.md) Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation?
   - Needs: data
   - To be worked on the branch `version/0.29`
 
@@ -111,9 +110,9 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0026 What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0027 Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation?<br>Q-0028 Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column?<br>Q-0029 Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?<br>Q-0030 Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object?<br>Q-0031 Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted? |
 | access | T-0006 Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
-| author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0004 Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project<br>T-0008 Decide what follows from the second branch of criterion 4 being met on the three baselined cases: baseline the rest, narrow the parts, or stop |
+| author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
 ## Recent versions
 

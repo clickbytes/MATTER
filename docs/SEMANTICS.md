@@ -46,3 +46,13 @@ Define reduction R_l, fine observables O, coarse prediction O_eff, domain D, err
 State in a specified Hilbert space or density operator rho; hermiticity, positive semidefiniteness and unit trace. Pure state |psi> has norm one; amplitudes are complex, relative phase matters. Observables Tr(rho O); unitary or declared open-system channels; Born probabilities and instruments. Tensor products and reduced states are basis-aware and subject to identical-particle constraints. A reduced density matrix is not a classical set of possible values. Distinguish 1-RDM/2-RDM conventions, N-representability, gauge/phase invariance and fermionic antisymmetry. Encode finite exact cases first; numerical complex amplitudes with stated tolerance later. The finite ASM-002 machine cannot be assumed to have capacity for even small quantum states without explicit encoding and cost results.
 
 No concrete grammar is frozen yet. Example notations in other files are design sketches, never executable code.
+
+## Draft additions, 2026-12-09 (not adopted)
+
+Written for I-0028 from `reviews/2026-12-09-lab-cases.md`. Each is a candidate for the core under the two-domain rule of D-0009 and is adopted only by a decision after its question is answered.
+
+1. **Absent within a search scope** (Q-0027). A value marked as searched for, with the scope, the queries and the date, and not found. Distinct from unknown (not searched), absent (not mentioned) and a measured negative (a search designed to detect, with a stated sensitivity). Domains: origin-of-life work (claim 78 of fate-of-carbon), astrophysics (novelty `new` against `unknown`).
+2. **Convention and invariance** (Q-0028). A value is `invariant`, depends on a convention `c`, or is `measured` at a reading level; a value derived from one that depends on `c` depends on `c`; a check across the values of `c` marks it `unstable` if the spread exceeds its stated error, and what depends on it `conditional`. Domains: physics (an end scale), radiocarbon dating (a reservoir offset).
+3. **What a value is about** (Q-0030). The object a measurement was made on is part of the value's context, and is compared with the object the claim is about. Domains: radiocarbon on soil crusts (claim 12 of half-life-3); to find a second.
+4. **Shared lineage** (Q-0029). Sources carry what they were built from; two agreeing sources with a shared ancestor are not two pieces of evidence. Domains: nuclear mass models (NICEIL), the lab's own repositories (submodule pins).
+5. **Propagation of status** (kinds 9 and 10 of the review). A change of status of a value or an assumption passes along `assumes` to what rests on it. Domains: fits (FORMULA-OF-LIFE), assumptions across repositories (claim 1 of AVED).

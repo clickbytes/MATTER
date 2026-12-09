@@ -9,12 +9,12 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 69: 2 assumed, 14 reported, 45 checked, 6 derived, 1 refuted, 1 withdrawn |
-| Questions | 6 open or proposed, of 26 |
-| Decisions | 6 in force, 0 superseded |
-| Iterations | 28: 1 running, 27 closed |
+| Questions | 10 open or proposed, of 31 |
+| Decisions | 9 in force, 0 superseded |
+| Iterations | 28: 28 closed |
 | Sources | 30: 6 fulltext, 24 secondary |
-| Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 9 against, 4 for, 18 neutral |
+| Open tasks | 2, of which 2 wait for a decision or for someone outside |
+| Changes, by the way each cut | 9 against, 4 for, 19 neutral |
 
 ## What has been overturned
 
@@ -100,18 +100,20 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0026](../questions/Q-0026.md) | What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? | proposed | data | The author's choice on T-0004 and on T-0008, each recorded as a decision, together with a rule for what may enter the core, and a queue of cases each of which is to be baselined under the rule of I-0027. |
+| [Q-0027](../questions/Q-0027.md) | Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? | proposed | data | Six situations of one field (a known value; searched within a scope and not found; not searched; a measured negative; inapplicable; absent), four methods (an SQL record with NULL, a Python dict with None, SQL with a sep… |
+| [Q-0028](../questions/Q-0028.md) | Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? | proposed | data | The two cases written as records with their dependencies; baselines: a table with a convention column and a recursive query, and a TOML file with a short script; measured by whether each method marks the dependent value… |
+| [Q-0029](../questions/Q-0029.md) | Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? | proposed | data | A lineage of sources and claims from NICEIL written as records; baselines: a recursive query and a Datalog program over the same edges; measured by the double counts found and the conventions added. Rule of I-0027. |
+| [Q-0030](../questions/Q-0030.md) | Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object? | proposed | data | The case written as records; baseline: a table with a foreign key to the object and a flag for "measured on a containing object"; measured by whether the mismatch is caught without a convention the core does not also ne… |
+| [Q-0031](../questions/Q-0031.md) | Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted? | proposed | data | A catalogue frozen before any comparison: each problem, its full conventional package, and what "smaller" means. The measure is the full package on both sides, the host's work included, and the same answer to the same q… |
 
 ## Iterations under way
 
-- [I-0028](../iterations/I-0028.md) · running · What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? · on Q-0026
+None.
 
 ## What waits for a decision or for someone outside
 
-- [T-0004](../tasks/T-0004.md) · decide · needs author · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend
 - [T-0005](../tasks/T-0005.md) · decide · needs author · Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project
 - [T-0006](../tasks/T-0006.md) · work · needs access · Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021
-- [T-0008](../tasks/T-0008.md) · decide · needs author · Decide what follows from the second branch of criterion 4 being met on the three baselined cases: baseline the rest, narrow the parts, or stop
 
 ## Latest released changes
 

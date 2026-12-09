@@ -1,0 +1,8 @@
+# Draft vocabulary for origin-of-life and radiocarbon work (D-0009). Not used by any analysis yet.
+[conventions]
+radiocarbon_age = ["conventional (uncalibrated)", "calibrated"]
+reservoir_offset = ["fixed", "free"]
+[objects]
+measured_on = ["the structure", "a containing object (crust, substrate)"]
+[searches]
+fields = ["scope", "queries", "date", "result"]

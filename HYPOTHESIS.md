@@ -11,7 +11,7 @@ This file holds the current formulation and nothing else: no number that a recor
 The formulation is loose on purpose (D-0002). It gives the programme a direction, and the iterations are meant to narrow it; it is not yet a prediction with a threshold.
 
 1. **Relations in context.** What is known about a system can be written as relations between things together with their context: the conditions under which each relation holds, its units and frame, how it is known and from where, and whether a value is unknown, absent, inapplicable or contradictory.
-2. **One small core.** Such descriptions can be stored and transformed by one small, fixed relational core that has no operation made for a particular domain, with every piece of work done outside the core shown and counted.
+2. **One small core, used as a ledger.** Such descriptions can be stored by one small, fixed relational core that has no operation made for a particular domain. Numerical work is done by declared modules outside it, and every call is written to the core with its inputs, outputs, units and error, so that all work outside the core is shown and counted. A concept enters the core only when two independent domains need it (D-0007, D-0009).
 3. **Across scales.** Descriptions of matter at different scales can be connected in that form by reductions that say which observables they keep and which they lose.
 
 It does not say that any of this is new, that it is better or cheaper than existing tools, that it is universal, or that it is a physical theory. Which precise version of parts 1 to 3 is true, false or empty is what the first iterations are to find out.
@@ -48,9 +48,10 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 ## What remains
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
-
-1. **T-0008**, the author's: the second branch of criterion 4 is met on three baselined cases (C-0069), and the first was not met against the direction (C-0061). The options are to baseline the rest (the order of observations and the step against the observation first, which are where the form might add something), to narrow the parts, to stop, or to continue on part 2 alone; it is taken together with T-0004. Until it is decided no iteration that builds on the form beyond these results is started.
-2. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule. What stops Q-0009 is not capacity, which reaches level 45 (C-0057), but rationals with squares and complex amplitudes, and the formulas of the observables, which agree with an open source in the pages read (C-0065). What the core is for (T-0004) comes before the rest. **Q-0003** was advanced by reading three of the texts (0.25) and waits for Belnap 1977 and the works of the second search; **Q-0013** is advanced on summaries (T-0006). No claim of the programme may be `new` until they are read.
-3. **Q-0011**, whether to go below the atom. It is the author's decision, taken on the results above and not before.
+1. **Q-0027**, absent within a search scope: the first case of D-0008, taken from origin-of-life work and astrophysics novelty searches; it extends the states of knowledge of CTX-C by one. First step: a manifest of six situations and four methods, written before any baseline.
+2. **Q-0028**, a value's dependence on a convention, in physics and in radiocarbon dating; then **Q-0029**, evidence counted twice through a shared lineage; then **Q-0030**, what a measured value is about. Each under the rule of I-0027. The catalogue they come from is `reviews/2026-12-09-lab-cases.md`.
+3. The two cases T-0008 named: the order of observations (C-0016) and the step against the observation (C-0017, C-0018).
+4. **Q-0031**, problems with pages of mathematics and a small structural statement, starting from AVED's closure count; its catalogue is frozen before any comparison, with the measure shared with NOVA.
+5. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule: lower priority under D-0007, which takes numerical work off the core. **Q-0011**, whether to go below the atom, stays the author's.
 
 About every third iteration consolidates: after the first three iterations of this queue, claims that are `checked` are turned into `derived` where a proof exists, and the claims whose novelty is `unknown` are searched in the literature. The condition under which the direction is judged empty is under *What would refute it*.
