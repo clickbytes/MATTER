@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.28.0** · a research programme, not peer reviewed
+**Version 0.29.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 69: 2 assumed, 14 reported, 45 checked, 6 derived, 1 refuted, 1 withdrawn |
 | Questions | 10 open or proposed, of 31 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 28: 28 closed |
+| Iterations | 29: 1 running, 28 closed |
 | Sources | 30: 6 fulltext, 24 secondary |
 | Open tasks | 2, of which 2 wait for a decision or for someone outside |
 | Changes, by the way each cut | 9 against, 4 for, 19 neutral |
@@ -108,7 +108,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0029](../iterations/I-0029.md) · running · Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? · on Q-0027
 
 ## What waits for a decision or for someone outside
 

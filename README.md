@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.28.0**, released 2026-12-09.
+**Version 0.29.0**, in progress, draft: this is not a release. The last released version is 0.28.0, on 2026-12-09.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0026](questions/Q-0026.md) What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)?
   - Decision: The formulation changes in part 2 (D-0007, D-0009): the core is asked to store and not to compute, and a concept enters it only when two independent domains need it.
   - Direction of its changes: neutral
-- Recommended next: [Q-0027](questions/Q-0027.md) Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation?
+- Under way: [I-0029](iterations/I-0029.md) Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? · running · on the branch `version/0.29`
+- Recommended next: [Q-0028](questions/Q-0028.md) Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column?
   - Needs: data
-  - To be worked on the branch `version/0.29`
+  - To be worked on the branch `version/0.30`
 
 ## What has been overturned
 
