@@ -44,12 +44,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
-## Q-0029 · Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0029.md)
-
-**What would close it.** A lineage of sources and claims from NICEIL written as records; baselines: a recursive query and a Datalog program over the same edges; measured by the double counts found and the conventions added. Rule of I-0027.
-
 ## Q-0030 · Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0030.md)
@@ -93,4 +87,5 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0026](questions/Q-0026.md) · What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? · answered by I-0028
 - [Q-0027](questions/Q-0027.md) · Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? · answered by I-0029, C-0073
 - [Q-0028](questions/Q-0028.md) · Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? · answered by I-0030, C-0077
+- [Q-0029](questions/Q-0029.md) · Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? · answered by I-0033, C-0086
 - [Q-0033](questions/Q-0033.md) · The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? · answered by I-0032, C-0084
