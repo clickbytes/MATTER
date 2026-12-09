@@ -1,0 +1,848 @@
+{
+ "core_seconds": 0.01136890300011828,
+ "nodes": {
+  "0.1": {
+   "agree": true,
+   "baseline": {
+    "tokens": 4,
+    "value": [
+     "A",
+     "B"
+    ]
+   },
+   "core": {
+    "allocations": 3,
+    "backends_equal": true,
+    "entities": 3,
+    "error": "none",
+    "executed": 6,
+    "loaded": true,
+    "searches": 2,
+    "status": "HALTED",
+    "tokens": 15,
+    "writes": 2
+   },
+   "host": {
+    "compare": 1,
+    "decode": 1,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 2
+   },
+   "notes": "",
+   "outcome": "baseline_better",
+   "rule": "score = tokens of the description (lower is better); the answers must agree",
+   "title": "the tuple (A, B)"
+  },
+  "0.2": {
+   "agree": true,
+   "baseline": {
+    "tokens": 8
+   },
+   "core": {
+    "allocations": 3,
+    "backends_equal": true,
+    "entities": 3,
+    "error": "none",
+    "executed": 15,
+    "loaded": true,
+    "searches": 5,
+    "status": "HALTED",
+    "tokens": 32,
+    "writes": 2
+   },
+   "host": {
+    "compare": 0,
+    "decode": 1,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 1
+   },
+   "notes": "",
+   "outcome": "baseline_better",
+   "rule": "score = tokens of the description (lower is better); the answers must agree",
+   "title": "a chain of three and a walk along it"
+  },
+  "1.1": {
+   "agree": true,
+   "baseline": {
+    "largest_number_held": "unbounded, a Python int"
+   },
+   "core": {
+    "first_out_of_memory": 33,
+    "largest_number_held": 32
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 36,
+    "law": 0,
+    "search": 0,
+    "total": 36
+   },
+   "notes": "the chain is unary: n takes n entities, the core has 32",
+   "outcome": "baseline_better",
+   "rule": "score = how many cases the description could hold (higher is better); the answers must agree",
+   "title": "a number as a chain of entities"
+  },
+  "1.2": {
+   "agree": true,
+   "baseline": {
+    "sums_fit": 169
+   },
+   "core": {
+    "eq_fit": 169,
+    "le_fit": 169,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 80,
+     "ok": 80
+    },
+    "sums_fit": 163,
+    "sums_oom": 6,
+    "wrong_values": 0
+   },
+   "host": {
+    "compare": 507,
+    "decode": 0,
+    "encode": 0,
+    "law": 169,
+    "search": 0,
+    "total": 676
+   },
+   "notes": "no value is wrong; some do not fit (out of memory) and are reported as such",
+   "outcome": "baseline_better",
+   "rule": "score = how many cases the description could hold (higher is better); the answers must agree",
+   "title": "addition and comparison of two natural numbers 0..12 (169 pairs)"
+  },
+  "1.3": {
+   "agree": true,
+   "baseline": {
+    "products_fit": 169
+   },
+   "core": {
+    "products_fit": 77,
+    "products_oom": 92,
+    "wrong_values": 0
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 0,
+    "law": 169,
+    "search": 0,
+    "total": 169
+   },
+   "notes": "a product of x and y needs x + y + xy entities: it fits when (x+1)(y+1) <= 33",
+   "outcome": "baseline_better",
+   "rule": "score = how many cases the description could hold (higher is better); the answers must agree",
+   "title": "multiplication of two natural numbers 0..12 (169 pairs)"
+  },
+  "1.4": {
+   "agree": true,
+   "baseline": {
+    "unbounded": true
+   },
+   "core": {
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 16,
+     "ok": 16
+    },
+    "note": "the table of three levels fits (14 entities) where the unary one did not"
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 1,
+    "law": 0,
+    "search": 0,
+    "total": 1
+   },
+   "notes": "bits move the limit by a few levels; they do not remove it, because nothing is freed",
+   "outcome": "baseline_better",
+   "rule": "score = how many cases the description could hold (higher is better); the answers must agree",
+   "title": "the same with bits instead of a unary chain"
+  },
+  "2.1": {
+   "agree": true,
+   "baseline": {
+    "collapsed_pairs": {
+     "PY-dict": 3,
+     "PY-worlds": 0,
+     "SQL-record": 3,
+     "SQL-worlds": 0
+    },
+    "host_work": {
+     "PY-dict": {
+      "compare": 0,
+      "decode": 0,
+      "encode": 9,
+      "law": 0,
+      "search": 0,
+      "total": 9
+     },
+     "PY-worlds": {
+      "compare": 0,
+      "decode": 0,
+      "encode": 90,
+      "law": 90,
+      "search": 4,
+      "total": 184
+     },
+     "SQL-record": {
+      "compare": 0,
+      "decode": 0,
+      "encode": 9,
+      "law": 0,
+      "search": 0,
+      "total": 9
+     },
+     "SQL-worlds": {
+      "compare": 0,
+      "decode": 0,
+      "encode": 90,
+      "law": 90,
+      "search": 0,
+      "total": 180
+     }
+    }
+   },
+   "core": {
+    "classes": {
+     "absent": "ABSENT",
+     "contradiction": "CONTRADICTION",
+     "exact_zero": "EXACT:0",
+     "inapplicable": "INAPPLICABLE",
+     "unknown": "UNKNOWN:-1,0,1"
+    },
+    "collapsed_pairs": 0,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 57,
+     "ok": 57
+    }
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 5,
+    "total": 5
+   },
+   "notes": "SQL with NULL and a dict collapse 3 pairs; a table of worlds collapses none, as the core",
+   "outcome": "tie",
+   "rule": "score = pairs of the 5 situations (10 pairs) that the method gives the same answer (lower is better); against the best baseline",
+   "title": "five situations kept apart: unknown, exact zero, contradiction, inapplicable, absent"
+  },
+  "2.2": {
+   "agree": true,
+   "baseline": {
+    "element_tests": 28,
+    "worlds_after": [
+     18,
+     6,
+     3,
+     1,
+     0
+    ]
+   },
+   "core": {
+    "entities": 18,
+    "instructions_executed": 86,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 57,
+     "ok": 57
+    },
+    "worlds_after": [
+     18,
+     6,
+     3,
+     1,
+     0
+    ]
+   },
+   "host": {
+    "compare": 5,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 4,
+    "total": 9
+   },
+   "notes": "",
+   "outcome": "baseline_better",
+   "rule": "score = operations (lower is better). The units differ: instructions of the core against element tests of a list; the node does not claim they are equal",
+   "title": "18 worlds cut by four observations: 18, 6, 3, 1, 0"
+  },
+  "2.3": {
+   "agree": true,
+   "baseline": {
+    "class": "CONTRADICTION",
+    "worlds": 0
+   },
+   "core": {
+    "class": "CONTRADICTION",
+    "worlds": 0
+   },
+   "host": {
+    "compare": 1,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 1
+   },
+   "notes": "",
+   "outcome": "tie",
+   "rule": "both name the empty set of worlds a contradiction",
+   "title": "no world is left: contradiction, not zero"
+  },
+  "2.4": {
+   "agree": true,
+   "baseline": {
+    "worlds_left": {
+     "sequential": 1,
+     "simultaneous": 0
+    }
+   },
+   "core": {
+    "instructions": {
+     "sequential": 57,
+     "simultaneous": 73
+    },
+    "worlds_left": {
+     "sequential": 1,
+     "simultaneous": 0
+    }
+   },
+   "host": {
+    "compare": 2,
+    "decode": 2,
+    "encode": 2,
+    "law": 0,
+    "search": 0,
+    "total": 6
+   },
+   "notes": "closing all unknown atoms at once leaves no world (a contradiction); closing one by one leaves one. The order matters, in the form and in the logic alike",
+   "outcome": "tie",
+   "rule": "score = distinct answers found for the two orders of closing (2 = the order matters, shown); both must give the same worlds",
+   "title": "closed-world step on 'P(a) or P(b)' (Reiter, example 5.1): simultaneous and sequential"
+  },
+  "3.1": {
+   "agree": true,
+   "baseline": {
+    "equal_to_manifest": 1,
+    "of": 1
+   },
+   "core": {
+    "equal_to_manifest": 1,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 15,
+     "ok": 15
+    }
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 4,
+    "total": 4
+   },
+   "notes": "first baseline of this case; the core's entities are 14 (25 after a step), the list of worlds has 4 records",
+   "outcome": "tie",
+   "rule": "score = sequences (of those in the node) whose result equals the manifest, in every field but the entity count (higher is better)",
+   "title": "a step alone"
+  },
+  "3.2": {
+   "agree": true,
+   "baseline": {
+    "equal_to_manifest": 3,
+    "of": 3
+   },
+   "core": {
+    "equal_to_manifest": 3,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 15,
+     "ok": 15
+    }
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 12,
+    "total": 12
+   },
+   "notes": "first baseline of this case; the core's entities are 14 (25 after a step), the list of worlds has 4 records",
+   "outcome": "tie",
+   "rule": "score = sequences (of those in the node) whose result equals the manifest, in every field but the entity count (higher is better)",
+   "title": "an observation alone: speed, position now (6), position now (0)"
+  },
+  "3.3": {
+   "agree": true,
+   "baseline": {
+    "equal_to_manifest": 6,
+    "of": 6,
+    "order_matters": {
+     "A": false,
+     "B": true,
+     "D": true
+    }
+   },
+   "core": {
+    "equal_to_manifest": 6,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 15,
+     "ok": 15
+    },
+    "note": "A commutes with S; B and D do not (as in the manifest swaps)"
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 48,
+    "total": 48
+   },
+   "notes": "first baseline of this case; the core's entities are 14 (25 after a step), the list of worlds has 4 records",
+   "outcome": "tie",
+   "rule": "score = sequences (of those in the node) whose result equals the manifest, in every field but the entity count (higher is better)",
+   "title": "a step and one observation, in both orders"
+  },
+  "3.4": {
+   "agree": true,
+   "baseline": {
+    "equal_to_manifest": 65,
+    "of": 65,
+    "swaps": {
+     "obs_obs": [
+      66,
+      66
+     ],
+     "obs_step": {
+      "A": [
+       22,
+       0
+      ],
+      "B": [
+       22,
+       14
+      ],
+      "D": [
+       22,
+       14
+      ]
+     }
+    }
+   },
+   "core": {
+    "equal_to_manifest": 65,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 15,
+     "ok": 15
+    }
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 784,
+    "total": 784
+   },
+   "notes": "first baseline of this case; the core's entities are 14 (25 after a step), the list of worlds has 4 records",
+   "outcome": "tie",
+   "rule": "score = sequences (of those in the node) whose result equals the manifest, in every field but the entity count (higher is better)",
+   "title": "all 65 sequences of A, B, D and S"
+  },
+  "4.1": {
+   "agree": true,
+   "baseline": {
+    "layer_with_three_rules": 11,
+    "minimal_layer": 9,
+    "of": 11
+   },
+   "core": {
+    "equal_to_manifest": 11,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 7,
+     "ok": 7
+    },
+    "of": 11
+   },
+   "host": {
+    "compare": 11,
+    "decode": 0,
+    "encode": 11,
+    "law": 3,
+    "search": 0,
+    "total": 25
+   },
+   "notes": "the three rules (frames, the kind of a temperature, which quotients exist) are the host's in both",
+   "outcome": "tie",
+   "rule": "score = cases of the subset whose outcome equals the manifest (higher is better); the baseline is the layer WITH the three rules the host also gave the core",
+   "title": "a sum or a comparison across yards and feet, and across dimensions"
+  },
+  "4.2": {
+   "agree": true,
+   "baseline": {
+    "layer_with_three_rules": 8,
+    "minimal_layer": 3,
+    "of": 8
+   },
+   "core": {
+    "equal_to_manifest": 8,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 7,
+     "ok": 7
+    },
+    "of": 8
+   },
+   "host": {
+    "compare": 8,
+    "decode": 0,
+    "encode": 8,
+    "law": 3,
+    "search": 0,
+    "total": 19
+   },
+   "notes": "the three rules (frames, the kind of a temperature, which quotients exist) are the host's in both",
+   "outcome": "tie",
+   "rule": "score = cases of the subset whose outcome equals the manifest (higher is better); the baseline is the layer WITH the three rules the host also gave the core",
+   "title": "absolute temperature against a difference, and frames that are missing or differ"
+  },
+  "4.3": {
+   "agree": true,
+   "baseline": {
+    "layer_with_three_rules": 21,
+    "minimal_layer": 14,
+    "of": 21
+   },
+   "core": {
+    "equal_to_manifest": 21,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 7,
+     "ok": 7
+    },
+    "of": 21
+   },
+   "host": {
+    "compare": 21,
+    "decode": 0,
+    "encode": 21,
+    "law": 3,
+    "search": 0,
+    "total": 45
+   },
+   "notes": "the three rules (frames, the kind of a temperature, which quotients exist) are the host's in both",
+   "outcome": "tie",
+   "rule": "score = cases of the subset whose outcome equals the manifest (higher is better); the baseline is the layer WITH the three rules the host also gave the core",
+   "title": "all 21 cases"
+  },
+  "5.1": {
+   "agree": true,
+   "baseline": {
+    "gives": [
+     "verdict",
+     "first pair",
+     "shortest separating word"
+    ],
+    "words": {
+     "accepting with the sink": "",
+     "identity": null,
+     "minimal": null,
+     "one successor to the sink": "a",
+     "start with its successors": "a"
+    }
+   },
+   "core": {
+    "candidates": 5,
+    "gives": [
+     "verdict",
+     "first pair and what breaks"
+    ],
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 9,
+     "ok": 9
+    }
+   },
+   "host": {
+    "compare": 5,
+    "decode": 0,
+    "encode": 5,
+    "law": 0,
+    "search": 0,
+    "total": 10
+   },
+   "notes": "",
+   "outcome": "baseline_better",
+   "rule": "score = kinds of information given about the loss: verdict, first pair that breaks, shortest separating word (higher is better)",
+   "title": "a partition of a 6-state automaton: lossless, or the pair that breaks (5 candidates)"
+  },
+  "5.2": {
+   "agree": true,
+   "baseline": {
+    "bound_J": "1/2"
+   },
+   "core": {
+    "bound_in_eighths_of_J": 4,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 9,
+     "ok": 9
+    },
+    "same_one_spin_state": true
+   },
+   "host": {
+    "compare": 1,
+    "decode": 0,
+    "encode": 0,
+    "law": 2,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "",
+   "outcome": "tie",
+   "rule": "score = losses stated with a bound (1 each); both must give J/2",
+   "title": "two spins: singlet against triplet, same one-spin state, a single value is at least J/2 wrong"
+  },
+  "5.3": {
+   "agree": true,
+   "baseline": {
+    "automaton": "a partition check with the shortest separating word",
+    "two_spins": "partial trace and an energy difference by hand"
+   },
+   "core": {
+    "automaton": "keeps the language, states the pair and the reason of the first break",
+    "two_spins": "keeps the one-spin state, states the energy bound lost"
+   },
+   "host": null,
+   "notes": "the form puts the verdict, the loss and what is kept in one description; the baselines say the same in separate pieces. Whether that is worth anything is a question of use, not of measurement here",
+   "outcome": "info",
+   "rule": "no score; a summary of 5.1 and 5.2",
+   "title": "what is kept and what is lost, in one telling"
+  },
+  "6.1": {
+   "agree": true,
+   "baseline": {
+    "equal_on_part": {
+     "0": true,
+     "01": true,
+     "012": false,
+     "02": true,
+     "1": true,
+     "12": true,
+     "2": true
+    }
+   },
+   "core": {
+    "equal_on_part": {
+     "0": true,
+     "01": true,
+     "012": false,
+     "02": true,
+     "1": true,
+     "12": true,
+     "2": true
+    },
+    "instructions": 62
+   },
+   "host": {
+    "compare": 7,
+    "decode": 7,
+    "encode": 7,
+    "law": 0,
+    "search": 0,
+    "total": 21
+   },
+   "notes": "the core compares terms cut to a part, and counts a sign only when the two terms agree outside the part; that rule is the host's, written into the program",
+   "outcome": "tie",
+   "rule": "score = parts (of 7) on which the verdict is right (higher is better); the reference is the density matrix by hand",
+   "title": "GHZ: (|000> + |111>) against (|000> - |111>): equal on every part of one or two bodies, different on the whole"
+  },
+  "6.2": {
+   "agree": true,
+   "baseline": {
+    "equal_on_part": {
+     "0": true,
+     "01": true,
+     "012": false,
+     "02": true,
+     "1": true,
+     "12": true,
+     "2": true
+    }
+   },
+   "core": {
+    "equal_on_part": {
+     "0": true,
+     "01": true,
+     "012": false,
+     "02": true,
+     "1": true,
+     "12": true,
+     "2": true
+    },
+    "instructions_largest": 149
+   },
+   "host": {
+    "compare": 7,
+    "decode": 7,
+    "encode": 7,
+    "law": 0,
+    "search": 0,
+    "total": 21
+   },
+   "notes": "the core checks that each term of one state is found in the other, one direction only; multiplicities are not compared (they agree here)",
+   "outcome": "tie",
+   "rule": "score = parts (of 7) on which the verdict is right (higher is better); the reference is a counter of marginals",
+   "title": "even against odd parity of three bits: equal marginals on one and two bits, different joint"
+  },
+  "6.3": {
+   "agree": true,
+   "baseline": {
+    "levels": "any",
+    "lines_in_Ry_units": {
+     "1-2": "3/4",
+     "1-3": "8/9",
+     "2-3": "5/36"
+    }
+   },
+   "core": {
+    "entities_limit": 32,
+    "legacy": {
+     "all_as_predicted": true,
+     "checks": 17,
+     "ok": 17
+    },
+    "levels_in_one_unit": 3
+   },
+   "host": {
+    "compare": 3,
+    "decode": 0,
+    "encode": 0,
+    "law": 3,
+    "search": 0,
+    "total": 6
+   },
+   "notes": "the lines check exactly on the core; the table of levels fits only in the bit encoding",
+   "outcome": "baseline_better",
+   "rule": "score = levels the description holds (higher is better); the baseline is exact fractions by hand, bounded only by memory",
+   "title": "hydrogen: three levels, three lines, orbitals counted"
+  },
+  "7.1": {
+   "agree": true,
+   "baseline": {
+    "allocations_done": 100000,
+    "ran_out": false
+   },
+   "core": {
+    "entities_at_failure": 32,
+    "fill32": "HALTED",
+    "fill33": [
+     "FAILED",
+     "OOM"
+    ],
+    "forget40": [
+     "FAILED",
+     "OOM"
+    ]
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 3,
+    "law": 0,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "dropping every reference does not give an entity back: the 33rd NEW fails whatever the registers hold",
+   "outcome": "baseline_better",
+   "rule": "score = allocations that were possible (higher is better); the core allows 32 in all, a language with a collector does not run out",
+   "title": "nothing is freed: allocate and forget"
+  },
+  "7.2": {
+   "agree": true,
+   "baseline": {
+    "of": 6,
+    "states_that_fit": 6
+   },
+   "core": {
+    "legacy_q0022": {
+     "all_as_predicted": false,
+     "checks": 7,
+     "note": "one prediction of Q-0022 was wrong and is recorded (C-0060)",
+     "ok": 3,
+     "reproduces_the_saved_result": true
+    },
+    "of": 6,
+    "states_that_fit": 1,
+    "unary_products_that_fit": "77 of 169"
+   },
+   "host": {
+    "compare": 0,
+    "decode": 0,
+    "encode": 0,
+    "law": 6,
+    "search": 0,
+    "total": 6
+   },
+   "notes": "a value is never wrong on the core, it is refused for want of entities; complex amplitudes are not attempted",
+   "outcome": "baseline_better",
+   "rule": "score = states of levels 1 to 3 (6 states) for which the identity of order two fits in 32 entities (C-0060); higher is better",
+   "title": "products, squares and the identities of order two"
+  },
+  "7.3": {
+   "agree": true,
+   "baseline": {
+    "host_work_by_kind": {
+     "compare": 579,
+     "decode": 18,
+     "encode": 101,
+     "law": 358,
+     "search": 857
+    },
+    "largest": [
+     [
+      "3.4",
+      784
+     ],
+     [
+      "1.2",
+      676
+     ],
+     [
+      "1.3",
+      169
+     ]
+    ],
+    "total": 1913
+   },
+   "core": {
+    "nodes_counted": 24
+   },
+   "host": null,
+   "notes": "a count of operations the host does outside the core, a lower bound (a library call counts once). Every node writes its program, decodes its answer and compares it; the core does the steps. Where the baseline needs no such surrounding work the comparison of length is not the whole of it",
+   "outcome": "info",
+   "rule": "no score; the sum of the ledgers of the nodes run before this one",
+   "title": "what stays with the host, and how much"
+  }
+ },
+ "predictions": "unchanged since 2026-12-09"
+}

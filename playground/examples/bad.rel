@@ -1,0 +1,3 @@
+NEW r1
+SET r1 7 r1     ; label 7 does not exist: the host check says so with the line
+HALT

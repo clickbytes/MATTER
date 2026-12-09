@@ -1,0 +1,22 @@
+# Playground
+
+A small place to write programs for the six-instruction core, check their syntax, run them on the pinned core, and set them against
+the same thing done by a plain method. It is tooling: no claim record, no version number, nothing here is a result of the programme
+until a record says so. The assembler and the generators are host work and are not hidden in the numbers (`nodes/*` count them).
+
+| file | what it does |
+| --- | --- |
+| `asm.py` | assembler and validator: `NEW GET SET COPY JEQ HALT`, labels, comments, macros `CHAIN` and `JMP`; errors with the line |
+| `rel.py` | `python playground/rel.py FILE.rel [--check] [--tree] [--mermaid] [--bench N]` |
+| `core.py`, `view.py`, `host.py` | the driver of the pinned core, a tree drawing of the final table, the host-work ledger |
+| `gen.py` | programs too long to write by hand: closed-world step, parity of three bits, GHZ pair |
+| `predict.py` | `lock` writes the date and hash of `predictions.json`; the runner says whether it changed after |
+| `tree.py` | runs the tree of nodes 0.1 to 7.2 and prints one table; `--list`, `--only 3.4,6.1` |
+| `report.py` | writes `TREE.md` from `results/tree.json` |
+| `compare.py` | sizes of a `.rel` against baselines written beside it |
+
+Running a program or the tree needs Linux x86-64 and gcc; on Windows the scripts call themselves through WSL (`Ubuntu-24.04`).
+`--check` and `tests/test_playground.py` need nothing but Python.
+
+**Order of work for a new node:** write its expected outcome in a new predictions file and lock it, then write the node, then run it.
+A wrong prediction stays in the file and is reported in `TREE.md`.
