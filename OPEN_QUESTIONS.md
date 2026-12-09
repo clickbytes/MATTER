@@ -44,12 +44,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
-## Q-0028 · Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0028.md)
-
-**What would close it.** The two cases written as records with their dependencies; baselines: a table with a convention column and a recursive query, and a TOML file with a short script; measured by whether each method marks the dependent values and how many conventions the case author adds. Rule of I-0027.
-
 ## Q-0029 · Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0029.md)
@@ -92,3 +86,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0025](questions/Q-0025.md) · Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? · answered by I-0026
 - [Q-0026](questions/Q-0026.md) · What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? · answered by I-0028
 - [Q-0027](questions/Q-0027.md) · Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? · answered by I-0029, C-0073
+- [Q-0028](questions/Q-0028.md) · Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? · answered by I-0030, C-0077
