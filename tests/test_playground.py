@@ -62,7 +62,7 @@ class GeneratorTest(unittest.TestCase):
 
 class PredictionTest(unittest.TestCase):
     def test_every_prediction_has_a_known_outcome_and_a_reason(self):
-        nodes = json.load(open(predict.PRED, encoding="utf-8"))["nodes"]
+        nodes = predict.all_nodes()
         for k, v in nodes.items():
             self.assertIn(v["expect"], ("core_better", "tie", "baseline_better", "differ"), k)
             self.assertTrue(v["why"], k)

@@ -14,7 +14,7 @@ import json, os, subprocess, sys, traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-LEVELS = ["n0", "n1", "n2", "n3", "n4", "n5", "n6", "n7"]
+LEVELS = ["n0", "n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"]
 
 
 def registry():
@@ -27,7 +27,7 @@ def registry():
 
 def main(argv):
     import predict
-    pred = json.load(open(os.path.join(HERE, "predictions.json")))["nodes"]
+    pred = predict.all_nodes()
     nodes = registry()
     only = argv[argv.index("--only") + 1].split(",") if "--only" in argv else list(nodes)
     if "--list" in argv:

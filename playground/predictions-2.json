@@ -1,0 +1,9 @@
+{
+  "format": "playground-predictions/1",
+  "about": "Round 2, written and locked before nodes 8.1 to 8.3 were written or run. The harder form of Q-0028 (I-0030, C-0077): a convention is switched and what depends on it must be marked, and two values may be put in one table only if they do not rest on different conventions. The expected outcome is one of core_better, tie, baseline_better, differ; the rule is nodes/common.py: judge.",
+  "nodes": {
+    "8.1": {"expect": "tie", "why": "the values to mark after switching a convention are the values whose reached set holds it; the core gives the reached sets (C-0075) and a recursive query or a script gives them too, so all give the same stale set for each of the five conventions"},
+    "8.2": {"expect": "tie", "why": "whether two values may be put in one table is decided from their reached sets; every method has them, and the pair rule is the host's in every method"},
+    "8.3": {"expect": "baseline_better", "why": "a value four steps above a convention is missed by the core's reader and found by a recursive query and a script (C-0076); after a switch the missed value would not be marked stale"}
+  }
+}
