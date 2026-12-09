@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.33.0 (2026-12-09)
+
 - [neutral] **Evidence counted twice through a shared lineage, the first case from another project of the lab, is found as well by a recursive query and a Datalog fixpoint** (Q-0029 answered by I-0033, C-0085, C-0086). On twelve sources from NICEIL (four editions of the atomic-mass evaluation, FRDM2012 fitted to AME2003, HFB-24 fitted to AME2012, and what is computed from them) 56 of 66 pairs share a root of input, five of the six agreements NICEIL names among them; SQL, Datalog and the core's loop reader answer all 84 items, the baselines with two conventions and the core with three. **What it overturned:** the prediction that the core's host work is at least ten times each baseline's (it is 8.6 times the SQL query's); everything else held. **What it does not do:** the graph and its assumption that an edition carries the earlier input forward are the project's encoding, and no reasoning system was run. No change of the formulation.
 
 ## 0.32.0 (2026-12-09)

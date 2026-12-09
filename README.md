@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.33.0**, in progress, draft: this is not a release. The last released version is 0.32.0, on 2026-12-09.
+**Version 0.33.0**, released 2026-12-09.
 
 ## What is happening now
 
@@ -135,13 +135,13 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.33.0 | 2026-12-09 | [I-0033](iterations/I-0033.md) | Q-0029 Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? | **A seventh tie, on the first case taken from another project of the lab.** No change of the formulation. | no | neutral | [v0.33.0](https://github.com/clickbytes/MATTER/tree/v0.33.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.33.0) |
 | 0.32.0 | 2026-12-09 | [I-0032](iterations/I-0032.md) | Q-0033 The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? | **A third tie on the project's own cases, and a real gain in the core's own reader.** No change of the formulation. | no | neutral | [v0.32.0](https://github.com/clickbytes/MATTER/tree/v0.32.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.32.0) |
 | 0.31.0 | 2026-12-09 | [I-0031](iterations/I-0031.md) | Q-0032 Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? | **No change of the formulation. | no | neutral | [v0.31.0](https://github.com/clickbytes/MATTER/tree/v0.31.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.31.0) |
 | 0.30.0 | 2026-12-09 | [I-0030](iterations/I-0030.md) | Q-0028 Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? | **A second tie on the cases of D-0008, and again in the direction of criterion 4**: nothing is gained on this case by the rule written before the run. | no | neutral | [v0.30.0](https://github.com/clickbytes/MATTER/tree/v0.30.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.30.0) |
 | 0.29.0 | 2026-12-09 | [I-0029](iterations/I-0029.md) | Q-0027 Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? | **A tie on the first case of D-0008, in the direction of criterion 4**: the second branch holds for this case too, on the rule written before the run. | no | neutral | [v0.29.0](https://github.com/clickbytes/MATTER/tree/v0.29.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.29.0) |
-| 0.28.0 | 2026-12-09 | [I-0028](iterations/I-0028.md) | Q-0026 What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? | The formulation changes in part 2 (D-0007, D-0009): the core is asked to store and not to compute, and a concept enters it only when two independent domains need it. | yes | neutral | [v0.28.0](https://github.com/clickbytes/MATTER/tree/v0.28.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.28.0) |
 
-The 5 newest of 32. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 33. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 
