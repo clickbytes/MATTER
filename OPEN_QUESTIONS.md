@@ -62,6 +62,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A catalogue frozen before any comparison: each problem, its full conventional package, and what "smaller" means. The measure is the full package on both sides, the host's work included, and the same answer to the same question; a reduction that comes only from moving the computation to the host does not count. The measure is shared with NOVA's compactness signal (claim 9 of NOVA) so that the two are not measured twice in different ways. First cases: the closure count of AVED, the independence of its CMB condition, and the replaced assumption.
 
+## Q-0032 · Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0032.md)
+
+**What would close it.** Proofs in `proofs/` with tests, for each fact that has one, and the list of what has none; a search for the precedents, recorded as source records with their reading levels, and the novelty of the claims changed only where a source supports it; a tally of the cases of criterion 4 with who wrote each case and each baseline. It is answered when each of the three has an outcome written down; the verdict of criterion 4 stays the author's.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
