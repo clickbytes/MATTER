@@ -1,0 +1,1464 @@
+{
+ "all_as_predicted": false,
+ "comparison_with_the_prediction": [
+  {
+   "check": "SQL-recursive on Q1: items right",
+   "expected": 55,
+   "observed": 55,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive on Q2: items right",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive on Q3: items right",
+   "expected": 28,
+   "observed": 28,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive on Q4: items right",
+   "expected": 4,
+   "observed": 4,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive on Q5: items right",
+   "expected": 26,
+   "observed": 26,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive on Q6: items right",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q1: items right",
+   "expected": 55,
+   "observed": 55,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q2: items right",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q3: items right",
+   "expected": 28,
+   "observed": 28,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q4: items right",
+   "expected": 4,
+   "observed": 4,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q5: items right",
+   "expected": 21,
+   "observed": 21,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q6: items right",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q1: items right",
+   "expected": 55,
+   "observed": 55,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q2: items right",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q3: items right",
+   "expected": 28,
+   "observed": 28,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q4: items right",
+   "expected": 4,
+   "observed": 4,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q5: items right",
+   "expected": 26,
+   "observed": 26,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q6: items right",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q1: items right",
+   "expected": 55,
+   "observed": 55,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q2: items right",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q3: items right",
+   "expected": 22,
+   "observed": 22,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q4: items right",
+   "expected": 4,
+   "observed": 4,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q5: items right",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q6: items right",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "script on Q1: items right",
+   "expected": 55,
+   "observed": 55,
+   "ok": true
+  },
+  {
+   "check": "script on Q2: items right",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "script on Q3: items right",
+   "expected": 28,
+   "observed": 28,
+   "ok": true
+  },
+  {
+   "check": "script on Q4: items right",
+   "expected": 4,
+   "observed": 4,
+   "ok": true
+  },
+  {
+   "check": "script on Q5: items right",
+   "expected": 26,
+   "observed": 26,
+   "ok": true
+  },
+  {
+   "check": "script on Q6: items right",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "check": "no operation beyond the six",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "every program halted",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "backends equal on every program",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "entities per program at most",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "instructions per program within",
+   "expected": true,
+   "observed": false,
+   "ok": false
+  },
+  {
+   "check": "one reader text for every value",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "core host work at least ten times each baseline",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "verdict on Q1",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  },
+  {
+   "check": "verdict on Q2",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  },
+  {
+   "check": "verdict on Q3",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  },
+  {
+   "check": "verdict on Q4",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  },
+  {
+   "check": "verdict on Q5",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  },
+  {
+   "check": "verdict on Q6",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  }
+ ],
+ "core": {
+  "core-depth3": {
+   "opcodes_beyond_the_six": 0,
+   "runs": {
+    "inh/A@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "inh/A@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 520,
+     "instructions": 754
+    },
+    "inh/B@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "inh/B@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 520,
+     "instructions": 754
+    },
+    "inh/E0@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "inh/E0@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 520,
+     "instructions": 754
+    },
+    "inh/E1@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "inh/E1@S2": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 520,
+     "instructions": 754
+    },
+    "inh/T@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "inh/T@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 520,
+     "instructions": 754
+    },
+    "inh/T@S2": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 520,
+     "instructions": 754
+    },
+    "inh/sBackS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 525,
+     "instructions": 759
+    },
+    "inh/sBackS2": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 527,
+     "instructions": 761
+    },
+    "inh/sOutS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 525,
+     "instructions": 759
+    },
+    "inh/sOutS1": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 527,
+     "instructions": 761
+    },
+    "inh/tauBack": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 530,
+     "instructions": 764
+    },
+    "inh/tauEarth": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 524,
+     "instructions": 758
+    },
+    "inh/tauOut": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 530,
+     "instructions": 764
+    },
+    "inh/tauTotal": {
+     "backends_equal": true,
+     "entities": 18,
+     "executed": 547,
+     "instructions": 781
+    },
+    "inh/u1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 520,
+     "instructions": 754
+    },
+    "inh/u2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "inh/u3": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 526,
+     "instructions": 760
+    },
+    "inh/u4": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 529,
+     "instructions": 763
+    },
+    "inh/u5": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 531,
+     "instructions": 765
+    },
+    "inh/w1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "inh/w2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/A@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "lin/A@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/B@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "lin/B@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/E0@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "lin/E0@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/E1@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "lin/E1@S2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/T@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "lin/T@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/T@S2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/sBackS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 525,
+     "instructions": 759
+    },
+    "lin/sBackS2": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 533,
+     "instructions": 767
+    },
+    "lin/sOutS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 525,
+     "instructions": 759
+    },
+    "lin/sOutS1": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 533,
+     "instructions": 767
+    },
+    "lin/tauBack": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 536,
+     "instructions": 770
+    },
+    "lin/tauEarth": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 524,
+     "instructions": 758
+    },
+    "lin/tauOut": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 536,
+     "instructions": 770
+    },
+    "lin/tauTotal": {
+     "backends_equal": true,
+     "entities": 21,
+     "executed": 557,
+     "instructions": 791
+    },
+    "lin/u1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 520,
+     "instructions": 754
+    },
+    "lin/u2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/u3": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 526,
+     "instructions": 760
+    },
+    "lin/u4": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 529,
+     "instructions": 763
+    },
+    "lin/u5": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 531,
+     "instructions": 765
+    },
+    "lin/w1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "lin/w2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 523,
+     "instructions": 757
+    },
+    "q4/A|B|simultaneous": {
+     "backends_equal": true,
+     "entities": 5,
+     "executed": 15,
+     "instructions": 21
+    },
+    "q4/E0|E1|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 11,
+     "instructions": 19
+    },
+    "q4/E0|T|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 14,
+     "instructions": 20
+    },
+    "q4/T|E1|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 14,
+     "instructions": 20
+    }
+   },
+   "same_reader_text_for_every_value": null
+  },
+  "core-dfs": {
+   "opcodes_beyond_the_six": 0,
+   "runs": {
+    "inh/A@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "inh/A@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 95,
+     "instructions": 57
+    },
+    "inh/B@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "inh/B@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 95,
+     "instructions": 57
+    },
+    "inh/E0@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "inh/E0@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 95,
+     "instructions": 57
+    },
+    "inh/E1@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "inh/E1@S2": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 95,
+     "instructions": 57
+    },
+    "inh/T@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "inh/T@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 95,
+     "instructions": 57
+    },
+    "inh/T@S2": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 95,
+     "instructions": 57
+    },
+    "inh/sBackS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 163,
+     "instructions": 62
+    },
+    "inh/sBackS2": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 198,
+     "instructions": 64
+    },
+    "inh/sOutS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 163,
+     "instructions": 62
+    },
+    "inh/sOutS1": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 198,
+     "instructions": 64
+    },
+    "inh/tauBack": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 232,
+     "instructions": 67
+    },
+    "inh/tauEarth": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 130,
+     "instructions": 61
+    },
+    "inh/tauOut": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 232,
+     "instructions": 67
+    },
+    "inh/tauTotal": {
+     "backends_equal": true,
+     "entities": 18,
+     "executed": 439,
+     "instructions": 84
+    },
+    "inh/u1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 95,
+     "instructions": 57
+    },
+    "inh/u2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 158,
+     "instructions": 60
+    },
+    "inh/u3": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 192,
+     "instructions": 63
+    },
+    "inh/u4": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 255,
+     "instructions": 66
+    },
+    "inh/u5": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 286,
+     "instructions": 68
+    },
+    "inh/w1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 131,
+     "instructions": 60
+    },
+    "inh/w2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 131,
+     "instructions": 60
+    },
+    "lin/A@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "lin/A@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 159,
+     "instructions": 60
+    },
+    "lin/B@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "lin/B@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 159,
+     "instructions": 60
+    },
+    "lin/E0@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "lin/E0@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 159,
+     "instructions": 60
+    },
+    "lin/E1@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "lin/E1@S2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 159,
+     "instructions": 60
+    },
+    "lin/T@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "lin/T@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 159,
+     "instructions": 60
+    },
+    "lin/T@S2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 159,
+     "instructions": 60
+    },
+    "lin/sBackS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 163,
+     "instructions": 62
+    },
+    "lin/sBackS2": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 296,
+     "instructions": 70
+    },
+    "lin/sOutS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 163,
+     "instructions": 62
+    },
+    "lin/sOutS1": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 296,
+     "instructions": 70
+    },
+    "lin/tauBack": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 330,
+     "instructions": 73
+    },
+    "lin/tauEarth": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 130,
+     "instructions": 61
+    },
+    "lin/tauOut": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 330,
+     "instructions": 73
+    },
+    "lin/tauTotal": {
+     "backends_equal": true,
+     "entities": 21,
+     "executed": 576,
+     "instructions": 94
+    },
+    "lin/u1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 95,
+     "instructions": 57
+    },
+    "lin/u2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 158,
+     "instructions": 60
+    },
+    "lin/u3": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 192,
+     "instructions": 63
+    },
+    "lin/u4": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 255,
+     "instructions": 66
+    },
+    "lin/u5": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 286,
+     "instructions": 68
+    },
+    "lin/w1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 131,
+     "instructions": 60
+    },
+    "lin/w2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 131,
+     "instructions": 60
+    },
+    "q4/A|B|simultaneous": {
+     "backends_equal": true,
+     "entities": 5,
+     "executed": 15,
+     "instructions": 21
+    },
+    "q4/E0|E1|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 11,
+     "instructions": 19
+    },
+    "q4/E0|T|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 14,
+     "instructions": 20
+    },
+    "q4/T|E1|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 14,
+     "instructions": 20
+    }
+   },
+   "same_reader_text_for_every_value": true
+  },
+  "direct-only": {
+   "opcodes_beyond_the_six": 0,
+   "runs": {
+    "inh/A@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "inh/A@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 52,
+     "instructions": 70
+    },
+    "inh/B@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "inh/B@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 52,
+     "instructions": 70
+    },
+    "inh/E0@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "inh/E0@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 52,
+     "instructions": 70
+    },
+    "inh/E1@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "inh/E1@S2": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 52,
+     "instructions": 70
+    },
+    "inh/T@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "inh/T@S1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 52,
+     "instructions": 70
+    },
+    "inh/T@S2": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 52,
+     "instructions": 70
+    },
+    "inh/sBackS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 57,
+     "instructions": 75
+    },
+    "inh/sBackS2": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 59,
+     "instructions": 77
+    },
+    "inh/sOutS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 57,
+     "instructions": 75
+    },
+    "inh/sOutS1": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 59,
+     "instructions": 77
+    },
+    "inh/tauBack": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 62,
+     "instructions": 80
+    },
+    "inh/tauEarth": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 56,
+     "instructions": 74
+    },
+    "inh/tauOut": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 62,
+     "instructions": 80
+    },
+    "inh/tauTotal": {
+     "backends_equal": true,
+     "entities": 18,
+     "executed": 79,
+     "instructions": 97
+    },
+    "inh/u1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 52,
+     "instructions": 70
+    },
+    "inh/u2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "inh/u3": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 58,
+     "instructions": 76
+    },
+    "inh/u4": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 61,
+     "instructions": 79
+    },
+    "inh/u5": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 63,
+     "instructions": 81
+    },
+    "inh/w1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "inh/w2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/A@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "lin/A@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/B@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "lin/B@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/E0@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "lin/E0@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/E1@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "lin/E1@S2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/T@S": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "lin/T@S1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/T@S2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/sBackS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 57,
+     "instructions": 75
+    },
+    "lin/sBackS2": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 65,
+     "instructions": 83
+    },
+    "lin/sOutS": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 57,
+     "instructions": 75
+    },
+    "lin/sOutS1": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 65,
+     "instructions": 83
+    },
+    "lin/tauBack": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 68,
+     "instructions": 86
+    },
+    "lin/tauEarth": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 56,
+     "instructions": 74
+    },
+    "lin/tauOut": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 68,
+     "instructions": 86
+    },
+    "lin/tauTotal": {
+     "backends_equal": true,
+     "entities": 21,
+     "executed": 89,
+     "instructions": 107
+    },
+    "lin/u1": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 52,
+     "instructions": 70
+    },
+    "lin/u2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/u3": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 58,
+     "instructions": 76
+    },
+    "lin/u4": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 61,
+     "instructions": 79
+    },
+    "lin/u5": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 63,
+     "instructions": 81
+    },
+    "lin/w1": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "lin/w2": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 55,
+     "instructions": 73
+    },
+    "q4/A|B|simultaneous": {
+     "backends_equal": true,
+     "entities": 5,
+     "executed": 15,
+     "instructions": 21
+    },
+    "q4/E0|E1|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 11,
+     "instructions": 19
+    },
+    "q4/E0|T|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 14,
+     "instructions": 20
+    },
+    "q4/T|E1|order": {
+     "backends_equal": true,
+     "entities": 4,
+     "executed": 14,
+     "instructions": 20
+    }
+   },
+   "same_reader_text_for_every_value": null
+  }
+ },
+ "host_work": {
+  "SQL-recursive": {
+   "compare": 91,
+   "decode": 0,
+   "encode": 153,
+   "law": 11,
+   "search": 61,
+   "total": 316
+  },
+  "core-depth3": {
+   "compare": 83,
+   "decode": 56,
+   "encode": 51718,
+   "law": 7,
+   "search": 146,
+   "total": 52010
+  },
+  "core-dfs": {
+   "compare": 83,
+   "decode": 56,
+   "encode": 3930,
+   "law": 7,
+   "search": 146,
+   "total": 4222
+  },
+  "direct-only": {
+   "compare": 83,
+   "decode": 56,
+   "encode": 4918,
+   "law": 7,
+   "search": 146,
+   "total": 5210
+  },
+  "script": {
+   "compare": 88,
+   "decode": 0,
+   "encode": 52,
+   "law": 11,
+   "search": 61,
+   "total": 212
+  }
+ },
+ "item_count": 121,
+ "right": {
+  "SQL-recursive": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 28,
+   "Q4": 4,
+   "Q5": 26,
+   "Q6": 5
+  },
+  "core-depth3": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 28,
+   "Q4": 4,
+   "Q5": 21,
+   "Q6": 0
+  },
+  "core-dfs": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 28,
+   "Q4": 4,
+   "Q5": 26,
+   "Q6": 5
+  },
+  "direct-only": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 22,
+   "Q4": 4,
+   "Q5": 6,
+   "Q6": 0
+  },
+  "script": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 28,
+   "Q4": 4,
+   "Q5": 26,
+   "Q6": 5
+  }
+ },
+ "wrong": {
+  "SQL-recursive": {
+   "Q1": [],
+   "Q2": [],
+   "Q3": [],
+   "Q4": [],
+   "Q5": [],
+   "Q6": []
+  },
+  "core-depth3": {
+   "Q1": [],
+   "Q2": [],
+   "Q3": [],
+   "Q4": [],
+   "Q5": [
+    "tauBack",
+    "tauOut",
+    "tauTotal",
+    "u4",
+    "u5"
+   ],
+   "Q6": [
+    "FS",
+    "FS1",
+    "FS2",
+    "FS3",
+    "U"
+   ]
+  },
+  "core-dfs": {
+   "Q1": [],
+   "Q2": [],
+   "Q3": [],
+   "Q4": [],
+   "Q5": [],
+   "Q6": []
+  },
+  "direct-only": {
+   "Q1": [],
+   "Q2": [],
+   "Q3": [
+    "sBackS2|tauEarth",
+    "sOutS1|T@S1",
+    "sOutS1|tauEarth",
+    "tauBack|tauEarth",
+    "tauOut|T@S1",
+    "tauOut|tauEarth"
+   ],
+   "Q4": [],
+   "Q5": [
+    "A@S1",
+    "B@S1",
+    "E0@S1",
+    "E1@S2",
+    "T@S1",
+    "T@S2",
+    "sBackS",
+    "sBackS2",
+    "sOutS",
+    "sOutS1",
+    "tauBack",
+    "tauEarth",
+    "tauOut",
+    "tauTotal",
+    "u2",
+    "u3",
+    "u4",
+    "u5",
+    "w1",
+    "w2"
+   ],
+   "Q6": [
+    "FS",
+    "FS1",
+    "FS2",
+    "FS3",
+    "U"
+   ]
+  },
+  "script": {
+   "Q1": [],
+   "Q2": [],
+   "Q3": [],
+   "Q4": [],
+   "Q5": [],
+   "Q6": []
+  }
+ }
+}

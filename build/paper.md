@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.31.0** · a research programme, not peer reviewed
+**Version 0.32.0** · a research programme, not peer reviewed
 
 ## Abstract
 
@@ -114,6 +114,10 @@ Every claim of this paper is listed here with its type, its status, whether it w
 | [C-0078](../claims/C-0078.md) | A table whose column lists the conventions a value names directly answers right for a value exactly when every value it is derived from rests on no convention that the value does not name itself, so it is right for a value with no value among its dependencies and wrong for a value derived from one that rests on a convention the value omits | theorem | derived | known | not compared |
 | [C-0079](../claims/C-0079.md) | The reader of the core of C-0075, which reads the dependencies of a value to a depth of three with at most three dependencies at each node, marks exactly the conventions that end a path of at most three edges from the value, so a convention whose shortest path has four or more edges is never marked; the bound is that of this reader and not a limit of the core | theorem | derived | known | not compared |
 | [C-0080](../claims/C-0080.md) | Of the five cases baselined under the rule of I-0027 (the states of knowledge, the quantities, the automaton, the dependence on a convention, the meaning of absence) the best baseline gains nothing against the core on all five, and every case, every baseline and every core program was written by the project; of the 27 nodes of the playground that were judged, none has the core better, 15 tie and 12 have the baseline better | observation | checked | known | not compared |
+| [C-0081](../claims/C-0081.md) | On a twin journey through four frames with exact integer values, 121 items in six questions (which coordinates may be compared, three invariance checks, which quantities may be added, yes or no or depends on the frame, what each of 26 values rests on, what to recompute when a convention is switched), an SQL recursive query and a script with a depth-first search answer all 121 with three conventions, and the core, with a loop and a visited mark, answers all 121 on both backends with five conventions and no operation beyond the six | computation | checked | unknown | not compared |
+| [C-0082](../claims/C-0082.md) | A reader for the core that goes down by an unvisited dependence and comes back by a parent held at label 3, which is also the visited mark, marks exactly the conventions that a value rests on, for every graph with at most three dependences per node, cycles and any depth included, and ends after at most three reads per node | theorem | derived | known | not compared |
+| [C-0083](../claims/C-0083.md) | The loop with a visited mark is 56 to 94 instructions for one value of the twin journey where the reader of three levels written for Q-0028 is 753 to 791 on the same graphs, and it finds the conventions of a chain of five edges that the reader of three levels misses, so the bound of three of C-0076 was that reader's and is not a property of the core | computation | checked | known | not compared |
+| [C-0084](../claims/C-0084.md) | By the rule fixed in I-0027 before the run, nothing is gained over the best baseline on any of the six questions of the twin journey: the baselines answer all 121 items with three conventions, the core with five and with host work of 4,222 operations against 316 and 212, and every prediction of the manifest held but the guessed range of 40 to 900 instructions per program | computation | checked | known | not compared |
 
 ## 3. What is open
 

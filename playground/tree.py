@@ -14,7 +14,7 @@ import json, os, subprocess, sys, traceback
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-LEVELS = ["n0", "n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8"]
+LEVELS = ["n0", "n1", "n2", "n3", "n4", "n5", "n6", "n7", "n8", "n9"]
 
 
 def registry():

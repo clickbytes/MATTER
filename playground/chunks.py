@@ -32,7 +32,7 @@ def pack(st):
     return b"".join(w.to_bytes(4, "little") for w in words).hex()
 
 
-def compact(st, keep):
+def compact(st, keep, ledger=None):
     """Keep the entities reachable from the registers in KEEP (numbers 0 to 15), renumber them in the order they are found, zero the other registers.
     Returns the new state and the list of host operations it took (for the ledger)."""
     order, seen, ops = [], {}, 0
@@ -52,6 +52,8 @@ def compact(st, keep):
         regs[r] = seen.get(st["regs"][r], 0)
     out = {"regs": regs, "relations": new_rows, "executed": st["executed"]}
     out["ops"] = ops
+    if ledger is not None:
+        ledger.count("search", ops)          # the host chose what to keep (D-0007)
     return out
 
 

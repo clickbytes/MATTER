@@ -64,7 +64,7 @@ class PredictionTest(unittest.TestCase):
     def test_every_prediction_has_a_known_outcome_and_a_reason(self):
         nodes = predict.all_nodes()
         for k, v in nodes.items():
-            self.assertIn(v["expect"], ("core_better", "tie", "baseline_better", "differ"), k)
+            self.assertIn(v["expect"], ("core_better", "tie", "baseline_better", "differ", "info"), k)
             self.assertTrue(v["why"], k)
 
     def test_the_predictions_are_unchanged_since_the_lock(self):

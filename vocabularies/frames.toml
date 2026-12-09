@@ -1,0 +1,22 @@
+# Frames of reference (draft vocabulary, data and not core: D-0009). Used by the twin journey of Q-0033 (I-0032).
+# Velocities are fractions of c with c = 1; only those whose Lorentz factor is rational are allowed (playground/frames.py refuses the others).
+
+[convention.c]
+value = "1"
+note = "the unit convention U: lengths in light-seconds, so that c = 1"
+
+[frame.S]
+v = "0"
+note = "the Earth"
+
+[frame.S1]
+v = "3/5"
+note = "the outbound ship, relative to S; the Lorentz factor is 5/4"
+
+[frame.S2]
+v = "-3/5"
+note = "the return, relative to S"
+
+[frame.S3]
+v = "5/13"
+note = "a second ship, relative to S; the Lorentz factor is 13/12; composes with 3/5 to 4/5"

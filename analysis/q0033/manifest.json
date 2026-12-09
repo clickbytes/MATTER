@@ -1,0 +1,705 @@
+{
+ "conventions": {
+  "FS": "the frame S of the Earth",
+  "FS1": "the frame S1 of the outbound ship (v = 3/5)",
+  "FS2": "the frame S2 of the return (v = -3/5)",
+  "FS3": "the frame S3 of the second ship (v = 5/13)",
+  "U": "the unit convention (c = 1)"
+ },
+ "conventions_needed": {
+  "SQL-recursive": [
+   "layout of the node and edge tables",
+   "the kind of a node (convention or value)",
+   "a column for the invariant mark"
+  ],
+  "core": [
+   "the layout of the node (labels 0 to 2 are dependencies)",
+   "the kind of a node (a convention is an entity compared by identity)",
+   "an invariant mark as a relation",
+   "atoms for the verdicts yes, no, before",
+   "label 3 as the parent and visited mark of the loop"
+  ],
+  "script": [
+   "layout of the dict of dependencies",
+   "the kind of a node (a set of the conventions)",
+   "a set for the invariant mark"
+  ]
+ },
+ "coordinates": {
+  "A@S": [
+   "2",
+   "0"
+  ],
+  "A@S1": [
+   "5/2",
+   "-3/2"
+  ],
+  "B@S": [
+   "2",
+   "5"
+  ],
+  "B@S1": [
+   "-5/4",
+   "19/4"
+  ],
+  "E0@S": [
+   "0",
+   "0"
+  ],
+  "E0@S1": [
+   "0",
+   "0"
+  ],
+  "E1@S": [
+   "20",
+   "0"
+  ],
+  "E1@S2": [
+   "25",
+   "15"
+  ],
+  "T@S": [
+   "10",
+   "6"
+  ],
+  "T@S1": [
+   "8",
+   "0"
+  ],
+  "T@S2": [
+   "17",
+   "15"
+  ]
+ },
+ "expected_right": {
+  "SQL-recursive": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 28,
+   "Q4": 4,
+   "Q5": 26,
+   "Q6": 5
+  },
+  "core-depth3": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 28,
+   "Q4": 4,
+   "Q5": 21,
+   "Q6": 0
+  },
+  "core-dfs": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 28,
+   "Q4": 4,
+   "Q5": 26,
+   "Q6": 5
+  },
+  "direct-only": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 22,
+   "Q4": 4,
+   "Q5": 6,
+   "Q6": 0
+  },
+  "script": {
+   "Q1": 55,
+   "Q2": 3,
+   "Q3": 28,
+   "Q4": 4,
+   "Q5": 26,
+   "Q6": 5
+  }
+ },
+ "inheritance_graph": {
+  "A@S": [
+   "FS"
+  ],
+  "A@S1": [
+   "FS1",
+   "U"
+  ],
+  "B@S": [
+   "FS"
+  ],
+  "B@S1": [
+   "FS1",
+   "U"
+  ],
+  "E0@S": [
+   "FS"
+  ],
+  "E0@S1": [
+   "FS1",
+   "U"
+  ],
+  "E1@S": [
+   "FS"
+  ],
+  "E1@S2": [
+   "FS2",
+   "U"
+  ],
+  "T@S": [
+   "FS"
+  ],
+  "T@S1": [
+   "FS1",
+   "U"
+  ],
+  "T@S2": [
+   "FS2",
+   "U"
+  ],
+  "sBackS": [
+   "T@S",
+   "E1@S"
+  ],
+  "sBackS2": [
+   "T@S2",
+   "E1@S2"
+  ],
+  "sOutS": [
+   "E0@S",
+   "T@S"
+  ],
+  "sOutS1": [
+   "E0@S1",
+   "T@S1"
+  ],
+  "tauBack": [
+   "sBackS2"
+  ],
+  "tauEarth": [
+   "E0@S",
+   "E1@S"
+  ],
+  "tauOut": [
+   "sOutS1"
+  ],
+  "tauTotal": [
+   "tauOut",
+   "tauBack"
+  ],
+  "u1": [
+   "FS1",
+   "U"
+  ],
+  "u2": [
+   "u1",
+   "FS3"
+  ],
+  "u3": [
+   "u2",
+   "U"
+  ],
+  "u4": [
+   "u3",
+   "FS2"
+  ],
+  "u5": [
+   "u4"
+  ],
+  "w1": [
+   "w2",
+   "FS"
+  ],
+  "w2": [
+   "w1",
+   "FS1"
+  ]
+ },
+ "intervals_squared": {
+  "sBackS": "64",
+  "sBackS2": "64",
+  "sOutS": "64",
+  "sOutS1": "64"
+ },
+ "invariant": [
+  "sBackS",
+  "sBackS2",
+  "sOutS",
+  "sOutS1",
+  "tauBack",
+  "tauOut",
+  "tauTotal"
+ ],
+ "item_count": 121,
+ "items": {
+  "Q1": {
+   "A@S1|B@S1": "allowed",
+   "A@S1|E1@S2": "refused",
+   "A@S1|T@S2": "refused",
+   "A@S|A@S1": "refused",
+   "A@S|B@S": "allowed",
+   "A@S|B@S1": "refused",
+   "A@S|E0@S1": "refused",
+   "A@S|E1@S2": "refused",
+   "A@S|T@S1": "refused",
+   "A@S|T@S2": "refused",
+   "B@S1|E1@S2": "refused",
+   "B@S1|T@S2": "refused",
+   "B@S|A@S1": "refused",
+   "B@S|B@S1": "refused",
+   "B@S|E0@S1": "refused",
+   "B@S|E1@S2": "refused",
+   "B@S|T@S1": "refused",
+   "B@S|T@S2": "refused",
+   "E0@S1|A@S1": "allowed",
+   "E0@S1|B@S1": "allowed",
+   "E0@S1|E1@S2": "refused",
+   "E0@S1|T@S1": "allowed",
+   "E0@S1|T@S2": "refused",
+   "E0@S|A@S": "allowed",
+   "E0@S|A@S1": "refused",
+   "E0@S|B@S": "allowed",
+   "E0@S|B@S1": "refused",
+   "E0@S|E0@S1": "refused",
+   "E0@S|E1@S": "allowed",
+   "E0@S|E1@S2": "refused",
+   "E0@S|T@S": "allowed",
+   "E0@S|T@S1": "refused",
+   "E0@S|T@S2": "refused",
+   "E1@S|A@S": "allowed",
+   "E1@S|A@S1": "refused",
+   "E1@S|B@S": "allowed",
+   "E1@S|B@S1": "refused",
+   "E1@S|E0@S1": "refused",
+   "E1@S|E1@S2": "refused",
+   "E1@S|T@S1": "refused",
+   "E1@S|T@S2": "refused",
+   "T@S1|A@S1": "allowed",
+   "T@S1|B@S1": "allowed",
+   "T@S1|E1@S2": "refused",
+   "T@S1|T@S2": "refused",
+   "T@S2|E1@S2": "allowed",
+   "T@S|A@S": "allowed",
+   "T@S|A@S1": "refused",
+   "T@S|B@S": "allowed",
+   "T@S|B@S1": "refused",
+   "T@S|E0@S1": "refused",
+   "T@S|E1@S": "allowed",
+   "T@S|E1@S2": "refused",
+   "T@S|T@S1": "refused",
+   "T@S|T@S2": "refused"
+  },
+  "Q2": {
+   "T@S|T@S1": false,
+   "sBackS|sBackS2": true,
+   "sOutS|sOutS1": true
+  },
+  "Q3": {
+   "sBackS2|T@S1": "refused",
+   "sBackS2|tauBack": "allowed",
+   "sBackS2|tauEarth": "refused",
+   "sBackS2|tauOut": "allowed",
+   "sBackS|T@S1": "refused",
+   "sBackS|sBackS2": "allowed",
+   "sBackS|tauBack": "allowed",
+   "sBackS|tauEarth": "allowed",
+   "sBackS|tauOut": "allowed",
+   "sOutS1|T@S1": "allowed",
+   "sOutS1|sBackS": "allowed",
+   "sOutS1|sBackS2": "allowed",
+   "sOutS1|tauBack": "allowed",
+   "sOutS1|tauEarth": "refused",
+   "sOutS1|tauOut": "allowed",
+   "sOutS|T@S1": "refused",
+   "sOutS|sBackS": "allowed",
+   "sOutS|sBackS2": "allowed",
+   "sOutS|sOutS1": "allowed",
+   "sOutS|tauBack": "allowed",
+   "sOutS|tauEarth": "allowed",
+   "sOutS|tauOut": "allowed",
+   "tauBack|T@S1": "refused",
+   "tauBack|tauEarth": "refused",
+   "tauEarth|T@S1": "refused",
+   "tauOut|T@S1": "allowed",
+   "tauOut|tauBack": "allowed",
+   "tauOut|tauEarth": "refused"
+  },
+  "Q4": {
+   "A|B|simultaneous": {
+    "answer": "depends",
+    "frames": [
+     "S",
+     "S1"
+    ],
+    "verdicts": [
+     "yes",
+     "no"
+    ]
+   },
+   "E0|E1|order": {
+    "answer": "one-frame",
+    "frames": [
+     "S"
+    ],
+    "verdicts": [
+     "before"
+    ]
+   },
+   "E0|T|order": {
+    "answer": "same",
+    "frames": [
+     "S",
+     "S1"
+    ],
+    "verdicts": [
+     "before",
+     "before"
+    ]
+   },
+   "T|E1|order": {
+    "answer": "same",
+    "frames": [
+     "S",
+     "S2"
+    ],
+    "verdicts": [
+     "before",
+     "before"
+    ]
+   }
+  },
+  "Q5": {
+   "A@S": [
+    "FS"
+   ],
+   "A@S1": [
+    "FS",
+    "FS1",
+    "U"
+   ],
+   "B@S": [
+    "FS"
+   ],
+   "B@S1": [
+    "FS",
+    "FS1",
+    "U"
+   ],
+   "E0@S": [
+    "FS"
+   ],
+   "E0@S1": [
+    "FS",
+    "FS1",
+    "U"
+   ],
+   "E1@S": [
+    "FS"
+   ],
+   "E1@S2": [
+    "FS",
+    "FS2",
+    "U"
+   ],
+   "T@S": [
+    "FS"
+   ],
+   "T@S1": [
+    "FS",
+    "FS1",
+    "U"
+   ],
+   "T@S2": [
+    "FS",
+    "FS2",
+    "U"
+   ],
+   "sBackS": [
+    "FS"
+   ],
+   "sBackS2": [
+    "FS",
+    "FS2",
+    "U"
+   ],
+   "sOutS": [
+    "FS"
+   ],
+   "sOutS1": [
+    "FS",
+    "FS1",
+    "U"
+   ],
+   "tauBack": [
+    "FS",
+    "FS2",
+    "U"
+   ],
+   "tauEarth": [
+    "FS"
+   ],
+   "tauOut": [
+    "FS",
+    "FS1",
+    "U"
+   ],
+   "tauTotal": [
+    "FS",
+    "FS1",
+    "FS2",
+    "U"
+   ],
+   "u1": [
+    "FS1",
+    "U"
+   ],
+   "u2": [
+    "FS1",
+    "FS3",
+    "U"
+   ],
+   "u3": [
+    "FS1",
+    "FS3",
+    "U"
+   ],
+   "u4": [
+    "FS1",
+    "FS2",
+    "FS3",
+    "U"
+   ],
+   "u5": [
+    "FS1",
+    "FS2",
+    "FS3",
+    "U"
+   ],
+   "w1": [
+    "FS",
+    "FS1"
+   ],
+   "w2": [
+    "FS",
+    "FS1"
+   ]
+  },
+  "Q6": {
+   "FS": [
+    "A@S",
+    "A@S1",
+    "B@S",
+    "B@S1",
+    "E0@S",
+    "E0@S1",
+    "E1@S",
+    "E1@S2",
+    "T@S",
+    "T@S1",
+    "T@S2",
+    "sBackS",
+    "sBackS2",
+    "sOutS",
+    "sOutS1",
+    "tauBack",
+    "tauEarth",
+    "tauOut",
+    "tauTotal",
+    "w1",
+    "w2"
+   ],
+   "FS1": [
+    "A@S1",
+    "B@S1",
+    "E0@S1",
+    "T@S1",
+    "sOutS1",
+    "tauOut",
+    "tauTotal",
+    "u1",
+    "u2",
+    "u3",
+    "u4",
+    "u5",
+    "w1",
+    "w2"
+   ],
+   "FS2": [
+    "E1@S2",
+    "T@S2",
+    "sBackS2",
+    "tauBack",
+    "tauTotal",
+    "u4",
+    "u5"
+   ],
+   "FS3": [
+    "u2",
+    "u3",
+    "u4",
+    "u5"
+   ],
+   "U": [
+    "A@S1",
+    "B@S1",
+    "E0@S1",
+    "E1@S2",
+    "T@S1",
+    "T@S2",
+    "sBackS2",
+    "sOutS1",
+    "tauBack",
+    "tauOut",
+    "tauTotal",
+    "u1",
+    "u2",
+    "u3",
+    "u4",
+    "u5"
+   ]
+  }
+ },
+ "lineage_graph": {
+  "A@S": [
+   "FS"
+  ],
+  "A@S1": [
+   "A@S",
+   "FS1",
+   "U"
+  ],
+  "B@S": [
+   "FS"
+  ],
+  "B@S1": [
+   "B@S",
+   "FS1",
+   "U"
+  ],
+  "E0@S": [
+   "FS"
+  ],
+  "E0@S1": [
+   "E0@S",
+   "FS1",
+   "U"
+  ],
+  "E1@S": [
+   "FS"
+  ],
+  "E1@S2": [
+   "E1@S",
+   "FS2",
+   "U"
+  ],
+  "T@S": [
+   "FS"
+  ],
+  "T@S1": [
+   "T@S",
+   "FS1",
+   "U"
+  ],
+  "T@S2": [
+   "T@S",
+   "FS2",
+   "U"
+  ],
+  "sBackS": [
+   "T@S",
+   "E1@S"
+  ],
+  "sBackS2": [
+   "T@S2",
+   "E1@S2"
+  ],
+  "sOutS": [
+   "E0@S",
+   "T@S"
+  ],
+  "sOutS1": [
+   "E0@S1",
+   "T@S1"
+  ],
+  "tauBack": [
+   "sBackS2"
+  ],
+  "tauEarth": [
+   "E0@S",
+   "E1@S"
+  ],
+  "tauOut": [
+   "sOutS1"
+  ],
+  "tauTotal": [
+   "tauOut",
+   "tauBack"
+  ],
+  "u1": [
+   "FS1",
+   "U"
+  ],
+  "u2": [
+   "u1",
+   "FS3"
+  ],
+  "u3": [
+   "u2",
+   "U"
+  ],
+  "u4": [
+   "u3",
+   "FS2"
+  ],
+  "u5": [
+   "u4"
+  ],
+  "w1": [
+   "w2",
+   "FS"
+  ],
+  "w2": [
+   "w1",
+   "FS1"
+  ]
+ },
+ "predicted": {
+  "all_baselines_right": true,
+  "conventions": {
+   "SQL-recursive": 3,
+   "core": 5,
+   "script": 3
+  },
+  "core_depth3_fails_where": "an item whose shortest path to a convention is more than three edges: the chain u1 to u5 and the values that rest on it (the model gives 21 of 26 on Q5 and 0 of 5 on Q6, all else right)",
+  "core_dfs_handles_the_cycle": true,
+  "core_dfs_right": true,
+  "entities_per_query_program_at_most": 32,
+  "host_work_of_the_core_at_least_ten_times_each_baseline": true,
+  "instructions_per_query_program": [
+   40,
+   900
+  ],
+  "opcodes_beyond_the_six": 0,
+  "verdict_on_each_question": {
+   "Q1": "nothing gained",
+   "Q2": "nothing gained",
+   "Q3": "nothing gained",
+   "Q4": "nothing gained",
+   "Q5": "nothing gained",
+   "Q6": "nothing gained"
+  }
+ },
+ "proper_time": {
+  "back": 8,
+  "earth": 20,
+  "out": 8,
+  "total": 16
+ },
+ "question": "Q-0033",
+ "rule": "By the rule of I-0027, nothing is gained on a question if a baseline answers every item of it right with no more conventions than the core needed. A gain on a question needs a baseline that answers fewer items right, or that needs a convention the core does not.",
+ "totals": {
+  "Q1": 55,
+  "Q2": 3,
+  "Q3": 28,
+  "Q4": 4,
+  "Q5": 26,
+  "Q6": 5
+ },
+ "would_show_the_prediction_wrong": "a baseline that misses an item the core gets; the core's loop failing on the cycle or on the chain; an operation beyond the six; a query program above 32 entities; a convention in the baselines that the core does not need"
+}
