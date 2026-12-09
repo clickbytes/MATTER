@@ -44,6 +44,12 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
+## Q-0026 · What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)?
+
+**Status:** proposed · **Needs:** data · [record](questions/Q-0026.md)
+
+**What would close it.** The author's choice on T-0004 and on T-0008, each recorded as a decision, together with a rule for what may enter the core, and a queue of cases each of which is to be baselined under the rule of I-0027.
+
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
