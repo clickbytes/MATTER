@@ -1,0 +1,609 @@
+{
+ "all_as_predicted": false,
+ "comparison_with_the_prediction": [
+  {
+   "check": "SQL-recursive on Q1: items right",
+   "expected": 66,
+   "observed": 66,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive on Q3: items right",
+   "expected": 12,
+   "observed": 12,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive on Q4: items right",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q1: items right",
+   "expected": 26,
+   "observed": 26,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q3: items right",
+   "expected": 7,
+   "observed": 7,
+   "ok": true
+  },
+  {
+   "check": "core-depth3 on Q4: items right",
+   "expected": 4,
+   "observed": 4,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q1: items right",
+   "expected": 66,
+   "observed": 66,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q3: items right",
+   "expected": 12,
+   "observed": 12,
+   "ok": true
+  },
+  {
+   "check": "core-dfs on Q4: items right",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  },
+  {
+   "check": "datalog on Q1: items right",
+   "expected": 66,
+   "observed": 66,
+   "ok": true
+  },
+  {
+   "check": "datalog on Q3: items right",
+   "expected": 12,
+   "observed": 12,
+   "ok": true
+  },
+  {
+   "check": "datalog on Q4: items right",
+   "expected": 6,
+   "observed": 6,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q1: items right",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q3: items right",
+   "expected": 2,
+   "observed": 2,
+   "ok": true
+  },
+  {
+   "check": "direct-only on Q4: items right",
+   "expected": 1,
+   "observed": 1,
+   "ok": true
+  },
+  {
+   "check": "named agreements counted twice",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "check": "no operation beyond the six",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "every program halted",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "backends equal on every program",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "entities per program at most",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "instructions per program within",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "core host work at least ten times each baseline",
+   "expected": true,
+   "observed": false,
+   "ok": false
+  },
+  {
+   "check": "verdict on Q1",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  },
+  {
+   "check": "verdict on Q3",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  },
+  {
+   "check": "verdict on Q4",
+   "expected": "nothing gained",
+   "observed": "nothing gained",
+   "ok": true
+  }
+ ],
+ "core": {
+  "core-depth3": {
+   "opcodes_beyond_the_six": 0,
+   "runs": {
+    "AME2003": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "AME2012": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 522,
+     "instructions": 756
+    },
+    "AME2020": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 525,
+     "instructions": 759
+    },
+    "AME2026": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 528,
+     "instructions": 762
+    },
+    "B_own": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 531,
+     "instructions": 765
+    },
+    "E00": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 519,
+     "instructions": 753
+    },
+    "E02": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 533,
+     "instructions": 767
+    },
+    "FRDM2012": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 521,
+     "instructions": 755
+    },
+    "FRDMresid": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 530,
+     "instructions": 764
+    },
+    "HFB24": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 524,
+     "instructions": 758
+    },
+    "S1n_own": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 530,
+     "instructions": 764
+    },
+    "S1n_rct2": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 530,
+     "instructions": 764
+    }
+   }
+  },
+  "core-dfs": {
+   "opcodes_beyond_the_six": 0,
+   "runs": {
+    "AME2003": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "AME2012": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 126,
+     "instructions": 59
+    },
+    "AME2020": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 189,
+     "instructions": 62
+    },
+    "AME2026": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 252,
+     "instructions": 65
+    },
+    "B_own": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 315,
+     "instructions": 68
+    },
+    "E00": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 63,
+     "instructions": 56
+    },
+    "E02": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 346,
+     "instructions": 70
+    },
+    "FRDM2012": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 94,
+     "instructions": 58
+    },
+    "FRDMresid": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 256,
+     "instructions": 67
+    },
+    "HFB24": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 157,
+     "instructions": 61
+    },
+    "S1n_own": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 283,
+     "instructions": 67
+    },
+    "S1n_rct2": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 283,
+     "instructions": 67
+    }
+   }
+  },
+  "direct-only": {
+   "opcodes_beyond_the_six": 0,
+   "runs": {
+    "AME2003": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "AME2012": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 54,
+     "instructions": 72
+    },
+    "AME2020": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 57,
+     "instructions": 75
+    },
+    "AME2026": {
+     "backends_equal": true,
+     "entities": 13,
+     "executed": 60,
+     "instructions": 78
+    },
+    "B_own": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 63,
+     "instructions": 81
+    },
+    "E00": {
+     "backends_equal": true,
+     "entities": 10,
+     "executed": 51,
+     "instructions": 69
+    },
+    "E02": {
+     "backends_equal": true,
+     "entities": 15,
+     "executed": 65,
+     "instructions": 83
+    },
+    "FRDM2012": {
+     "backends_equal": true,
+     "entities": 11,
+     "executed": 53,
+     "instructions": 71
+    },
+    "FRDMresid": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 62,
+     "instructions": 80
+    },
+    "HFB24": {
+     "backends_equal": true,
+     "entities": 12,
+     "executed": 56,
+     "instructions": 74
+    },
+    "S1n_own": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 62,
+     "instructions": 80
+    },
+    "S1n_rct2": {
+     "backends_equal": true,
+     "entities": 14,
+     "executed": 62,
+     "instructions": 80
+    }
+   }
+  }
+ },
+ "host_work": {
+  "SQL-recursive": {
+   "compare": 66,
+   "decode": 0,
+   "encode": 36,
+   "law": 0,
+   "search": 18,
+   "total": 120
+  },
+  "core-depth3": {
+   "compare": 66,
+   "decode": 12,
+   "encode": 11928,
+   "law": 0,
+   "search": 48,
+   "total": 12054
+  },
+  "core-dfs": {
+   "compare": 66,
+   "decode": 12,
+   "encode": 900,
+   "law": 0,
+   "search": 48,
+   "total": 1026
+  },
+  "datalog": {
+   "compare": 66,
+   "decode": 0,
+   "encode": 24,
+   "law": 0,
+   "search": 11,
+   "total": 101
+  },
+  "direct-only": {
+   "compare": 66,
+   "decode": 12,
+   "encode": 1128,
+   "law": 0,
+   "search": 48,
+   "total": 1254
+  }
+ },
+ "item_count": 84,
+ "right": {
+  "SQL-recursive": {
+   "Q1": 66,
+   "Q3": 12,
+   "Q4": 6
+  },
+  "core-depth3": {
+   "Q1": 26,
+   "Q3": 7,
+   "Q4": 4
+  },
+  "core-dfs": {
+   "Q1": 66,
+   "Q3": 12,
+   "Q4": 6
+  },
+  "datalog": {
+   "Q1": 66,
+   "Q3": 12,
+   "Q4": 6
+  },
+  "direct-only": {
+   "Q1": 10,
+   "Q3": 2,
+   "Q4": 1
+  }
+ },
+ "wrong": {
+  "SQL-recursive": {
+   "Q1": [],
+   "Q3": [],
+   "Q4": []
+  },
+  "core-depth3": {
+   "Q1": [
+    "AME2003|AME2026",
+    "AME2003|B_own",
+    "AME2003|E02",
+    "AME2003|S1n_own",
+    "AME2003|S1n_rct2",
+    "AME2012|AME2026",
+    "AME2012|B_own",
+    "AME2012|E02",
+    "AME2012|S1n_own",
+    "AME2012|S1n_rct2",
+    "AME2020|AME2026",
+    "AME2020|B_own",
+    "AME2020|E02",
+    "AME2020|S1n_own",
+    "AME2020|S1n_rct2",
+    "AME2026|B_own",
+    "AME2026|E02",
+    "AME2026|FRDM2012",
+    "AME2026|FRDMresid",
+    "AME2026|HFB24",
+    "AME2026|S1n_own",
+    "AME2026|S1n_rct2",
+    "B_own|E02",
+    "B_own|FRDM2012",
+    "B_own|FRDMresid",
+    "B_own|HFB24",
+    "B_own|S1n_own",
+    "B_own|S1n_rct2",
+    "E02|FRDM2012",
+    "E02|FRDMresid",
+    "E02|HFB24",
+    "E02|S1n_own",
+    "E02|S1n_rct2",
+    "FRDM2012|S1n_own",
+    "FRDM2012|S1n_rct2",
+    "FRDMresid|S1n_own",
+    "FRDMresid|S1n_rct2",
+    "HFB24|S1n_own",
+    "HFB24|S1n_rct2",
+    "S1n_own|S1n_rct2"
+   ],
+   "Q3": [
+    "AME2026",
+    "B_own",
+    "E02",
+    "S1n_own",
+    "S1n_rct2"
+   ],
+   "Q4": [
+    "M03",
+    "M12"
+   ]
+  },
+  "core-dfs": {
+   "Q1": [],
+   "Q3": [],
+   "Q4": []
+  },
+  "datalog": {
+   "Q1": [],
+   "Q3": [],
+   "Q4": []
+  },
+  "direct-only": {
+   "Q1": [
+    "AME2003|AME2012",
+    "AME2003|AME2020",
+    "AME2003|AME2026",
+    "AME2003|B_own",
+    "AME2003|E02",
+    "AME2003|FRDM2012",
+    "AME2003|FRDMresid",
+    "AME2003|HFB24",
+    "AME2003|S1n_own",
+    "AME2003|S1n_rct2",
+    "AME2012|AME2020",
+    "AME2012|AME2026",
+    "AME2012|B_own",
+    "AME2012|E02",
+    "AME2012|FRDM2012",
+    "AME2012|FRDMresid",
+    "AME2012|HFB24",
+    "AME2012|S1n_own",
+    "AME2012|S1n_rct2",
+    "AME2020|AME2026",
+    "AME2020|B_own",
+    "AME2020|E02",
+    "AME2020|FRDM2012",
+    "AME2020|FRDMresid",
+    "AME2020|HFB24",
+    "AME2020|S1n_own",
+    "AME2020|S1n_rct2",
+    "AME2026|B_own",
+    "AME2026|E02",
+    "AME2026|FRDM2012",
+    "AME2026|FRDMresid",
+    "AME2026|HFB24",
+    "AME2026|S1n_own",
+    "AME2026|S1n_rct2",
+    "B_own|E02",
+    "B_own|FRDM2012",
+    "B_own|FRDMresid",
+    "B_own|HFB24",
+    "B_own|S1n_own",
+    "B_own|S1n_rct2",
+    "E00|E02",
+    "E02|FRDM2012",
+    "E02|FRDMresid",
+    "E02|HFB24",
+    "E02|S1n_own",
+    "E02|S1n_rct2",
+    "FRDM2012|FRDMresid",
+    "FRDM2012|HFB24",
+    "FRDM2012|S1n_own",
+    "FRDM2012|S1n_rct2",
+    "FRDMresid|HFB24",
+    "FRDMresid|S1n_own",
+    "FRDMresid|S1n_rct2",
+    "HFB24|S1n_own",
+    "HFB24|S1n_rct2",
+    "S1n_own|S1n_rct2"
+   ],
+   "Q3": [
+    "AME2012",
+    "AME2020",
+    "AME2026",
+    "B_own",
+    "E02",
+    "FRDM2012",
+    "FRDMresid",
+    "HFB24",
+    "S1n_own",
+    "S1n_rct2"
+   ],
+   "Q4": [
+    "DEMO",
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ]
+  }
+ }
+}
