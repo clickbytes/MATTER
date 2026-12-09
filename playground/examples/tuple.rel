@@ -1,0 +1,7 @@
+; the tuple (A, B): argument i is written at relation label i (the direct encoding of Q-0002)
+NEW r1          ; A
+NEW r2          ; B
+NEW r3          ; the tuple entity
+SET r3 0 r1
+SET r3 1 r2
+HALT

@@ -1,0 +1,14 @@
+; a chain of three entities (the number 3, label 0 to the next), then a walk along it that counts steps
+NEW r1
+NEW r2
+NEW r3
+SET r1 0 r2
+SET r2 0 r3
+; walk: r4 follows label 0 from r1 until null (r0); r5 stays null for the comparison
+COPY r4 r1
+loop:
+GET r4 r4 0
+JEQ r4 r0 end
+JEQ r0 r0 loop
+end:
+HALT
