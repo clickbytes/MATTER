@@ -1,4 +1,4 @@
-# Aligning SEED, dessert, AVED and THEORY-OF-OBJECTIVITY (copied from the clickbytes workspace)
+# Aligning SEED, dessert, AVED and SPECIAL-THEORY-OF-OBJECTIVITY (copied from the clickbytes workspace)
 
 A copy of `physics/ALIGNMENT.md` of clickbytes/clickbytes, kept whole. For MATTER it is a working case of kind 10 (an assumption carried across labs) and kind 1 (a convention) of `2026-12-09-lab-cases.md`, and an input to Q-0028 and Q-0031. Record identifiers in it belong to the repositories it names, not to MATTER.
 
@@ -12,7 +12,7 @@ Coordination note of the physics domain, 2026-12-09. It holds no result of its o
 | dessert (`main`) | `CHARTER.md`, `README.md`, the P3 and P5 reports |
 | dessert (patches, not on `main`) | P14 and P15 in `physics/foundation/dessert-P14-P15.zip`. P16 to P20 are not in the workspace |
 | AVED (`main`, v0.1.0) | `HYPOTHESIS.md`, `README.md`, C-0011, the open questions |
-| THEORY-OF-OBJECTIVITY | `README.md`, the archived `seed_lambda` handover |
+| SPECIAL-THEORY-OF-OBJECTIVITY | `README.md`, the archived `seed_lambda` handover |
 | workspace notes | DESERT.md, JUNCTION.md, BETS.md, MODELS-ABC.md |
 
 `physics/big-unknown` exists only locally; it has no GitHub repository.
@@ -38,7 +38,7 @@ Coordination note of the physics domain, 2026-12-09. It holds no result of its o
 | 1 | **dessert + AVED** | Resolve Λ_I: dessert engine against SMASH's printed 6.5 × 10¹² at the same inputs. Candidate causes: matching, loop order, the definition of Λ_I, SMASH's own inputs. Gate: reproduce Buttazzo et al. (1307.3536) Λ_I at their reference point | AVED, as the next iteration on its gate (it owns the failed G1); the fix to the engine as a patch for dessert | **1** |
 | 2 | **dessert** | Land P14 to P20 (the owner's local work), with the P20 correction: the bound r < 3 × 10⁻⁸ assumes the barrier at Λ_I with the measured top; the test reads "r detected and top truly 172.6, so the desert is populated" | the owner; patches are ready (P14, P15 in the workspace; P16 to P20 in the owner's files) | **1** |
 | 3 | **SEED** | `docs/foundation.md`: state four forms (F1 and F2 at an end point, tangency, V2 with a resident), say which is invariant under the end scale, and mark F2 at an end point as depending on the convention. Add the note to E15's pointer | PR to SEED (master) | 2 |
-| 4 | **THEORY-OF-OBJECTIVITY** | Mark L11 (y_N, M_N) as conditional on F2 at the end point; propose "the objective form of FOUNDATION is tangency" (change 2 plus change 5) | PR; the author decides what enters `theory.md` | 2 |
+| 4 | **SPECIAL-THEORY-OF-OBJECTIVITY** | Mark L11 (y_N, M_N) as conditional on F2 at the end point; propose "the objective form of FOUNDATION is tangency" (change 2 plus change 5) | PR; the author decides what enters `theory.md` | 2 |
 | 5 | **workspace** | DESERT.md: fork (a) superseded by SMASH-V2; add the three worlds; point to this note | PR to clickbytes | 2 |
 | 6 | **AVED** | Q-0005: the table of the three worlds, with the decisive measurements. The top-mass threshold scan decides H0 cleanly; an axion detection at 50–200 µeV kills the empty desert, and non-detection supports it only weakly; Σm_ν > 0.07 eV kills world A | AVED iteration (after #1) | 3 |
 | 7 | **AVED or dessert** | Branch "D3+": critical Higgs inflation (world A) on the engine. Gate: published n_s, r and ξ of critical Higgs inflation, read at L3 or better. Sources to read first: X-ray and Lyman-α limits on keV sterile neutrinos; the νMSM prediction for the lightest neutrino; Salvio on critical Higgs inflation (the record in the workspace, 1501.03781, is about axions and right-handed neutrinos, not this) | a plan frozen first | 3 |
