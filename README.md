@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.31.0**, released 2026-12-09.
+**Version 0.32.0**, in progress, draft: this is not a release. The last released version is 0.31.0, on 2026-12-09.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0032](questions/Q-0032.md) Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4?
   - Decision: **No change of the formulation.
   - Direction of its changes: neutral
+- Under way: [I-0032](iterations/I-0032.md) The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? · running · on the branch `version/0.32`
 - Recommended next: [Q-0029](questions/Q-0029.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
   - Needs: data
-  - To be worked on the branch `version/0.32`
+  - To be worked on the branch `version/0.33`
 
 ## What has been overturned
 

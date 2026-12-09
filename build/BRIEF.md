@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.31.0** · a research programme, not peer reviewed
+**Version 0.32.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 80: 2 assumed, 14 reported, 54 checked, 8 derived, 1 refuted, 1 withdrawn |
 | Questions | 10 open or proposed, of 33 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 31: 31 closed |
+| Iterations | 32: 1 running, 31 closed |
 | Sources | 32: 6 fulltext, 26 secondary |
 | Open tasks | 2, of which 2 wait for a decision or for someone outside |
 | Changes, by the way each cut | 9 against, 4 for, 22 neutral |
@@ -119,7 +119,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0032](../iterations/I-0032.md) · running · The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? · on Q-0033
 
 ## What waits for a decision or for someone outside
 
