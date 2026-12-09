@@ -9,7 +9,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | | |
 | --- | --- |
 | Claims | 80: 2 assumed, 14 reported, 54 checked, 8 derived, 1 refuted, 1 withdrawn |
-| Questions | 9 open or proposed, of 32 |
+| Questions | 10 open or proposed, of 33 |
 | Decisions | 9 in force, 0 superseded |
 | Iterations | 31: 31 closed |
 | Sources | 32: 6 fulltext, 26 secondary |
@@ -115,6 +115,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0030](../questions/Q-0030.md) | Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object? | proposed | data | The case written as records; baseline: a table with a foreign key to the object and a flag for "measured on a containing object"; measured by whether the mismatch is caught without a convention the core does not also ne… |
 | [Q-0031](../questions/Q-0031.md) | Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted? | proposed | data | A catalogue frozen before any comparison: each problem, its full conventional package, and what "smaller" means. The measure is the full package on both sides, the host's work included, and the same answer to the same q… |
 | [Q-0032](../questions/Q-0032.md) | Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? | proposed | data | Proofs in `proofs/` with tests, for each fact that has one, and the list of what has none; a search for the precedents, recorded as source records with their reading levels, and the novelty of the claims changed only wh… |
+| [Q-0033](../questions/Q-0033.md) | The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? | proposed | data | A prediction frozen before any run (analysis/q0033/predict.py), then a run of two baselines (SQLite, a script with exact fractions) and of generated programs on the pinned core, compared by the rule of I-0027: nothing i… |
 
 ## Iterations under way
 
