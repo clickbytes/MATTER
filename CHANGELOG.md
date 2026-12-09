@@ -6,6 +6,8 @@ Version numbers: `0.Y.Z`, where `Y` is the iteration and `Z` an erratum to it. W
 
 ## Unreleased
 
+## 0.28.0 (2026-12-09)
+
 - [neutral] **The author's decisions of 2026-12-09 set the track: the core is a ledger, the rest is baselined first, and one core serves every domain** (Q-0026 answered by I-0028; D-0007, D-0008, D-0009; T-0004 and T-0008 done). Part 2 is restated: the core stores and does not compute; numerical work is done by declared modules outside it, each call recorded and counted; a concept enters the core only when two independent domains need it, and a domain that needs a new core operation counts against part 2. A review of the other clickbytes labs (`reviews/2026-12-09-lab-cases.md`) lists 12 kinds of knowledge problem from real work; five questions are queued, Q-0027 (absent within a search scope) first. **What it overturned:** the calculator reading of part 2, and the priority of the hydrogen atom (Q-0009) over the baselines. **What it does not do:** it computes nothing and records no claim; the drafts in `docs/SEMANTICS.md`, `docs/ARCHITECTURE.md`, `docs/MODULE_CALL.md` and `vocabularies/` are not adopted. The formulation changed (D-0007, D-0009).
 
 ## 0.27.0 (2026-12-07)
