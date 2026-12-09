@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.27.0**, released 2026-12-07.
+**Version 0.28.0**, in progress, draft: this is not a release. The last released version is 0.27.0, on 2026-12-07.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0024](questions/Q-0024.md) Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)?
   - Decision: **A result against the direction as formulated, on three cases, and the author's to weigh.** Criterion 4 says that when every tested case is done as well by an existing method with nothing gained in what is made explicit, the direction is…
   - Direction of its changes: against
+- Under way: [I-0028](iterations/I-0028.md) What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? · running · on the branch `version/0.28`
 - Recommended next: [Q-0009](questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?
   - Needs: data
-  - To be worked on the branch `version/0.28`
+  - To be worked on the branch `version/0.29`
 
 ## What has been overturned
 

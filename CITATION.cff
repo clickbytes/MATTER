@@ -12,5 +12,4 @@ repository-code: "https://github.com/clickbytes/MATTER"
 license:
   - MIT
   - CC-BY-4.0
-version: "0.27.0"
-date-released: "2026-12-07"
+version: "0.28.0"

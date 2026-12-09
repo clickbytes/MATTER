@@ -4,7 +4,7 @@
 
 clickbytes
 
-**Version 0.27.0** · a research programme, not peer reviewed
+**Version 0.28.0** · a research programme, not peer reviewed
 
 ## Abstract
 
