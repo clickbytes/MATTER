@@ -79,6 +79,15 @@ class Chunked(unittest.TestCase):
         self.assertEqual(walk(small, 1), 2)   # r1 and the entity it points to
         self.assertEqual(small["regs"][3], 0)
 
+    def test_compaction_is_counted_as_host_work(self):
+        sys.path.insert(0, os.path.join(ROOT, "analysis", "lib"))
+        import hostwork
+        led = hostwork.HostLedger()
+        st = self.ch.run(prog(chain(5)))
+        small = self.m.compact(st, keep=[2], ledger=led)
+        self.assertEqual(led.counts["search"], small["ops"])
+        self.assertGreater(led.counts["search"], 0)
+
     def test_a_state_of_the_wrong_kind_is_refused_by_the_core_not_by_us(self):
         st = self.ch.run(prog("NEW r1\nHALT\n"))
         st["regs"][5] = 9

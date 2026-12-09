@@ -1,5 +1,5 @@
 {
- "core_seconds": 0.010664582999986294,
+ "core_seconds": 0.009393799999941166,
  "nodes": {
   "0.1": {
    "agree": true,
@@ -921,7 +921,209 @@
    "outcome": "baseline_better",
    "rule": "score = conventions (of 5) for which the stale set, X1 included, equals the reference (higher is better)",
    "title": "the same with a value four steps above a convention (X1): is it marked stale?"
+  },
+  "9.1": {
+   "agree": true,
+   "baseline": {
+    "items_right": 55,
+    "of": 55
+   },
+   "core": {
+    "depth3_reader": 55,
+    "direct_only": 55,
+    "items_right": 55,
+    "of": 55
+   },
+   "host": {
+    "compare": 3,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "sets of frames compared",
+   "outcome": "tie",
+   "rule": "score = items of Q1 answered right (higher is better); the baseline is the better of SQLite and the script",
+   "title": "Q1: the 55 pairs of event coordinates, comparable or refused"
+  },
+  "9.2": {
+   "agree": true,
+   "baseline": {
+    "items_right": 3,
+    "of": 3
+   },
+   "core": {
+    "depth3_reader": 3,
+    "direct_only": 3,
+    "items_right": 3,
+    "of": 3
+   },
+   "host": {
+    "compare": 3,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "exact numerics are host law in every method",
+   "outcome": "tie",
+   "rule": "score = items of Q2 answered right (higher is better); the baseline is the better of SQLite and the script",
+   "title": "Q2: three invariance checks (an interval equal from two frames)"
+  },
+  "9.3": {
+   "agree": true,
+   "baseline": {
+    "items_right": 28,
+    "of": 28
+   },
+   "core": {
+    "depth3_reader": 28,
+    "direct_only": 22,
+    "items_right": 28,
+    "of": 28
+   },
+   "host": {
+    "compare": 3,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "equal frames, or both invariant",
+   "outcome": "tie",
+   "rule": "score = items of Q3 answered right (higher is better); the baseline is the better of SQLite and the script",
+   "title": "Q3: the 28 pairs of quantities that may be added"
+  },
+  "9.4": {
+   "agree": true,
+   "baseline": {
+    "items_right": 4,
+    "of": 4
+   },
+   "core": {
+    "depth3_reader": 4,
+    "direct_only": 4,
+    "items_right": 4,
+    "of": 4
+   },
+   "host": {
+    "compare": 3,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "verdicts compared",
+   "outcome": "tie",
+   "rule": "score = items of Q4 answered right (higher is better); the baseline is the better of SQLite and the script",
+   "title": "Q4: yes, no or depends on the frame, for four pairs of events"
+  },
+  "9.5": {
+   "agree": true,
+   "baseline": {
+    "items_right": 26,
+    "of": 26
+   },
+   "core": {
+    "depth3_reader": 21,
+    "direct_only": 6,
+    "items_right": 26,
+    "of": 26
+   },
+   "host": {
+    "compare": 3,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "the loop with a visited mark",
+   "outcome": "tie",
+   "rule": "score = items of Q5 answered right (higher is better); the baseline is the better of SQLite and the script",
+   "title": "Q5: what each of 26 values rests on (a chain of five edges and a cycle)"
+  },
+  "9.6": {
+   "agree": true,
+   "baseline": {
+    "items_right": 5,
+    "of": 5
+   },
+   "core": {
+    "depth3_reader": 0,
+    "direct_only": 0,
+    "items_right": 5,
+    "of": 5
+   },
+   "host": {
+    "compare": 3,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "reach by convention",
+   "outcome": "tie",
+   "rule": "score = items of Q6 answered right (higher is better); the baseline is the better of SQLite and the script",
+   "title": "Q6: the values to recompute when a convention is switched"
+  },
+  "9.7": {
+   "agree": true,
+   "baseline": {
+    "SQL": 316,
+    "script": 212
+   },
+   "core": {
+    "host_operations": 4222,
+    "of_which_encode": 3930
+   },
+   "host": {
+    "compare": 3,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 3
+   },
+   "notes": "the core's case is written by a generator; the baselines' by a query. The count is a lower bound",
+   "outcome": "baseline_better",
+   "rule": "score = host operations in all (lower is better); the unit differs (lines of generated program against statements)",
+   "title": "host work over the 121 items: operations the host performs"
+  },
+  "9.8": {
+   "agree": true,
+   "baseline": null,
+   "core": {
+    "loop_instructions": [
+     56,
+     94
+    ],
+    "loop_right": 121,
+    "of": 121,
+    "unrolled_instructions": [
+     753,
+     791
+    ],
+    "unrolled_right": 111
+   },
+   "host": {
+    "compare": 1,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 1
+   },
+   "notes": "the loop answers all items, cycles and chains of five edges included; the unrolled reader of three levels misses what lies further, and is longer",
+   "outcome": "info",
+   "rule": "no score; a comparison of two readers on the same 52 values",
+   "title": "the loop with a visited mark against the unrolled reader of Q-0028 (the core against itself)"
   }
  },
- "predictions": "predictions-2.json unchanged since 2026-12-09; predictions.json unchanged since 2026-12-09"
+ "predictions": "predictions-2.json unchanged since 2026-12-09; predictions-3.json unchanged since 2026-12-09; predictions.json unchanged since 2026-12-09"
 }
