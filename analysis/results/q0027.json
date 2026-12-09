@@ -1,0 +1,433 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-F, searched within a scope and not found",
+ "checks": [
+  {
+   "check": "CORE: native outputs",
+   "expected": {
+    "absent": "absent",
+    "inapplicable": "inapplicable",
+    "known": "known",
+    "measured_negative": "measured_negative",
+    "not_searched": "not_searched",
+    "searched_not_found": "searched_not_found"
+   },
+   "observed": {
+    "absent": "absent",
+    "inapplicable": "inapplicable",
+    "known": "known",
+    "measured_negative": "measured_negative",
+    "not_searched": "not_searched",
+    "searched_not_found": "searched_not_found"
+   },
+   "ok": true
+  },
+  {
+   "check": "CORE: collapsed pairs",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "PY-dict: native outputs",
+   "expected": {
+    "absent": "ERR:KeyError",
+    "inapplicable": "None",
+    "known": "12",
+    "measured_negative": "0",
+    "not_searched": "None",
+    "searched_not_found": "None"
+   },
+   "observed": {
+    "absent": "ERR:KeyError",
+    "inapplicable": "None",
+    "known": "12",
+    "measured_negative": "0",
+    "not_searched": "None",
+    "searched_not_found": "None"
+   },
+   "ok": true
+  },
+  {
+   "check": "PY-dict: collapsed pairs",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "SQL-record: native outputs",
+   "expected": {
+    "absent": "ERR:OperationalError",
+    "inapplicable": "[None]",
+    "known": "[12]",
+    "measured_negative": "[0]",
+    "not_searched": "[None]",
+    "searched_not_found": "[None]"
+   },
+   "observed": {
+    "absent": "ERR:OperationalError",
+    "inapplicable": "[None]",
+    "known": "[12]",
+    "measured_negative": "[0]",
+    "not_searched": "[None]",
+    "searched_not_found": "[None]"
+   },
+   "ok": true
+  },
+  {
+   "check": "SQL-record: collapsed pairs",
+   "expected": 3,
+   "observed": 3,
+   "ok": true
+  },
+  {
+   "check": "SQL-searches: native outputs",
+   "expected": {
+    "absent": "absent",
+    "inapplicable": "inapplicable",
+    "known": "known",
+    "measured_negative": "measured_negative",
+    "not_searched": "not_searched",
+    "searched_not_found": "searched_not_found"
+   },
+   "observed": {
+    "absent": "absent",
+    "inapplicable": "inapplicable",
+    "known": "known",
+    "measured_negative": "measured_negative",
+    "not_searched": "not_searched",
+    "searched_not_found": "searched_not_found"
+   },
+   "ok": true
+  },
+  {
+   "check": "SQL-searches: collapsed pairs",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "SQL-record: which pairs",
+   "expected": [
+    "inapplicable~not_searched",
+    "inapplicable~searched_not_found",
+    "not_searched~searched_not_found"
+   ],
+   "observed": [
+    "inapplicable~not_searched",
+    "inapplicable~searched_not_found",
+    "not_searched~searched_not_found"
+   ],
+   "ok": true
+  },
+  {
+   "check": "PY-dict: which pairs",
+   "expected": [
+    "inapplicable~not_searched",
+    "inapplicable~searched_not_found",
+    "not_searched~searched_not_found"
+   ],
+   "observed": [
+    "inapplicable~not_searched",
+    "inapplicable~searched_not_found",
+    "not_searched~searched_not_found"
+   ],
+   "ok": true
+  },
+  {
+   "check": "core: runs that halt",
+   "expected": 12,
+   "observed": 12,
+   "ok": true
+  },
+  {
+   "check": "core: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "core: the same program text in both domains",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "core: opcodes beyond the six",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "core: scope as a chain, chain_30",
+   "expected": "HALTED",
+   "observed": "HALTED",
+   "ok": true
+  },
+  {
+   "check": "core: scope as a chain, chain_31",
+   "expected": "FAILED/OOM",
+   "observed": "FAILED/OOM",
+   "ok": true
+  },
+  {
+   "check": "core: scope as a chain, chain_41",
+   "expected": "FAILED/OOM",
+   "observed": "FAILED/OOM",
+   "ok": true
+  },
+  {
+   "check": "core: classes in origins equal the situations",
+   "expected": {
+    "absent": "absent",
+    "inapplicable": "inapplicable",
+    "known": "known",
+    "measured_negative": "measured_negative",
+    "not_searched": "not_searched",
+    "searched_not_found": "searched_not_found"
+   },
+   "observed": {
+    "absent": "absent",
+    "inapplicable": "inapplicable",
+    "known": "known",
+    "measured_negative": "measured_negative",
+    "not_searched": "not_searched",
+    "searched_not_found": "searched_not_found"
+   },
+   "ok": true
+  },
+  {
+   "check": "core: classes in astro equal the situations",
+   "expected": {
+    "absent": "absent",
+    "inapplicable": "inapplicable",
+    "known": "known",
+    "measured_negative": "measured_negative",
+    "not_searched": "not_searched",
+    "searched_not_found": "searched_not_found"
+   },
+   "observed": {
+    "absent": "absent",
+    "inapplicable": "inapplicable",
+    "known": "known",
+    "measured_negative": "measured_negative",
+    "not_searched": "not_searched",
+    "searched_not_found": "searched_not_found"
+   },
+   "ok": true
+  }
+ ],
+ "collapsed_pairs": {
+  "CORE": 0,
+  "PY-dict": 3,
+  "SQL-record": 3,
+  "SQL-searches": 0
+ },
+ "collapsed_which": {
+  "CORE": [],
+  "PY-dict": [
+   "inapplicable~not_searched",
+   "inapplicable~searched_not_found",
+   "not_searched~searched_not_found"
+  ],
+  "SQL-record": [
+   "inapplicable~not_searched",
+   "inapplicable~searched_not_found",
+   "not_searched~searched_not_found"
+  ],
+  "SQL-searches": []
+ },
+ "core": {
+  "limits": {
+   "chain_30": "HALTED",
+   "chain_31": "FAILED/OOM",
+   "chain_41": "FAILED/OOM"
+  },
+  "opcodes_beyond_the_six": 0,
+  "program_sha256": {
+   "absent": "98a656f009eafe90",
+   "inapplicable": "d9f21de5fadcf949",
+   "known": "e2caf691da4cf4a9",
+   "measured_negative": "d259c48ce2639575",
+   "not_searched": "427fdb07b6c808e2",
+   "searched_not_found": "4406f174b1680d2e"
+  },
+  "runs": {
+   "astro/absent": {
+    "backends_equal": true,
+    "class": "absent",
+    "entities": 6,
+    "executed": 9,
+    "status": "HALTED"
+   },
+   "astro/inapplicable": {
+    "backends_equal": true,
+    "class": "inapplicable",
+    "entities": 8,
+    "executed": 17,
+    "status": "HALTED"
+   },
+   "astro/known": {
+    "backends_equal": true,
+    "class": "known",
+    "entities": 8,
+    "executed": 15,
+    "status": "HALTED"
+   },
+   "astro/measured_negative": {
+    "backends_equal": true,
+    "class": "measured_negative",
+    "entities": 11,
+    "executed": 27,
+    "status": "HALTED"
+   },
+   "astro/not_searched": {
+    "backends_equal": true,
+    "class": "not_searched",
+    "entities": 7,
+    "executed": 17,
+    "status": "HALTED"
+   },
+   "astro/searched_not_found": {
+    "backends_equal": true,
+    "class": "searched_not_found",
+    "entities": 10,
+    "executed": 25,
+    "status": "HALTED"
+   },
+   "origins/absent": {
+    "backends_equal": true,
+    "class": "absent",
+    "entities": 6,
+    "executed": 9,
+    "status": "HALTED"
+   },
+   "origins/inapplicable": {
+    "backends_equal": true,
+    "class": "inapplicable",
+    "entities": 8,
+    "executed": 17,
+    "status": "HALTED"
+   },
+   "origins/known": {
+    "backends_equal": true,
+    "class": "known",
+    "entities": 8,
+    "executed": 15,
+    "status": "HALTED"
+   },
+   "origins/measured_negative": {
+    "backends_equal": true,
+    "class": "measured_negative",
+    "entities": 11,
+    "executed": 27,
+    "status": "HALTED"
+   },
+   "origins/not_searched": {
+    "backends_equal": true,
+    "class": "not_searched",
+    "entities": 7,
+    "executed": 17,
+    "status": "HALTED"
+   },
+   "origins/searched_not_found": {
+    "backends_equal": true,
+    "class": "searched_not_found",
+    "entities": 10,
+    "executed": 25,
+    "status": "HALTED"
+   }
+  },
+  "same_program_text_in_both_domains": true
+ },
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "core_run": true,
+ "host_work": {
+  "CORE": {
+   "compare": 0,
+   "decode": 12,
+   "encode": 385,
+   "law": 0,
+   "search": 0,
+   "total": 397
+  },
+  "PY-dict": {
+   "compare": 0,
+   "decode": 0,
+   "encode": 6,
+   "law": 0,
+   "search": 6,
+   "total": 12
+  },
+  "SQL-record": {
+   "compare": 0,
+   "decode": 0,
+   "encode": 6,
+   "law": 0,
+   "search": 6,
+   "total": 12
+  },
+  "SQL-searches": {
+   "compare": 0,
+   "decode": 0,
+   "encode": 7,
+   "law": 0,
+   "search": 6,
+   "total": 13
+  }
+ },
+ "outputs": {
+  "CORE": {
+   "absent": "absent",
+   "inapplicable": "inapplicable",
+   "known": "known",
+   "measured_negative": "measured_negative",
+   "not_searched": "not_searched",
+   "searched_not_found": "searched_not_found"
+  },
+  "PY-dict": {
+   "absent": "ERR:KeyError",
+   "inapplicable": "None",
+   "known": "12",
+   "measured_negative": "0",
+   "not_searched": "None",
+   "searched_not_found": "None"
+  },
+  "SQL-record": {
+   "absent": "ERR:OperationalError",
+   "inapplicable": "[None]",
+   "known": "[12]",
+   "measured_negative": "[0]",
+   "not_searched": "[None]",
+   "searched_not_found": "[None]"
+  },
+  "SQL-searches": {
+   "absent": "absent",
+   "inapplicable": "inapplicable",
+   "known": "known",
+   "measured_negative": "measured_negative",
+   "not_searched": "not_searched",
+   "searched_not_found": "searched_not_found"
+  }
+ },
+ "question": "Q-0027",
+ "vocabularies": {
+  "astro": {
+   "fields": [
+    "scope",
+    "depth",
+    "date"
+   ],
+   "sha256": "f06c5ca11b274757"
+  },
+  "origins": {
+   "fields": [
+    "scope",
+    "queries",
+    "date",
+    "result"
+   ],
+   "sha256": "6508716d902de653"
+  }
+ }
+}

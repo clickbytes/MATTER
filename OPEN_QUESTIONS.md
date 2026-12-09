@@ -44,12 +44,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is kept approximately; a statement of the loss when it is not kept; and a cost of finding the reduction. It is answered by naming what, if anything, part 3 adds to them. If stating the loss is already standard, part 3 is a reformulation of known work and is recorded as that. It sets the `novelty` of every claim about a reduction.
 
-## Q-0027 · Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0027.md)
-
-**What would close it.** Six situations of one field (a known value; searched within a scope and not found; not searched; a measured negative; inapplicable; absent), four methods (an SQL record with NULL, a Python dict with None, SQL with a separate table of searches, the core extending the CTX-C encoding of Q-0005), measured by the pairs of situations each collapses (15 pairs), the conventions the case author adds, and the host's work. The rule of I-0027 decides, written before the run; if the core needs a new operation to hold the scope, that counts against part 2.
-
 ## Q-0028 · Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column?
 
 **Status:** proposed · **Needs:** data · [record](questions/Q-0028.md)
@@ -97,3 +91,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0024](questions/Q-0024.md) · Does any method that already exists do the cases done on the core as well, with nothing gained in what is made explicit: SQL with NULL, plain Python with units, sets of worlds (criterion 4, second branch)? · answered by I-0027
 - [Q-0025](questions/Q-0025.md) · Do the formulas of the hydrogen and two-spin cases, written from memory in 0.18 to 0.23, agree with an open source, and does the identity checked on the core follow from the relation that the source gives? · answered by I-0026
 - [Q-0026](questions/Q-0026.md) · What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? · answered by I-0028
+- [Q-0027](questions/Q-0027.md) · Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? · answered by I-0029, C-0073

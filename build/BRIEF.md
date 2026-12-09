@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.28.0** · a research programme, not peer reviewed
+**Version 0.29.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 69: 2 assumed, 14 reported, 45 checked, 6 derived, 1 refuted, 1 withdrawn |
-| Questions | 10 open or proposed, of 31 |
+| Claims | 73: 2 assumed, 14 reported, 49 checked, 6 derived, 1 refuted, 1 withdrawn |
+| Questions | 9 open or proposed, of 31 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 28: 28 closed |
+| Iterations | 29: 29 closed |
 | Sources | 30: 6 fulltext, 24 secondary |
 | Open tasks | 2, of which 2 wait for a decision or for someone outside |
-| Changes, by the way each cut | 9 against, 4 for, 19 neutral |
+| Changes, by the way each cut | 9 against, 4 for, 20 neutral |
 
 ## What has been overturned
 
@@ -90,6 +90,10 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0067](../claims/C-0067.md) · computation, checked · On 2026-12-07, a minimal units layer written for this case (a value as a fraction, a dimension, a unit, one yard as three feet; a sum or an equality of different dimensions refused; any division allowed; no frames; one dimension for an absolute temperature an…
 - [C-0068](../claims/C-0068.md) · computation, checked · On 2026-12-07, the standard check of a partition of a deterministic automaton (acceptance and the successors, with the first pair of a block whose states differ and the shortest word that separates them, by breadth-first search over pairs) gives, for the five…
 - [C-0069](../claims/C-0069.md) · computation, checked · By the rule written in I-0027 before the run, nothing is gained over the best baseline on each of the three cases baselined: on the states of knowledge, a table of worlds collapses no pair (C-0066); on the quantities, the layer reaches the 21 with the three r…
+- [C-0070](../claims/C-0070.md) · computation, checked · On 2026-12-09, for one field of one object in six situations (a value known, searched within a scope on a date and nothing found, not searched, a measured negative from a search with a stated sensitivity, inapplicable, absent), the output of the question 'wha…
+- [C-0071](../claims/C-0071.md) · computation, checked · On 2026-12-09, on the pinned core at 5e6eeb9, one program of the six instructions with no operation beyond them (the object, the search record and the class tokens built by the host as entities, then a reader of 21 instructions that leaves one of six class to…
+- [C-0072](../claims/C-0072.md) · computation, checked · On 2026-12-09, a scope held on the pinned core as a chain with one entity per query, with the object and the search record, halts for 30 queries (32 entities) and ends in FAILED with the error out of memory for 31 queries and for 41 queries, the size of the r…
+- [C-0073](../claims/C-0073.md) · computation, checked · By the rule written in I-0027 and fixed in `analysis/q0027/manifest.json` before any baseline or core run, nothing is gained over the best baseline on the case of a search that found nothing within a stated scope: an SQL schema with a table of searches collap…
 
 ## Open questions
 
@@ -100,7 +104,6 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0027](../questions/Q-0027.md) | Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? | proposed | data | Six situations of one field (a known value; searched within a scope and not found; not searched; a measured negative; inapplicable; absent), four methods (an SQL record with NULL, a Python dict with None, SQL with a sep… |
 | [Q-0028](../questions/Q-0028.md) | Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? | proposed | data | The two cases written as records with their dependencies; baselines: a table with a convention column and a recursive query, and a TOML file with a short script; measured by whether each method marks the dependent value… |
 | [Q-0029](../questions/Q-0029.md) | Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? | proposed | data | A lineage of sources and claims from NICEIL written as records; baselines: a recursive query and a Datalog program over the same edges; measured by the double counts found and the conventions added. Rule of I-0027. |
 | [Q-0030](../questions/Q-0030.md) | Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object? | proposed | data | The case written as records; baseline: a table with a foreign key to the object and a flag for "measured on a containing object"; measured by whether the mismatch is caught without a convention the core does not also ne… |
@@ -117,6 +120,6 @@ None.
 
 ## Latest released changes
 
-**0.28.0 (2026-12-09)**
+**0.29.0 (2026-12-09)**
 
-- [neutral] **The author's decisions of 2026-12-09 set the track: the core is a ledger, the rest is baselined first, and one core serves every domain** (Q-0026 answered by I-0028; D-0007, D-0008, D-0009; T-0004 and T-0008 done). Part 2 is restated: the core stores and does not compute; numerical work is done by declared modules outside it, each call recorded and counted; a concept enters the core only when two independent domains need it, and a domain that needs a new core operation counts against part 2. A review of the other clickbytes labs (`reviews/2026-12-09-lab-cases.md`) lists 12 kinds of knowledge problem from real work; five questions are queued, Q-0027 (absent within a search scope) first. **What it overturned:** the calculator reading of part 2, and the priority of the hydrogen atom (Q-0009) over the baselines. **What it does not do:** it computes nothing and records no claim; the drafts in `docs/SEMANTICS.md`, `docs/ARCHITECTURE.md`, `docs/MODULE_CALL.md` and `vocabularies/` are not adopted. The formulation changed (D-0007, D-0009).
+- [neutral] **The first case taken from real work, a search that found nothing within a stated scope, is done as well by a schema with a table of searches** (Q-0027 answered by I-0029, C-0070 to C-0073). An SQL record with NULL and a Python dict with None give equal outputs for 3 of the 15 pairs of six situations; a schema with a table of searches gives none, with three conventions, as does the core, with the same program of the six instructions for origins of life and for astrophysics and no new operation. A scope held as a chain of its 41 queries does not fit in 32 entities (30 do), a limit and not a distinction. **What it overturned:** nothing in the record; it adds a second case to the ties of 0.27, on the rule of I-0027 and with every prediction held. **What it does not do:** it does not show that the form adds nothing in general, because the case is one a table holds, and the scope is one entity, not a register; Q-0028 is the first case where the baseline must propagate a convention. No change of the formulation.
