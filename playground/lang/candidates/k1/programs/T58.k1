@@ -1,0 +1,134 @@
+# T58: a null result (scope n, maybe designed) read for an asked scope: holds when db, rule and date agree
+# The field named null is reserved, so it is read by its raw label 0 (schema reading skips it with _).
+schema scopeRec { db, rule, date }
+schema nres { scope, designed }
+schema reading { _, asked }
+out r1_holds, r2_holds, r3_holds, r4_holds, n1_shown_absent, n2_shown_absent
+atom MEDLINE, EMBASE, RCT, Y2024, Y2020, YES
+let sA = new
+let sB = new
+let sC = new
+let sD = new
+sA.db = MEDLINE
+sA.rule = RCT
+sA.date = Y2024
+sB.db = MEDLINE
+sB.rule = RCT
+sB.date = Y2024
+sC.db = EMBASE
+sC.rule = RCT
+sC.date = Y2024
+sD.db = MEDLINE
+sD.rule = RCT
+sD.date = Y2020
+let n1 = new
+n1.scope = sA
+let n2 = new
+n2.scope = sA
+n2.designed = YES
+let r1 = new
+r1.0 = n1
+r1.asked = sB
+let r2 = new
+r2.0 = n1
+r2.asked = sC
+let r3 = new
+r3.0 = n1
+r3.asked = sD
+let r4 = new
+r4.0 = n2
+r4.asked = sB
+let nr = null
+let ns = null
+let aa = null
+let pa = null
+let pb = null
+let dd = null
+nr = r1.0
+ns = nr.scope
+aa = r1.asked
+pa = ns.db
+pb = aa.db
+if pa == pb goto c1b
+goto c1x
+c1b:
+pa = ns.rule
+pb = aa.rule
+if pa == pb goto c1c
+goto c1x
+c1c:
+pa = ns.date
+pb = aa.date
+if pa == pb goto c1y
+goto c1x
+c1y:
+raise r1_holds
+c1x:
+nr = r2.0
+ns = nr.scope
+aa = r2.asked
+pa = ns.db
+pb = aa.db
+if pa == pb goto c2b
+goto c2x
+c2b:
+pa = ns.rule
+pb = aa.rule
+if pa == pb goto c2c
+goto c2x
+c2c:
+pa = ns.date
+pb = aa.date
+if pa == pb goto c2y
+goto c2x
+c2y:
+raise r2_holds
+c2x:
+nr = r3.0
+ns = nr.scope
+aa = r3.asked
+pa = ns.db
+pb = aa.db
+if pa == pb goto c3b
+goto c3x
+c3b:
+pa = ns.rule
+pb = aa.rule
+if pa == pb goto c3c
+goto c3x
+c3c:
+pa = ns.date
+pb = aa.date
+if pa == pb goto c3y
+goto c3x
+c3y:
+raise r3_holds
+c3x:
+nr = r4.0
+ns = nr.scope
+aa = r4.asked
+pa = ns.db
+pb = aa.db
+if pa == pb goto c4b
+goto c4x
+c4b:
+pa = ns.rule
+pb = aa.rule
+if pa == pb goto c4c
+goto c4x
+c4c:
+pa = ns.date
+pb = aa.date
+if pa == pb goto c4y
+goto c4x
+c4y:
+raise r4_holds
+c4x:
+dd = n1.designed
+if dd == null goto d1x
+raise n1_shown_absent
+d1x:
+dd = n2.designed
+if dd == null goto d2x
+raise n2_shown_absent
+d2x:

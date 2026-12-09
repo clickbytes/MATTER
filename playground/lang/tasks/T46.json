@@ -1,0 +1,37 @@
+{
+ "ask": "Values rest on conventions C1, C2 or on other values (fields d0, d1, d2). For each value V of v2, v3, v4, v5 and each convention C of C1, C2 set the flag `V_on_C` when C is reachable from V by one or more steps along d0, d1, d2.",
+ "atoms": [
+  "C1",
+  "C2"
+ ],
+ "expected": {
+  "v2_on_C1": true,
+  "v2_on_C2": true,
+  "v3_on_C1": true,
+  "v3_on_C2": true,
+  "v4_on_C1": false,
+  "v4_on_C2": false,
+  "v5_on_C1": false,
+  "v5_on_C2": true
+ },
+ "id": "T46",
+ "issue": 46,
+ "nodes": {
+  "v1": {
+   "d0": "C1",
+   "d1": "C2"
+  },
+  "v2": {
+   "d0": "v1"
+  },
+  "v3": {
+   "d0": "v2",
+   "d1": "v4"
+  },
+  "v4": {},
+  "v5": {
+   "d0": "C2"
+  }
+ },
+ "title": "A value depends on a convention, and what is derived from it inherits that"
+}

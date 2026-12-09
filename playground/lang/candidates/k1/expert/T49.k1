@@ -1,0 +1,98 @@
+schema g { in, on, about, by }
+out k1_same, k1_containing, k1_mismatch, k2_same, k2_containing, k2_mismatch, k3_same, k3_containing, k3_mismatch, k4_same, k4_containing, k4_mismatch
+let organ = new
+let tissue = new
+tissue.in = organ
+let cell = new
+cell.in = tissue
+let rock = new
+let m1 = new
+m1.on = cell
+let m2 = new
+m2.on = organ
+let m3 = new
+m3.on = rock
+let k1 = new
+k1.about = cell
+k1.by = m1
+let k2 = new
+k2.about = cell
+k2.by = m2
+let k3 = new
+k3.about = cell
+k3.by = m3
+let k4 = new
+k4.about = tissue
+k4.by = m2
+let m = k1.by
+m = m.on
+let c = k1.about
+if c == m goto s1
+w1:
+c = c.in
+if c == null goto x1
+if c == m goto n1
+goto w1
+s1:
+raise k1_same
+goto e1
+n1:
+raise k1_containing
+goto e1
+x1:
+raise k1_mismatch
+e1:
+m = k2.by
+m = m.on
+c = k2.about
+if c == m goto s2
+w2:
+c = c.in
+if c == null goto x2
+if c == m goto n2
+goto w2
+s2:
+raise k2_same
+goto e2
+n2:
+raise k2_containing
+goto e2
+x2:
+raise k2_mismatch
+e2:
+m = k3.by
+m = m.on
+c = k3.about
+if c == m goto s3
+w3:
+c = c.in
+if c == null goto x3
+if c == m goto n3
+goto w3
+s3:
+raise k3_same
+goto e3
+n3:
+raise k3_containing
+goto e3
+x3:
+raise k3_mismatch
+e3:
+m = k4.by
+m = m.on
+c = k4.about
+if c == m goto s4
+w4:
+c = c.in
+if c == null goto x4
+if c == m goto n4
+goto w4
+s4:
+raise k4_same
+goto e4
+n4:
+raise k4_containing
+goto e4
+x4:
+raise k4_mismatch
+e4:

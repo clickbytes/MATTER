@@ -1,0 +1,74 @@
+schema g { search, scope, found, designed }
+atom S1, S2, YES
+out c1_unknown, c2_absent_in_scope, c3_measured_negative, c4_found, c2_measured_negative, c3_absent_in_scope, c4_unknown, c2_holds_in_asked_scope, c3_holds_in_asked_scope
+let c1 = new
+let q2 = new
+q2.scope = S1
+let c2 = new
+c2.search = q2
+let q3 = new
+q3.scope = S2
+q3.designed = YES
+let c3 = new
+c3.search = q3
+let q4 = new
+q4.scope = S1
+q4.found = YES
+let c4 = new
+c4.search = q4
+let ask = new
+ask.scope = S2
+let a = ask.scope
+let q = c1.search
+if q == null goto u1
+goto e1
+u1:
+raise c1_unknown
+e1:
+q = c2.search
+let f = q.found
+if f == null goto n2
+goto h2
+n2:
+let d = q.designed
+if d == null goto a2
+raise c2_measured_negative
+goto h2
+a2:
+if q == null goto h2
+raise c2_absent_in_scope
+h2:
+let s = q.scope
+if s == a goto r2
+goto e2
+r2:
+raise c2_holds_in_asked_scope
+e2:
+q = c3.search
+f = q.found
+if f == null goto n3
+goto h3
+n3:
+d = q.designed
+if d == null goto a3
+raise c3_measured_negative
+goto h3
+a3:
+if q == null goto h3
+raise c3_absent_in_scope
+h3:
+s = q.scope
+if s == a goto r3
+goto e3
+r3:
+raise c3_holds_in_asked_scope
+e3:
+q = c4.search
+if q == null goto u4
+f = q.found
+if f == null goto e4
+raise c4_found
+goto e4
+u4:
+raise c4_unknown
+e4:

@@ -1,0 +1,31 @@
+# T50: two sources are not independent when a node is reachable from both
+# (d2 marks the reach from the first source, d3 from the second; both are cleared after each pair)
+node A { d0: X }
+node B { d0: A }
+node C { d0: Y }
+node D { d0: Z, d1: Y }
+node E { }
+node X { }
+node Y { }
+node Z { }
+flag shared_A_B, shared_A_C, shared_C_D, shared_B_D, shared_A_E, shared_D_E
+macro share(pa, pb, fl) {
+  mark_reach2(pa, d0, d1, d2)
+  mark_reach2(pb, d0, d1, d3)
+  if A.d2 != null and A.d3 != null { raise fl }
+  if B.d2 != null and B.d3 != null { raise fl }
+  if C.d2 != null and C.d3 != null { raise fl }
+  if D.d2 != null and D.d3 != null { raise fl }
+  if E.d2 != null and E.d3 != null { raise fl }
+  if X.d2 != null and X.d3 != null { raise fl }
+  if Y.d2 != null and Y.d3 != null { raise fl }
+  if Z.d2 != null and Z.d3 != null { raise fl }
+  clear_reach2(pa, d0, d1, d2)
+  clear_reach2(pb, d0, d1, d3)
+}
+share(A, B, shared_A_B)
+share(A, C, shared_A_C)
+share(C, D, shared_C_D)
+share(B, D, shared_B_D)
+share(A, E, shared_A_E)
+share(D, E, shared_D_E)

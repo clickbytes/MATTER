@@ -1,0 +1,14 @@
+atom S1 S2 YES
+node c1
+node c2 search=q2
+node c3 search=q3
+node c4 search=q4
+node q2 scope=S1
+node q3 scope=S2 designed=YES
+node q4 scope=S1 found=YES
+node ask scope=S2
+for C in c1 c4 : flag $C_unknown = null($C.search)
+for C in c2 c3 : flag $C_absent_in_scope = set($C.search) and null($C.search.designed) and null($C.search.found)
+for C in c2 c3 : flag $C_measured_negative = set($C.search.designed) and null($C.search.found)
+flag c4_found = set(c4.search.found)
+for C in c2 c3 : flag $C_holds_in_asked_scope = same($C.search.scope, ask.scope)

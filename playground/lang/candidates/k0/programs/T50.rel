@@ -1,0 +1,283 @@
+; T50 in K0: shared_P_Q when some node is reachable from both P and Q (each counting as reachable from itself).
+; Each run takes a target N (in r11) and marks, in label 3, every node that reaches N
+; (N itself is marked at the start of its run). A pair is shared in that run when both
+; of its sources carry the mark. The targets run through A, B, C, D, E, X, Y, Z.
+;! out shared_A_B r9 0
+;! out shared_A_C r9 1
+;! out shared_C_D r9 2
+;! out shared_B_D r9 3
+;! out shared_A_E r10 0
+;! out shared_D_E r10 1
+NEW r1          ; A
+NEW r2          ; B
+NEW r3          ; C
+NEW r4          ; D
+NEW r5          ; E
+NEW r6          ; X
+NEW r7          ; Y
+NEW r8          ; Z
+NEW r9          ; RES1
+NEW r10         ; RES2
+SET r1 0 r6     ; A.d0 = X
+SET r2 0 r1     ; B.d0 = A
+SET r3 0 r7     ; C.d0 = Y
+SET r4 0 r8     ; D.d0 = Z
+SET r4 1 r7     ; D.d1 = Y
+COPY r11 r1     ; first target: A
+SET r11 3 r11   ; A reaches A
+
+pass:
+COPY r14 r0
+
+; A
+GET r13 r1 3
+JEQ r13 r11 nA_end
+GET r12 r1 0
+GET r13 r12 3
+JEQ r13 r11 nA_set
+GET r12 r1 1
+GET r13 r12 3
+JEQ r13 r11 nA_set
+GET r12 r1 2
+GET r13 r12 3
+JEQ r13 r11 nA_set
+JMP nA_end
+nA_set:
+SET r1 3 r11
+COPY r14 r11
+nA_end:
+
+; B
+GET r13 r2 3
+JEQ r13 r11 nB_end
+GET r12 r2 0
+GET r13 r12 3
+JEQ r13 r11 nB_set
+GET r12 r2 1
+GET r13 r12 3
+JEQ r13 r11 nB_set
+GET r12 r2 2
+GET r13 r12 3
+JEQ r13 r11 nB_set
+JMP nB_end
+nB_set:
+SET r2 3 r11
+COPY r14 r11
+nB_end:
+
+; C
+GET r13 r3 3
+JEQ r13 r11 nC_end
+GET r12 r3 0
+GET r13 r12 3
+JEQ r13 r11 nC_set
+GET r12 r3 1
+GET r13 r12 3
+JEQ r13 r11 nC_set
+GET r12 r3 2
+GET r13 r12 3
+JEQ r13 r11 nC_set
+JMP nC_end
+nC_set:
+SET r3 3 r11
+COPY r14 r11
+nC_end:
+
+; D
+GET r13 r4 3
+JEQ r13 r11 nD_end
+GET r12 r4 0
+GET r13 r12 3
+JEQ r13 r11 nD_set
+GET r12 r4 1
+GET r13 r12 3
+JEQ r13 r11 nD_set
+GET r12 r4 2
+GET r13 r12 3
+JEQ r13 r11 nD_set
+JMP nD_end
+nD_set:
+SET r4 3 r11
+COPY r14 r11
+nD_end:
+
+; E
+GET r13 r5 3
+JEQ r13 r11 nE_end
+GET r12 r5 0
+GET r13 r12 3
+JEQ r13 r11 nE_set
+GET r12 r5 1
+GET r13 r12 3
+JEQ r13 r11 nE_set
+GET r12 r5 2
+GET r13 r12 3
+JEQ r13 r11 nE_set
+JMP nE_end
+nE_set:
+SET r5 3 r11
+COPY r14 r11
+nE_end:
+
+; X
+GET r13 r6 3
+JEQ r13 r11 nX_end
+GET r12 r6 0
+GET r13 r12 3
+JEQ r13 r11 nX_set
+GET r12 r6 1
+GET r13 r12 3
+JEQ r13 r11 nX_set
+GET r12 r6 2
+GET r13 r12 3
+JEQ r13 r11 nX_set
+JMP nX_end
+nX_set:
+SET r6 3 r11
+COPY r14 r11
+nX_end:
+
+; Y
+GET r13 r7 3
+JEQ r13 r11 nY_end
+GET r12 r7 0
+GET r13 r12 3
+JEQ r13 r11 nY_set
+GET r12 r7 1
+GET r13 r12 3
+JEQ r13 r11 nY_set
+GET r12 r7 2
+GET r13 r12 3
+JEQ r13 r11 nY_set
+JMP nY_end
+nY_set:
+SET r7 3 r11
+COPY r14 r11
+nY_end:
+
+; Z
+GET r13 r8 3
+JEQ r13 r11 nZ_end
+GET r12 r8 0
+GET r13 r12 3
+JEQ r13 r11 nZ_set
+GET r12 r8 1
+GET r13 r12 3
+JEQ r13 r11 nZ_set
+GET r12 r8 2
+GET r13 r12 3
+JEQ r13 r11 nZ_set
+JMP nZ_end
+nZ_set:
+SET r8 3 r11
+COPY r14 r11
+nZ_end:
+
+JEQ r14 r0 fixed
+JMP pass
+
+fixed:
+; shared_A_B
+GET r13 r1 3
+JEQ r13 r11 q1a
+JMP q1e
+q1a:
+GET r13 r2 3
+JEQ r13 r11 q1b
+JMP q1e
+q1b:
+SET r9 0 r1
+q1e:
+; shared_A_C
+GET r13 r1 3
+JEQ r13 r11 q2a
+JMP q2e
+q2a:
+GET r13 r3 3
+JEQ r13 r11 q2b
+JMP q2e
+q2b:
+SET r9 1 r1
+q2e:
+; shared_C_D
+GET r13 r3 3
+JEQ r13 r11 q3a
+JMP q3e
+q3a:
+GET r13 r4 3
+JEQ r13 r11 q3b
+JMP q3e
+q3b:
+SET r9 2 r3
+q3e:
+; shared_B_D
+GET r13 r2 3
+JEQ r13 r11 q4a
+JMP q4e
+q4a:
+GET r13 r4 3
+JEQ r13 r11 q4b
+JMP q4e
+q4b:
+SET r9 3 r2
+q4e:
+; shared_A_E
+GET r13 r1 3
+JEQ r13 r11 q5a
+JMP q5e
+q5a:
+GET r13 r5 3
+JEQ r13 r11 q5b
+JMP q5e
+q5b:
+SET r10 0 r1
+q5e:
+; shared_D_E
+GET r13 r4 3
+JEQ r13 r11 q6a
+JMP q6e
+q6a:
+GET r13 r5 3
+JEQ r13 r11 q6b
+JMP q6e
+q6b:
+SET r10 1 r4
+q6e:
+
+; next target: A -> B -> C -> D -> E -> X -> Y -> Z
+JEQ r11 r1 gB
+JEQ r11 r2 gC
+JEQ r11 r3 gD
+JEQ r11 r4 gE
+JEQ r11 r5 gX
+JEQ r11 r6 gY
+JEQ r11 r7 gZ
+HALT
+gB:
+COPY r11 r2
+SET r11 3 r11
+JMP pass
+gC:
+COPY r11 r3
+SET r11 3 r11
+JMP pass
+gD:
+COPY r11 r4
+SET r11 3 r11
+JMP pass
+gE:
+COPY r11 r5
+SET r11 3 r11
+JMP pass
+gX:
+COPY r11 r6
+SET r11 3 r11
+JMP pass
+gY:
+COPY r11 r7
+SET r11 3 r11
+JMP pass
+gZ:
+COPY r11 r8
+SET r11 3 r11
+JMP pass

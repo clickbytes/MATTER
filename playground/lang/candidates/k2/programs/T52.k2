@@ -1,0 +1,23 @@
+# T52 (the task names six fields; K2 allows four, so the aliases are:
+# taken_by, superseded_by and action share d0; forbids is d1; id is d2; lab is d3)
+atom EDIT, PATCH
+node id7 { d0: r1 }
+node id8 { }
+node r1 { d0: r2 }
+node r2 { d0: r3 }
+node r3 { }
+node labD { d1: EDIT }
+node labA { }
+node plan1 { d2: id7, d3: labD, d0: EDIT }
+node plan2 { d2: id8, d3: labD, d0: PATCH }
+node plan3 { d2: id8, d3: labA, d0: EDIT }
+flag plan1_id_taken, plan1_breaks_rule, plan2_id_taken, plan2_breaks_rule, plan3_id_taken, plan3_breaks_rule, r1_live, r2_live, r3_live
+if plan1.d2.d0 != null { raise plan1_id_taken }
+if plan2.d2.d0 != null { raise plan2_id_taken }
+if plan3.d2.d0 != null { raise plan3_id_taken }
+if plan1.d3.d1 != null and plan1.d0 == plan1.d3.d1 { raise plan1_breaks_rule }
+if plan2.d3.d1 != null and plan2.d0 == plan2.d3.d1 { raise plan2_breaks_rule }
+if plan3.d3.d1 != null and plan3.d0 == plan3.d3.d1 { raise plan3_breaks_rule }
+if r1.d0 == null { raise r1_live }
+if r2.d0 == null { raise r2_live }
+if r3.d0 == null { raise r3_live }

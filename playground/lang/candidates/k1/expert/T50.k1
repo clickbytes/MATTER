@@ -1,0 +1,122 @@
+schema n { d0, d1, d2, s }
+out shared_A_B, shared_A_C, shared_C_D, shared_B_D, shared_A_E, shared_D_E
+let A = new
+let B = new
+let C = new
+let D = new
+let E = new
+let X = new
+let Y = new
+let Z = new
+A.d0 = X
+B.d0 = A
+C.d0 = Y
+D.d0 = Z
+D.d1 = Y
+let l7 = new
+l7.d0 = B
+let l6 = new
+l6.d0 = D
+l6.d1 = l7
+let l5 = new
+l5.d0 = C
+l5.d1 = l6
+let l4 = new
+l4.d0 = A
+l4.d1 = l5
+let l3 = new
+l3.d0 = E
+l3.d1 = l4
+let l2 = new
+l2.d0 = Z
+l2.d1 = l3
+let l1 = new
+l1.d0 = Y
+l1.d1 = l2
+let l0 = new
+l0.d0 = X
+l0.d1 = l1
+let q = l0
+init:
+if q == null goto go
+let x = q.d0
+x.s = x
+q = q.d1
+goto init
+go:
+q = l0
+outer:
+if q == null goto end
+let T = q.d0
+T.s = T
+top:
+let ch = null
+let p = l0
+next:
+if p == null goto done
+x = p.d0
+let y = x.s
+if y == T goto skip
+y = x.d0
+y = y.s
+if y == T goto mark
+y = x.d1
+y = y.s
+if y == T goto mark
+y = x.d2
+y = y.s
+if y == T goto mark
+skip:
+p = p.d1
+goto next
+mark:
+x.s = T
+ch = T
+goto skip
+done:
+if ch == T goto top
+y = A.s
+x = B.s
+if y == x goto r0
+b0:
+y = A.s
+x = C.s
+if y == x goto r1
+b1:
+y = C.s
+x = D.s
+if y == x goto r2
+b2:
+y = B.s
+x = D.s
+if y == x goto r3
+b3:
+y = A.s
+x = E.s
+if y == x goto r4
+b4:
+y = D.s
+x = E.s
+if y == x goto r5
+b5:
+q = q.d1
+goto outer
+r0:
+raise shared_A_B
+goto b0
+r1:
+raise shared_A_C
+goto b1
+r2:
+raise shared_C_D
+goto b2
+r3:
+raise shared_B_D
+goto b3
+r4:
+raise shared_A_E
+goto b4
+r5:
+raise shared_D_E
+goto b5
+end:

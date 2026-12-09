@@ -1,0 +1,14 @@
+# X1: walk the list from a0
+node a0 next=a1
+node a1 next=a2
+node a2 next=a3
+node a3 next=a4
+node a4 next=a5
+node a5 next=a6
+node a6
+node z
+flag on_a3 = reach0(a0, a3, via next)
+flag on_a6 = reach0(a0, a6, via next)
+flag on_z = reach0(a0, z, via next)
+flag last_a5 = reach0(a0, a5, via next) and null(a5.next)
+flag last_a6 = reach0(a0, a6, via next) and null(a6.next)

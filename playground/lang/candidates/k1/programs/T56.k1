@@ -1,0 +1,72 @@
+# T56: an unknown is free when no independent condition fixes it (a condition that follows_from another fixes nothing)
+schema unk { mk }
+schema cond { fixes, follows_from }
+out free_u1, free_u2, free_u3, free_u4
+let u1 = new
+let u2 = new
+let u3 = new
+let u4 = new
+let e1 = new
+let e2 = new
+let e3 = new
+let e4 = new
+e1.fixes = u1
+e2.fixes = u2
+e3.fixes = u3
+e3.follows_from = e1
+e4.fixes = u2
+let ff = null
+let fx = null
+let mc = null
+ff = e1.follows_from
+if ff == null goto g1
+goto h1
+g1:
+fx = e1.fixes
+fx.mk = fx
+h1:
+ff = e2.follows_from
+if ff == null goto g2
+goto h2
+g2:
+fx = e2.fixes
+fx.mk = fx
+h2:
+ff = e3.follows_from
+if ff == null goto g3
+goto h3
+g3:
+fx = e3.fixes
+fx.mk = fx
+h3:
+ff = e4.follows_from
+if ff == null goto g4
+goto h4
+g4:
+fx = e4.fixes
+fx.mk = fx
+h4:
+mc = u1.mk
+if mc == null goto fr1
+goto nf1
+fr1:
+raise free_u1
+nf1:
+mc = u2.mk
+if mc == null goto fr2
+goto nf2
+fr2:
+raise free_u2
+nf2:
+mc = u3.mk
+if mc == null goto fr3
+goto nf3
+fr3:
+raise free_u3
+nf3:
+mc = u4.mk
+if mc == null goto fr4
+goto nf4
+fr4:
+raise free_u4
+nf4:

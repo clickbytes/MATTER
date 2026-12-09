@@ -1,0 +1,18 @@
+# T58: a null result holds for the asked scope only if db, rule and date agree
+atom MEDLINE EMBASE RCT Y2024 Y2020 YES
+node sA db=MEDLINE rule=RCT date=Y2024
+node sB db=MEDLINE rule=RCT date=Y2024
+node sC db=EMBASE rule=RCT date=Y2024
+node sD db=MEDLINE rule=RCT date=Y2020
+node n1 scope=sA
+node n2 scope=sA designed=YES
+node r1 null=n1 asked=sB
+node r2 null=n1 asked=sC
+node r3 null=n1 asked=sD
+node r4 null=n2 asked=sB
+flag r1_holds = same(r1.null.scope.db, r1.asked.db) and same(r1.null.scope.rule, r1.asked.rule) and same(r1.null.scope.date, r1.asked.date)
+flag r2_holds = same(r2.null.scope.db, r2.asked.db) and same(r2.null.scope.rule, r2.asked.rule) and same(r2.null.scope.date, r2.asked.date)
+flag r3_holds = same(r3.null.scope.db, r3.asked.db) and same(r3.null.scope.rule, r3.asked.rule) and same(r3.null.scope.date, r3.asked.date)
+flag r4_holds = same(r4.null.scope.db, r4.asked.db) and same(r4.null.scope.rule, r4.asked.rule) and same(r4.null.scope.date, r4.asked.date)
+flag n1_shown_absent = set(n1.designed)
+flag n2_shown_absent = set(n2.designed)

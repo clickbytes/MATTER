@@ -1,0 +1,8 @@
+atom EMPTY MASS LITERAL BYMETER POLE RUNNING
+node c1 term=EMPTY sense=LITERAL
+node c2 term=EMPTY sense=LITERAL from=c1
+node c3 term=EMPTY sense=BYMETER from=c2
+node c4 term=MASS sense=POLE from=c3
+node c5 term=MASS sense=RUNNING from=c4
+node c6 term=MASS sense=RUNNING from=c5
+for C in c2 c3 c4 c5 c6 : flag switch_$C = same($C.term, $C.from.term) and not same($C.sense, $C.from.sense)

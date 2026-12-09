@@ -1,0 +1,98 @@
+; T47 in K0: the state of each claim from its search record (search label 0; scope 0, designed 1, found 2).
+; The asked scope is node ask (r8); holds_in_asked_scope compares the scope nodes themselves.
+;! out c1_unknown r5 0
+;! out c2_absent_in_scope r5 1
+;! out c3_measured_negative r5 2
+;! out c4_found r5 3
+;! out c2_measured_negative r6 0
+;! out c3_absent_in_scope r6 1
+;! out c4_unknown r6 2
+;! out c2_holds_in_asked_scope r6 3
+;! out c3_holds_in_asked_scope r7 0
+NEW r1          ; c1
+NEW r2          ; c2
+NEW r3          ; c3
+NEW r4          ; c4
+NEW r5          ; RES_A
+NEW r6          ; RES_B
+NEW r7          ; RES_C
+NEW r8          ; ask
+NEW r9          ; S1
+NEW r10         ; S2
+NEW r15         ; YES
+NEW r12         ; q2
+SET r12 0 r9    ; q2.scope = S1
+SET r2 0 r12    ; c2.search = q2
+NEW r12         ; q3
+SET r12 0 r10   ; q3.scope = S2
+SET r12 1 r15   ; q3.designed = YES
+SET r3 0 r12    ; c3.search = q3
+NEW r12         ; q4
+SET r12 0 r9    ; q4.scope = S1
+SET r12 2 r15   ; q4.found = YES
+SET r4 0 r12    ; c4.search = q4
+SET r8 0 r10    ; ask.scope = S2
+
+; c1: unknown when it has no search
+GET r11 r1 0
+JEQ r11 r0 c1_u
+JMP c1_end
+c1_u:
+SET r5 0 r1
+c1_end:
+
+; c2: no search -> nothing listed; found -> nothing listed; designed -> measured negative; neither -> absent
+GET r11 r2 0
+JEQ r11 r0 c2_end
+GET r12 r11 2
+JEQ r12 r0 c2_nf
+JMP c2_hold
+c2_nf:
+GET r12 r11 1
+JEQ r12 r0 c2_abs
+SET r6 0 r2
+JMP c2_hold
+c2_abs:
+SET r5 1 r2
+c2_hold:
+GET r13 r11 0
+GET r14 r8 0
+JEQ r13 r14 c2_yes
+JMP c2_end
+c2_yes:
+SET r6 3 r2
+c2_end:
+
+; c3: same shape as c2
+GET r11 r3 0
+JEQ r11 r0 c3_end
+GET r12 r11 2
+JEQ r12 r0 c3_nf
+JMP c3_hold
+c3_nf:
+GET r12 r11 1
+JEQ r12 r0 c3_abs
+SET r5 2 r3
+JMP c3_hold
+c3_abs:
+SET r6 1 r3
+c3_hold:
+GET r13 r11 0
+GET r14 r8 0
+JEQ r13 r14 c3_yes
+JMP c3_end
+c3_yes:
+SET r7 0 r3
+c3_end:
+
+; c4: found -> c4_found; no search -> c4_unknown
+GET r11 r4 0
+JEQ r11 r0 c4_unk
+GET r12 r11 2
+JEQ r12 r0 c4_end
+SET r5 3 r4
+JMP c4_end
+c4_unk:
+SET r6 2 r4
+c4_end:
+HALT

@@ -1,0 +1,110 @@
+; T46: two backward marks in one sweep: label 2 for C1, label 3 for C2
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  SET r1 1 r3
+  NEW r4
+  SET r4 0 r1
+  NEW r5
+  SET r5 0 r4
+  NEW r6
+  SET r5 1 r6
+  NEW r7
+  SET r7 0 r3
+  SET r2 2 r2
+  SET r3 3 r3
+top:
+  GET r8 r1 2
+  JEQ r8 r2 top_s0_0
+  GET r9 r1 0
+  GET r8 r9 2
+  JEQ r8 r2 top_h0_0
+  GET r9 r1 1
+  GET r8 r9 2
+  JEQ r8 r2 top_h0_0
+top_s0_0:
+  GET r8 r1 3
+  JEQ r8 r3 top_s0_1
+  GET r9 r1 0
+  GET r8 r9 3
+  JEQ r8 r3 top_h0_1
+  GET r9 r1 1
+  GET r8 r9 3
+  JEQ r8 r3 top_h0_1
+top_s0_1:
+  GET r8 r4 2
+  JEQ r8 r2 top_s1_0
+  GET r9 r4 0
+  GET r8 r9 2
+  JEQ r8 r2 top_h1_0
+top_s1_0:
+  GET r8 r4 3
+  JEQ r8 r3 top_s1_1
+  GET r9 r4 0
+  GET r8 r9 3
+  JEQ r8 r3 top_h1_1
+top_s1_1:
+  GET r8 r5 2
+  JEQ r8 r2 top_s2_0
+  GET r9 r5 0
+  GET r8 r9 2
+  JEQ r8 r2 top_h2_0
+  GET r9 r5 1
+  GET r8 r9 2
+  JEQ r8 r2 top_h2_0
+top_s2_0:
+  GET r8 r5 3
+  JEQ r8 r3 top_s2_1
+  GET r9 r5 0
+  GET r8 r9 3
+  JEQ r8 r3 top_h2_1
+  GET r9 r5 1
+  GET r8 r9 3
+  JEQ r8 r3 top_h2_1
+top_s2_1:
+  GET r8 r7 2
+  JEQ r8 r2 top_s3_0
+  GET r9 r7 0
+  GET r8 r9 2
+  JEQ r8 r2 top_h3_0
+top_s3_0:
+  GET r8 r7 3
+  JEQ r8 r3 top_s3_1
+  GET r9 r7 0
+  GET r8 r9 3
+  JEQ r8 r3 top_h3_1
+top_s3_1:
+  HALT
+top_h0_0:
+  SET r1 2 r2
+  JMP top
+top_h0_1:
+  SET r1 3 r3
+  JMP top
+top_h1_0:
+  SET r4 2 r2
+  JMP top
+top_h1_1:
+  SET r4 3 r3
+  JMP top
+top_h2_0:
+  SET r5 2 r2
+  JMP top
+top_h2_1:
+  SET r5 3 r3
+  JMP top
+top_h3_0:
+  SET r7 2 r2
+  JMP top
+top_h3_1:
+  SET r7 3 r3
+  JMP top
+;! out v2_on_C1 r4 2
+;! out v2_on_C2 r4 3
+;! out v3_on_C1 r5 2
+;! out v3_on_C2 r5 3
+;! out v4_on_C1 r6 2
+;! out v4_on_C2 r6 3
+;! out v5_on_C1 r7 2
+;! out v5_on_C2 r7 3

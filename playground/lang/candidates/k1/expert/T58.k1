@@ -1,0 +1,91 @@
+schema s { db, rule, date }
+schema n { scope, designed }
+schema r { nul, asked, res, nx }
+atom MEDLINE, EMBASE, RCT, Y2024, Y2020, YES
+out r1_holds, r2_holds, r3_holds, r4_holds, n1_shown_absent, n2_shown_absent
+let sA = new
+sA.db = MEDLINE
+sA.rule = RCT
+sA.date = Y2024
+let sB = new
+sB.db = MEDLINE
+sB.rule = RCT
+sB.date = Y2024
+let sC = new
+sC.db = EMBASE
+sC.rule = RCT
+sC.date = Y2024
+let sD = new
+sD.db = MEDLINE
+sD.rule = RCT
+sD.date = Y2020
+let n1 = new
+n1.scope = sA
+let n2 = new
+n2.scope = sA
+n2.designed = YES
+let r4 = new
+r4.nul = n2
+r4.asked = sB
+let r3 = new
+r3.nul = n1
+r3.asked = sD
+r3.nx = r4
+let r2 = new
+r2.nul = n1
+r2.asked = sC
+r2.nx = r3
+let r1 = new
+r1.nul = n1
+r1.asked = sB
+r1.nx = r2
+let p = r1
+loop:
+if p == null goto post
+let a = p.nul
+a = a.scope
+let b = p.asked
+let u = a.db
+let v = b.db
+if u == v goto t1
+goto skip
+t1:
+u = a.rule
+v = b.rule
+if u == v goto t2
+goto skip
+t2:
+u = a.date
+v = b.date
+if u == v goto t3
+goto skip
+t3:
+p.res = p
+skip:
+p = p.nx
+goto loop
+post:
+let y = r1.res
+if y == null goto q1
+raise r1_holds
+q1:
+y = r2.res
+if y == null goto q2
+raise r2_holds
+q2:
+y = r3.res
+if y == null goto q3
+raise r3_holds
+q3:
+y = r4.res
+if y == null goto q4
+raise r4_holds
+q4:
+y = n1.designed
+if y == null goto q5
+raise n1_shown_absent
+q5:
+y = n2.designed
+if y == null goto q6
+raise n2_shown_absent
+q6:

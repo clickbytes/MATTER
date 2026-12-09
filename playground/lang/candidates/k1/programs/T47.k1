@@ -1,0 +1,84 @@
+# T47: state of each claim from its search record, and whether the search scope is the asked one
+schema claim { search }
+schema rec { scope, found, designed }
+out c1_unknown, c2_absent_in_scope, c3_measured_negative, c4_found, c2_measured_negative, c3_absent_in_scope, c4_unknown, c2_holds_in_asked_scope, c3_holds_in_asked_scope
+atom S1, S2, YES
+let c1 = new
+let c2 = new
+let c3 = new
+let c4 = new
+let q2 = new
+let q3 = new
+let q4 = new
+let ask = new
+c2.search = q2
+c3.search = q3
+c4.search = q4
+q2.scope = S1
+q3.scope = S2
+q3.designed = YES
+q4.scope = S1
+q4.found = YES
+ask.scope = S2
+let q = null
+let f = null
+let d = null
+let sq = null
+let sa = null
+q = c1.search
+if q == null goto c1u
+goto c1e
+c1u:
+raise c1_unknown
+c1e:
+q = c2.search
+if q == null goto c2h
+f = q.found
+if f == null goto c2n
+goto c2h
+c2n:
+d = q.designed
+if d == null goto c2a
+raise c2_measured_negative
+goto c2h
+c2a:
+raise c2_absent_in_scope
+c2h:
+if q == null goto c2e
+sq = q.scope
+sa = ask.scope
+if sq == sa goto c2y
+goto c2e
+c2y:
+raise c2_holds_in_asked_scope
+c2e:
+q = c3.search
+if q == null goto c3h
+f = q.found
+if f == null goto c3n
+goto c3h
+c3n:
+d = q.designed
+if d == null goto c3a
+raise c3_measured_negative
+goto c3h
+c3a:
+raise c3_absent_in_scope
+c3h:
+if q == null goto c3e
+sq = q.scope
+sa = ask.scope
+if sq == sa goto c3y
+goto c3e
+c3y:
+raise c3_holds_in_asked_scope
+c3e:
+q = c4.search
+if q == null goto c4u
+f = q.found
+if f == null goto c4e
+raise c4_found
+goto c4e
+c4u:
+raise c4_unknown
+c4e:

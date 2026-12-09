@@ -1,0 +1,83 @@
+schema n { d0, d1, d2, s }
+atom FIT, GATE
+out conditional_k1, conditional_k2, conditional_k3, conditional_k4, conditional_k5, conditional_k6
+let k1 = new
+let k2 = new
+let k3 = new
+let k4 = new
+let k5 = new
+let k6 = new
+k1.d0 = GATE
+k2.d0 = FIT
+k3.d0 = k1
+k3.d1 = k2
+k4.d0 = k2
+k5.d0 = k3
+let l5 = new
+l5.d0 = k6
+let l4 = new
+l4.d0 = k5
+l4.d1 = l5
+let l3 = new
+l3.d0 = k4
+l3.d1 = l4
+let l2 = new
+l2.d0 = k3
+l2.d1 = l3
+let l1 = new
+l1.d0 = k2
+l1.d1 = l2
+let l0 = new
+l0.d0 = k1
+l0.d1 = l1
+GATE.s = GATE
+top:
+let c = null
+let p = l0
+next:
+if p == null goto done
+let x = p.d0
+let y = x.s
+if y == GATE goto skip
+y = x.d0
+y = y.s
+if y == GATE goto mark
+y = x.d1
+y = y.s
+if y == GATE goto mark
+y = x.d2
+y = y.s
+if y == GATE goto mark
+skip:
+p = p.d1
+goto next
+mark:
+x.s = GATE
+c = GATE
+goto skip
+done:
+if c == GATE goto top
+y = k1.s
+if y == null goto q0
+raise conditional_k1
+q0:
+y = k2.s
+if y == null goto q1
+raise conditional_k2
+q1:
+y = k3.s
+if y == null goto q2
+raise conditional_k3
+q2:
+y = k4.s
+if y == null goto q3
+raise conditional_k4
+q3:
+y = k5.s
+if y == null goto q4
+raise conditional_k5
+q4:
+y = k6.s
+if y == null goto q5
+raise conditional_k6
+q5:

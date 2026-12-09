@@ -1,0 +1,34 @@
+# T51: two recorded lists of six cells (fields: value, next); compare position by position
+atom L2, L3, aMS, defA, defB, m172, u1, v7
+node p0 { value: m172, next: p1 }
+node p1 { value: aMS, next: p2 }
+node p2 { value: L2, next: p3 }
+node p3 { value: v7, next: p4 }
+node p4 { value: defA, next: p5 }
+node p5 { value: u1 }
+node q0 { value: m172, next: q1 }
+node q1 { value: aMS, next: q2 }
+node q2 { value: L3, next: q3 }
+node q3 { value: v7, next: q4 }
+node q4 { value: defB, next: q5 }
+node q5 { value: u1 }
+flag differ_0, differ_1, differ_2, differ_3, differ_4, differ_5, first_0, first_1, first_2, first_3, first_4, first_5
+seen = null
+p = p0
+q = q0
+if p.value != q.value { raise differ_0  if seen == null { raise first_0 }  seen = p }
+p = p.next
+q = q.next
+if p.value != q.value { raise differ_1  if seen == null { raise first_1 }  seen = p }
+p = p.next
+q = q.next
+if p.value != q.value { raise differ_2  if seen == null { raise first_2 }  seen = p }
+p = p.next
+q = q.next
+if p.value != q.value { raise differ_3  if seen == null { raise first_3 }  seen = p }
+p = p.next
+q = q.next
+if p.value != q.value { raise differ_4  if seen == null { raise first_4 }  seen = p }
+p = p.next
+q = q.next
+if p.value != q.value { raise differ_5  if seen == null { raise first_5 }  seen = p }

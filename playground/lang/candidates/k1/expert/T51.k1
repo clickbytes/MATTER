@@ -1,0 +1,96 @@
+schema c { value, next }
+atom L2, L3, aMS, defA, defB, m172, u1, v7
+out differ_0, differ_1, differ_2, differ_3, differ_4, differ_5, first_0, first_1, first_2, first_3, first_4, first_5
+let p5 = new
+p5.value = u1
+let q5 = new
+q5.value = u1
+let p4 = new
+p4.value = defA
+p4.next = p5
+let q4 = new
+q4.value = defB
+q4.next = q5
+let p3 = new
+p3.value = v7
+p3.next = p4
+let q3 = new
+q3.value = v7
+q3.next = q4
+let p2 = new
+p2.value = L2
+p2.next = p3
+let q2 = new
+q2.value = L3
+q2.next = q3
+let p1 = new
+p1.value = aMS
+p1.next = p2
+let q1 = new
+q1.value = aMS
+q1.next = q2
+let p = new
+p.value = m172
+p.next = p1
+let q = new
+q.value = m172
+q.next = q1
+let eq = p
+let a = p.value
+let b = q.value
+if a == b goto s0
+raise differ_0
+if eq == null goto s0
+raise first_0
+eq = null
+s0:
+p = p.next
+q = q.next
+a = p.value
+b = q.value
+if a == b goto s1
+raise differ_1
+if eq == null goto s1
+raise first_1
+eq = null
+s1:
+p = p.next
+q = q.next
+a = p.value
+b = q.value
+if a == b goto s2
+raise differ_2
+if eq == null goto s2
+raise first_2
+eq = null
+s2:
+p = p.next
+q = q.next
+a = p.value
+b = q.value
+if a == b goto s3
+raise differ_3
+if eq == null goto s3
+raise first_3
+eq = null
+s3:
+p = p.next
+q = q.next
+a = p.value
+b = q.value
+if a == b goto s4
+raise differ_4
+if eq == null goto s4
+raise first_4
+eq = null
+s4:
+p = p.next
+q = q.next
+a = p.value
+b = q.value
+if a == b goto s5
+raise differ_5
+if eq == null goto s5
+raise first_5
+eq = null
+s5:

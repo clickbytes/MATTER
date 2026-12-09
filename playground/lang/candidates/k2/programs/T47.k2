@@ -1,0 +1,20 @@
+# T47: claim states from the search record (fields: search, scope, found, designed)
+atom S1, S2, YES
+node c1 { }
+node c2 { search: q2 }
+node c3 { search: q3 }
+node c4 { search: q4 }
+node q2 { scope: S1 }
+node q3 { scope: S2, designed: YES }
+node q4 { scope: S1, found: YES }
+node ask { scope: S2 }
+flag c1_unknown, c2_absent_in_scope, c3_measured_negative, c4_found, c2_measured_negative, c3_absent_in_scope, c4_unknown, c2_holds_in_asked_scope, c3_holds_in_asked_scope
+if c1.search == null { raise c1_unknown }
+if c2.search != null and c2.search.found == null and c2.search.designed == null { raise c2_absent_in_scope }
+if c2.search != null and c2.search.found == null and c2.search.designed != null { raise c2_measured_negative }
+if c3.search != null and c3.search.found == null and c3.search.designed != null { raise c3_measured_negative }
+if c3.search != null and c3.search.found == null and c3.search.designed == null { raise c3_absent_in_scope }
+if c4.search.found != null { raise c4_found }
+if c4.search == null { raise c4_unknown }
+if c2.search.scope == ask.scope { raise c2_holds_in_asked_scope }
+if c3.search.scope == ask.scope { raise c3_holds_in_asked_scope }

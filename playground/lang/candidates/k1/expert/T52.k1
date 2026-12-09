@@ -1,0 +1,85 @@
+schema r { taken_by, superseded_by, forbids }
+schema p { id, lab, action }
+atom EDIT, PATCH
+out plan1_id_taken, plan1_breaks_rule, plan2_id_taken, plan2_breaks_rule, plan3_id_taken, plan3_breaks_rule, r1_live, r2_live, r3_live
+let r3 = new
+let r2 = new
+r2.superseded_by = r3
+let r1 = new
+r1.superseded_by = r2
+let id7 = new
+id7.taken_by = r1
+let id8 = new
+let labD = new
+labD.forbids = EDIT
+let labA = new
+let plan1 = new
+plan1.id = id7
+plan1.lab = labD
+plan1.action = EDIT
+let plan2 = new
+plan2.id = id8
+plan2.lab = labD
+plan2.action = PATCH
+let plan3 = new
+plan3.id = id8
+plan3.lab = labA
+plan3.action = EDIT
+let y = plan1.id
+y = y.taken_by
+if y == null goto t1
+raise plan1_id_taken
+t1:
+y = plan1.lab
+y = y.forbids
+let z = plan1.action
+if y == z goto r1
+b1:
+y = plan2.id
+y = y.taken_by
+if y == null goto t2
+raise plan2_id_taken
+t2:
+y = plan2.lab
+y = y.forbids
+z = plan2.action
+if y == z goto r2
+b2:
+y = plan3.id
+y = y.taken_by
+if y == null goto t3
+raise plan3_id_taken
+t3:
+y = plan3.lab
+y = y.forbids
+z = plan3.action
+if y == z goto r3
+b3:
+y = r1.superseded_by
+if y == null goto l1
+m1:
+y = r2.superseded_by
+if y == null goto l2
+m2:
+y = r3.superseded_by
+if y == null goto l3
+m3:
+halt
+r1:
+raise plan1_breaks_rule
+goto b1
+r2:
+raise plan2_breaks_rule
+goto b2
+r3:
+raise plan3_breaks_rule
+goto b3
+l1:
+raise r1_live
+goto m1
+l2:
+raise r2_live
+goto m2
+l3:
+raise r3_live
+goto m3

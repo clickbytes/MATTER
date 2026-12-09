@@ -1,0 +1,13 @@
+# T56: unknowns left free by the independent conditions
+node u1
+node u2
+node u3
+node u4
+node e1 fixes=u1
+node e2 fixes=u2
+node e3 fixes=u3 follows_from=e1
+node e4 fixes=u2
+flag free_u1 = not any(X in e1 e2 e3 e4 : null($X.follows_from) and same($X.fixes, u1))
+flag free_u2 = not any(X in e1 e2 e3 e4 : null($X.follows_from) and same($X.fixes, u2))
+flag free_u3 = not any(X in e1 e2 e3 e4 : null($X.follows_from) and same($X.fixes, u3))
+flag free_u4 = not any(X in e1 e2 e3 e4 : null($X.follows_from) and same($X.fixes, u4))

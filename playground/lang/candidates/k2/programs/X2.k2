@@ -1,0 +1,20 @@
+# X2: what a value rests on, through a chain and a cycle (mark field d2; data uses d0 and d1)
+atom FS, FS1, FS2, FS3, U
+node u1 { d0: FS1, d1: U }
+node u2 { d0: u1, d1: FS3 }
+node u3 { d0: u2, d1: U }
+node u4 { d0: u3, d1: FS2 }
+node u5 { d0: u4 }
+node w1 { d0: w2, d1: FS }
+node w2 { d0: w1, d1: FS1 }
+flag u5_on_FS, u5_on_FS1, u5_on_FS2, u5_on_FS3, u5_on_U, w1_on_FS, w1_on_FS1, w1_on_FS2, w1_on_FS3, w1_on_U
+reach2(u5, FS, d0, d1, d2) { raise u5_on_FS }
+reach2(u5, FS1, d0, d1, d2) { raise u5_on_FS1 }
+reach2(u5, FS2, d0, d1, d2) { raise u5_on_FS2 }
+reach2(u5, FS3, d0, d1, d2) { raise u5_on_FS3 }
+reach2(u5, U, d0, d1, d2) { raise u5_on_U }
+reach2(w1, FS, d0, d1, d2) { raise w1_on_FS }
+reach2(w1, FS1, d0, d1, d2) { raise w1_on_FS1 }
+reach2(w1, FS2, d0, d1, d2) { raise w1_on_FS2 }
+reach2(w1, FS3, d0, d1, d2) { raise w1_on_FS3 }
+reach2(w1, U, d0, d1, d2) { raise w1_on_U }

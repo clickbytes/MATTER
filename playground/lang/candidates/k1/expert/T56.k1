@@ -1,0 +1,68 @@
+schema g { fixes, follows_from, mark }
+out free_u1, free_u2, free_u3, free_u4
+let u1 = new
+let u2 = new
+let u3 = new
+let u4 = new
+let e1 = new
+e1.fixes = u1
+let e2 = new
+e2.fixes = u2
+let e3 = new
+e3.fixes = u3
+e3.follows_from = e1
+let e4 = new
+e4.fixes = u2
+let y = e1.follows_from
+if y == null goto m1
+n1:
+y = e2.follows_from
+if y == null goto m2
+n2:
+y = e3.follows_from
+if y == null goto m3
+n3:
+y = e4.follows_from
+if y == null goto m4
+n4:
+y = u1.mark
+if y == null goto r1
+b1:
+y = u2.mark
+if y == null goto r2
+b2:
+y = u3.mark
+if y == null goto r3
+b3:
+y = u4.mark
+if y == null goto r4
+b4:
+halt
+m1:
+y = e1.fixes
+y.mark = e1
+goto n1
+m2:
+y = e2.fixes
+y.mark = e2
+goto n2
+m3:
+y = e3.fixes
+y.mark = e3
+goto n3
+m4:
+y = e4.fixes
+y.mark = e4
+goto n4
+r1:
+raise free_u1
+goto b1
+r2:
+raise free_u2
+goto b2
+r3:
+raise free_u3
+goto b3
+r4:
+raise free_u4
+goto b4

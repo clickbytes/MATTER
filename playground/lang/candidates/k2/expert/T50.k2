@@ -1,0 +1,26 @@
+node A { d0: X }  node B { d0: A }  node C { d0: Y }  node D { d0: Z, d1: Y }
+node E { }  node X { }  node Y { }  node Z { }
+flag shared_A_B, shared_A_C, shared_C_D, shared_B_D, shared_A_E, shared_D_E
+# mark what p reaches (d3 = parent, p included); walk from q: a marked node whose chain of marks ends at p was met from p
+macro scan(.f, p, cur, nx, hit) {
+  t = cur.f
+  if t != null {
+    if t.d3 == null { if nx == null { nx = t } }
+    else { r = t  loop { m = r.d3  if m == r { break }  r = m }  if r == p { hit = t } }
+  }
+}
+macro sh(p, q, fl) {
+  hit = null  mark_reach3(p, d0, d1, d2, d3)
+  if q.d3 != null { hit = q } else {
+    q.d3 = q  cur = q
+    loop {
+      nx = null  scan(d0, p, cur, nx, hit) scan(d1, p, cur, nx, hit) scan(d2, p, cur, nx, hit)
+      if hit != null { break }
+      if nx != null { nx.d3 = cur  cur = nx } else { if cur == q { break }  cur = cur.d3 }
+    }
+    clear_reach3(q, d0, d1, d2, d3)
+  }
+  clear_reach3(p, d0, d1, d2, d3)
+  if hit != null { raise fl }
+}
+sh(A, B, shared_A_B) sh(A, C, shared_A_C) sh(C, D, shared_C_D) sh(B, D, shared_B_D) sh(A, E, shared_A_E) sh(D, E, shared_D_E)

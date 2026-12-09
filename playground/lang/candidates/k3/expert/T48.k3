@@ -1,0 +1,11 @@
+node a d0=b
+node b d0=c
+node c d0=a
+node e d0=f
+node f
+node g d0=e d1=b
+flag refuse_a_c = reach(a, c, via d0 d1 d2)
+flag refuse_e_f = reach(e, f, via d0 d1 d2)
+flag refuse_f_e = reach(f, e, via d0 d1 d2)
+flag refuse_g_a = reach(g, a, via d0 d1 d2)
+flag refuse_e_a = reach(e, a, via d0 d1 d2)

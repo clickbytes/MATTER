@@ -1,0 +1,13 @@
+atom MEDLINE EMBASE RCT Y2024 Y2020 YES
+node sA db=MEDLINE rule=RCT date=Y2024
+node sB db=MEDLINE rule=RCT date=Y2024
+node sC db=EMBASE rule=RCT date=Y2024
+node sD db=MEDLINE rule=RCT date=Y2020
+node n1 scope=sA
+node n2 scope=sA designed=YES
+node r1 null=n1 asked=sB
+node r2 null=n1 asked=sC
+node r3 null=n1 asked=sD
+node r4 null=n2 asked=sB
+for R in r1 r2 r3 r4 : flag $R_holds = every(F in db rule date : same($R.null.scope.$F, $R.asked.$F))
+for N in n1 n2 : flag $N_shown_absent = set($N.designed)

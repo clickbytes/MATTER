@@ -1,0 +1,40 @@
+{
+ "ask": "The standard STD1 is replaced by a new version. Results rest on standards or on other results; r4 uses STD1 only through a derived result. Fields d0, d1, d2 of a node are what it rests on. For each node N of r1, r2, r3, r4, r5, r6 set the flag `review_N` when STD1 is reachable from N by one or more steps along d0, d1, d2 (directly or through other nodes); leave it unset otherwise.",
+ "atoms": [
+  "STD1",
+  "STD2"
+ ],
+ "expected": {
+  "review_r1": true,
+  "review_r2": false,
+  "review_r3": true,
+  "review_r4": true,
+  "review_r5": false,
+  "review_r6": true
+ },
+ "id": "T59",
+ "issue": 59,
+ "nodes": {
+  "r1": {
+   "d0": "STD1"
+  },
+  "r2": {
+   "d0": "STD2"
+  },
+  "r3": {
+   "d0": "r1",
+   "d1": "STD2"
+  },
+  "r4": {
+   "d0": "r3"
+  },
+  "r5": {
+   "d0": "r2"
+  },
+  "r6": {
+   "d0": "r4",
+   "d1": "r5"
+  }
+ },
+ "title": "Results that depend on a standard, and do not know when it changes"
+}

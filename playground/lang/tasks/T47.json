@@ -1,0 +1,48 @@
+{
+ "ask": "A claim may have a field `search` pointing to a search record. A search record has `scope`, and may have `found` and `designed` (set to the atom YES). The state of a claim: `unknown` when it has no search; `found` when its search has `found`; `measured_negative` when its search has `designed` and no `found`; `absent_in_scope` when its search has neither. Set each flag `CLAIM_STATE` listed in the outputs when the claim is in that state. The node `ask` holds the scope a reader asks about: set `CLAIM_holds_in_asked_scope` when the scope of the claim's search is the same node as the scope of `ask`.",
+ "atoms": [
+  "S1",
+  "S2",
+  "YES"
+ ],
+ "expected": {
+  "c1_unknown": true,
+  "c2_absent_in_scope": true,
+  "c2_holds_in_asked_scope": false,
+  "c2_measured_negative": false,
+  "c3_absent_in_scope": false,
+  "c3_holds_in_asked_scope": true,
+  "c3_measured_negative": true,
+  "c4_found": true,
+  "c4_unknown": false
+ },
+ "id": "T47",
+ "issue": 47,
+ "nodes": {
+  "ask": {
+   "scope": "S2"
+  },
+  "c1": {},
+  "c2": {
+   "search": "q2"
+  },
+  "c3": {
+   "search": "q3"
+  },
+  "c4": {
+   "search": "q4"
+  },
+  "q2": {
+   "scope": "S1"
+  },
+  "q3": {
+   "designed": "YES",
+   "scope": "S2"
+  },
+  "q4": {
+   "found": "YES",
+   "scope": "S1"
+  }
+ },
+ "title": "Searched and not found is not unknown, not absent, not a measured negative"
+}

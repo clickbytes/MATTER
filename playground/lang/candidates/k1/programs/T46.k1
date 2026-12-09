@@ -1,0 +1,155 @@
+# T46: which conventions each value rests on, through any chain
+schema node { d0, d1, d2, mk }
+schema lst { item, nxt }
+out v2_on_C1, v2_on_C2, v3_on_C1, v3_on_C2, v4_on_C1, v4_on_C2, v5_on_C1, v5_on_C2
+atom C1, C2
+let v1 = new
+let v2 = new
+let v3 = new
+let v4 = new
+let v5 = new
+v1.d0 = C1
+v1.d1 = C2
+v2.d0 = v1
+v3.d0 = v2
+v3.d1 = v4
+v5.d0 = C2
+let hd = null
+let cl = new
+cl.item = v1
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = v2
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = v3
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = v4
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = v5
+cl.nxt = hd
+hd = cl
+let ch = null
+let cur = null
+let nd = null
+let sc = null
+let tc = null
+q1_top:
+ch = null
+cur = hd
+q1_loop:
+if cur == null goto q1_end
+nd = cur.item
+sc = nd.d0
+if sc == C1 goto q1_mark
+tc = sc.mk
+if tc == null goto q1_d1
+goto q1_mark
+q1_d1:
+sc = nd.d1
+if sc == C1 goto q1_mark
+tc = sc.mk
+if tc == null goto q1_d2
+goto q1_mark
+q1_d2:
+sc = nd.d2
+if sc == C1 goto q1_mark
+tc = sc.mk
+if tc == null goto q1_next
+q1_mark:
+tc = nd.mk
+if tc == null goto q1_set
+goto q1_next
+q1_set:
+nd.mk = nd
+ch = nd
+q1_next:
+cur = cur.nxt
+goto q1_loop
+q1_end:
+if ch == null goto q1_done
+goto q1_top
+q1_done:
+tc = v2.mk
+if tc == null goto ck1a
+raise v2_on_C1
+ck1a:
+tc = v3.mk
+if tc == null goto ck1b
+raise v3_on_C1
+ck1b:
+tc = v4.mk
+if tc == null goto ck1c
+raise v4_on_C1
+ck1c:
+tc = v5.mk
+if tc == null goto ck1d
+raise v5_on_C1
+ck1d:
+r2_loop_start:
+cur = hd
+r2_loop:
+if cur == null goto r2_end
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto r2_loop
+r2_end:
+q2_top:
+ch = null
+cur = hd
+q2_loop:
+if cur == null goto q2_end
+nd = cur.item
+sc = nd.d0
+if sc == C2 goto q2_mark
+tc = sc.mk
+if tc == null goto q2_d1
+goto q2_mark
+q2_d1:
+sc = nd.d1
+if sc == C2 goto q2_mark
+tc = sc.mk
+if tc == null goto q2_d2
+goto q2_mark
+q2_d2:
+sc = nd.d2
+if sc == C2 goto q2_mark
+tc = sc.mk
+if tc == null goto q2_next
+q2_mark:
+tc = nd.mk
+if tc == null goto q2_set
+goto q2_next
+q2_set:
+nd.mk = nd
+ch = nd
+q2_next:
+cur = cur.nxt
+goto q2_loop
+q2_end:
+if ch == null goto q2_done
+goto q2_top
+q2_done:
+tc = v2.mk
+if tc == null goto ck2a
+raise v2_on_C2
+ck2a:
+tc = v3.mk
+if tc == null goto ck2b
+raise v3_on_C2
+ck2b:
+tc = v4.mk
+if tc == null goto ck2c
+raise v4_on_C2
+ck2c:
+tc = v5.mk
+if tc == null goto ck2d
+raise v5_on_C2
+ck2d:

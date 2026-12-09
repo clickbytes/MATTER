@@ -1,0 +1,13 @@
+atom S1, S2, YES
+node c1 { }  node c2 { search: q2 }  node c3 { search: q3 }  node c4 { search: q4 }
+node q2 { scope: S1 }  node q3 { scope: S2, designed: YES }  node q4 { scope: S1, found: YES }
+node ask { scope: S2 }
+flag c1_unknown, c2_absent_in_scope, c3_measured_negative, c4_found, c2_measured_negative, c3_absent_in_scope, c4_unknown, c2_holds_in_asked_scope, c3_holds_in_asked_scope
+macro unk(c, f) { if c.search == null { raise f } }
+macro fnd(c, f) { if c.search.found != null { raise f } }
+macro neg(c, f) { if c.search != null and c.search.found == null and c.search.designed != null { raise f } }
+macro abs(c, f) { if c.search != null and c.search.found == null and c.search.designed == null { raise f } }
+macro hld(c, f) { if c.search != null and c.search.scope == ask.scope { raise f } }
+unk(c1, c1_unknown) abs(c2, c2_absent_in_scope) neg(c3, c3_measured_negative) fnd(c4, c4_found)
+neg(c2, c2_measured_negative) abs(c3, c3_absent_in_scope) unk(c4, c4_unknown)
+hld(c2, c2_holds_in_asked_scope) hld(c3, c3_holds_in_asked_scope)

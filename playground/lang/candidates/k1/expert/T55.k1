@@ -1,0 +1,82 @@
+schema c { term, sense, from }
+atom EMPTY, MASS, LITERAL, BYMETER, POLE, RUNNING
+out switch_c2, switch_c3, switch_c4, switch_c5, switch_c6
+let c1 = new
+c1.term = EMPTY
+c1.sense = LITERAL
+let c2 = new
+c2.term = EMPTY
+c2.sense = LITERAL
+c2.from = c1
+let c3 = new
+c3.term = EMPTY
+c3.sense = BYMETER
+c3.from = c2
+let c4 = new
+c4.term = MASS
+c4.sense = POLE
+c4.from = c3
+let c5 = new
+c5.term = MASS
+c5.sense = RUNNING
+c5.from = c4
+let c6 = new
+c6.term = MASS
+c6.sense = RUNNING
+c6.from = c5
+let x = c2.term
+let y = c2.from
+let z = y.term
+if x == z goto m2
+n2:
+x = c3.term
+y = c3.from
+z = y.term
+if x == z goto m3
+n3:
+x = c4.term
+y = c4.from
+z = y.term
+if x == z goto m4
+n4:
+x = c5.term
+y = c5.from
+z = y.term
+if x == z goto m5
+n5:
+x = c6.term
+y = c6.from
+z = y.term
+if x == z goto m6
+n6:
+halt
+m2:
+x = c2.sense
+z = y.sense
+if x == z goto n2
+raise switch_c2
+goto n2
+m3:
+x = c3.sense
+z = y.sense
+if x == z goto n3
+raise switch_c3
+goto n3
+m4:
+x = c4.sense
+z = y.sense
+if x == z goto n4
+raise switch_c4
+goto n4
+m5:
+x = c5.sense
+z = y.sense
+if x == z goto n5
+raise switch_c5
+goto n5
+m6:
+x = c6.sense
+z = y.sense
+if x == z goto n6
+raise switch_c6
+goto n6

@@ -1,0 +1,120 @@
+schema f { in_S, in_S1, in_S2 }
+schema c { it, nx, res }
+atom YES, NO, BEFORE, DEP, SAM, ONE
+out p1_depends, p1_same, p1_one_frame, p2_depends, p2_same, p2_one_frame, p3_depends, p3_same, p3_one_frame, p4_depends, p4_same, p4_one_frame
+let p1 = new
+p1.in_S = YES
+p1.in_S1 = NO
+let p2 = new
+p2.in_S = BEFORE
+p2.in_S1 = BEFORE
+p2.in_S2 = BEFORE
+let p3 = new
+p3.in_S = BEFORE
+let p4 = new
+p4.in_S1 = NO
+p4.in_S2 = NO
+let l4 = new
+l4.it = p4
+let l3 = new
+l3.it = p3
+l3.nx = l4
+let l2 = new
+l2.it = p2
+l2.nx = l3
+let l1 = new
+l1.it = p1
+l1.nx = l2
+let q = l1
+loop:
+if q == null goto post
+let p = q.it
+let f = p.in_S
+let e = p.in_S1
+let c2 = null
+let d = null
+if e == null goto a1
+if f == null goto s1
+c2 = e
+if e == f goto a1
+d = e
+goto a1
+s1:
+f = e
+a1:
+e = p.in_S2
+if e == null goto a2
+if f == null goto s2
+c2 = e
+if e == f goto a2
+d = e
+goto a2
+s2:
+f = e
+a2:
+if f == null goto nxt
+if d == null goto nd
+q.res = DEP
+goto nxt
+nd:
+if c2 == null goto one
+q.res = SAM
+goto nxt
+one:
+q.res = ONE
+nxt:
+q = q.nx
+goto loop
+post:
+q = l1
+let y = q.res
+if y == DEP goto a3
+if y == SAM goto b1
+if y == null goto e1
+raise p1_one_frame
+goto e1
+a3:
+raise p1_depends
+goto e1
+b1:
+raise p1_same
+e1:
+q = q.nx
+y = q.res
+if y == DEP goto a4
+if y == SAM goto b2
+if y == null goto e2
+raise p2_one_frame
+goto e2
+a4:
+raise p2_depends
+goto e2
+b2:
+raise p2_same
+e2:
+q = q.nx
+y = q.res
+if y == DEP goto a5
+if y == SAM goto b3
+if y == null goto e3
+raise p3_one_frame
+goto e3
+a5:
+raise p3_depends
+goto e3
+b3:
+raise p3_same
+e3:
+q = q.nx
+y = q.res
+if y == DEP goto a6
+if y == SAM goto b4
+if y == null goto e4
+raise p4_one_frame
+goto e4
+a6:
+raise p4_depends
+goto e4
+b4:
+raise p4_same
+e4:

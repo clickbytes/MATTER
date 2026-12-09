@@ -1,0 +1,74 @@
+; T49: loop over the claims; one result cell per claim, labels 0 same, 1 containing, 2 mismatch
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  SET r2 0 r3
+  NEW r4
+  SET r4 0 r1
+  NEW r5
+  SET r5 0 r3
+  NEW r3
+  NEW r6
+  SET r3 0 r6
+  NEW r6
+  SET r6 0 r1
+  SET r6 1 r4
+  NEW r4
+  SET r4 0 r1
+  SET r4 1 r5
+  NEW r7
+  SET r7 0 r1
+  SET r7 1 r3
+  NEW r1
+  SET r1 0 r2
+  SET r1 1 r5
+  SET r6 3 r4
+  SET r4 3 r7
+  SET r7 3 r1
+  NEW r1
+  NEW r2
+  SET r1 3 r2
+  NEW r3
+  SET r2 3 r3
+  NEW r4
+  SET r3 3 r4
+  COPY r5 r1
+loop:
+  GET r7 r6 0
+  GET r8 r6 1
+  GET r8 r8 0
+  JEQ r7 r8 same
+w:
+  GET r7 r7 0
+  JEQ r7 r0 mis
+  JEQ r7 r8 con
+  JMP w
+nx:
+  GET r6 r6 3
+  GET r5 r5 3
+  JEQ r6 r0 end
+  JMP loop
+end:
+  HALT
+same:
+  SET r5 0 r5
+  JMP nx
+con:
+  SET r5 1 r5
+  JMP nx
+mis:
+  SET r5 2 r5
+  JMP nx
+;! out k1_same r1 0
+;! out k1_containing r1 1
+;! out k1_mismatch r1 2
+;! out k2_same r2 0
+;! out k2_containing r2 1
+;! out k2_mismatch r2 2
+;! out k3_same r3 0
+;! out k3_containing r3 1
+;! out k3_mismatch r3 2
+;! out k4_same r4 0
+;! out k4_containing r4 1
+;! out k4_mismatch r4 2

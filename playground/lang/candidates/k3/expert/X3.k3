@@ -1,0 +1,12 @@
+atom YES NO BEFORE
+node p1 in_S=YES in_S1=NO
+node p2 in_S=BEFORE in_S1=BEFORE in_S2=BEFORE
+node p3 in_S=BEFORE
+node p4 in_S1=NO in_S2=NO
+for P in p1 p2 p3 p4 : let $P_a = set($P.in_S) and set($P.in_S1) and not same($P.in_S, $P.in_S1)
+for P in p1 p2 p3 p4 : let $P_b = set($P.in_S) and set($P.in_S2) and not same($P.in_S, $P.in_S2)
+for P in p1 p2 p3 p4 : let $P_c = set($P.in_S1) and set($P.in_S2) and not same($P.in_S1, $P.in_S2)
+for P in p1 p2 p3 p4 : flag $P_depends = $P_a or $P_b or $P_c
+for P in p1 p2 p3 p4 : let $P_n = set($P.in_S) and set($P.in_S1) or set($P.in_S) and set($P.in_S2) or set($P.in_S1) and set($P.in_S2)
+for P in p1 p2 p3 p4 : flag $P_same = $P_n and not $P_depends
+for P in p1 p2 p3 p4 : flag $P_one_frame = not $P_n and (set($P.in_S) or set($P.in_S1) or set($P.in_S2))

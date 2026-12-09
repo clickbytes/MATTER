@@ -1,0 +1,7 @@
+{
+ "k0": {"violations": ["contract: no test_compiler.py and no refusal of a program that cannot fit (33 NEW compile and stop with OOM at run time)"]},
+ "k1": {"violations": []},
+ "k2": {"violations": [], "notes": ["reach with a data field as its mark label wipes that field silently (documented in SYNTAX.md, not refused); to fix before use"]},
+ "k3": {"violations": []},
+ "k4": {"violations": [], "notes": ["'no answer computed by the host' cannot be enforced by the compiler (if_same(t, t) is accepted); no such flag was found in its 16 expert programs"]}
+}

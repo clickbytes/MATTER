@@ -1,0 +1,55 @@
+# X1: walk the list a0..a6 from a0; flag the nodes met on the walk and the last ones
+schema node { next }
+out on_a3, on_a6, on_z, last_a5, last_a6
+let a0 = new
+let a1 = new
+let a2 = new
+let a3 = new
+let a4 = new
+let a5 = new
+let a6 = new
+let z = new
+a0.next = a1
+a1.next = a2
+a2.next = a3
+a3.next = a4
+a4.next = a5
+a5.next = a6
+let cur = null
+let nx = null
+cur = a0
+w_loop:
+if cur == null goto w_end
+if cur == a3 goto w_a3
+goto w_c6
+w_a3:
+raise on_a3
+w_c6:
+if cur == a6 goto w_a6
+goto w_cz
+w_a6:
+raise on_a6
+w_cz:
+if cur == z goto w_z
+goto w_nx
+w_z:
+raise on_z
+w_nx:
+nx = cur.next
+if nx == null goto w_last
+goto w_adv
+w_last:
+if cur == a5 goto w_l5
+goto w_l6
+w_l5:
+raise last_a5
+goto w_adv
+w_l6:
+if cur == a6 goto w_l6r
+goto w_adv
+w_l6r:
+raise last_a6
+w_adv:
+cur = nx
+goto w_loop
+w_end:

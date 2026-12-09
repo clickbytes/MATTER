@@ -1,0 +1,10 @@
+atom YES, NO, BEFORE
+node p1 { in_S: YES, in_S1: NO }  node p2 { in_S: BEFORE, in_S1: BEFORE, in_S2: BEFORE }  node p3 { in_S: BEFORE }  node p4 { in_S1: NO, in_S2: NO }
+flag p1_depends, p1_same, p1_one_frame, p2_depends, p2_same, p2_one_frame, p3_depends, p3_same, p3_one_frame, p4_depends, p4_same, p4_one_frame
+macro cls(p, d, s, o) {
+  a = p.in_S  b = p.in_S1  c = p.in_S2
+  if a != null and b != null and a != b or a != null and c != null and a != c or b != null and c != null and b != c { raise d }
+  else if a != null and (b != null or c != null) or b != null and c != null { raise s }
+  else if a != null or b != null or c != null { raise o }
+}
+cls(p1, p1_depends, p1_same, p1_one_frame) cls(p2, p2_depends, p2_same, p2_one_frame) cls(p3, p3_depends, p3_same, p3_one_frame) cls(p4, p4_depends, p4_same, p4_one_frame)

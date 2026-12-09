@@ -1,0 +1,87 @@
+; T47: flags on the claim nodes, labels 1 to 3
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  NEW r4
+  SET r3 0 r4
+  NEW r5
+  NEW r6
+  SET r5 0 r6
+  NEW r7
+  SET r2 0 r7
+  NEW r2
+  SET r4 0 r2
+  NEW r8
+  SET r4 2 r8
+  SET r6 0 r7
+  SET r6 1 r8
+  NEW r4
+  SET r4 0 r2
+  NEW r2
+  GET r6 r2 0
+  JEQ r6 r0 u1
+n1:
+  GET r6 r5 0
+  JEQ r6 r0 u4
+n4:
+  GET r10 r6 1
+  JEQ r10 r0 e4
+  SET r5 1 r5
+e4:
+  GET r6 r1 0
+  JEQ r6 r0 e2
+  GET r10 r6 1
+  JEQ r10 r0 f2
+g2:
+  GET r7 r6 0
+  GET r8 r4 0
+  JEQ r7 r8 h2
+e2:
+  GET r6 r3 0
+  JEQ r6 r0 e3
+  GET r10 r6 1
+  JEQ r10 r0 f3
+g3:
+  GET r7 r6 0
+  GET r8 r4 0
+  JEQ r7 r8 h3
+e3:
+  HALT
+u1:
+  SET r2 1 r2
+  JMP n1
+u4:
+  SET r5 2 r5
+  JMP n4
+f2:
+  GET r9 r6 2
+  JEQ r9 r0 a2
+  SET r1 2 r1
+  JMP g2
+a2:
+  SET r1 1 r1
+  JMP g2
+h2:
+  SET r1 3 r1
+  JMP e2
+f3:
+  GET r9 r6 2
+  JEQ r9 r0 a3
+  SET r3 1 r3
+  JMP g3
+a3:
+  SET r3 2 r3
+  JMP g3
+h3:
+  SET r3 3 r3
+  JMP e3
+;! out c1_unknown r2 1
+;! out c2_absent_in_scope r1 1
+;! out c3_measured_negative r3 1
+;! out c4_found r5 1
+;! out c2_measured_negative r1 2
+;! out c3_absent_in_scope r3 2
+;! out c4_unknown r5 2
+;! out c2_holds_in_asked_scope r1 3
+;! out c3_holds_in_asked_scope r3 3

@@ -1,0 +1,94 @@
+; T52: flags: R holds id_taken; plan label 3 breaks_rule; record label 1 live
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  SET r2 0 r3
+  NEW r4
+  SET r3 0 r4
+  NEW r5
+  NEW r6
+  SET r5 0 r6
+  NEW r7
+  SET r7 0 r1
+  SET r7 1 r5
+  SET r7 2 r6
+  NEW r1
+  NEW r8
+  SET r1 0 r8
+  SET r1 1 r5
+  NEW r5
+  SET r1 2 r5
+  NEW r5
+  SET r5 0 r8
+  NEW r8
+  SET r5 1 r8
+  SET r5 2 r6
+  NEW r6
+  GET r8 r7 0
+  GET r9 r8 0
+  JEQ r9 r0 t1
+  SET r6 0 r6
+t1:
+  GET r10 r7 1
+  GET r11 r10 0
+  GET r12 r7 2
+  JEQ r11 r12 b1
+n1:
+  GET r8 r1 0
+  GET r9 r8 0
+  JEQ r9 r0 t2
+  SET r6 1 r6
+t2:
+  GET r10 r1 1
+  GET r11 r10 0
+  GET r12 r1 2
+  JEQ r11 r12 b2
+n2:
+  GET r8 r5 0
+  GET r9 r8 0
+  JEQ r9 r0 t3
+  SET r6 2 r6
+t3:
+  GET r10 r5 1
+  GET r11 r10 0
+  GET r12 r5 2
+  JEQ r11 r12 b3
+n3:
+  GET r13 r2 0
+  JEQ r13 r0 l1
+z1:
+  GET r13 r3 0
+  JEQ r13 r0 l2
+z2:
+  GET r13 r4 0
+  JEQ r13 r0 l3
+z3:
+  HALT
+b1:
+  SET r7 3 r7
+  JMP n1
+b2:
+  SET r1 3 r1
+  JMP n2
+b3:
+  SET r5 3 r5
+  JMP n3
+l1:
+  SET r2 1 r2
+  JMP z1
+l2:
+  SET r3 1 r3
+  JMP z2
+l3:
+  SET r4 1 r4
+  JMP z3
+;! out plan1_id_taken r6 0
+;! out plan1_breaks_rule r7 3
+;! out plan2_id_taken r6 1
+;! out plan2_breaks_rule r1 3
+;! out plan3_id_taken r6 2
+;! out plan3_breaks_rule r5 3
+;! out r1_live r2 1
+;! out r2_live r3 1
+;! out r3_live r4 1

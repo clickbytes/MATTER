@@ -1,0 +1,142 @@
+; X2: loop over the five conventions (linked through label 2); one backward sweep each; flags on the convention, labels 0 (u5) and 1 (w1)
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  SET r1 1 r3
+  NEW r4
+  SET r4 0 r1
+  NEW r5
+  SET r4 1 r5
+  NEW r6
+  SET r6 0 r4
+  SET r6 1 r3
+  NEW r7
+  SET r7 0 r6
+  NEW r8
+  SET r7 1 r8
+  NEW r9
+  SET r9 0 r7
+  NEW r10
+  NEW r11
+  SET r10 0 r11
+  NEW r12
+  SET r10 1 r12
+  SET r11 0 r10
+  SET r11 1 r2
+  SET r12 2 r2
+  SET r2 2 r8
+  SET r8 2 r5
+  SET r5 2 r3
+  COPY r13 r12
+loop:
+  SET r13 3 r13
+top:
+  GET r14 r1 3
+  JEQ r14 r13 top_s0_0
+  GET r15 r1 0
+  GET r14 r15 3
+  JEQ r14 r13 top_h0_0
+  GET r15 r1 1
+  GET r14 r15 3
+  JEQ r14 r13 top_h0_0
+top_s0_0:
+  GET r14 r4 3
+  JEQ r14 r13 top_s1_0
+  GET r15 r4 0
+  GET r14 r15 3
+  JEQ r14 r13 top_h1_0
+  GET r15 r4 1
+  GET r14 r15 3
+  JEQ r14 r13 top_h1_0
+top_s1_0:
+  GET r14 r6 3
+  JEQ r14 r13 top_s2_0
+  GET r15 r6 0
+  GET r14 r15 3
+  JEQ r14 r13 top_h2_0
+  GET r15 r6 1
+  GET r14 r15 3
+  JEQ r14 r13 top_h2_0
+top_s2_0:
+  GET r14 r7 3
+  JEQ r14 r13 top_s3_0
+  GET r15 r7 0
+  GET r14 r15 3
+  JEQ r14 r13 top_h3_0
+  GET r15 r7 1
+  GET r14 r15 3
+  JEQ r14 r13 top_h3_0
+top_s3_0:
+  GET r14 r9 3
+  JEQ r14 r13 top_s4_0
+  GET r15 r9 0
+  GET r14 r15 3
+  JEQ r14 r13 top_h4_0
+top_s4_0:
+  GET r14 r11 3
+  JEQ r14 r13 top_s5_0
+  GET r15 r11 0
+  GET r14 r15 3
+  JEQ r14 r13 top_h5_0
+  GET r15 r11 1
+  GET r14 r15 3
+  JEQ r14 r13 top_h5_0
+top_s5_0:
+  GET r14 r10 3
+  JEQ r14 r13 top_s6_0
+  GET r15 r10 0
+  GET r14 r15 3
+  JEQ r14 r13 top_h6_0
+  GET r15 r10 1
+  GET r14 r15 3
+  JEQ r14 r13 top_h6_0
+top_s6_0:
+  GET r14 r9 3
+  JEQ r14 r13 y5
+n5:
+  GET r14 r10 3
+  JEQ r14 r13 yw
+nw:
+  GET r13 r13 2
+  JEQ r13 r0 end
+  JMP loop
+end:
+  HALT
+y5:
+  SET r13 0 r13
+  JMP n5
+yw:
+  SET r13 1 r13
+  JMP nw
+top_h0_0:
+  SET r1 3 r13
+  JMP top
+top_h1_0:
+  SET r4 3 r13
+  JMP top
+top_h2_0:
+  SET r6 3 r13
+  JMP top
+top_h3_0:
+  SET r7 3 r13
+  JMP top
+top_h4_0:
+  SET r9 3 r13
+  JMP top
+top_h5_0:
+  SET r11 3 r13
+  JMP top
+top_h6_0:
+  SET r10 3 r13
+  JMP top
+;! out u5_on_FS r12 0
+;! out u5_on_FS1 r2 0
+;! out u5_on_FS2 r8 0
+;! out u5_on_FS3 r5 0
+;! out u5_on_U r3 0
+;! out w1_on_FS r12 1
+;! out w1_on_FS1 r2 1
+;! out w1_on_FS2 r8 1
+;! out w1_on_FS3 r5 1
+;! out w1_on_U r3 1

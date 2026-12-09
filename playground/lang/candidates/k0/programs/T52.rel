@@ -1,0 +1,112 @@
+; T52 in K0: plan_id_taken when the plan's id has taken_by; plan_breaks_rule when the plan's action
+; is the action its lab forbids; R_live when R has no superseded_by.
+; RES1 (r13): plan1/plan2 flags. RES2 (r14): plan3 flags and r1/r2 liveness. RES3 (r15): r3 liveness.
+;! out plan1_id_taken r13 0
+;! out plan1_breaks_rule r13 1
+;! out plan2_id_taken r13 2
+;! out plan2_breaks_rule r13 3
+;! out plan3_id_taken r14 0
+;! out plan3_breaks_rule r14 1
+;! out r1_live r14 2
+;! out r2_live r14 3
+;! out r3_live r15 0
+NEW r11         ; EDIT
+NEW r12         ; PATCH
+NEW r1          ; id7
+NEW r2          ; id8
+NEW r3          ; rec1
+NEW r4          ; rec2
+NEW r5          ; rec3
+NEW r6          ; labD
+NEW r7          ; labA
+NEW r8          ; plan1
+NEW r9          ; plan2
+NEW r10         ; plan3
+NEW r13         ; RES1
+NEW r14         ; RES2
+NEW r15         ; RES3
+SET r1 0 r3     ; id7.taken_by = rec1
+SET r3 0 r4     ; rec1.superseded_by = rec2
+SET r4 0 r5     ; rec2.superseded_by = rec3
+SET r6 0 r11    ; labD.forbids = EDIT
+SET r8 0 r1     ; plan1.id = id7
+SET r8 1 r6     ; plan1.lab = labD
+SET r8 2 r11    ; plan1.action = EDIT
+SET r9 0 r2     ; plan2.id = id8
+SET r9 1 r6     ; plan2.lab = labD
+SET r9 2 r12    ; plan2.action = PATCH
+SET r10 0 r2    ; plan3.id = id8
+SET r10 1 r7    ; plan3.lab = labA
+SET r10 2 r11   ; plan3.action = EDIT
+
+; plan1: id taken?
+GET r1 r8 0
+GET r2 r1 0
+JEQ r2 r0 p1i_e
+SET r13 0 r8
+p1i_e:
+; plan1: action forbidden by its lab?
+GET r6 r8 1
+GET r6 r6 0
+GET r7 r8 2
+JEQ r7 r0 p1b_e
+JEQ r6 r7 p1b_s
+JMP p1b_e
+p1b_s:
+SET r13 1 r8
+p1b_e:
+
+; plan2: id taken?
+GET r1 r9 0
+GET r2 r1 0
+JEQ r2 r0 p2i_e
+SET r13 2 r9
+p2i_e:
+; plan2: action forbidden?
+GET r6 r9 1
+GET r6 r6 0
+GET r7 r9 2
+JEQ r7 r0 p2b_e
+JEQ r6 r7 p2b_s
+JMP p2b_e
+p2b_s:
+SET r13 3 r9
+p2b_e:
+
+; plan3: id taken?
+GET r1 r10 0
+GET r2 r1 0
+JEQ r2 r0 p3i_e
+SET r14 0 r10
+p3i_e:
+; plan3: action forbidden?
+GET r6 r10 1
+GET r6 r6 0
+GET r7 r10 2
+JEQ r7 r0 p3b_e
+JEQ r6 r7 p3b_s
+JMP p3b_e
+p3b_s:
+SET r14 1 r10
+p3b_e:
+
+; liveness: a record is live when superseded_by is null
+GET r1 r3 0
+JEQ r1 r0 r1_l
+JMP r1_e
+r1_l:
+SET r14 2 r3
+r1_e:
+GET r1 r4 0
+JEQ r1 r0 r2_l
+JMP r2_e
+r2_l:
+SET r14 3 r4
+r2_e:
+GET r1 r5 0
+JEQ r1 r0 r3_l
+JMP r3_e
+r3_l:
+SET r15 0 r5
+r3_e:
+HALT

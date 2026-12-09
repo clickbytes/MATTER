@@ -1,0 +1,14 @@
+atom EDIT PATCH
+node id7 taken_by=r1
+node id8
+node r1 superseded_by=r2
+node r2 superseded_by=r3
+node r3
+node labD forbids=EDIT
+node labA
+node plan1 id=id7 lab=labD action=EDIT
+node plan2 id=id8 lab=labD action=PATCH
+node plan3 id=id8 lab=labA action=EDIT
+for P in plan1 plan2 plan3 : flag $P_id_taken = set($P.id.taken_by)
+for P in plan1 plan2 plan3 : flag $P_breaks_rule = same($P.lab.forbids, $P.action)
+for R in r1 r2 r3 : flag $R_live = null($R.superseded_by)

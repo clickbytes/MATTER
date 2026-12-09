@@ -1,0 +1,18 @@
+# X3: yes, no, or depends on the frame
+atom YES NO BEFORE
+node p1 in_S=YES in_S1=NO
+node p2 in_S=BEFORE in_S1=BEFORE in_S2=BEFORE
+node p3 in_S=BEFORE
+node p4 in_S1=NO in_S2=NO
+flag p1_depends = (set(p1.in_S) and set(p1.in_S1) and not same(p1.in_S, p1.in_S1)) or (set(p1.in_S) and set(p1.in_S2) and not same(p1.in_S, p1.in_S2)) or (set(p1.in_S1) and set(p1.in_S2) and not same(p1.in_S1, p1.in_S2))
+flag p1_same = ((set(p1.in_S) and set(p1.in_S1)) or (set(p1.in_S) and set(p1.in_S2)) or (set(p1.in_S1) and set(p1.in_S2))) and not p1_depends
+flag p1_one_frame = (set(p1.in_S) and not set(p1.in_S1) and not set(p1.in_S2)) or (not set(p1.in_S) and set(p1.in_S1) and not set(p1.in_S2)) or (not set(p1.in_S) and not set(p1.in_S1) and set(p1.in_S2))
+flag p2_depends = (set(p2.in_S) and set(p2.in_S1) and not same(p2.in_S, p2.in_S1)) or (set(p2.in_S) and set(p2.in_S2) and not same(p2.in_S, p2.in_S2)) or (set(p2.in_S1) and set(p2.in_S2) and not same(p2.in_S1, p2.in_S2))
+flag p2_same = ((set(p2.in_S) and set(p2.in_S1)) or (set(p2.in_S) and set(p2.in_S2)) or (set(p2.in_S1) and set(p2.in_S2))) and not p2_depends
+flag p2_one_frame = (set(p2.in_S) and not set(p2.in_S1) and not set(p2.in_S2)) or (not set(p2.in_S) and set(p2.in_S1) and not set(p2.in_S2)) or (not set(p2.in_S) and not set(p2.in_S1) and set(p2.in_S2))
+flag p3_depends = (set(p3.in_S) and set(p3.in_S1) and not same(p3.in_S, p3.in_S1)) or (set(p3.in_S) and set(p3.in_S2) and not same(p3.in_S, p3.in_S2)) or (set(p3.in_S1) and set(p3.in_S2) and not same(p3.in_S1, p3.in_S2))
+flag p3_same = ((set(p3.in_S) and set(p3.in_S1)) or (set(p3.in_S) and set(p3.in_S2)) or (set(p3.in_S1) and set(p3.in_S2))) and not p3_depends
+flag p3_one_frame = (set(p3.in_S) and not set(p3.in_S1) and not set(p3.in_S2)) or (not set(p3.in_S) and set(p3.in_S1) and not set(p3.in_S2)) or (not set(p3.in_S) and not set(p3.in_S1) and set(p3.in_S2))
+flag p4_depends = (set(p4.in_S) and set(p4.in_S1) and not same(p4.in_S, p4.in_S1)) or (set(p4.in_S) and set(p4.in_S2) and not same(p4.in_S, p4.in_S2)) or (set(p4.in_S1) and set(p4.in_S2) and not same(p4.in_S1, p4.in_S2))
+flag p4_same = ((set(p4.in_S) and set(p4.in_S1)) or (set(p4.in_S) and set(p4.in_S2)) or (set(p4.in_S1) and set(p4.in_S2))) and not p4_depends
+flag p4_one_frame = (set(p4.in_S) and not set(p4.in_S1) and not set(p4.in_S2)) or (not set(p4.in_S) and set(p4.in_S1) and not set(p4.in_S2)) or (not set(p4.in_S) and not set(p4.in_S1) and set(p4.in_S2))

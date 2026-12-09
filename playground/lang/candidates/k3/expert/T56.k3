@@ -1,0 +1,9 @@
+node u1
+node u2
+node u3
+node u4
+node e1 fixes=u1
+node e2 fixes=u2
+node e3 fixes=u3 follows_from=e1
+node e4 fixes=u2
+for U in u1 u2 u3 u4 : flag free_$U = not any(E in e1 e2 e3 e4 : null($E.follows_from) and same($E.fixes, $U))

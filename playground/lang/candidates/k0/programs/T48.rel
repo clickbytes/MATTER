@@ -1,0 +1,222 @@
+; T48 in K0: refuse_E_S when S is reachable from E by one or more steps along d0, d1, d2.
+; The fixpoint runs once per target S (in r7): c, then f, then e, then a.
+; Label 3 of a node holds the target it has been found to reach.
+;! out refuse_a_c r11 0
+;! out refuse_e_f r11 1
+;! out refuse_f_e r11 2
+;! out refuse_g_a r11 3
+;! out refuse_e_a r12 0
+NEW r1          ; a
+NEW r2          ; b
+NEW r3          ; c
+NEW r4          ; e
+NEW r5          ; f
+NEW r6          ; g
+NEW r11         ; RES1
+NEW r12         ; RES2
+SET r1 0 r2     ; a.d0 = b
+SET r2 0 r3     ; b.d0 = c
+SET r3 0 r1     ; c.d0 = a
+SET r4 0 r5     ; e.d0 = f
+SET r6 0 r4     ; g.d0 = e
+SET r6 1 r2     ; g.d1 = b
+COPY r7 r3      ; first target: c
+
+pass:
+COPY r10 r0
+
+; a
+GET r9 r1 3
+JEQ r9 r7 a_end
+GET r8 r1 0
+JEQ r8 r7 a_set
+GET r9 r8 3
+JEQ r9 r7 a_set
+GET r8 r1 1
+JEQ r8 r7 a_set
+GET r9 r8 3
+JEQ r9 r7 a_set
+GET r8 r1 2
+JEQ r8 r7 a_set
+GET r9 r8 3
+JEQ r9 r7 a_set
+JMP a_end
+a_set:
+SET r1 3 r7
+COPY r10 r7
+a_end:
+
+; b
+GET r9 r2 3
+JEQ r9 r7 b_end
+GET r8 r2 0
+JEQ r8 r7 b_set
+GET r9 r8 3
+JEQ r9 r7 b_set
+GET r8 r2 1
+JEQ r8 r7 b_set
+GET r9 r8 3
+JEQ r9 r7 b_set
+GET r8 r2 2
+JEQ r8 r7 b_set
+GET r9 r8 3
+JEQ r9 r7 b_set
+JMP b_end
+b_set:
+SET r2 3 r7
+COPY r10 r7
+b_end:
+
+; c
+GET r9 r3 3
+JEQ r9 r7 c_end
+GET r8 r3 0
+JEQ r8 r7 c_set
+GET r9 r8 3
+JEQ r9 r7 c_set
+GET r8 r3 1
+JEQ r8 r7 c_set
+GET r9 r8 3
+JEQ r9 r7 c_set
+GET r8 r3 2
+JEQ r8 r7 c_set
+GET r9 r8 3
+JEQ r9 r7 c_set
+JMP c_end
+c_set:
+SET r3 3 r7
+COPY r10 r7
+c_end:
+
+; e
+GET r9 r4 3
+JEQ r9 r7 e_end
+GET r8 r4 0
+JEQ r8 r7 e_set
+GET r9 r8 3
+JEQ r9 r7 e_set
+GET r8 r4 1
+JEQ r8 r7 e_set
+GET r9 r8 3
+JEQ r9 r7 e_set
+GET r8 r4 2
+JEQ r8 r7 e_set
+GET r9 r8 3
+JEQ r9 r7 e_set
+JMP e_end
+e_set:
+SET r4 3 r7
+COPY r10 r7
+e_end:
+
+; f
+GET r9 r5 3
+JEQ r9 r7 f_end
+GET r8 r5 0
+JEQ r8 r7 f_set
+GET r9 r8 3
+JEQ r9 r7 f_set
+GET r8 r5 1
+JEQ r8 r7 f_set
+GET r9 r8 3
+JEQ r9 r7 f_set
+GET r8 r5 2
+JEQ r8 r7 f_set
+GET r9 r8 3
+JEQ r9 r7 f_set
+JMP f_end
+f_set:
+SET r5 3 r7
+COPY r10 r7
+f_end:
+
+; g
+GET r9 r6 3
+JEQ r9 r7 g_end
+GET r8 r6 0
+JEQ r8 r7 g_set
+GET r9 r8 3
+JEQ r9 r7 g_set
+GET r8 r6 1
+JEQ r8 r7 g_set
+GET r9 r8 3
+JEQ r9 r7 g_set
+GET r8 r6 2
+JEQ r8 r7 g_set
+GET r9 r8 3
+JEQ r9 r7 g_set
+JMP g_end
+g_set:
+SET r6 3 r7
+COPY r10 r7
+g_end:
+
+JEQ r10 r0 fixed
+JMP pass
+
+fixed:
+; refuse_a_c: target c, evidence a
+JEQ r7 r3 s1a
+JMP s1e
+s1a:
+GET r9 r1 3
+JEQ r9 r7 s1b
+JMP s1e
+s1b:
+SET r11 0 r1
+s1e:
+; refuse_e_f: target f, evidence e
+JEQ r7 r5 s2a
+JMP s2e
+s2a:
+GET r9 r4 3
+JEQ r9 r7 s2b
+JMP s2e
+s2b:
+SET r11 1 r4
+s2e:
+; refuse_f_e: target e, evidence f
+JEQ r7 r4 s3a
+JMP s3e
+s3a:
+GET r9 r5 3
+JEQ r9 r7 s3b
+JMP s3e
+s3b:
+SET r11 2 r5
+s3e:
+; refuse_g_a: target a, evidence g
+JEQ r7 r1 s4a
+JMP s4e
+s4a:
+GET r9 r6 3
+JEQ r9 r7 s4b
+JMP s4e
+s4b:
+SET r11 3 r6
+s4e:
+; refuse_e_a: target a, evidence e
+JEQ r7 r1 s5a
+JMP s5e
+s5a:
+GET r9 r4 3
+JEQ r9 r7 s5b
+JMP s5e
+s5b:
+SET r12 0 r4
+s5e:
+
+; next target: c -> f -> e -> a
+JEQ r7 r3 to_f
+JEQ r7 r5 to_e
+JEQ r7 r4 to_a
+HALT
+to_f:
+COPY r7 r5
+JMP pass
+to_e:
+COPY r7 r4
+JMP pass
+to_a:
+COPY r7 r1
+JMP pass

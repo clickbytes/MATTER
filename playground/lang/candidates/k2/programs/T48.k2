@@ -1,0 +1,15 @@
+# T48: refuse EVIDENCE>SUPPORTED when SUPPORTED is reachable from EVIDENCE
+# (d3 is the mark field; the data uses only d0 and d1)
+atom
+node a { d0: b }
+node b { d0: c }
+node c { d0: a }
+node e { d0: f }
+node f { }
+node g { d0: e, d1: b }
+flag refuse_a_c, refuse_e_f, refuse_f_e, refuse_g_a, refuse_e_a
+reach2(a, c, d0, d1, d3) { raise refuse_a_c }
+reach2(e, f, d0, d1, d3) { raise refuse_e_f }
+reach2(f, e, d0, d1, d3) { raise refuse_f_e }
+reach2(g, a, d0, d1, d3) { raise refuse_g_a }
+reach2(e, a, d0, d1, d3) { raise refuse_e_a }

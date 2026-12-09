@@ -1,0 +1,35 @@
+# T56: an unknown is free when no independent condition fixes it
+# (fields: fixes, follows_from)
+node u1 { }
+node u2 { }
+node u3 { }
+node u4 { }
+node e1 { fixes: u1 }
+node e2 { fixes: u2 }
+node e3 { fixes: u3, follows_from: e1 }
+node e4 { fixes: u2 }
+flag free_u1, free_u2, free_u3, free_u4
+f1 = null
+f2 = null
+f3 = null
+f4 = null
+if e1.fixes == u1 and e1.follows_from == null { f1 = e1 }
+if e1.fixes == u2 and e1.follows_from == null { f2 = e1 }
+if e1.fixes == u3 and e1.follows_from == null { f3 = e1 }
+if e1.fixes == u4 and e1.follows_from == null { f4 = e1 }
+if e2.fixes == u1 and e2.follows_from == null { f1 = e2 }
+if e2.fixes == u2 and e2.follows_from == null { f2 = e2 }
+if e2.fixes == u3 and e2.follows_from == null { f3 = e2 }
+if e2.fixes == u4 and e2.follows_from == null { f4 = e2 }
+if e3.fixes == u1 and e3.follows_from == null { f1 = e3 }
+if e3.fixes == u2 and e3.follows_from == null { f2 = e3 }
+if e3.fixes == u3 and e3.follows_from == null { f3 = e3 }
+if e3.fixes == u4 and e3.follows_from == null { f4 = e3 }
+if e4.fixes == u1 and e4.follows_from == null { f1 = e4 }
+if e4.fixes == u2 and e4.follows_from == null { f2 = e4 }
+if e4.fixes == u3 and e4.follows_from == null { f3 = e4 }
+if e4.fixes == u4 and e4.follows_from == null { f4 = e4 }
+if f1 == null { raise free_u1 }
+if f2 == null { raise free_u2 }
+if f3 == null { raise free_u3 }
+if f4 == null { raise free_u4 }

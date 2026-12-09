@@ -1,0 +1,14 @@
+node cell { in: tissue }  node tissue { in: organ }  node organ { }  node rock { }
+node m1 { on: cell }  node m2 { on: organ }  node m3 { on: rock }
+node k1 { about: cell, by: m1 }  node k2 { about: cell, by: m2 }  node k3 { about: cell, by: m3 }  node k4 { about: tissue, by: m2 }
+flag k1_same, k1_containing, k1_mismatch, k2_same, k2_containing, k2_mismatch, k3_same, k3_containing, k3_mismatch, k4_same, k4_containing, k4_mismatch
+macro chk(k, s, c, m) {
+  a = k.about  o = k.by.on
+  if a == o { raise s } else {
+    hit = null
+    reach1(a, o, in, by) { hit = o }
+    if hit != null { raise c } else { raise m }
+  }
+}
+chk(k1, k1_same, k1_containing, k1_mismatch) chk(k2, k2_same, k2_containing, k2_mismatch)
+chk(k3, k3_same, k3_containing, k3_mismatch) chk(k4, k4_same, k4_containing, k4_mismatch)

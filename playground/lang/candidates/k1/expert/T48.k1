@@ -1,0 +1,102 @@
+schema n { d0, d1, d2, s }
+out refuse_a_c, refuse_e_f, refuse_f_e, refuse_g_a, refuse_e_a
+let a = new
+let b = new
+let c = new
+let e = new
+let f = new
+let g = new
+a.d0 = b
+b.d0 = c
+c.d0 = a
+e.d0 = f
+g.d0 = e
+g.d1 = b
+let l5 = new
+l5.d0 = g
+let l4 = new
+l4.d0 = e
+l4.d1 = l5
+let l3 = new
+l3.d0 = f
+l3.d1 = l4
+let l2 = new
+l2.d0 = a
+l2.d1 = l3
+let l1 = new
+l1.d0 = b
+l1.d1 = l2
+let l0 = new
+l0.d0 = c
+l0.d1 = l1
+let T = c
+start:
+T.s = T
+top:
+let ch = null
+let p = l0
+next:
+if p == null goto done
+let x = p.d0
+let y = x.s
+if y == T goto skip
+y = x.d0
+y = y.s
+if y == T goto mark
+y = x.d1
+y = y.s
+if y == T goto mark
+y = x.d2
+y = y.s
+if y == T goto mark
+skip:
+p = p.d1
+goto next
+mark:
+x.s = T
+ch = T
+goto skip
+done:
+if ch == T goto top
+if T == f goto P1
+if T == e goto P2
+if T == a goto P3
+y = a.s
+if y == c goto r1
+goto b1
+r1:
+raise refuse_a_c
+b1:
+T = f
+goto start
+P1:
+y = e.s
+if y == f goto r2
+goto b2
+r2:
+raise refuse_e_f
+b2:
+T = e
+goto start
+P2:
+y = f.s
+if y == e goto r3
+goto b3
+r3:
+raise refuse_f_e
+b3:
+T = a
+goto start
+P3:
+y = g.s
+if y == a goto r4
+goto b4
+r4:
+raise refuse_g_a
+b4:
+y = e.s
+if y == a goto r5
+goto b5
+r5:
+raise refuse_e_a
+b5:

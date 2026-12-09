@@ -1,0 +1,97 @@
+# T45: flag the nodes that reach the changed owner F
+schema node { d0, d1, d2, mk }
+schema lst { item, nxt }
+out stale_s1, stale_s2, stale_s3, stale_s4, stale_s5
+atom F, G
+let s1 = new
+let s2 = new
+let s3 = new
+let s4 = new
+let s5 = new
+s1.d0 = F
+s2.d0 = s1
+s4.d0 = s2
+s4.d1 = G
+s5.d0 = G
+let hd = null
+let cl = new
+cl.item = s1
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = s2
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = s3
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = s4
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = s5
+cl.nxt = hd
+hd = cl
+let ch = null
+let cur = null
+let nd = null
+let sc = null
+let tc = null
+q1_top:
+ch = null
+cur = hd
+q1_loop:
+if cur == null goto q1_end
+nd = cur.item
+sc = nd.d0
+if sc == F goto q1_mark
+tc = sc.mk
+if tc == null goto q1_d1
+goto q1_mark
+q1_d1:
+sc = nd.d1
+if sc == F goto q1_mark
+tc = sc.mk
+if tc == null goto q1_d2
+goto q1_mark
+q1_d2:
+sc = nd.d2
+if sc == F goto q1_mark
+tc = sc.mk
+if tc == null goto q1_next
+q1_mark:
+tc = nd.mk
+if tc == null goto q1_set
+goto q1_next
+q1_set:
+nd.mk = nd
+ch = nd
+q1_next:
+cur = cur.nxt
+goto q1_loop
+q1_end:
+if ch == null goto q1_done
+goto q1_top
+q1_done:
+tc = s1.mk
+if tc == null goto ck1
+raise stale_s1
+ck1:
+tc = s2.mk
+if tc == null goto ck2
+raise stale_s2
+ck2:
+tc = s3.mk
+if tc == null goto ck3
+raise stale_s3
+ck3:
+tc = s4.mk
+if tc == null goto ck4
+raise stale_s4
+ck4:
+tc = s5.mk
+if tc == null goto ck5
+raise stale_s5
+ck5:

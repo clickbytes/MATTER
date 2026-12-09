@@ -1,0 +1,89 @@
+# T52: taken identifiers, superseded records, and a lab's forbidden action
+schema ident { taken_by }
+schema rec { superseded_by }
+schema labrec { forbids }
+schema plan { id, lab, action }
+out plan1_id_taken, plan1_breaks_rule, plan2_id_taken, plan2_breaks_rule, plan3_id_taken, plan3_breaks_rule, r1_live, r2_live, r3_live
+atom EDIT, PATCH
+let id7 = new
+let id8 = new
+let r1 = new
+let r2 = new
+let r3 = new
+let labD = new
+let labA = new
+let plan1 = new
+let plan2 = new
+let plan3 = new
+id7.taken_by = r1
+r1.superseded_by = r2
+r2.superseded_by = r3
+labD.forbids = EDIT
+plan1.id = id7
+plan1.lab = labD
+plan1.action = EDIT
+plan2.id = id8
+plan2.lab = labD
+plan2.action = PATCH
+plan3.id = id8
+plan3.lab = labA
+plan3.action = EDIT
+let x = null
+let y = null
+x = plan1.id
+y = x.taken_by
+if y == null goto p1a
+raise plan1_id_taken
+p1a:
+x = plan1.lab
+y = x.forbids
+x = plan1.action
+if x == y goto p1b
+goto p1c
+p1b:
+raise plan1_breaks_rule
+p1c:
+x = plan2.id
+y = x.taken_by
+if y == null goto p2a
+raise plan2_id_taken
+p2a:
+x = plan2.lab
+y = x.forbids
+x = plan2.action
+if x == y goto p2b
+goto p2c
+p2b:
+raise plan2_breaks_rule
+p2c:
+x = plan3.id
+y = x.taken_by
+if y == null goto p3a
+raise plan3_id_taken
+p3a:
+x = plan3.lab
+y = x.forbids
+x = plan3.action
+if x == y goto p3b
+goto p3c
+p3b:
+raise plan3_breaks_rule
+p3c:
+x = r1.superseded_by
+if x == null goto l1
+goto l1n
+l1:
+raise r1_live
+l1n:
+x = r2.superseded_by
+if x == null goto l2
+goto l2n
+l2:
+raise r2_live
+l2n:
+x = r3.superseded_by
+if x == null goto l3
+goto l3n
+l3:
+raise r3_live
+l3n:
