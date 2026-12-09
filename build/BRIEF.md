@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.29.0** · a research programme, not peer reviewed
+**Version 0.30.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 73: 2 assumed, 14 reported, 49 checked, 6 derived, 1 refuted, 1 withdrawn |
 | Questions | 9 open or proposed, of 31 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 29: 29 closed |
+| Iterations | 30: 1 running, 29 closed |
 | Sources | 30: 6 fulltext, 24 secondary |
 | Open tasks | 2, of which 2 wait for a decision or for someone outside |
 | Changes, by the way each cut | 9 against, 4 for, 20 neutral |
@@ -111,7 +111,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0030](../iterations/I-0030.md) · running · Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? · on Q-0028
 
 ## What waits for a decision or for someone outside
 

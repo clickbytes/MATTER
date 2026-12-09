@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.29.0**, released 2026-12-09.
+**Version 0.30.0**, in progress, draft: this is not a release. The last released version is 0.29.0, on 2026-12-09.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0027](questions/Q-0027.md) Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation?
   - Decision: **A tie on the first case of D-0008, in the direction of criterion 4**: the second branch holds for this case too, on the rule written before the run.
   - Direction of its changes: neutral
-- Recommended next: [Q-0028](questions/Q-0028.md) Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column?
+- Under way: [I-0030](iterations/I-0030.md) Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? · running · on the branch `version/0.30`
+- Recommended next: [Q-0029](questions/Q-0029.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
   - Needs: data
-  - To be worked on the branch `version/0.30`
+  - To be worked on the branch `version/0.31`
 
 ## What has been overturned
 
