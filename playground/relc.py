@@ -111,7 +111,7 @@ def compile_rel(path, out=None, cc=None):
         with open(src, "w", newline="\n") as f:
             f.write(MAIN % (",".join(str(b) for b in blob), os.path.basename(path).replace("\\", "/")))
         t0 = time.perf_counter()
-        subprocess.run([cc, "-O2", "-std=c17", "-Wall", "-Wextra", "-Werror", "-I", NATIVE, "-o", out, src, os.path.join(NATIVE, "rel_vm.c")], check=True)
+        subprocess.run([cc, "-Os", "-s", "-ffunction-sections", "-fdata-sections", "-Wl,--gc-sections", "-std=c17", "-Wall", "-Wextra", "-Werror", "-I", NATIVE, "-o", out, src, os.path.join(NATIVE, "rel_vm.c")], check=True)
         secs = time.perf_counter() - t0
     return out, secs, os.path.getsize(out), len(ins)
 
