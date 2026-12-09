@@ -1,0 +1,88 @@
+; T56 in K0: free_U when no independent condition fixes U.
+; A condition with a non-null follows_from (label 1) is not independent. An independent condition
+; marks its unknown (label 3 of the unknown) as fixed. free_U is raised for the unmarked unknowns.
+;! out free_u1 r9 0
+;! out free_u2 r9 1
+;! out free_u3 r9 2
+;! out free_u4 r9 3
+NEW r1          ; u1
+NEW r2          ; u2
+NEW r3          ; u3
+NEW r4          ; u4
+NEW r5          ; e1
+NEW r6          ; e2
+NEW r7          ; e3
+NEW r8          ; e4
+NEW r9          ; RES (free flags)
+SET r5 0 r1     ; e1.fixes = u1
+SET r6 0 r2     ; e2.fixes = u2
+SET r7 0 r3     ; e3.fixes = u3
+SET r7 1 r5     ; e3.follows_from = e1
+SET r8 0 r2     ; e4.fixes = u2
+
+; e1 (r5)
+GET r10 r5 1
+JEQ r10 r0 i1
+JMP x1
+i1:
+GET r11 r5 0
+JEQ r11 r0 x1
+SET r11 3 r5
+x1:
+
+; e2 (r6)
+GET r10 r6 1
+JEQ r10 r0 i2
+JMP x2
+i2:
+GET r11 r6 0
+JEQ r11 r0 x2
+SET r11 3 r6
+x2:
+
+; e3 (r7)
+GET r10 r7 1
+JEQ r10 r0 i3
+JMP x3
+i3:
+GET r11 r7 0
+JEQ r11 r0 x3
+SET r11 3 r7
+x3:
+
+; e4 (r8)
+GET r10 r8 1
+JEQ r10 r0 i4
+JMP x4
+i4:
+GET r11 r8 0
+JEQ r11 r0 x4
+SET r11 3 r8
+x4:
+
+; free flags: an unknown with no independent fixing condition
+GET r10 r1 3
+JEQ r10 r0 f1
+JMP g1
+f1:
+SET r9 0 r1
+g1:
+GET r10 r2 3
+JEQ r10 r0 f2
+JMP g2
+f2:
+SET r9 1 r2
+g2:
+GET r10 r3 3
+JEQ r10 r0 f3
+JMP g3
+f3:
+SET r9 2 r3
+g3:
+GET r10 r4 3
+JEQ r10 r0 f4
+JMP g4
+f4:
+SET r9 3 r4
+g4:
+HALT

@@ -1,0 +1,19 @@
+# T47: searched and not found, measured negative, absent in scope
+atom S1 S2 YES
+node c1
+node c2 search=q2
+node c3 search=q3
+node c4 search=q4
+node q2 scope=S1
+node q3 scope=S2 designed=YES
+node q4 scope=S1 found=YES
+node ask scope=S2
+flag c1_unknown = null(c1.search)
+flag c4_unknown = null(c4.search)
+flag c2_absent_in_scope = set(c2.search) and not set(c2.search.found) and not set(c2.search.designed)
+flag c3_absent_in_scope = set(c3.search) and not set(c3.search.found) and not set(c3.search.designed)
+flag c3_measured_negative = set(c3.search.designed) and not set(c3.search.found)
+flag c2_measured_negative = set(c2.search.designed) and not set(c2.search.found)
+flag c4_found = set(c4.search.found)
+flag c2_holds_in_asked_scope = same(c2.search.scope, ask.scope)
+flag c3_holds_in_asked_scope = same(c3.search.scope, ask.scope)

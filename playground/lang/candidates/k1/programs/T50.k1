@@ -1,0 +1,143 @@
+# T50: two sources are not independent when some node is reachable from both (self counts)
+# Each node is a target in turn: the target is pre-marked, so a node whose mark is set reaches it or is it.
+schema node { d0, d1, d2, mk }
+schema lst { item, nxt }
+out shared_A_B, shared_A_C, shared_C_D, shared_B_D, shared_A_E, shared_D_E
+let A = new
+let B = new
+let C = new
+let D = new
+let E = new
+let X = new
+let Y = new
+let Z = new
+A.d0 = X
+B.d0 = A
+C.d0 = Y
+D.d0 = Z
+D.d1 = Y
+let hd = null
+let cl = new
+cl.item = A
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = B
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = C
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = D
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = E
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = X
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = Y
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = Z
+cl.nxt = hd
+hd = cl
+let tcur = null
+let tt = null
+let cur = null
+let nd = null
+let sc = null
+let tc = null
+let ch = null
+tcur = hd
+T_loop:
+if tcur == null goto T_end
+tt = tcur.item
+cur = hd
+Z_loop:
+if cur == null goto Z_end
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto Z_loop
+Z_end:
+tt.mk = tt
+F_top:
+ch = null
+cur = hd
+F_loop:
+if cur == null goto F_end
+nd = cur.item
+sc = nd.d0
+tc = sc.mk
+if tc == null goto F_d1
+goto F_mark
+F_d1:
+sc = nd.d1
+tc = sc.mk
+if tc == null goto F_d2
+goto F_mark
+F_d2:
+sc = nd.d2
+tc = sc.mk
+if tc == null goto F_next
+F_mark:
+tc = nd.mk
+if tc == null goto F_set
+goto F_next
+F_set:
+nd.mk = nd
+ch = nd
+F_next:
+cur = cur.nxt
+goto F_loop
+F_end:
+if ch == null goto F_done
+goto F_top
+F_done:
+tc = A.mk
+if tc == null goto Q1
+tc = B.mk
+if tc == null goto Q1
+raise shared_A_B
+Q1:
+tc = A.mk
+if tc == null goto Q2
+tc = C.mk
+if tc == null goto Q2
+raise shared_A_C
+Q2:
+tc = C.mk
+if tc == null goto Q3
+tc = D.mk
+if tc == null goto Q3
+raise shared_C_D
+Q3:
+tc = B.mk
+if tc == null goto Q4
+tc = D.mk
+if tc == null goto Q4
+raise shared_B_D
+Q4:
+tc = A.mk
+if tc == null goto Q5
+tc = E.mk
+if tc == null goto Q5
+raise shared_A_E
+Q5:
+tc = D.mk
+if tc == null goto Q6
+tc = E.mk
+if tc == null goto Q6
+raise shared_D_E
+Q6:
+tcur = tcur.nxt
+goto T_loop
+T_end:

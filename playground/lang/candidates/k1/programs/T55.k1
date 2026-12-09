@@ -1,0 +1,87 @@
+# T55: a claim keeps its term from its premise but changes sense: switch
+schema claim { term, sense, from }
+out switch_c2, switch_c3, switch_c4, switch_c5, switch_c6
+atom EMPTY, MASS, LITERAL, BYMETER, POLE, RUNNING
+let c1 = new
+let c2 = new
+let c3 = new
+let c4 = new
+let c5 = new
+let c6 = new
+c1.term = EMPTY
+c1.sense = LITERAL
+c2.term = EMPTY
+c2.sense = LITERAL
+c2.from = c1
+c3.term = EMPTY
+c3.sense = BYMETER
+c3.from = c2
+c4.term = MASS
+c4.sense = POLE
+c4.from = c3
+c5.term = MASS
+c5.sense = RUNNING
+c5.from = c4
+c6.term = MASS
+c6.sense = RUNNING
+c6.from = c5
+let pr = null
+let t1 = null
+let t2 = null
+let s1 = null
+let s2 = null
+pr = c2.from
+t1 = c2.term
+t2 = pr.term
+if t1 == t2 goto w2a
+goto w2e
+w2a:
+s1 = c2.sense
+s2 = pr.sense
+if s1 == s2 goto w2e
+raise switch_c2
+w2e:
+pr = c3.from
+t1 = c3.term
+t2 = pr.term
+if t1 == t2 goto w3a
+goto w3e
+w3a:
+s1 = c3.sense
+s2 = pr.sense
+if s1 == s2 goto w3e
+raise switch_c3
+w3e:
+pr = c4.from
+t1 = c4.term
+t2 = pr.term
+if t1 == t2 goto w4a
+goto w4e
+w4a:
+s1 = c4.sense
+s2 = pr.sense
+if s1 == s2 goto w4e
+raise switch_c4
+w4e:
+pr = c5.from
+t1 = c5.term
+t2 = pr.term
+if t1 == t2 goto w5a
+goto w5e
+w5a:
+s1 = c5.sense
+s2 = pr.sense
+if s1 == s2 goto w5e
+raise switch_c5
+w5e:
+pr = c6.from
+t1 = c6.term
+t2 = pr.term
+if t1 == t2 goto w6a
+goto w6e
+w6a:
+s1 = c6.sense
+s2 = pr.sense
+if s1 == s2 goto w6e
+raise switch_c6
+w6e:

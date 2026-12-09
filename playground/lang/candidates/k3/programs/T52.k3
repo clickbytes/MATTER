@@ -1,0 +1,21 @@
+# T52: taken identifiers, a lab's forbidden action, superseded records
+atom EDIT PATCH
+node id7 taken_by=r1
+node id8
+node r1 superseded_by=r2
+node r2 superseded_by=r3
+node r3
+node labD forbids=EDIT
+node labA
+node plan1 id=id7 lab=labD action=EDIT
+node plan2 id=id8 lab=labD action=PATCH
+node plan3 id=id8 lab=labA action=EDIT
+flag plan1_id_taken = set(plan1.id.taken_by)
+flag plan1_breaks_rule = same(plan1.action, plan1.lab.forbids)
+flag plan2_id_taken = set(plan2.id.taken_by)
+flag plan2_breaks_rule = same(plan2.action, plan2.lab.forbids)
+flag plan3_id_taken = set(plan3.id.taken_by)
+flag plan3_breaks_rule = same(plan3.action, plan3.lab.forbids)
+flag r1_live = not set(r1.superseded_by)
+flag r2_live = not set(r2.superseded_by)
+flag r3_live = not set(r3.superseded_by)

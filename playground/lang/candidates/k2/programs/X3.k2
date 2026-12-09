@@ -1,0 +1,23 @@
+# X3: yes, no, or depends on the frame (fields: in_S, in_S1, in_S2)
+atom YES, NO, BEFORE
+node p1 { in_S: YES, in_S1: NO }
+node p2 { in_S: BEFORE, in_S1: BEFORE, in_S2: BEFORE }
+node p3 { in_S: BEFORE }
+node p4 { in_S1: NO, in_S2: NO }
+flag p1_depends, p1_same, p1_one_frame, p2_depends, p2_same, p2_one_frame, p3_depends, p3_same, p3_one_frame, p4_depends, p4_same, p4_one_frame
+# pr: a set pair exists; bd: a set pair differs
+macro judge(p, dep, same, one) {
+  pr = null
+  bd = null
+  if p.in_S != null and p.in_S1 != null { pr = p.in_S  if p.in_S != p.in_S1 { bd = p.in_S  raise dep } }
+  if p.in_S != null and p.in_S2 != null { pr = p.in_S  if p.in_S != p.in_S2 { bd = p.in_S  raise dep } }
+  if p.in_S1 != null and p.in_S2 != null { pr = p.in_S1  if p.in_S1 != p.in_S2 { bd = p.in_S1  raise dep } }
+  if p.in_S != null and p.in_S1 == null and p.in_S2 == null { raise one }
+  if p.in_S == null and p.in_S1 != null and p.in_S2 == null { raise one }
+  if p.in_S == null and p.in_S1 == null and p.in_S2 != null { raise one }
+  if pr != null { if bd == null { raise same } }
+}
+judge(p1, p1_depends, p1_same, p1_one_frame)
+judge(p2, p2_depends, p2_same, p2_one_frame)
+judge(p3, p3_depends, p3_same, p3_one_frame)
+judge(p4, p4_depends, p4_same, p4_one_frame)

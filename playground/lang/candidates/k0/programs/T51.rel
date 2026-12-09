@@ -1,0 +1,163 @@
+; T51 in K0: two lists of cells, each cell = label 0 value, label 1 next.
+; Walk both lists together; differ_I when the values at position I are different atoms,
+; first_I for the first differing position only. RES_A (r7), RES_B (r8), RES_C (r9).
+;! out differ_0 r7 0
+;! out differ_1 r7 1
+;! out differ_2 r7 2
+;! out differ_3 r7 3
+;! out differ_4 r8 0
+;! out differ_5 r8 1
+;! out first_0 r8 2
+;! out first_1 r8 3
+;! out first_2 r9 0
+;! out first_3 r9 1
+;! out first_4 r9 2
+;! out first_5 r9 3
+NEW r7          ; L2
+NEW r8          ; L3
+NEW r9          ; aMS
+NEW r10         ; defA
+NEW r11         ; defB
+NEW r12         ; m172
+NEW r13         ; u1
+NEW r14         ; v7
+
+; list p: p5 = u1, p4 = defA, p3 = v7, p2 = L2, p1 = aMS, p0 = m172 (head in r1)
+NEW r6
+SET r6 0 r13
+COPY r1 r6
+NEW r6
+SET r6 0 r10
+SET r6 1 r1
+COPY r1 r6
+NEW r6
+SET r6 0 r14
+SET r6 1 r1
+COPY r1 r6
+NEW r6
+SET r6 0 r7
+SET r6 1 r1
+COPY r1 r6
+NEW r6
+SET r6 0 r9
+SET r6 1 r1
+COPY r1 r6
+NEW r6
+SET r6 0 r12
+SET r6 1 r1
+COPY r1 r6
+
+; list q: q5 = u1, q4 = defB, q3 = v7, q2 = L3, q1 = aMS, q0 = m172 (head in r2)
+NEW r6
+SET r6 0 r13
+COPY r2 r6
+NEW r6
+SET r6 0 r11
+SET r6 1 r2
+COPY r2 r6
+NEW r6
+SET r6 0 r14
+SET r6 1 r2
+COPY r2 r6
+NEW r6
+SET r6 0 r8
+SET r6 1 r2
+COPY r2 r6
+NEW r6
+SET r6 0 r9
+SET r6 1 r2
+COPY r2 r6
+NEW r6
+SET r6 0 r12
+SET r6 1 r2
+COPY r2 r6
+
+NEW r7          ; RES_A
+NEW r8          ; RES_B
+NEW r9          ; RES_C
+COPY r5 r0      ; no difference seen yet
+
+; position 0
+GET r3 r1 0
+GET r4 r2 0
+JEQ r3 r4 s0
+JMP d0
+d0:
+SET r7 0 r1
+JEQ r5 r0 f0
+JMP s0
+f0:
+SET r8 2 r1
+COPY r5 r1
+s0:
+GET r1 r1 1
+GET r2 r2 1
+
+; position 1
+GET r3 r1 0
+GET r4 r2 0
+JEQ r3 r4 s1
+SET r7 1 r1
+JEQ r5 r0 f1
+JMP s1
+f1:
+SET r8 3 r1
+COPY r5 r1
+s1:
+GET r1 r1 1
+GET r2 r2 1
+
+; position 2
+GET r3 r1 0
+GET r4 r2 0
+JEQ r3 r4 s2
+SET r7 2 r1
+JEQ r5 r0 f2
+JMP s2
+f2:
+SET r9 0 r1
+COPY r5 r1
+s2:
+GET r1 r1 1
+GET r2 r2 1
+
+; position 3
+GET r3 r1 0
+GET r4 r2 0
+JEQ r3 r4 s3
+SET r7 3 r1
+JEQ r5 r0 f3
+JMP s3
+f3:
+SET r9 1 r1
+COPY r5 r1
+s3:
+GET r1 r1 1
+GET r2 r2 1
+
+; position 4
+GET r3 r1 0
+GET r4 r2 0
+JEQ r3 r4 s4
+SET r8 0 r1
+JEQ r5 r0 f4
+JMP s4
+f4:
+SET r9 2 r1
+COPY r5 r1
+s4:
+GET r1 r1 1
+GET r2 r2 1
+
+; position 5
+GET r3 r1 0
+GET r4 r2 0
+JEQ r3 r4 s5
+SET r8 1 r1
+JEQ r5 r0 f5
+JMP s5
+f5:
+SET r9 3 r1
+COPY r5 r1
+s5:
+HALT

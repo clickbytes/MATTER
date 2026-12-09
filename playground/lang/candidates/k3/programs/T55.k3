@@ -1,0 +1,13 @@
+# T55: a claim switches sense when it keeps its premise's term
+atom EMPTY MASS LITERAL BYMETER POLE RUNNING
+node c1 term=EMPTY sense=LITERAL
+node c2 term=EMPTY sense=LITERAL from=c1
+node c3 term=EMPTY sense=BYMETER from=c2
+node c4 term=MASS sense=POLE from=c3
+node c5 term=MASS sense=RUNNING from=c4
+node c6 term=MASS sense=RUNNING from=c5
+flag switch_c2 = same(c2.term, c2.from.term) and not same(c2.sense, c2.from.sense)
+flag switch_c3 = same(c3.term, c3.from.term) and not same(c3.sense, c3.from.sense)
+flag switch_c4 = same(c4.term, c4.from.term) and not same(c4.sense, c4.from.sense)
+flag switch_c5 = same(c5.term, c5.from.term) and not same(c5.sense, c5.from.sense)
+flag switch_c6 = same(c6.term, c6.from.term) and not same(c6.sense, c6.from.sense)

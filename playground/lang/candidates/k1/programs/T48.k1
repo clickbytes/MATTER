@@ -1,0 +1,130 @@
+# T48: refuse EVIDENCE>SUPPORTED when SUPPORTED is reachable from EVIDENCE
+# Each node is a target in turn: the target is pre-marked, so a node whose mark is set reaches it.
+schema node { d0, d1, d2, mk }
+schema lst { item, nxt }
+out refuse_a_c, refuse_e_f, refuse_f_e, refuse_g_a, refuse_e_a
+let a = new
+let b = new
+let c = new
+let e = new
+let f = new
+let g = new
+a.d0 = b
+b.d0 = c
+c.d0 = a
+e.d0 = f
+g.d0 = e
+g.d1 = b
+let hd = null
+let cl = new
+cl.item = a
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = b
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = c
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = e
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = f
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = g
+cl.nxt = hd
+hd = cl
+let tcur = null
+let tt = null
+let cur = null
+let nd = null
+let sc = null
+let tc = null
+let ch = null
+tcur = hd
+T_loop:
+if tcur == null goto T_end
+tt = tcur.item
+cur = hd
+Z_loop:
+if cur == null goto Z_end
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto Z_loop
+Z_end:
+tt.mk = tt
+F_top:
+ch = null
+cur = hd
+F_loop:
+if cur == null goto F_end
+nd = cur.item
+sc = nd.d0
+tc = sc.mk
+if tc == null goto F_d1
+goto F_mark
+F_d1:
+sc = nd.d1
+tc = sc.mk
+if tc == null goto F_d2
+goto F_mark
+F_d2:
+sc = nd.d2
+tc = sc.mk
+if tc == null goto F_next
+F_mark:
+tc = nd.mk
+if tc == null goto F_set
+goto F_next
+F_set:
+nd.mk = nd
+ch = nd
+F_next:
+cur = cur.nxt
+goto F_loop
+F_end:
+if ch == null goto F_done
+goto F_top
+F_done:
+if tt == c goto P1y
+goto P1n
+P1y:
+tc = a.mk
+if tc == null goto P1n
+raise refuse_a_c
+P1n:
+if tt == f goto P2y
+goto P2n
+P2y:
+tc = e.mk
+if tc == null goto P2n
+raise refuse_e_f
+P2n:
+if tt == e goto P3y
+goto P3n
+P3y:
+tc = f.mk
+if tc == null goto P3n
+raise refuse_f_e
+P3n:
+if tt == a goto P4y
+goto P4n
+P4y:
+tc = g.mk
+if tc == null goto P4g
+raise refuse_g_a
+P4g:
+tc = e.mk
+if tc == null goto P4n
+raise refuse_e_a
+P4n:
+tcur = tcur.nxt
+goto T_loop
+T_end:

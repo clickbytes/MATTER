@@ -1,0 +1,109 @@
+# T59: results that rest on STD1, directly or through other results
+schema node { d0, d1, d2, mk }
+schema lst { item, nxt }
+out review_r1, review_r2, review_r3, review_r4, review_r5, review_r6
+atom STD1, STD2
+let r1 = new
+let r2 = new
+let r3 = new
+let r4 = new
+let r5 = new
+let r6 = new
+r1.d0 = STD1
+r2.d0 = STD2
+r3.d0 = r1
+r3.d1 = STD2
+r4.d0 = r3
+r5.d0 = r2
+r6.d0 = r4
+r6.d1 = r5
+let hd = null
+let cl = new
+cl.item = r1
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = r2
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = r3
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = r4
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = r5
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = r6
+cl.nxt = hd
+hd = cl
+let ch = null
+let cur = null
+let nd = null
+let sc = null
+let tc = null
+q1_top:
+ch = null
+cur = hd
+q1_loop:
+if cur == null goto q1_end
+nd = cur.item
+sc = nd.d0
+if sc == STD1 goto q1_mark
+tc = sc.mk
+if tc == null goto q1_d1
+goto q1_mark
+q1_d1:
+sc = nd.d1
+if sc == STD1 goto q1_mark
+tc = sc.mk
+if tc == null goto q1_d2
+goto q1_mark
+q1_d2:
+sc = nd.d2
+if sc == STD1 goto q1_mark
+tc = sc.mk
+if tc == null goto q1_next
+q1_mark:
+tc = nd.mk
+if tc == null goto q1_set
+goto q1_next
+q1_set:
+nd.mk = nd
+ch = nd
+q1_next:
+cur = cur.nxt
+goto q1_loop
+q1_end:
+if ch == null goto q1_done
+goto q1_top
+q1_done:
+tc = r1.mk
+if tc == null goto ck1
+raise review_r1
+ck1:
+tc = r2.mk
+if tc == null goto ck2
+raise review_r2
+ck2:
+tc = r3.mk
+if tc == null goto ck3
+raise review_r3
+ck3:
+tc = r4.mk
+if tc == null goto ck4
+raise review_r4
+ck4:
+tc = r5.mk
+if tc == null goto ck5
+raise review_r5
+ck5:
+tc = r6.mk
+if tc == null goto ck6
+raise review_r6
+ck6:

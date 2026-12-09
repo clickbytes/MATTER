@@ -1,0 +1,14 @@
+# T55: a claim and its premise use the same term in different senses
+atom EMPTY, MASS, LITERAL, BYMETER, POLE, RUNNING
+node c1 { term: EMPTY, sense: LITERAL }
+node c2 { term: EMPTY, sense: LITERAL, from: c1 }
+node c3 { term: EMPTY, sense: BYMETER, from: c2 }
+node c4 { term: MASS, sense: POLE, from: c3 }
+node c5 { term: MASS, sense: RUNNING, from: c4 }
+node c6 { term: MASS, sense: RUNNING, from: c5 }
+flag switch_c2, switch_c3, switch_c4, switch_c5, switch_c6
+if c2.term == c2.from.term and c2.sense != c2.from.sense { raise switch_c2 }
+if c3.term == c3.from.term and c3.sense != c3.from.sense { raise switch_c3 }
+if c4.term == c4.from.term and c4.sense != c4.from.sense { raise switch_c4 }
+if c5.term == c5.from.term and c5.sense != c5.from.sense { raise switch_c5 }
+if c6.term == c6.from.term and c6.sense != c6.from.sense { raise switch_c6 }

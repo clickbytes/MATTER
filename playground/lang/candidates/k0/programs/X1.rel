@@ -1,0 +1,56 @@
+; X1 in K0: walk the list from a0 (r1) along next (label 0), with cursor in r9.
+; on_N for N in a3 (r4), a6 (r7), z (r8) when met on the walk; last_N when N has no next.
+;! out on_a3 r11 0
+;! out on_a6 r11 1
+;! out on_z r11 2
+;! out last_a5 r11 3
+;! out last_a6 r12 0
+NEW r7          ; a6
+NEW r6          ; a5
+SET r6 0 r7     ; a5.next = a6
+NEW r5          ; a4
+SET r5 0 r6     ; a4.next = a5
+NEW r4          ; a3
+SET r4 0 r5     ; a3.next = a4
+NEW r3          ; a2
+SET r3 0 r4     ; a2.next = a3
+NEW r2          ; a1
+SET r2 0 r3     ; a1.next = a2
+NEW r1          ; a0
+SET r1 0 r2     ; a0.next = a1
+NEW r8          ; z
+NEW r11         ; RES1
+NEW r12         ; RES2
+COPY r9 r1      ; cursor = a0
+
+walk:
+JEQ r9 r4 on_a3
+JMP chk6
+on_a3:
+SET r11 0 r4
+chk6:
+JEQ r9 r7 on_a6
+JMP chkz
+on_a6:
+SET r11 1 r7
+chkz:
+JEQ r9 r8 on_z
+JMP nxt
+on_z:
+SET r11 2 r8
+nxt:
+GET r10 r9 0
+JEQ r10 r0 last
+COPY r9 r10
+JMP walk
+
+last:
+JEQ r9 r6 last_a5
+JEQ r9 r7 last_a6
+HALT
+last_a5:
+SET r11 3 r6
+HALT
+last_a6:
+SET r12 0 r7
+HALT

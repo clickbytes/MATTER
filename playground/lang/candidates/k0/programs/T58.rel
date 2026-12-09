@@ -1,0 +1,152 @@
+; T58 in K0: R_holds when the scope of reading R's null result and the asked scope have the same
+; db (label 0), rule (label 1) and date (label 2); N_shown_absent when the null result N is designed (label 1).
+; Scope nodes: sA (r7), sB (r8), sC (r9), sD (r10). Null results: n1 (r11), n2 (r12).
+; Readings are r1..r4 (null = label 0, asked = label 1). RES1 (r13), RES2 (r14).
+;! out r1_holds r13 0
+;! out r2_holds r13 1
+;! out r3_holds r13 2
+;! out r4_holds r13 3
+;! out n1_shown_absent r14 0
+;! out n2_shown_absent r14 1
+NEW r1          ; MEDLINE
+NEW r2          ; EMBASE
+NEW r3          ; RCT
+NEW r4          ; Y2024
+NEW r5          ; Y2020
+NEW r6          ; YES
+NEW r13         ; RES1
+NEW r14         ; RES2
+NEW r7          ; sA
+SET r7 0 r1     ; sA.db = MEDLINE
+SET r7 1 r3     ; sA.rule = RCT
+SET r7 2 r4     ; sA.date = Y2024
+NEW r8          ; sB
+SET r8 0 r1
+SET r8 1 r3
+SET r8 2 r4
+NEW r9          ; sC
+SET r9 0 r2     ; sC.db = EMBASE
+SET r9 1 r3
+SET r9 2 r4
+NEW r10         ; sD
+SET r10 0 r1
+SET r10 1 r3
+SET r10 2 r5    ; sD.date = Y2020
+NEW r11         ; n1
+SET r11 0 r7    ; n1.scope = sA
+NEW r12         ; n2
+SET r12 0 r7    ; n2.scope = sA
+SET r12 1 r6    ; n2.designed = YES
+
+; N_shown_absent
+GET r1 r11 1
+JEQ r1 r0 n1e
+SET r14 0 r11
+n1e:
+GET r1 r12 1
+JEQ r1 r0 n2e
+SET r14 1 r12
+n2e:
+
+; readings
+NEW r1          ; reading 1
+SET r1 0 r11    ; null -> n1
+SET r1 1 r8     ; asked sB
+NEW r2          ; reading 2
+SET r2 0 r11
+SET r2 1 r9     ; asked sC
+NEW r3          ; reading 3
+SET r3 0 r11
+SET r3 1 r10    ; asked sD
+NEW r4          ; reading 4
+SET r4 0 r12    ; null -> n2
+SET r4 1 r8     ; asked sB
+
+; reading 1 (label 0)
+GET r5 r1 0
+GET r6 r5 0
+GET r7 r1 1
+GET r8 r6 0
+GET r9 r7 0
+JEQ r8 r9 h1b
+JMP h1e
+h1b:
+GET r8 r6 1
+GET r9 r7 1
+JEQ r8 r9 h1c
+JMP h1e
+h1c:
+GET r8 r6 2
+GET r9 r7 2
+JEQ r8 r9 h1y
+JMP h1e
+h1y:
+SET r13 0 r1
+h1e:
+
+; reading 2 (label 1)
+GET r5 r2 0
+GET r6 r5 0
+GET r7 r2 1
+GET r8 r6 0
+GET r9 r7 0
+JEQ r8 r9 h2b
+JMP h2e
+h2b:
+GET r8 r6 1
+GET r9 r7 1
+JEQ r8 r9 h2c
+JMP h2e
+h2c:
+GET r8 r6 2
+GET r9 r7 2
+JEQ r8 r9 h2y
+JMP h2e
+h2y:
+SET r13 1 r2
+h2e:
+
+; reading 3 (label 2)
+GET r5 r3 0
+GET r6 r5 0
+GET r7 r3 1
+GET r8 r6 0
+GET r9 r7 0
+JEQ r8 r9 h3b
+JMP h3e
+h3b:
+GET r8 r6 1
+GET r9 r7 1
+JEQ r8 r9 h3c
+JMP h3e
+h3c:
+GET r8 r6 2
+GET r9 r7 2
+JEQ r8 r9 h3y
+JMP h3e
+h3y:
+SET r13 2 r3
+h3e:
+
+; reading 4 (label 3)
+GET r5 r4 0
+GET r6 r5 0
+GET r7 r4 1
+GET r8 r6 0
+GET r9 r7 0
+JEQ r8 r9 h4b
+JMP h4e
+h4b:
+GET r8 r6 1
+GET r9 r7 1
+JEQ r8 r9 h4c
+JMP h4e
+h4c:
+GET r8 r6 2
+GET r9 r7 2
+JEQ r8 r9 h4y
+JMP h4e
+h4y:
+SET r13 3 r4
+h4e:
+HALT

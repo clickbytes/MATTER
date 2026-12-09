@@ -1,0 +1,212 @@
+# X3: a pair with verdicts in frames S, S1, S2 (some unset): one frame, same, or depends
+schema pair { in_S, in_S1, in_S2 }
+out p1_depends, p1_same, p1_one_frame, p2_depends, p2_same, p2_one_frame, p3_depends, p3_same, p3_one_frame, p4_depends, p4_same, p4_one_frame
+atom YES, NO, BEFORE
+let p1 = new
+let p2 = new
+let p3 = new
+let p4 = new
+p1.in_S = YES
+p1.in_S1 = NO
+p2.in_S = BEFORE
+p2.in_S1 = BEFORE
+p2.in_S2 = BEFORE
+p3.in_S = BEFORE
+p4.in_S1 = NO
+p4.in_S2 = NO
+let rp = null
+let mu = null
+let dp = null
+let v = null
+# pair p1
+rp = null
+mu = null
+dp = null
+v = p1.in_S
+if v == null goto p1_na
+if rp == null goto p1_pa
+if v == rp goto p1_qa
+dp = v
+p1_qa:
+mu = v
+goto p1_na
+p1_pa:
+rp = v
+p1_na:
+v = p1.in_S1
+if v == null goto p1_nb
+if rp == null goto p1_pb
+if v == rp goto p1_qb
+dp = v
+p1_qb:
+mu = v
+goto p1_nb
+p1_pb:
+rp = v
+p1_nb:
+v = p1.in_S2
+if v == null goto p1_nc
+if rp == null goto p1_pc
+if v == rp goto p1_qc
+dp = v
+p1_qc:
+mu = v
+goto p1_nc
+p1_pc:
+rp = v
+p1_nc:
+if dp == null goto p1_g
+raise p1_depends
+goto p1_e
+p1_g:
+if rp == null goto p1_e
+if mu == null goto p1_o
+raise p1_same
+goto p1_e
+p1_o:
+raise p1_one_frame
+p1_e:
+# pair p2
+rp = null
+mu = null
+dp = null
+v = p2.in_S
+if v == null goto p2_na
+if rp == null goto p2_pa
+if v == rp goto p2_qa
+dp = v
+p2_qa:
+mu = v
+goto p2_na
+p2_pa:
+rp = v
+p2_na:
+v = p2.in_S1
+if v == null goto p2_nb
+if rp == null goto p2_pb
+if v == rp goto p2_qb
+dp = v
+p2_qb:
+mu = v
+goto p2_nb
+p2_pb:
+rp = v
+p2_nb:
+v = p2.in_S2
+if v == null goto p2_nc
+if rp == null goto p2_pc
+if v == rp goto p2_qc
+dp = v
+p2_qc:
+mu = v
+goto p2_nc
+p2_pc:
+rp = v
+p2_nc:
+if dp == null goto p2_g
+raise p2_depends
+goto p2_e
+p2_g:
+if rp == null goto p2_e
+if mu == null goto p2_o
+raise p2_same
+goto p2_e
+p2_o:
+raise p2_one_frame
+p2_e:
+# pair p3
+rp = null
+mu = null
+dp = null
+v = p3.in_S
+if v == null goto p3_na
+if rp == null goto p3_pa
+if v == rp goto p3_qa
+dp = v
+p3_qa:
+mu = v
+goto p3_na
+p3_pa:
+rp = v
+p3_na:
+v = p3.in_S1
+if v == null goto p3_nb
+if rp == null goto p3_pb
+if v == rp goto p3_qb
+dp = v
+p3_qb:
+mu = v
+goto p3_nb
+p3_pb:
+rp = v
+p3_nb:
+v = p3.in_S2
+if v == null goto p3_nc
+if rp == null goto p3_pc
+if v == rp goto p3_qc
+dp = v
+p3_qc:
+mu = v
+goto p3_nc
+p3_pc:
+rp = v
+p3_nc:
+if dp == null goto p3_g
+raise p3_depends
+goto p3_e
+p3_g:
+if rp == null goto p3_e
+if mu == null goto p3_o
+raise p3_same
+goto p3_e
+p3_o:
+raise p3_one_frame
+p3_e:
+# pair p4
+rp = null
+mu = null
+dp = null
+v = p4.in_S
+if v == null goto p4_na
+if rp == null goto p4_pa
+if v == rp goto p4_qa
+dp = v
+p4_qa:
+mu = v
+goto p4_na
+p4_pa:
+rp = v
+p4_na:
+v = p4.in_S1
+if v == null goto p4_nb
+if rp == null goto p4_pb
+if v == rp goto p4_qb
+dp = v
+p4_qb:
+mu = v
+goto p4_nb
+p4_pb:
+rp = v
+p4_nb:
+v = p4.in_S2
+if v == null goto p4_nc
+if rp == null goto p4_pc
+if v == rp goto p4_qc
+dp = v
+p4_qc:
+mu = v
+goto p4_nc
+p4_pc:
+rp = v
+p4_nc:
+if dp == null goto p4_g
+raise p4_depends
+goto p4_e
+p4_g:
+if rp == null goto p4_e
+if mu == null goto p4_o
+raise p4_same
+goto p4_e
+p4_o:
+raise p4_one_frame
+p4_e:

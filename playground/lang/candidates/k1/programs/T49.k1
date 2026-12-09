@@ -1,0 +1,245 @@
+# T49: does the measurement's object contain the claim's object (same / containing / mismatch)
+# Each claim: the measured object is pre-marked; an object whose mark is set reaches it along in.
+schema obj { in, mk }
+schema meas { on }
+schema claim { about, by }
+schema lst { item, nxt }
+out k1_same, k1_containing, k1_mismatch, k2_same, k2_containing, k2_mismatch, k3_same, k3_containing, k3_mismatch, k4_same, k4_containing, k4_mismatch
+let cell = new
+let tissue = new
+let organ = new
+let rock = new
+cell.in = tissue
+tissue.in = organ
+let m1 = new
+m1.on = cell
+let k1 = new
+k1.about = cell
+k1.by = m1
+let m2 = new
+m2.on = organ
+let k2 = new
+k2.about = cell
+k2.by = m2
+let k4 = new
+k4.about = tissue
+k4.by = m2
+let m3 = new
+m3.on = rock
+let k3 = new
+k3.about = cell
+k3.by = m3
+let hd = null
+let cl = new
+cl.item = cell
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = tissue
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = organ
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = rock
+cl.nxt = hd
+hd = cl
+let ch = null
+let cur = null
+let nd = null
+let sc = null
+let tc = null
+# claim k1
+cur = hd
+r1_loop:
+if cur == null goto r1_end
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto r1_loop
+r1_end:
+tc = k1.by
+sc = tc.on
+sc.mk = sc
+a1_top:
+ch = null
+cur = hd
+a1_loop:
+if cur == null goto a1_end
+nd = cur.item
+sc = nd.in
+tc = sc.mk
+if tc == null goto a1_next
+tc = nd.mk
+if tc == null goto a1_set
+goto a1_next
+a1_set:
+nd.mk = nd
+ch = nd
+a1_next:
+cur = cur.nxt
+goto a1_loop
+a1_end:
+if ch == null goto a1_done
+goto a1_top
+a1_done:
+tc = k1.about
+sc = k1.by
+sc = sc.on
+if tc == sc goto y1
+sc = tc.mk
+if sc == null goto n1
+raise k1_containing
+goto e1
+y1:
+raise k1_same
+goto e1
+n1:
+raise k1_mismatch
+e1:
+# claim k2
+cur = hd
+r2_loop:
+if cur == null goto r2_end
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto r2_loop
+r2_end:
+tc = k2.by
+sc = tc.on
+sc.mk = sc
+a2_top:
+ch = null
+cur = hd
+a2_loop:
+if cur == null goto a2_end
+nd = cur.item
+sc = nd.in
+tc = sc.mk
+if tc == null goto a2_next
+tc = nd.mk
+if tc == null goto a2_set
+goto a2_next
+a2_set:
+nd.mk = nd
+ch = nd
+a2_next:
+cur = cur.nxt
+goto a2_loop
+a2_end:
+if ch == null goto a2_done
+goto a2_top
+a2_done:
+tc = k2.about
+sc = k2.by
+sc = sc.on
+if tc == sc goto y2
+sc = tc.mk
+if sc == null goto n2
+raise k2_containing
+goto e2
+y2:
+raise k2_same
+goto e2
+n2:
+raise k2_mismatch
+e2:
+# claim k3
+cur = hd
+r3_loop:
+if cur == null goto r3_end
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto r3_loop
+r3_end:
+tc = k3.by
+sc = tc.on
+sc.mk = sc
+a3_top:
+ch = null
+cur = hd
+a3_loop:
+if cur == null goto a3_end
+nd = cur.item
+sc = nd.in
+tc = sc.mk
+if tc == null goto a3_next
+tc = nd.mk
+if tc == null goto a3_set
+goto a3_next
+a3_set:
+nd.mk = nd
+ch = nd
+a3_next:
+cur = cur.nxt
+goto a3_loop
+a3_end:
+if ch == null goto a3_done
+goto a3_top
+a3_done:
+tc = k3.about
+sc = k3.by
+sc = sc.on
+if tc == sc goto y3
+sc = tc.mk
+if sc == null goto n3
+raise k3_containing
+goto e3
+y3:
+raise k3_same
+goto e3
+n3:
+raise k3_mismatch
+e3:
+# claim k4
+cur = hd
+r4_loop:
+if cur == null goto r4_end
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto r4_loop
+r4_end:
+tc = k4.by
+sc = tc.on
+sc.mk = sc
+a4_top:
+ch = null
+cur = hd
+a4_loop:
+if cur == null goto a4_end
+nd = cur.item
+sc = nd.in
+tc = sc.mk
+if tc == null goto a4_next
+tc = nd.mk
+if tc == null goto a4_set
+goto a4_next
+a4_set:
+nd.mk = nd
+ch = nd
+a4_next:
+cur = cur.nxt
+goto a4_loop
+a4_end:
+if ch == null goto a4_done
+goto a4_top
+a4_done:
+tc = k4.about
+sc = k4.by
+sc = sc.on
+if tc == sc goto y4
+sc = tc.mk
+if sc == null goto n4
+raise k4_containing
+goto e4
+y4:
+raise k4_same
+goto e4
+n4:
+raise k4_mismatch
+e4:

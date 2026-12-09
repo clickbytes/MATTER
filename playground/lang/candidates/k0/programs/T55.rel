@@ -1,0 +1,104 @@
+; T55 in K0: switch_C when C and its premise (label 2) have the same term (label 0) but different senses (label 1).
+; RES1 (r13) holds switch_c2..c5, RES2 (r14) holds switch_c6.
+;! out switch_c2 r13 0
+;! out switch_c3 r13 1
+;! out switch_c4 r13 2
+;! out switch_c5 r13 3
+;! out switch_c6 r14 0
+NEW r1          ; EMPTY
+NEW r2          ; MASS
+NEW r3          ; LITERAL
+NEW r4          ; BYMETER
+NEW r5          ; POLE
+NEW r6          ; RUNNING
+NEW r7          ; c1
+SET r7 0 r1     ; c1.term = EMPTY
+SET r7 1 r3     ; c1.sense = LITERAL
+NEW r8          ; c2
+SET r8 0 r1
+SET r8 1 r3
+SET r8 2 r7     ; c2.from = c1
+NEW r9          ; c3
+SET r9 0 r1
+SET r9 1 r4
+SET r9 2 r8     ; c3.from = c2
+NEW r10         ; c4
+SET r10 0 r2
+SET r10 1 r5
+SET r10 2 r9    ; c4.from = c3
+NEW r11         ; c5
+SET r11 0 r2
+SET r11 1 r6
+SET r11 2 r10   ; c5.from = c4
+NEW r12         ; c6
+SET r12 0 r2
+SET r12 1 r6
+SET r12 2 r11   ; c6.from = c5
+NEW r13         ; RES1
+NEW r14         ; RES2
+
+; c2 (r8)
+GET r1 r8 2
+GET r2 r8 0
+GET r3 r1 0
+JEQ r2 r3 t2
+JMP e2
+t2:
+GET r2 r8 1
+GET r3 r1 1
+JEQ r2 r3 e2
+SET r13 0 r8
+e2:
+
+; c3 (r9)
+GET r1 r9 2
+GET r2 r9 0
+GET r3 r1 0
+JEQ r2 r3 t3
+JMP e3
+t3:
+GET r2 r9 1
+GET r3 r1 1
+JEQ r2 r3 e3
+SET r13 1 r9
+e3:
+
+; c4 (r10)
+GET r1 r10 2
+GET r2 r10 0
+GET r3 r1 0
+JEQ r2 r3 t4
+JMP e4
+t4:
+GET r2 r10 1
+GET r3 r1 1
+JEQ r2 r3 e4
+SET r13 2 r10
+e4:
+
+; c5 (r11)
+GET r1 r11 2
+GET r2 r11 0
+GET r3 r1 0
+JEQ r2 r3 t5
+JMP e5
+t5:
+GET r2 r11 1
+GET r3 r1 1
+JEQ r2 r3 e5
+SET r13 3 r11
+e5:
+
+; c6 (r12)
+GET r1 r12 2
+GET r2 r12 0
+GET r3 r1 0
+JEQ r2 r3 t6
+JMP e6
+t6:
+GET r2 r12 1
+GET r3 r1 1
+JEQ r2 r3 e6
+SET r14 0 r12
+e6:
+HALT

@@ -1,0 +1,26 @@
+# T51: two recorded lists compared position by position
+atom L2 L3 aMS defA defB m172 u1 v7
+node p0 value=m172 next=p1
+node p1 value=aMS next=p2
+node p2 value=L2 next=p3
+node p3 value=v7 next=p4
+node p4 value=defA next=p5
+node p5 value=u1
+node q0 value=m172 next=q1
+node q1 value=aMS next=q2
+node q2 value=L3 next=q3
+node q3 value=v7 next=q4
+node q4 value=defB next=q5
+node q5 value=u1
+flag differ_0 = not same(p0.value, q0.value)
+flag differ_1 = not same(p0.next.value, q0.next.value)
+flag differ_2 = not same(p0.next.next.value, q0.next.next.value)
+flag differ_3 = not same(p0.next.next.next.value, q0.next.next.next.value)
+flag differ_4 = not same(p0.next.next.next.next.value, q0.next.next.next.next.value)
+flag differ_5 = not same(p0.next.next.next.next.next.value, q0.next.next.next.next.next.value)
+flag first_0 = differ_0
+flag first_1 = differ_1 and not differ_0
+flag first_2 = differ_2 and not differ_0 and not differ_1
+flag first_3 = differ_3 and not differ_0 and not differ_1 and not differ_2
+flag first_4 = differ_4 and not differ_0 and not differ_1 and not differ_2 and not differ_3
+flag first_5 = differ_5 and not differ_0 and not differ_1 and not differ_2 and not differ_3 and not differ_4

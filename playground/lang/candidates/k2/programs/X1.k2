@@ -1,0 +1,19 @@
+# X1: walk the list from a0 (field: next)
+node a0 { next: a1 }
+node a1 { next: a2 }
+node a2 { next: a3 }
+node a3 { next: a4 }
+node a4 { next: a5 }
+node a5 { next: a6 }
+node a6 { }
+node z { }
+flag on_a3, on_a6, on_z, last_a5, last_a6
+walk(a0, next, c) {
+  if c == a3 { raise on_a3 }
+  if c == a6 { raise on_a6 }
+  if c == z { raise on_z }
+  if c.next == null {
+    if c == a5 { raise last_a5 }
+    if c == a6 { raise last_a6 }
+  }
+}

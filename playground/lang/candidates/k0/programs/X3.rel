@@ -1,0 +1,213 @@
+; X3 in K0: for pair P (node r4..r7) with verdicts in labels 0 (in_S), 1 (in_S1), 2 (in_S2).
+; Each pair of set verdicts is compared; a differing pair gives depends (label 0 of RES),
+; two or more set verdicts that all agree give same (label 1), exactly one set gives one_frame (label 2).
+; Scratch: r12, r13, r14 = verdicts A, B, C; r15 = some set verdict; r1 = a differing verdict.
+; RES for p1 is r8, p2 r9, p3 r10, p4 r11.
+;! out p1_depends r8 0
+;! out p1_same r8 1
+;! out p1_one_frame r8 2
+;! out p2_depends r9 0
+;! out p2_same r9 1
+;! out p2_one_frame r9 2
+;! out p3_depends r10 0
+;! out p3_same r10 1
+;! out p3_one_frame r10 2
+;! out p4_depends r11 0
+;! out p4_same r11 1
+;! out p4_one_frame r11 2
+NEW r1          ; YES
+NEW r2          ; NO
+NEW r3          ; BEFORE
+NEW r4          ; p1
+SET r4 0 r1     ; p1.in_S = YES
+SET r4 1 r2     ; p1.in_S1 = NO
+NEW r5          ; p2
+SET r5 0 r3     ; p2.in_S = BEFORE
+SET r5 1 r3     ; p2.in_S1 = BEFORE
+SET r5 2 r3     ; p2.in_S2 = BEFORE
+NEW r6          ; p3
+SET r6 0 r3     ; p3.in_S = BEFORE
+NEW r7          ; p4
+SET r7 1 r2     ; p4.in_S1 = NO
+SET r7 2 r2     ; p4.in_S2 = NO
+NEW r8          ; RES p1
+NEW r9          ; RES p2
+NEW r10         ; RES p3
+NEW r11         ; RES p4
+
+; p1 (r4), RES r8
+GET r12 r4 0
+GET r13 r4 1
+GET r14 r4 2
+COPY r15 r0
+COPY r1 r0
+JEQ r12 r0 a1ab
+JEQ r13 r0 a1ab
+COPY r15 r12
+JEQ r12 r13 a1ab
+COPY r1 r12
+a1ab:
+JEQ r12 r0 a1ac
+JEQ r14 r0 a1ac
+COPY r15 r12
+JEQ r12 r14 a1ac
+COPY r1 r12
+a1ac:
+JEQ r13 r0 a1bc
+JEQ r14 r0 a1bc
+COPY r15 r13
+JEQ r13 r14 a1bc
+COPY r1 r13
+a1bc:
+JEQ r1 r0 a1nm
+SET r8 0 r4
+JMP a1e
+a1nm:
+JEQ r15 r0 a1np
+SET r8 1 r4
+JMP a1e
+a1np:
+JEQ r12 r0 a1b
+SET r8 2 r4
+JMP a1e
+a1b:
+JEQ r13 r0 a1c
+SET r8 2 r4
+JMP a1e
+a1c:
+JEQ r14 r0 a1e
+SET r8 2 r4
+a1e:
+
+; p2 (r5), RES r9
+GET r12 r5 0
+GET r13 r5 1
+GET r14 r5 2
+COPY r15 r0
+COPY r1 r0
+JEQ r12 r0 a2ab
+JEQ r13 r0 a2ab
+COPY r15 r12
+JEQ r12 r13 a2ab
+COPY r1 r12
+a2ab:
+JEQ r12 r0 a2ac
+JEQ r14 r0 a2ac
+COPY r15 r12
+JEQ r12 r14 a2ac
+COPY r1 r12
+a2ac:
+JEQ r13 r0 a2bc
+JEQ r14 r0 a2bc
+COPY r15 r13
+JEQ r13 r14 a2bc
+COPY r1 r13
+a2bc:
+JEQ r1 r0 a2nm
+SET r9 0 r5
+JMP a2e
+a2nm:
+JEQ r15 r0 a2np
+SET r9 1 r5
+JMP a2e
+a2np:
+JEQ r12 r0 a2b
+SET r9 2 r5
+JMP a2e
+a2b:
+JEQ r13 r0 a2c
+SET r9 2 r5
+JMP a2e
+a2c:
+JEQ r14 r0 a2e
+SET r9 2 r5
+a2e:
+
+; p3 (r6), RES r10
+GET r12 r6 0
+GET r13 r6 1
+GET r14 r6 2
+COPY r15 r0
+COPY r1 r0
+JEQ r12 r0 a3ab
+JEQ r13 r0 a3ab
+COPY r15 r12
+JEQ r12 r13 a3ab
+COPY r1 r12
+a3ab:
+JEQ r12 r0 a3ac
+JEQ r14 r0 a3ac
+COPY r15 r12
+JEQ r12 r14 a3ac
+COPY r1 r12
+a3ac:
+JEQ r13 r0 a3bc
+JEQ r14 r0 a3bc
+COPY r15 r13
+JEQ r13 r14 a3bc
+COPY r1 r13
+a3bc:
+JEQ r1 r0 a3nm
+SET r10 0 r6
+JMP a3e
+a3nm:
+JEQ r15 r0 a3np
+SET r10 1 r6
+JMP a3e
+a3np:
+JEQ r12 r0 a3b
+SET r10 2 r6
+JMP a3e
+a3b:
+JEQ r13 r0 a3c
+SET r10 2 r6
+JMP a3e
+a3c:
+JEQ r14 r0 a3e
+SET r10 2 r6
+a3e:
+
+; p4 (r7), RES r11
+GET r12 r7 0
+GET r13 r7 1
+GET r14 r7 2
+COPY r15 r0
+COPY r1 r0
+JEQ r12 r0 a4ab
+JEQ r13 r0 a4ab
+COPY r15 r12
+JEQ r12 r13 a4ab
+COPY r1 r12
+a4ab:
+JEQ r12 r0 a4ac
+JEQ r14 r0 a4ac
+COPY r15 r12
+JEQ r12 r14 a4ac
+COPY r1 r12
+a4ac:
+JEQ r13 r0 a4bc
+JEQ r14 r0 a4bc
+COPY r15 r13
+JEQ r13 r14 a4bc
+COPY r1 r13
+a4bc:
+JEQ r1 r0 a4nm
+SET r11 0 r7
+JMP a4e
+a4nm:
+JEQ r15 r0 a4np
+SET r11 1 r7
+JMP a4e
+a4np:
+JEQ r12 r0 a4b
+SET r11 2 r7
+JMP a4e
+a4b:
+JEQ r13 r0 a4c
+SET r11 2 r7
+JMP a4e
+a4c:
+JEQ r14 r0 a4e
+SET r11 2 r7
+a4e:
+HALT

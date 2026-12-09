@@ -1,0 +1,29 @@
+# T58 (the task names seven fields; K2 allows four, so the aliases are:
+# db (scope) and asked (reading) share d0; rule is d1; date (scope) and designed (null result) share d2;
+# scope (null result) and null (reading) share d3)
+atom MEDLINE, EMBASE, RCT, Y2024, Y2020, YES
+node sA { d0: MEDLINE, d1: RCT, d2: Y2024 }
+node sB { d0: MEDLINE, d1: RCT, d2: Y2024 }
+node sC { d0: EMBASE, d1: RCT, d2: Y2024 }
+node sD { d0: MEDLINE, d1: RCT, d2: Y2020 }
+node n1 { d3: sA }
+node n2 { d3: sA, d2: YES }
+node r1 { d3: n1, d0: sB }
+node r2 { d3: n1, d0: sC }
+node r3 { d3: n1, d0: sD }
+node r4 { d3: n2, d0: sB }
+flag r1_holds, r2_holds, r3_holds, r4_holds, n1_shown_absent, n2_shown_absent
+sc = r1.d3.d3
+ak = r1.d0
+if sc.d0 == ak.d0 and sc.d1 == ak.d1 and sc.d2 == ak.d2 { raise r1_holds }
+sc = r2.d3.d3
+ak = r2.d0
+if sc.d0 == ak.d0 and sc.d1 == ak.d1 and sc.d2 == ak.d2 { raise r2_holds }
+sc = r3.d3.d3
+ak = r3.d0
+if sc.d0 == ak.d0 and sc.d1 == ak.d1 and sc.d2 == ak.d2 { raise r3_holds }
+sc = r4.d3.d3
+ak = r4.d0
+if sc.d0 == ak.d0 and sc.d1 == ak.d1 and sc.d2 == ak.d2 { raise r4_holds }
+if n1.d2 != null { raise n1_shown_absent }
+if n2.d2 != null { raise n2_shown_absent }

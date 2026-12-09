@@ -1,0 +1,128 @@
+# T51: two recorded lists of six cells; flag the positions where the values differ, and the first one
+schema cell { value, next }
+out differ_0, differ_1, differ_2, differ_3, differ_4, differ_5, first_0, first_1, first_2, first_3, first_4, first_5
+atom u1
+let pc = new
+pc.value = u1
+let ph = pc
+let qc = new
+qc.value = u1
+let qh = qc
+atom defA, defB
+pc = new
+pc.value = defA
+pc.next = ph
+ph = pc
+qc = new
+qc.value = defB
+qc.next = qh
+qh = qc
+atom v7
+pc = new
+pc.value = v7
+pc.next = ph
+ph = pc
+qc = new
+qc.value = v7
+qc.next = qh
+qh = qc
+atom L2, L3
+pc = new
+pc.value = L2
+pc.next = ph
+ph = pc
+qc = new
+qc.value = L3
+qc.next = qh
+qh = qc
+atom aMS
+pc = new
+pc.value = aMS
+pc.next = ph
+ph = pc
+qc = new
+qc.value = aMS
+qc.next = qh
+qh = qc
+atom m172
+pc = new
+pc.value = m172
+pc.next = ph
+ph = pc
+qc = new
+qc.value = m172
+qc.next = qh
+qh = qc
+let va = null
+let vb = null
+let seen = null
+va = ph.value
+vb = qh.value
+if va == vb goto e0
+raise differ_0
+if seen == null goto f0
+goto e0
+f0:
+raise first_0
+seen = va
+e0:
+ph = ph.next
+qh = qh.next
+va = ph.value
+vb = qh.value
+if va == vb goto e1
+raise differ_1
+if seen == null goto f1
+goto e1
+f1:
+raise first_1
+seen = va
+e1:
+ph = ph.next
+qh = qh.next
+va = ph.value
+vb = qh.value
+if va == vb goto e2
+raise differ_2
+if seen == null goto f2
+goto e2
+f2:
+raise first_2
+seen = va
+e2:
+ph = ph.next
+qh = qh.next
+va = ph.value
+vb = qh.value
+if va == vb goto e3
+raise differ_3
+if seen == null goto f3
+goto e3
+f3:
+raise first_3
+seen = va
+e3:
+ph = ph.next
+qh = qh.next
+va = ph.value
+vb = qh.value
+if va == vb goto e4
+raise differ_4
+if seen == null goto f4
+goto e4
+f4:
+raise first_4
+seen = va
+e4:
+ph = ph.next
+qh = qh.next
+va = ph.value
+vb = qh.value
+if va == vb goto e5
+raise differ_5
+if seen == null goto f5
+goto e5
+f5:
+raise first_5
+seen = va
+e5:

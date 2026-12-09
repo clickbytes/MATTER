@@ -1,0 +1,132 @@
+; T45 in K0: stale_N when F is reachable from N by one or more steps along d0, d1, d2.
+; Label 3 of a node is its mark: the target F once the node reaches F.
+;! out stale_s1 r3 3
+;! out stale_s2 r4 3
+;! out stale_s3 r5 3
+;! out stale_s4 r6 3
+;! out stale_s5 r7 3
+NEW r1          ; F
+NEW r2          ; G
+NEW r3          ; s1
+NEW r4          ; s2
+NEW r5          ; s3
+NEW r6          ; s4
+NEW r7          ; s5
+SET r3 0 r1     ; s1.d0 = F
+SET r4 0 r3     ; s2.d0 = s1
+SET r6 0 r4     ; s4.d0 = s2
+SET r6 1 r2     ; s4.d1 = G
+SET r7 0 r2     ; s5.d0 = G
+
+pass:
+COPY r10 r0
+
+; s1
+GET r9 r3 3
+JEQ r9 r1 s1_end
+GET r8 r3 0
+JEQ r8 r1 s1_set
+GET r9 r8 3
+JEQ r9 r1 s1_set
+GET r8 r3 1
+JEQ r8 r1 s1_set
+GET r9 r8 3
+JEQ r9 r1 s1_set
+GET r8 r3 2
+JEQ r8 r1 s1_set
+GET r9 r8 3
+JEQ r9 r1 s1_set
+JMP s1_end
+s1_set:
+SET r3 3 r1
+COPY r10 r1
+s1_end:
+
+; s2
+GET r9 r4 3
+JEQ r9 r1 s2_end
+GET r8 r4 0
+JEQ r8 r1 s2_set
+GET r9 r8 3
+JEQ r9 r1 s2_set
+GET r8 r4 1
+JEQ r8 r1 s2_set
+GET r9 r8 3
+JEQ r9 r1 s2_set
+GET r8 r4 2
+JEQ r8 r1 s2_set
+GET r9 r8 3
+JEQ r9 r1 s2_set
+JMP s2_end
+s2_set:
+SET r4 3 r1
+COPY r10 r1
+s2_end:
+
+; s3
+GET r9 r5 3
+JEQ r9 r1 s3_end
+GET r8 r5 0
+JEQ r8 r1 s3_set
+GET r9 r8 3
+JEQ r9 r1 s3_set
+GET r8 r5 1
+JEQ r8 r1 s3_set
+GET r9 r8 3
+JEQ r9 r1 s3_set
+GET r8 r5 2
+JEQ r8 r1 s3_set
+GET r9 r8 3
+JEQ r9 r1 s3_set
+JMP s3_end
+s3_set:
+SET r5 3 r1
+COPY r10 r1
+s3_end:
+
+; s4
+GET r9 r6 3
+JEQ r9 r1 s4_end
+GET r8 r6 0
+JEQ r8 r1 s4_set
+GET r9 r8 3
+JEQ r9 r1 s4_set
+GET r8 r6 1
+JEQ r8 r1 s4_set
+GET r9 r8 3
+JEQ r9 r1 s4_set
+GET r8 r6 2
+JEQ r8 r1 s4_set
+GET r9 r8 3
+JEQ r9 r1 s4_set
+JMP s4_end
+s4_set:
+SET r6 3 r1
+COPY r10 r1
+s4_end:
+
+; s5
+GET r9 r7 3
+JEQ r9 r1 s5_end
+GET r8 r7 0
+JEQ r8 r1 s5_set
+GET r9 r8 3
+JEQ r9 r1 s5_set
+GET r8 r7 1
+JEQ r8 r1 s5_set
+GET r9 r8 3
+JEQ r9 r1 s5_set
+GET r8 r7 2
+JEQ r8 r1 s5_set
+GET r9 r8 3
+JEQ r9 r1 s5_set
+JMP s5_end
+s5_set:
+SET r7 3 r1
+COPY r10 r1
+s5_end:
+
+JEQ r10 r0 fixed
+JMP pass
+fixed:
+HALT

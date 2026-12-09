@@ -1,0 +1,287 @@
+; X2 in K0: V_on_C when C is reachable from V by one or more steps along d0, d1, d2 (the data has a cycle w1 <-> w2).
+; The fixpoint runs once per target (in r11): FS, FS1, FS2, FS3, U. Label 3 of a node holds the target
+; it has been found to reach. The targets are read from the data (label 1 of w1, w2, u4, u2, u1).
+; RES1 (r8), RES2 (r9), RES3 (r10).
+;! out u5_on_FS r8 0
+;! out u5_on_FS1 r8 1
+;! out u5_on_FS2 r8 2
+;! out u5_on_FS3 r8 3
+;! out u5_on_U r9 0
+;! out w1_on_FS r9 1
+;! out w1_on_FS1 r9 2
+;! out w1_on_FS2 r9 3
+;! out w1_on_FS3 r10 0
+;! out w1_on_U r10 1
+NEW r11         ; FS
+NEW r12         ; FS1
+NEW r13         ; FS2
+NEW r14         ; FS3
+NEW r15         ; U
+NEW r1          ; u1
+NEW r2          ; u2
+NEW r3          ; u3
+NEW r4          ; u4
+NEW r5          ; u5
+NEW r6          ; w1
+NEW r7          ; w2
+NEW r8          ; RES1
+NEW r9          ; RES2
+NEW r10         ; RES3
+SET r1 0 r12    ; u1.d0 = FS1
+SET r1 1 r15    ; u1.d1 = U
+SET r2 0 r1     ; u2.d0 = u1
+SET r2 1 r14    ; u2.d1 = FS3
+SET r3 0 r2     ; u3.d0 = u2
+SET r3 1 r15    ; u3.d1 = U
+SET r4 0 r3     ; u4.d0 = u3
+SET r4 1 r13    ; u4.d1 = FS2
+SET r5 0 r4     ; u5.d0 = u4
+SET r6 0 r7     ; w1.d0 = w2
+SET r6 1 r11    ; w1.d1 = FS
+SET r7 0 r6     ; w2.d0 = w1
+SET r7 1 r12    ; w2.d1 = FS1
+GET r11 r6 1    ; first target: FS (w1.d1)
+
+pass:
+COPY r14 r0
+
+; u1
+GET r13 r1 3
+JEQ r13 r11 u1_end
+GET r12 r1 0
+JEQ r12 r11 u1_set
+GET r13 r12 3
+JEQ r13 r11 u1_set
+GET r12 r1 1
+JEQ r12 r11 u1_set
+GET r13 r12 3
+JEQ r13 r11 u1_set
+GET r12 r1 2
+JEQ r12 r11 u1_set
+GET r13 r12 3
+JEQ r13 r11 u1_set
+JMP u1_end
+u1_set:
+SET r1 3 r11
+COPY r14 r11
+u1_end:
+
+; u2
+GET r13 r2 3
+JEQ r13 r11 u2_end
+GET r12 r2 0
+JEQ r12 r11 u2_set
+GET r13 r12 3
+JEQ r13 r11 u2_set
+GET r12 r2 1
+JEQ r12 r11 u2_set
+GET r13 r12 3
+JEQ r13 r11 u2_set
+GET r12 r2 2
+JEQ r12 r11 u2_set
+GET r13 r12 3
+JEQ r13 r11 u2_set
+JMP u2_end
+u2_set:
+SET r2 3 r11
+COPY r14 r11
+u2_end:
+
+; u3
+GET r13 r3 3
+JEQ r13 r11 u3_end
+GET r12 r3 0
+JEQ r12 r11 u3_set
+GET r13 r12 3
+JEQ r13 r11 u3_set
+GET r12 r3 1
+JEQ r12 r11 u3_set
+GET r13 r12 3
+JEQ r13 r11 u3_set
+GET r12 r3 2
+JEQ r12 r11 u3_set
+GET r13 r12 3
+JEQ r13 r11 u3_set
+JMP u3_end
+u3_set:
+SET r3 3 r11
+COPY r14 r11
+u3_end:
+
+; u4
+GET r13 r4 3
+JEQ r13 r11 u4_end
+GET r12 r4 0
+JEQ r12 r11 u4_set
+GET r13 r12 3
+JEQ r13 r11 u4_set
+GET r12 r4 1
+JEQ r12 r11 u4_set
+GET r13 r12 3
+JEQ r13 r11 u4_set
+GET r12 r4 2
+JEQ r12 r11 u4_set
+GET r13 r12 3
+JEQ r13 r11 u4_set
+JMP u4_end
+u4_set:
+SET r4 3 r11
+COPY r14 r11
+u4_end:
+
+; u5
+GET r13 r5 3
+JEQ r13 r11 u5_end
+GET r12 r5 0
+JEQ r12 r11 u5_set
+GET r13 r12 3
+JEQ r13 r11 u5_set
+GET r12 r5 1
+JEQ r12 r11 u5_set
+GET r13 r12 3
+JEQ r13 r11 u5_set
+GET r12 r5 2
+JEQ r12 r11 u5_set
+GET r13 r12 3
+JEQ r13 r11 u5_set
+JMP u5_end
+u5_set:
+SET r5 3 r11
+COPY r14 r11
+u5_end:
+
+; w1
+GET r13 r6 3
+JEQ r13 r11 w1_end
+GET r12 r6 0
+JEQ r12 r11 w1_set
+GET r13 r12 3
+JEQ r13 r11 w1_set
+GET r12 r6 1
+JEQ r12 r11 w1_set
+GET r13 r12 3
+JEQ r13 r11 w1_set
+GET r12 r6 2
+JEQ r12 r11 w1_set
+GET r13 r12 3
+JEQ r13 r11 w1_set
+JMP w1_end
+w1_set:
+SET r6 3 r11
+COPY r14 r11
+w1_end:
+
+; w2
+GET r13 r7 3
+JEQ r13 r11 w2_end
+GET r12 r7 0
+JEQ r12 r11 w2_set
+GET r13 r12 3
+JEQ r13 r11 w2_set
+GET r12 r7 1
+JEQ r12 r11 w2_set
+GET r13 r12 3
+JEQ r13 r11 w2_set
+GET r12 r7 2
+JEQ r12 r11 w2_set
+GET r13 r12 3
+JEQ r13 r11 w2_set
+JMP w2_end
+w2_set:
+SET r7 3 r11
+COPY r14 r11
+w2_end:
+
+JEQ r14 r0 fixed
+JMP pass
+
+fixed:
+; the target is FS?
+GET r15 r6 1
+JEQ r11 r15 stFS
+GET r15 r7 1
+JEQ r11 r15 stFS1
+GET r15 r4 1
+JEQ r11 r15 stFS2
+GET r15 r2 1
+JEQ r11 r15 stFS3
+JMP stU
+
+stFS:
+GET r15 r5 3
+JEQ r15 r11 a1
+JMP a1e
+a1:
+SET r8 0 r5
+a1e:
+GET r15 r6 3
+JEQ r15 r11 a2
+JMP a2e
+a2:
+SET r9 1 r6
+a2e:
+GET r11 r7 1
+JMP pass
+
+stFS1:
+GET r15 r5 3
+JEQ r15 r11 b1
+JMP b1e
+b1:
+SET r8 1 r5
+b1e:
+GET r15 r6 3
+JEQ r15 r11 b2
+JMP b2e
+b2:
+SET r9 2 r6
+b2e:
+GET r11 r4 1
+JMP pass
+
+stFS2:
+GET r15 r5 3
+JEQ r15 r11 c1
+JMP c1e
+c1:
+SET r8 2 r5
+c1e:
+GET r15 r6 3
+JEQ r15 r11 c2
+JMP c2e
+c2:
+SET r9 3 r6
+c2e:
+GET r11 r2 1
+JMP pass
+
+stFS3:
+GET r15 r5 3
+JEQ r15 r11 d1
+JMP d1e
+d1:
+SET r8 3 r5
+d1e:
+GET r15 r6 3
+JEQ r15 r11 d2
+JMP d2e
+d2:
+SET r10 0 r6
+d2e:
+GET r11 r1 1
+JMP pass
+
+stU:
+GET r15 r5 3
+JEQ r15 r11 e1
+JMP e1e
+e1:
+SET r9 0 r5
+e1e:
+GET r15 r6 3
+JEQ r15 r11 e2
+JMP e2e
+e2:
+SET r10 1 r6
+e2e:
+HALT

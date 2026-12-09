@@ -1,0 +1,127 @@
+; T49 in K0: for claim K (about A, by measurement M, M on O):
+; K_same when O is A; K_containing when O is reached from A by one or more in-steps; K_mismatch otherwise.
+; Results go to RES1 (r12), RES2 (r13), RES3 (r14).
+;! out k1_same r12 0
+;! out k1_containing r12 1
+;! out k1_mismatch r12 2
+;! out k2_same r12 3
+;! out k2_containing r13 0
+;! out k2_mismatch r13 1
+;! out k3_same r13 2
+;! out k3_containing r13 3
+;! out k3_mismatch r14 0
+;! out k4_same r14 1
+;! out k4_containing r14 2
+;! out k4_mismatch r14 3
+NEW r1          ; organ
+NEW r2          ; tissue
+SET r2 0 r1     ; tissue.in = organ
+NEW r3          ; cell
+SET r3 0 r2     ; cell.in = tissue
+NEW r4          ; rock
+NEW r5          ; m1
+SET r5 0 r3     ; m1.on = cell
+NEW r6          ; m2
+SET r6 0 r1     ; m2.on = organ
+NEW r7          ; m3
+SET r7 0 r4     ; m3.on = rock
+NEW r8          ; k1
+SET r8 0 r3     ; k1.about = cell
+SET r8 1 r5     ; k1.by = m1
+NEW r9          ; k2
+SET r9 0 r3     ; k2.about = cell
+SET r9 1 r6     ; k2.by = m2
+NEW r10         ; k3
+SET r10 0 r3    ; k3.about = cell
+SET r10 1 r7    ; k3.by = m3
+NEW r11         ; k4
+SET r11 0 r2    ; k4.about = tissue
+SET r11 1 r6    ; k4.by = m2
+NEW r12         ; RES1
+NEW r13         ; RES2
+NEW r14         ; RES3
+
+; k1 (r8)
+GET r1 r8 0
+GET r2 r8 1
+GET r2 r2 0
+JEQ r2 r1 a1s
+GET r3 r1 0
+a1w:
+JEQ r3 r0 a1m
+JEQ r3 r2 a1c
+GET r3 r3 0
+JMP a1w
+a1s:
+SET r12 0 r1
+JMP a1e
+a1c:
+SET r12 1 r1
+JMP a1e
+a1m:
+SET r12 2 r1
+a1e:
+
+; k2 (r9)
+GET r1 r9 0
+GET r2 r9 1
+GET r2 r2 0
+JEQ r2 r1 a2s
+GET r3 r1 0
+a2w:
+JEQ r3 r0 a2m
+JEQ r3 r2 a2c
+GET r3 r3 0
+JMP a2w
+a2s:
+SET r12 3 r1
+JMP a2e
+a2c:
+SET r13 0 r1
+JMP a2e
+a2m:
+SET r13 1 r1
+a2e:
+
+; k3 (r10)
+GET r1 r10 0
+GET r2 r10 1
+GET r2 r2 0
+JEQ r2 r1 a3s
+GET r3 r1 0
+a3w:
+JEQ r3 r0 a3m
+JEQ r3 r2 a3c
+GET r3 r3 0
+JMP a3w
+a3s:
+SET r13 2 r1
+JMP a3e
+a3c:
+SET r13 3 r1
+JMP a3e
+a3m:
+SET r14 0 r1
+a3e:
+
+; k4 (r11)
+GET r1 r11 0
+GET r2 r11 1
+GET r2 r2 0
+JEQ r2 r1 a4s
+GET r3 r1 0
+a4w:
+JEQ r3 r0 a4m
+JEQ r3 r2 a4c
+GET r3 r3 0
+JMP a4w
+a4s:
+SET r14 1 r1
+JMP a4e
+a4c:
+SET r14 2 r1
+JMP a4e
+a4m:
+SET r14 3 r1
+a4e:
+HALT

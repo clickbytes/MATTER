@@ -1,0 +1,107 @@
+# T54: claims that rest on the failed gate GATE (directly or through other claims)
+schema node { d0, d1, d2, mk }
+schema lst { item, nxt }
+out conditional_k1, conditional_k2, conditional_k3, conditional_k4, conditional_k5, conditional_k6
+atom GATE, FIT
+let k1 = new
+let k2 = new
+let k3 = new
+let k4 = new
+let k5 = new
+let k6 = new
+k1.d0 = GATE
+k2.d0 = FIT
+k3.d0 = k1
+k3.d1 = k2
+k4.d0 = k2
+k5.d0 = k3
+let hd = null
+let cl = new
+cl.item = k1
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = k2
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = k3
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = k4
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = k5
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = k6
+cl.nxt = hd
+hd = cl
+let ch = null
+let cur = null
+let nd = null
+let sc = null
+let tc = null
+q1_top:
+ch = null
+cur = hd
+q1_loop:
+if cur == null goto q1_end
+nd = cur.item
+sc = nd.d0
+if sc == GATE goto q1_mark
+tc = sc.mk
+if tc == null goto q1_d1
+goto q1_mark
+q1_d1:
+sc = nd.d1
+if sc == GATE goto q1_mark
+tc = sc.mk
+if tc == null goto q1_d2
+goto q1_mark
+q1_d2:
+sc = nd.d2
+if sc == GATE goto q1_mark
+tc = sc.mk
+if tc == null goto q1_next
+q1_mark:
+tc = nd.mk
+if tc == null goto q1_set
+goto q1_next
+q1_set:
+nd.mk = nd
+ch = nd
+q1_next:
+cur = cur.nxt
+goto q1_loop
+q1_end:
+if ch == null goto q1_done
+goto q1_top
+q1_done:
+tc = k1.mk
+if tc == null goto ck1
+raise conditional_k1
+ck1:
+tc = k2.mk
+if tc == null goto ck2
+raise conditional_k2
+ck2:
+tc = k3.mk
+if tc == null goto ck3
+raise conditional_k3
+ck3:
+tc = k4.mk
+if tc == null goto ck4
+raise conditional_k4
+ck4:
+tc = k5.mk
+if tc == null goto ck5
+raise conditional_k5
+ck5:
+tc = k6.mk
+if tc == null goto ck6
+raise conditional_k6
+ck6:

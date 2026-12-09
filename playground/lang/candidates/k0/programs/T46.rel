@@ -1,0 +1,196 @@
+; T46 in K0: V_on_C when C is reachable from V by one or more steps along d0, d1, d2.
+; The fixpoint runs once per convention (target in r13); label 3 of a node holds the target
+; it has been found to reach. The results are copied into RES1 (C1) and RES2 (C2).
+;! out v2_on_C1 r11 0
+;! out v3_on_C1 r11 1
+;! out v4_on_C1 r11 2
+;! out v5_on_C1 r11 3
+;! out v2_on_C2 r12 0
+;! out v3_on_C2 r12 1
+;! out v4_on_C2 r12 2
+;! out v5_on_C2 r12 3
+NEW r1          ; C1
+NEW r2          ; C2
+NEW r3          ; v1
+NEW r4          ; v2
+NEW r5          ; v3
+NEW r6          ; v4
+NEW r7          ; v5
+NEW r11         ; RES1 (conventions C1)
+NEW r12         ; RES2 (conventions C2)
+SET r3 0 r1     ; v1.d0 = C1
+SET r3 1 r2     ; v1.d1 = C2
+SET r4 0 r3     ; v2.d0 = v1
+SET r5 0 r4     ; v3.d0 = v2
+SET r5 1 r6     ; v3.d1 = v4
+SET r7 0 r2     ; v5.d0 = C2
+COPY r13 r1     ; first target: C1
+
+pass:
+COPY r10 r0
+
+; v1
+GET r9 r3 3
+JEQ r9 r13 v1_end
+GET r8 r3 0
+JEQ r8 r13 v1_set
+GET r9 r8 3
+JEQ r9 r13 v1_set
+GET r8 r3 1
+JEQ r8 r13 v1_set
+GET r9 r8 3
+JEQ r9 r13 v1_set
+GET r8 r3 2
+JEQ r8 r13 v1_set
+GET r9 r8 3
+JEQ r9 r13 v1_set
+JMP v1_end
+v1_set:
+SET r3 3 r13
+COPY r10 r13
+v1_end:
+
+; v2
+GET r9 r4 3
+JEQ r9 r13 v2_end
+GET r8 r4 0
+JEQ r8 r13 v2_set
+GET r9 r8 3
+JEQ r9 r13 v2_set
+GET r8 r4 1
+JEQ r8 r13 v2_set
+GET r9 r8 3
+JEQ r9 r13 v2_set
+GET r8 r4 2
+JEQ r8 r13 v2_set
+GET r9 r8 3
+JEQ r9 r13 v2_set
+JMP v2_end
+v2_set:
+SET r4 3 r13
+COPY r10 r13
+v2_end:
+
+; v3
+GET r9 r5 3
+JEQ r9 r13 v3_end
+GET r8 r5 0
+JEQ r8 r13 v3_set
+GET r9 r8 3
+JEQ r9 r13 v3_set
+GET r8 r5 1
+JEQ r8 r13 v3_set
+GET r9 r8 3
+JEQ r9 r13 v3_set
+GET r8 r5 2
+JEQ r8 r13 v3_set
+GET r9 r8 3
+JEQ r9 r13 v3_set
+JMP v3_end
+v3_set:
+SET r5 3 r13
+COPY r10 r13
+v3_end:
+
+; v4
+GET r9 r6 3
+JEQ r9 r13 v4_end
+GET r8 r6 0
+JEQ r8 r13 v4_set
+GET r9 r8 3
+JEQ r9 r13 v4_set
+GET r8 r6 1
+JEQ r8 r13 v4_set
+GET r9 r8 3
+JEQ r9 r13 v4_set
+GET r8 r6 2
+JEQ r8 r13 v4_set
+GET r9 r8 3
+JEQ r9 r13 v4_set
+JMP v4_end
+v4_set:
+SET r6 3 r13
+COPY r10 r13
+v4_end:
+
+; v5
+GET r9 r7 3
+JEQ r9 r13 v5_end
+GET r8 r7 0
+JEQ r8 r13 v5_set
+GET r9 r8 3
+JEQ r9 r13 v5_set
+GET r8 r7 1
+JEQ r8 r13 v5_set
+GET r9 r8 3
+JEQ r9 r13 v5_set
+GET r8 r7 2
+JEQ r8 r13 v5_set
+GET r9 r8 3
+JEQ r9 r13 v5_set
+JMP v5_end
+v5_set:
+SET r7 3 r13
+COPY r10 r13
+v5_end:
+
+JEQ r10 r0 fixed
+JMP pass
+
+fixed:
+JEQ r13 r2 second
+; store the C1 run into RES1
+GET r9 r4 3
+JEQ r9 r13 st1
+JMP st1e
+st1:
+SET r11 0 r4
+st1e:
+GET r9 r5 3
+JEQ r9 r13 st2
+JMP st2e
+st2:
+SET r11 1 r5
+st2e:
+GET r9 r6 3
+JEQ r9 r13 st3
+JMP st3e
+st3:
+SET r11 2 r6
+st3e:
+GET r9 r7 3
+JEQ r9 r13 st4
+JMP st4e
+st4:
+SET r11 3 r7
+st4e:
+COPY r13 r2
+JMP pass
+
+second:
+; store the C2 run into RES2
+GET r9 r4 3
+JEQ r9 r13 ts1
+JMP ts1e
+ts1:
+SET r12 0 r4
+ts1e:
+GET r9 r5 3
+JEQ r9 r13 ts2
+JMP ts2e
+ts2:
+SET r12 1 r5
+ts2e:
+GET r9 r6 3
+JEQ r9 r13 ts3
+JMP ts3e
+ts3:
+SET r12 2 r6
+ts3e:
+GET r9 r7 3
+JEQ r9 r13 ts4
+JMP ts4e
+ts4:
+SET r12 3 r7
+ts4e:
+HALT

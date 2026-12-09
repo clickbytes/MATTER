@@ -1,0 +1,329 @@
+# X2: what u5 and w1 rest on; the walk must end although w1 and w2 hold a cycle
+# One section per convention: reset the marks, mark every node that reaches the convention, then read u5 and w1.
+schema node { d0, d1, d2, mk }
+schema lst { item, nxt }
+out u5_on_FS, u5_on_FS1, u5_on_FS2, u5_on_FS3, u5_on_U, w1_on_FS, w1_on_FS1, w1_on_FS2, w1_on_FS3, w1_on_U
+atom FS, FS1, FS2, FS3, U
+let u1 = new
+let u2 = new
+let u3 = new
+let u4 = new
+let u5 = new
+let w1 = new
+let w2 = new
+u1.d0 = FS1
+u1.d1 = U
+u2.d0 = u1
+u2.d1 = FS3
+u3.d0 = u2
+u3.d1 = U
+u4.d0 = u3
+u4.d1 = FS2
+u5.d0 = u4
+w1.d0 = w2
+w1.d1 = FS
+w2.d0 = w1
+w2.d1 = FS1
+let hd = null
+let cl = new
+cl.item = u1
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = u2
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = u3
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = u4
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = u5
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = w1
+cl.nxt = hd
+hd = cl
+cl = new
+cl.item = w2
+cl.nxt = hd
+hd = cl
+let ch = null
+let cur = null
+let nd = null
+let sc = null
+let tc = null
+# convention FS
+cur = hd
+rs1_l:
+if cur == null goto rs1_e
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto rs1_l
+rs1_e:
+s1_top:
+ch = null
+cur = hd
+s1_loop:
+if cur == null goto s1_end
+nd = cur.item
+sc = nd.d0
+if sc == FS goto s1_mark
+tc = sc.mk
+if tc == null goto s1_d1
+goto s1_mark
+s1_d1:
+sc = nd.d1
+if sc == FS goto s1_mark
+tc = sc.mk
+if tc == null goto s1_d2
+goto s1_mark
+s1_d2:
+sc = nd.d2
+if sc == FS goto s1_mark
+tc = sc.mk
+if tc == null goto s1_next
+s1_mark:
+tc = nd.mk
+if tc == null goto s1_set
+goto s1_next
+s1_set:
+nd.mk = nd
+ch = nd
+s1_next:
+cur = cur.nxt
+goto s1_loop
+s1_end:
+if ch == null goto s1_done
+goto s1_top
+s1_done:
+tc = u5.mk
+if tc == null goto k1a
+raise u5_on_FS
+k1a:
+tc = w1.mk
+if tc == null goto k1b
+raise w1_on_FS
+k1b:
+# convention FS1
+cur = hd
+cur = hd
+rs2_l:
+if cur == null goto rs2_e
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto rs2_l
+rs2_e:
+s2_top:
+ch = null
+cur = hd
+s2_loop:
+if cur == null goto s2_end
+nd = cur.item
+sc = nd.d0
+if sc == FS1 goto s2_mark
+tc = sc.mk
+if tc == null goto s2_d1
+goto s2_mark
+s2_d1:
+sc = nd.d1
+if sc == FS1 goto s2_mark
+tc = sc.mk
+if tc == null goto s2_d2
+goto s2_mark
+s2_d2:
+sc = nd.d2
+if sc == FS1 goto s2_mark
+tc = sc.mk
+if tc == null goto s2_next
+s2_mark:
+tc = nd.mk
+if tc == null goto s2_set
+goto s2_next
+s2_set:
+nd.mk = nd
+ch = nd
+s2_next:
+cur = cur.nxt
+goto s2_loop
+s2_end:
+if ch == null goto s2_done
+goto s2_top
+s2_done:
+tc = u5.mk
+if tc == null goto k2a
+raise u5_on_FS1
+k2a:
+tc = w1.mk
+if tc == null goto k2b
+raise w1_on_FS1
+k2b:
+# convention FS2
+cur = hd
+cur = hd
+rs3_l:
+if cur == null goto rs3_e
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto rs3_l
+rs3_e:
+s3_top:
+ch = null
+cur = hd
+s3_loop:
+if cur == null goto s3_end
+nd = cur.item
+sc = nd.d0
+if sc == FS2 goto s3_mark
+tc = sc.mk
+if tc == null goto s3_d1
+goto s3_mark
+s3_d1:
+sc = nd.d1
+if sc == FS2 goto s3_mark
+tc = sc.mk
+if tc == null goto s3_d2
+goto s3_mark
+s3_d2:
+sc = nd.d2
+if sc == FS2 goto s3_mark
+tc = sc.mk
+if tc == null goto s3_next
+s3_mark:
+tc = nd.mk
+if tc == null goto s3_set
+goto s3_next
+s3_set:
+nd.mk = nd
+ch = nd
+s3_next:
+cur = cur.nxt
+goto s3_loop
+s3_end:
+if ch == null goto s3_done
+goto s3_top
+s3_done:
+tc = u5.mk
+if tc == null goto k3a
+raise u5_on_FS2
+k3a:
+tc = w1.mk
+if tc == null goto k3b
+raise w1_on_FS2
+k3b:
+# convention FS3
+cur = hd
+cur = hd
+rs4_l:
+if cur == null goto rs4_e
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto rs4_l
+rs4_e:
+s4_top:
+ch = null
+cur = hd
+s4_loop:
+if cur == null goto s4_end
+nd = cur.item
+sc = nd.d0
+if sc == FS3 goto s4_mark
+tc = sc.mk
+if tc == null goto s4_d1
+goto s4_mark
+s4_d1:
+sc = nd.d1
+if sc == FS3 goto s4_mark
+tc = sc.mk
+if tc == null goto s4_d2
+goto s4_mark
+s4_d2:
+sc = nd.d2
+if sc == FS3 goto s4_mark
+tc = sc.mk
+if tc == null goto s4_next
+s4_mark:
+tc = nd.mk
+if tc == null goto s4_set
+goto s4_next
+s4_set:
+nd.mk = nd
+ch = nd
+s4_next:
+cur = cur.nxt
+goto s4_loop
+s4_end:
+if ch == null goto s4_done
+goto s4_top
+s4_done:
+tc = u5.mk
+if tc == null goto k4a
+raise u5_on_FS3
+k4a:
+tc = w1.mk
+if tc == null goto k4b
+raise w1_on_FS3
+k4b:
+# convention U
+cur = hd
+cur = hd
+rs5_l:
+if cur == null goto rs5_e
+nd = cur.item
+nd.mk = null
+cur = cur.nxt
+goto rs5_l
+rs5_e:
+s5_top:
+ch = null
+cur = hd
+s5_loop:
+if cur == null goto s5_end
+nd = cur.item
+sc = nd.d0
+if sc == U goto s5_mark
+tc = sc.mk
+if tc == null goto s5_d1
+goto s5_mark
+s5_d1:
+sc = nd.d1
+if sc == U goto s5_mark
+tc = sc.mk
+if tc == null goto s5_d2
+goto s5_mark
+s5_d2:
+sc = nd.d2
+if sc == U goto s5_mark
+tc = sc.mk
+if tc == null goto s5_next
+s5_mark:
+tc = nd.mk
+if tc == null goto s5_set
+goto s5_next
+s5_set:
+nd.mk = nd
+ch = nd
+s5_next:
+cur = cur.nxt
+goto s5_loop
+s5_end:
+if ch == null goto s5_done
+goto s5_top
+s5_done:
+tc = u5.mk
+if tc == null goto k5a
+raise u5_on_U
+k5a:
+tc = w1.mk
+if tc == null goto k5b
+raise w1_on_U
+k5b:
