@@ -1,6 +1,6 @@
 # MATTER: the hypothesis
 
-**Version:** 0.32.0
+**Version:** 0.33.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 
@@ -48,8 +48,8 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 ## What remains
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
-1. **A case from outside**, with a baseline that is an existing reasoning system (I-0032 item 1): Q-0029, evidence counted twice through a shared lineage, is the natural carrier; ask the author which lab has one with its own baseline. Then **Q-0030**, what a measured value is about. The catalogue is `reviews/2026-12-09-lab-cases.md`.
-2. **For the author:** the verdict of criterion 4 after six ties on cases the project wrote (C-0080, C-0084), and whether a case written by someone else can be had.
+1. **Q-0030**, what a measured value is about: Q-0029 (I-0033) gave a seventh tie on NICEIL's lineage, a reachability question that cannot separate methods of equal reach. A lineage written by someone else (NICEIL's fit membership lists) and a reasoning system as baseline remain (I-0033 items 1 and 2). The catalogue is `reviews/2026-12-09-lab-cases.md`.
+2. **For the author:** the verdict of criterion 4 after seven ties (C-0080, C-0084, C-0086), and whether a case written by someone else can be had.
 3. The two cases T-0008 named: the order of observations (C-0016) and the step against the observation (C-0017, C-0018).
 4. **Q-0031**, problems with pages of mathematics and a small structural statement, starting from AVED's closure count; its catalogue is frozen before any comparison, with the measure shared with NOVA.
 5. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule: lower priority under D-0007, which takes numerical work off the core. **Q-0011**, whether to go below the atom, stays the author's.

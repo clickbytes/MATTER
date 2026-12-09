@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.32.0** · a research programme, not peer reviewed
+**Version 0.33.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
-| Claims | 84: 2 assumed, 14 reported, 57 checked, 9 derived, 1 refuted, 1 withdrawn |
-| Questions | 9 open or proposed, of 33 |
+| Claims | 86: 2 assumed, 14 reported, 59 checked, 9 derived, 1 refuted, 1 withdrawn |
+| Questions | 8 open or proposed, of 33 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 32: 32 closed |
+| Iterations | 33: 33 closed |
 | Sources | 32: 6 fulltext, 26 secondary |
 | Open tasks | 2, of which 2 wait for a decision or for someone outside |
-| Changes, by the way each cut | 9 against, 4 for, 23 neutral |
+| Changes, by the way each cut | 9 against, 4 for, 24 neutral |
 
 ## What has been overturned
 
@@ -105,6 +105,8 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0082](../claims/C-0082.md) · theorem, derived · The reader of `playground/reach.py` (a loop with a backward jump, label 3 as the parent and the visited mark, a backward step by comparing the returning child with labels 0 and 1) marks exactly the conventions that end a path of at least one edge from the roo…
 - [C-0083](../claims/C-0083.md) · computation, checked · On the same 52 values of the twin journey, the loop with a visited mark is 56 to 94 instructions for one value, where the reader of three levels of Q-0028 is 753 to 791 on the same graphs; and the loop finds the conventions of a chain of five edges (u5 rests…
 - [C-0084](../claims/C-0084.md) · computation, checked · By the rule written in I-0027 and fixed in `analysis/q0033/manifest.json` before any run, nothing is gained over the best baseline on any of the six questions of the twin journey: the baselines answer every item with three conventions (the layout of the nodes…
+- [C-0085](../claims/C-0085.md) · computation, checked · On a graph of twelve sources and six roots of input taken from NICEIL at commit 855b681 (the master document, section 12.2, and its source audit of 2026-12-05), with the assumption that an edition of the evaluation carries the earlier input forward, 56 of the…
+- [C-0086](../claims/C-0086.md) · computation, checked · By the rule written in I-0027 and fixed in `analysis/q0029/manifest.json` before the run, nothing is gained over the best baseline on any of the three questions of the shared lineage: the recursive SQL query and the Datalog fixpoint answer all 84 items with t…
 
 ## Open questions
 
@@ -115,7 +117,6 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
-| [Q-0029](../questions/Q-0029.md) | Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? | proposed | data | A lineage of sources and claims from NICEIL written as records; baselines: a recursive query and a Datalog program over the same edges; measured by the double counts found and the conventions added. Rule of I-0027. |
 | [Q-0030](../questions/Q-0030.md) | Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object? | proposed | data | The case written as records; baseline: a table with a foreign key to the object and a flag for "measured on a containing object"; measured by whether the mismatch is caught without a convention the core does not also ne… |
 | [Q-0031](../questions/Q-0031.md) | Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted? | proposed | data | A catalogue frozen before any comparison: each problem, its full conventional package, and what "smaller" means. The measure is the full package on both sides, the host's work included, and the same answer to the same q… |
 | [Q-0032](../questions/Q-0032.md) | Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? | proposed | data | Proofs in `proofs/` with tests, for each fact that has one, and the list of what has none; a search for the precedents, recorded as source records with their reading levels, and the novelty of the claims changed only wh… |
@@ -131,6 +132,6 @@ None.
 
 ## Latest released changes
 
-**0.32.0 (2026-12-09)**
+**0.33.0 (2026-12-09)**
 
-- [neutral] **The twin journey through frames: a third tie on the project's own cases, and a core reader with no depth bound** (Q-0033 answered by I-0032, C-0081 to C-0084). On 121 items in six questions (frames a value is stated in, invariants, which quantities may be added, "depends on the frame", what each of 26 values rests on through a chain of five edges and a cycle, what to recompute when a convention is switched) an SQL recursive query and a script answer all 121 with three conventions, and the core answers all 121 with five, on both backends, with no operation beyond the six. **What it overturned:** the miss of a deep value in 0.30 was the bound of that reader and not of the core: a reader with a loop and a visited mark (proved, C-0082) is 56 to 94 instructions where the unrolled reader is 753 to 791 (C-0083). **What it does not do:** it does not give the verdict of criterion 4, and the case, the baselines and the encoding are the project's; a case from outside and a baseline that is a reasoning system are still untested. New tooling: `playground/reach.py`, `frames.py`, `chunks.py`, `relc.py`. No change of the formulation.
+- [neutral] **Evidence counted twice through a shared lineage, the first case from another project of the lab, is found as well by a recursive query and a Datalog fixpoint** (Q-0029 answered by I-0033, C-0085, C-0086). On twelve sources from NICEIL (four editions of the atomic-mass evaluation, FRDM2012 fitted to AME2003, HFB-24 fitted to AME2012, and what is computed from them) 56 of 66 pairs share a root of input, five of the six agreements NICEIL names among them; SQL, Datalog and the core's loop reader answer all 84 items, the baselines with two conventions and the core with three. **What it overturned:** the prediction that the core's host work is at least ten times each baseline's (it is 8.6 times the SQL query's); everything else held. **What it does not do:** the graph and its assumption that an edition carries the earlier input forward are the project's encoding, and no reasoning system was run. No change of the formulation.

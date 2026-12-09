@@ -17,17 +17,17 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.32.0**, released 2026-12-09.
+**Version 0.33.0**, released 2026-12-09.
 
 ## What is happening now
 
-- Last closed iteration: [I-0032](iterations/I-0032.md) The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames?
-  - Question: [Q-0033](questions/Q-0033.md) The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames?
-  - Decision: **A third tie on the project's own cases, and a real gain in the core's own reader.** No change of the formulation.
+- Last closed iteration: [I-0033](iterations/I-0033.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
+  - Question: [Q-0029](questions/Q-0029.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
+  - Decision: **A seventh tie, on the first case taken from another project of the lab.** No change of the formulation.
   - Direction of its changes: neutral
-- Recommended next: [Q-0029](questions/Q-0029.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
+- Recommended next: [Q-0030](questions/Q-0030.md) Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object?
   - Needs: data
-  - To be worked on the branch `version/0.33`
+  - To be worked on the branch `version/0.34`
 
 ## What has been overturned
 
@@ -36,7 +36,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## What stands
 
-82 claims stand: 2 assumed, 14 reported, 57 checked, 9 derived.
+84 claims stand: 2 assumed, 14 reported, 59 checked, 9 derived.
 
 - [C-0001](claims/C-0001.md) · assumption, assumed · MATTER assumes, and does not test, that its fixed core is the bounded relational machine of NOVA at the one revision pinned as the submodule `vendor/NOVA` (5e6eeb9bd3b2f26028be299f1eb59fb1355a8975, tagged v0.2.0), with the instruction set…
 - [C-0002](claims/C-0002.md) · assumption, assumed · MATTER assumes, and does not test, that every case it scores is finite, is fixed before the candidate is run, and is decided by a reference that shares no encoder and no solver with the candidate.
@@ -120,12 +120,14 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 - [C-0082](claims/C-0082.md) · theorem, derived · The reader of `playground/reach.py` (a loop with a backward jump, label 3 as the parent and the visited mark, a backward step by comparing the returning child with labels 0 and 1) marks exactly the conventions that end a path of at least o…
 - [C-0083](claims/C-0083.md) · computation, checked · On the same 52 values of the twin journey, the loop with a visited mark is 56 to 94 instructions for one value, where the reader of three levels of Q-0028 is 753 to 791 on the same graphs; and the loop finds the conventions of a chain of f…
 - [C-0084](claims/C-0084.md) · computation, checked · By the rule written in I-0027 and fixed in `analysis/q0033/manifest.json` before any run, nothing is gained over the best baseline on any of the six questions of the twin journey: the baselines answer every item with three conventions (the…
+- [C-0085](claims/C-0085.md) · computation, checked · On a graph of twelve sources and six roots of input taken from NICEIL at commit 855b681 (the master document, section 12.2, and its source audit of 2026-12-05), with the assumption that an edition of the evaluation carries the earlier inpu…
+- [C-0086](claims/C-0086.md) · computation, checked · By the rule written in I-0027 and fixed in `analysis/q0029/manifest.json` before the run, nothing is gained over the best baseline on any of the three questions of the shared lineage: the recursive SQL query and the Datalog fixpoint answer…
 
 ## What is open, and who has to move it
 
 | Needs | Open |
 | --- | --- |
-| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0029 Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?<br>Q-0030 Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object?<br>Q-0031 Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted?<br>Q-0032 Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? |
+| data (the project can do these unaided) | Q-0003 Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do?<br>Q-0009 What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out?<br>Q-0010 Can the atom and the molecule be connected by a reduction that states its loss?<br>Q-0013 Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add?<br>Q-0030 Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object?<br>Q-0031 Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted?<br>Q-0032 Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? |
 | access | T-0006 Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021 |
 | author | Q-0011 Is the form worth carrying below the atom, to the nucleus and the hadron?<br>T-0005 Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project |
 
@@ -133,13 +135,13 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 | Version | Released | Iteration | Question | Decision | Formulation changed | Cut | Tag | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0.33.0 | 2026-12-09 | [I-0033](iterations/I-0033.md) | Q-0029 Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? | **A seventh tie, on the first case taken from another project of the lab.** No change of the formulation. | no | neutral | [v0.33.0](https://github.com/clickbytes/MATTER/tree/v0.33.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.33.0) |
 | 0.32.0 | 2026-12-09 | [I-0032](iterations/I-0032.md) | Q-0033 The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? | **A third tie on the project's own cases, and a real gain in the core's own reader.** No change of the formulation. | no | neutral | [v0.32.0](https://github.com/clickbytes/MATTER/tree/v0.32.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.32.0) |
 | 0.31.0 | 2026-12-09 | [I-0031](iterations/I-0031.md) | Q-0032 Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? | **No change of the formulation. | no | neutral | [v0.31.0](https://github.com/clickbytes/MATTER/tree/v0.31.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.31.0) |
 | 0.30.0 | 2026-12-09 | [I-0030](iterations/I-0030.md) | Q-0028 Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? | **A second tie on the cases of D-0008, and again in the direction of criterion 4**: nothing is gained on this case by the rule written before the run. | no | neutral | [v0.30.0](https://github.com/clickbytes/MATTER/tree/v0.30.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.30.0) |
 | 0.29.0 | 2026-12-09 | [I-0029](iterations/I-0029.md) | Q-0027 Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? | **A tie on the first case of D-0008, in the direction of criterion 4**: the second branch holds for this case too, on the rule written before the run. | no | neutral | [v0.29.0](https://github.com/clickbytes/MATTER/tree/v0.29.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.29.0) |
-| 0.28.0 | 2026-12-09 | [I-0028](iterations/I-0028.md) | Q-0026 What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? | The formulation changes in part 2 (D-0007, D-0009): the core is asked to store and not to compute, and a concept enters it only when two independent domains need it. | yes | neutral | [v0.28.0](https://github.com/clickbytes/MATTER/tree/v0.28.0) | [notes](https://github.com/clickbytes/MATTER/releases/tag/v0.28.0) |
 
-The 5 newest of 32. All of them: [VERSIONS.md](VERSIONS.md).
+The 5 newest of 33. All of them: [VERSIONS.md](VERSIONS.md).
 
 ## What to read
 

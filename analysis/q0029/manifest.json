@@ -1,0 +1,547 @@
+{
+ "conventions_needed": {
+  "SQL-recursive": [
+   "the layout of the node and edge tables",
+   "the kind of a node (root or source)"
+  ],
+  "core": [
+   "the layout of the node (labels 0 to 2 are what it rests on)",
+   "a root is an entity in a register compared by identity",
+   "label 3 as the parent and visited mark of the loop"
+  ],
+  "datalog": [
+   "the facts dep/2 and root/1",
+   "the kind of a node (root/1)"
+  ]
+ },
+ "counted_twice_pairs": 56,
+ "expected_right": {
+  "SQL-recursive": {
+   "Q1": 66,
+   "Q3": 12,
+   "Q4": 6
+  },
+  "core-depth3": {
+   "Q1": 26,
+   "Q3": 7,
+   "Q4": 4
+  },
+  "core-dfs": {
+   "Q1": 66,
+   "Q3": 12,
+   "Q4": 6
+  },
+  "datalog": {
+   "Q1": 66,
+   "Q3": 12,
+   "Q4": 6
+  },
+  "direct-only": {
+   "Q1": 10,
+   "Q3": 2,
+   "Q4": 1
+  }
+ },
+ "item_count": 84,
+ "items": {
+  "Q1": {
+   "AME2003|AME2012": [
+    "M03"
+   ],
+   "AME2003|AME2020": [
+    "M03"
+   ],
+   "AME2003|AME2026": [
+    "M03"
+   ],
+   "AME2003|B_own": [
+    "M03"
+   ],
+   "AME2003|E00": [],
+   "AME2003|E02": [
+    "M03"
+   ],
+   "AME2003|FRDM2012": [
+    "M03"
+   ],
+   "AME2003|FRDMresid": [
+    "M03"
+   ],
+   "AME2003|HFB24": [
+    "M03"
+   ],
+   "AME2003|S1n_own": [
+    "M03"
+   ],
+   "AME2003|S1n_rct2": [
+    "M03"
+   ],
+   "AME2012|AME2020": [
+    "M03",
+    "M12"
+   ],
+   "AME2012|AME2026": [
+    "M03",
+    "M12"
+   ],
+   "AME2012|B_own": [
+    "M03",
+    "M12"
+   ],
+   "AME2012|E00": [],
+   "AME2012|E02": [
+    "M03",
+    "M12"
+   ],
+   "AME2012|FRDM2012": [
+    "M03"
+   ],
+   "AME2012|FRDMresid": [
+    "M03",
+    "M12"
+   ],
+   "AME2012|HFB24": [
+    "M03",
+    "M12"
+   ],
+   "AME2012|S1n_own": [
+    "M03",
+    "M12"
+   ],
+   "AME2012|S1n_rct2": [
+    "M03",
+    "M12"
+   ],
+   "AME2020|AME2026": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "AME2020|B_own": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "AME2020|E00": [],
+   "AME2020|E02": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "AME2020|FRDM2012": [
+    "M03"
+   ],
+   "AME2020|FRDMresid": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "AME2020|HFB24": [
+    "M03",
+    "M12"
+   ],
+   "AME2020|S1n_own": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "AME2020|S1n_rct2": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "AME2026|B_own": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "AME2026|E00": [],
+   "AME2026|E02": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "AME2026|FRDM2012": [
+    "M03"
+   ],
+   "AME2026|FRDMresid": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "AME2026|HFB24": [
+    "M03",
+    "M12"
+   ],
+   "AME2026|S1n_own": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "AME2026|S1n_rct2": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "B_own|E00": [],
+   "B_own|E02": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "B_own|FRDM2012": [
+    "M03"
+   ],
+   "B_own|FRDMresid": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "B_own|HFB24": [
+    "M03",
+    "M12"
+   ],
+   "B_own|S1n_own": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "B_own|S1n_rct2": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "E00|E02": [
+    "DEMO"
+   ],
+   "E00|FRDM2012": [],
+   "E00|FRDMresid": [],
+   "E00|HFB24": [],
+   "E00|S1n_own": [],
+   "E00|S1n_rct2": [],
+   "E02|FRDM2012": [
+    "M03"
+   ],
+   "E02|FRDMresid": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "E02|HFB24": [
+    "M03",
+    "M12"
+   ],
+   "E02|S1n_own": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "E02|S1n_rct2": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "FRDM2012|FRDMresid": [
+    "M03"
+   ],
+   "FRDM2012|HFB24": [
+    "M03"
+   ],
+   "FRDM2012|S1n_own": [
+    "M03"
+   ],
+   "FRDM2012|S1n_rct2": [
+    "M03"
+   ],
+   "FRDMresid|HFB24": [
+    "M03",
+    "M12"
+   ],
+   "FRDMresid|S1n_own": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "FRDMresid|S1n_rct2": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "HFB24|S1n_own": [
+    "M03",
+    "M12"
+   ],
+   "HFB24|S1n_rct2": [
+    "M03",
+    "M12"
+   ],
+   "S1n_own|S1n_rct2": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ]
+  },
+  "Q3": {
+   "AME2003": [
+    "M03"
+   ],
+   "AME2012": [
+    "M03",
+    "M12"
+   ],
+   "AME2020": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "AME2026": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "B_own": [
+    "CODATA",
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "E00": [
+    "DEMO"
+   ],
+   "E02": [
+    "DEMO",
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "FRDM2012": [
+    "M03"
+   ],
+   "FRDMresid": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "HFB24": [
+    "M03",
+    "M12"
+   ],
+   "S1n_own": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "S1n_rct2": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ]
+  },
+  "Q4": {
+   "CODATA": [
+    "B_own"
+   ],
+   "DEMO": [
+    "E00",
+    "E02"
+   ],
+   "M03": [
+    "AME2003",
+    "AME2012",
+    "AME2020",
+    "AME2026",
+    "B_own",
+    "E02",
+    "FRDM2012",
+    "FRDMresid",
+    "HFB24",
+    "S1n_own",
+    "S1n_rct2"
+   ],
+   "M12": [
+    "AME2012",
+    "AME2020",
+    "AME2026",
+    "B_own",
+    "E02",
+    "FRDMresid",
+    "HFB24",
+    "S1n_own",
+    "S1n_rct2"
+   ],
+   "M20": [
+    "AME2020",
+    "AME2026",
+    "B_own",
+    "E02",
+    "FRDMresid",
+    "S1n_own",
+    "S1n_rct2"
+   ],
+   "M26": [
+    "AME2026",
+    "B_own",
+    "E02",
+    "S1n_own",
+    "S1n_rct2"
+   ]
+  }
+ },
+ "named_agreements": {
+  "AME2020|FRDMresid": {
+   "shared_roots": [
+    "M03",
+    "M12",
+    "M20"
+   ],
+   "what": "the FRDM residual as a test of AME2020"
+  },
+  "AME2026|E02": {
+   "shared_roots": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "what": "E02's score on AME2026"
+  },
+  "AME2026|HFB24": {
+   "shared_roots": [
+    "M03",
+    "M12"
+   ],
+   "what": "HFB-24 against AME2026 at the frozen test nuclides"
+  },
+  "E00|FRDM2012": {
+   "shared_roots": [],
+   "what": "the demonstration model against FRDM2012"
+  },
+  "FRDM2012|HFB24": {
+   "shared_roots": [
+    "M03"
+   ],
+   "what": "an ensemble of two mass models (section 12.2: not an independent replication)"
+  },
+  "S1n_own|S1n_rct2": {
+   "shared_roots": [
+    "M03",
+    "M12",
+    "M20",
+    "M26"
+   ],
+   "what": "the formula gate S1n: own against published"
+  }
+ },
+ "niceil_commit": "855b681e4534351634962480db4592c4d51eea2a",
+ "predicted": {
+  "all_baselines_right": true,
+  "conventions": {
+   "SQL-recursive": 2,
+   "core": 3,
+   "datalog": 2
+  },
+  "core_dfs_right": true,
+  "entities_per_query_program_at_most": 32,
+  "host_work_of_the_core_at_least_ten_times_each_baseline": true,
+  "instructions_per_query_program": [
+   40,
+   150
+  ],
+  "opcodes_beyond_the_six": 0,
+  "the_named_agreements_counted_twice": 5,
+  "verdict_on_each_question": {
+   "Q1": "nothing gained",
+   "Q3": "nothing gained",
+   "Q4": "nothing gained"
+  }
+ },
+ "question": "Q-0029",
+ "roots": {
+  "CODATA": "CODATA 2022 (u c^2 = 931.49410372 MeV)",
+  "DEMO": "the demonstration coefficients of NICEIL's E00 (15.75, 17.8, 0.711, 23.7, 12.0 MeV); not fitted in the package, fit history not recorded",
+  "M03": "the measurements evaluated in AME2003",
+  "M12": "the measurements new to AME2012",
+  "M20": "the measurements new to AME2020",
+  "M26": "the measurements new to AME2026"
+ },
+ "rule": "By the rule of I-0027, nothing is gained on a question if a baseline answers every item of it right with no more conventions than the core needed. A gain on a question needs a baseline that answers fewer items right, or that needs a convention the core does not.",
+ "sources": {
+  "AME2003": [
+   "M03"
+  ],
+  "AME2012": [
+   "AME2003",
+   "M12"
+  ],
+  "AME2020": [
+   "AME2012",
+   "M20"
+  ],
+  "AME2026": [
+   "AME2020",
+   "M26"
+  ],
+  "B_own": [
+   "AME2026",
+   "CODATA"
+  ],
+  "E00": [
+   "DEMO"
+  ],
+  "E02": [
+   "E00",
+   "AME2026"
+  ],
+  "FRDM2012": [
+   "AME2003"
+  ],
+  "FRDMresid": [
+   "AME2020",
+   "FRDM2012"
+  ],
+  "HFB24": [
+   "AME2012"
+  ],
+  "S1n_own": [
+   "AME2026"
+  ],
+  "S1n_rct2": [
+   "AME2026"
+  ]
+ },
+ "totals": {
+  "Q1": 66,
+  "Q3": 12,
+  "Q4": 6
+ },
+ "where_in_niceil": {
+  "AME2003": "NICEIL research/audits/I003_R01_R02_source_audit_2026-12-05.md (mass.mas03, SHA-256 33405560...)",
+  "AME2012": "the same audit (mass.mas12, SHA-256 81e887c7...)",
+  "AME2020": "the same audit (mass_1.mas20, present locally, not used); NICEIL_MASTER_RESEARCH.md section 12.2",
+  "AME2026": "NICEIL_DATA_CATALOG.md (mass.mas26) and the same audit",
+  "B_own": "the same audit: binding energies from AME2026 masses with u c^2 of CODATA 2022",
+  "E00": "NICEIL_MASTER_RESEARCH.md section 5: the demonstration coefficients, 'not fitted in this package'",
+  "E02": "NICEIL research/README.md: E02 scores a fixed demonstration model on the evaluated AME2026 table",
+  "FRDM2012": "the same audit: ten constants fitted to 2,149 masses of AME2003",
+  "FRDMresid": "the same audit: the resid column is AME2020 minus FRDM2012; 'cannot serve as a result independent of AME2020'",
+  "HFB24": "the same audit: fitted to 2,353 masses of AME2012 (Z, N >= 8)",
+  "S1n_own": "the same audit: S1n recomputed from AME2026 mass excesses (ME of n and H from the same records)",
+  "S1n_rct2": "the same audit: rct2.mas26, AME2026 Part II; 'the same edition of AME, not an independent experimental validator'"
+ },
+ "would_show_the_prediction_wrong": "a baseline that misses a double count the core finds; the core's loop missing a root at depth five (S1n_own to M03); an operation beyond the six; a query program above 32 entities; a convention in the baselines that the core does not need"
+}

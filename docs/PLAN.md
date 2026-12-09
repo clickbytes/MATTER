@@ -4,7 +4,7 @@
 
 The next steps as a graph, computed from the questions' `blocks` and `blocked_by` and from *What remains* in [HYPOTHESIS.md](../HYPOTHESIS.md). An arrow runs from a question to what it blocks. Green is answered, yellow is ready now, grey waits for a blocker, and a double border waits for the author. It is regenerated at the end of every iteration.
 
-Version 0.32.0, released. The next iteration is `version/0.33`.
+Version 0.33.0, released. The next iteration is `version/0.34`.
 
 ## Graph
 
@@ -17,7 +17,6 @@ flowchart LR
   Q0010["Q-0010<br/>Can the atom and the molecule be connected by a reduction…"]
   Q0011[["Q-0011<br/>Is the form worth carrying below the atom, to the nucleus…"]]
   Q0013["Q-0013<br/>Which established methods already give reductions that ke…"]
-  Q0029["Q-0029<br/>Does the form detect evidence counted twice through a sha…"]
   Q0030["Q-0030<br/>Does the form keep apart what a measured value is about (…"]
   Q0031["Q-0031<br/>Which problems that take pages of mathematics reduce, on…"]
   Q0032["Q-0032<br/>Consolidation after 0.28 to 0.30: which results of the ca…"]
@@ -29,7 +28,7 @@ flowchart LR
   classDef ready fill:#fff3bf,stroke:#c9a400
   classDef wait fill:#eeeeee,stroke:#999999,color:#555555
   class Q0006,Q0008 done
-  class Q0029,Q0030,Q0031,Q0009,Q0003,Q0013,Q0032 ready
+  class Q0030,Q0031,Q0009,Q0003,Q0013,Q0032 ready
   class Q0010,Q0011 wait
 ```
 
@@ -37,15 +36,14 @@ flowchart LR
 
 | Order | Question | Needs |
 | --- | --- | --- |
-| 1 | [Q-0029](../questions/Q-0029.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? | data |
-| 2 | [Q-0030](../questions/Q-0030.md) Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object? | data |
-| 3 | [Q-0031](../questions/Q-0031.md) Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted? | data |
-| 4 | [Q-0009](../questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | data |
-| 5 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
-| 6 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
-| 7 | [Q-0032](../questions/Q-0032.md) Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? | data |
+| 1 | [Q-0030](../questions/Q-0030.md) Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object? | data |
+| 2 | [Q-0031](../questions/Q-0031.md) Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted? | data |
+| 3 | [Q-0009](../questions/Q-0009.md) What is the smallest description of the hydrogen atom that carries its observables and states what it leaves out? | data |
+| 4 | [Q-0003](../questions/Q-0003.md) Which existing formalisms already keep unknown, absent, inapplicable and contradictory apart, and what is left that they do not do? | data |
+| 5 | [Q-0013](../questions/Q-0013.md) Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | data |
+| 6 | [Q-0032](../questions/Q-0032.md) Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? | data |
 
-**Recommended next:** Q-0029.
+**Recommended next:** Q-0030.
 
 ## Waiting for a blocker
 
