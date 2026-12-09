@@ -1,0 +1,36 @@
+{
+ "ask": "A list a0..a6 linked by `next`; z is not on it. Starting from a0, follow `next`. Set `on_N` for each N of a3, a6, z when N is met on the walk (a0 itself counts), and `last_N` for each N of a5, a6 when N is the node whose `next` is nothing.",
+ "atoms": [],
+ "expected": {
+  "last_a5": false,
+  "last_a6": true,
+  "on_a3": true,
+  "on_a6": true,
+  "on_z": false
+ },
+ "id": "X1",
+ "issue": null,
+ "nodes": {
+  "a0": {
+   "next": "a1"
+  },
+  "a1": {
+   "next": "a2"
+  },
+  "a2": {
+   "next": "a3"
+  },
+  "a3": {
+   "next": "a4"
+  },
+  "a4": {
+   "next": "a5"
+  },
+  "a5": {
+   "next": "a6"
+  },
+  "a6": {},
+  "z": {}
+ },
+ "title": "Technical: walk a list"
+}

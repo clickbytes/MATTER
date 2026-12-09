@@ -1,0 +1,34 @@
+{
+ "ask": "Sources are built on other sources (fields d0, d1, d2). Two sources are not independent when one is built on the other or they share an ancestor: that is, when some node is reachable from both, each source counting as reachable from itself. For each pair listed in the outputs as `shared_P_Q` set the flag when P and Q are not independent.",
+ "atoms": [],
+ "expected": {
+  "shared_A_B": true,
+  "shared_A_C": false,
+  "shared_A_E": false,
+  "shared_B_D": false,
+  "shared_C_D": true,
+  "shared_D_E": false
+ },
+ "id": "T50",
+ "issue": 50,
+ "nodes": {
+  "A": {
+   "d0": "X"
+  },
+  "B": {
+   "d0": "A"
+  },
+  "C": {
+   "d0": "Y"
+  },
+  "D": {
+   "d0": "Z",
+   "d1": "Y"
+  },
+  "E": {},
+  "X": {},
+  "Y": {},
+  "Z": {}
+ },
+ "title": "Evidence counted twice through a shared lineage of sources"
+}

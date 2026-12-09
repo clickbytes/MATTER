@@ -1,0 +1,54 @@
+{
+ "ask": "Values rest on conventions FS, FS1, FS2, FS3, U or on other values (fields d0, d1, d2); w1 and w2 rest on each other. For V of u5, w1 and each convention C set `V_on_C` when C is reachable from V by one or more steps along d0, d1, d2. The walk must end although the data holds a cycle.",
+ "atoms": [
+  "FS",
+  "FS1",
+  "FS2",
+  "FS3",
+  "U"
+ ],
+ "expected": {
+  "u5_on_FS": false,
+  "u5_on_FS1": true,
+  "u5_on_FS2": true,
+  "u5_on_FS3": true,
+  "u5_on_U": true,
+  "w1_on_FS": true,
+  "w1_on_FS1": true,
+  "w1_on_FS2": false,
+  "w1_on_FS3": false,
+  "w1_on_U": false
+ },
+ "id": "X2",
+ "issue": null,
+ "nodes": {
+  "u1": {
+   "d0": "FS1",
+   "d1": "U"
+  },
+  "u2": {
+   "d0": "u1",
+   "d1": "FS3"
+  },
+  "u3": {
+   "d0": "u2",
+   "d1": "U"
+  },
+  "u4": {
+   "d0": "u3",
+   "d1": "FS2"
+  },
+  "u5": {
+   "d0": "u4"
+  },
+  "w1": {
+   "d0": "w2",
+   "d1": "FS"
+  },
+  "w2": {
+   "d0": "w1",
+   "d1": "FS1"
+  }
+ },
+ "title": "Technical: what a value rests on, through a chain of five edges and a cycle"
+}

@@ -1,0 +1,37 @@
+{
+ "ask": "Two instruments, a fit FIT and a gate GATE. The gate GATE has failed. Claims rest on instruments or on other claims. Fields d0, d1, d2 of a node are what it rests on. For each node N of k1, k2, k3, k4, k5, k6 set the flag `conditional_N` when GATE is reachable from N by one or more steps along d0, d1, d2 (directly or through other nodes); leave it unset otherwise.",
+ "atoms": [
+  "FIT",
+  "GATE"
+ ],
+ "expected": {
+  "conditional_k1": true,
+  "conditional_k2": false,
+  "conditional_k3": true,
+  "conditional_k4": false,
+  "conditional_k5": true,
+  "conditional_k6": false
+ },
+ "id": "T54",
+ "issue": 54,
+ "nodes": {
+  "k1": {
+   "d0": "GATE"
+  },
+  "k2": {
+   "d0": "FIT"
+  },
+  "k3": {
+   "d0": "k1",
+   "d1": "k2"
+  },
+  "k4": {
+   "d0": "k2"
+  },
+  "k5": {
+   "d0": "k3"
+  },
+  "k6": {}
+ },
+ "title": "Claims keep their status after the instrument they rest on fails"
+}

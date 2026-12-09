@@ -1,0 +1,53 @@
+{
+ "ask": "An identifier may be `taken_by` a record. A record may be `superseded_by` a newer one; it is live when it is not. A lab may `forbids` an action (an atom). A plan names an `id`, a `lab` and an `action`. Set `PLAN_id_taken` when the plan's identifier is taken; `PLAN_breaks_rule` when the plan's action is the action its lab forbids; `R_live` when record R is not superseded.",
+ "atoms": [
+  "EDIT",
+  "PATCH"
+ ],
+ "expected": {
+  "plan1_breaks_rule": true,
+  "plan1_id_taken": true,
+  "plan2_breaks_rule": false,
+  "plan2_id_taken": false,
+  "plan3_breaks_rule": false,
+  "plan3_id_taken": false,
+  "r1_live": false,
+  "r2_live": false,
+  "r3_live": true
+ },
+ "id": "T52",
+ "issue": 52,
+ "nodes": {
+  "id7": {
+   "taken_by": "r1"
+  },
+  "id8": {},
+  "labA": {},
+  "labD": {
+   "forbids": "EDIT"
+  },
+  "plan1": {
+   "action": "EDIT",
+   "id": "id7",
+   "lab": "labD"
+  },
+  "plan2": {
+   "action": "PATCH",
+   "id": "id8",
+   "lab": "labD"
+  },
+  "plan3": {
+   "action": "EDIT",
+   "id": "id8",
+   "lab": "labA"
+  },
+  "r1": {
+   "superseded_by": "r2"
+  },
+  "r2": {
+   "superseded_by": "r3"
+  },
+  "r3": {}
+ },
+ "title": "Agents plan from a stale picture: taken identifiers, superseded records, a lab's rule"
+}

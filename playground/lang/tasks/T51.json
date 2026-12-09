@@ -1,0 +1,78 @@
+{
+ "ask": "Two recorded calls are lists of six cells each, p0..p5 and q0..q5: a cell has `value` (an atom) and `next` (the following cell). Compare the lists position by position. Set `differ_I` when the values at position I are different atoms, and `first_I` for the first position that differs only.",
+ "atoms": [
+  "L2",
+  "L3",
+  "aMS",
+  "defA",
+  "defB",
+  "m172",
+  "u1",
+  "v7"
+ ],
+ "expected": {
+  "differ_0": false,
+  "differ_1": false,
+  "differ_2": true,
+  "differ_3": false,
+  "differ_4": true,
+  "differ_5": false,
+  "first_0": false,
+  "first_1": false,
+  "first_2": true,
+  "first_3": false,
+  "first_4": false,
+  "first_5": false
+ },
+ "id": "T51",
+ "issue": 51,
+ "nodes": {
+  "p0": {
+   "next": "p1",
+   "value": "m172"
+  },
+  "p1": {
+   "next": "p2",
+   "value": "aMS"
+  },
+  "p2": {
+   "next": "p3",
+   "value": "L2"
+  },
+  "p3": {
+   "next": "p4",
+   "value": "v7"
+  },
+  "p4": {
+   "next": "p5",
+   "value": "defA"
+  },
+  "p5": {
+   "value": "u1"
+  },
+  "q0": {
+   "next": "q1",
+   "value": "m172"
+  },
+  "q1": {
+   "next": "q2",
+   "value": "aMS"
+  },
+  "q2": {
+   "next": "q3",
+   "value": "L3"
+  },
+  "q3": {
+   "next": "q4",
+   "value": "v7"
+  },
+  "q4": {
+   "next": "q5",
+   "value": "defB"
+  },
+  "q5": {
+   "value": "u1"
+  }
+ },
+ "title": "Two computations of one quantity disagree: which recorded fields differ"
+}

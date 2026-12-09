@@ -1,0 +1,56 @@
+{
+ "ask": "An object may be `in` a containing object. A measurement is made `on` an object. A claim is `about` an object and is supported `by` a measurement. For each claim K of k1..k4 set exactly one flag: `K_same` when the measurement was made on the object the claim is about; `K_containing` when it was made on an object that contains it (reachable from it by one or more steps along `in`); `K_mismatch` otherwise.",
+ "atoms": [],
+ "expected": {
+  "k1_containing": false,
+  "k1_mismatch": false,
+  "k1_same": true,
+  "k2_containing": true,
+  "k2_mismatch": false,
+  "k2_same": false,
+  "k3_containing": false,
+  "k3_mismatch": true,
+  "k3_same": false,
+  "k4_containing": true,
+  "k4_mismatch": false,
+  "k4_same": false
+ },
+ "id": "T49",
+ "issue": 49,
+ "nodes": {
+  "cell": {
+   "in": "tissue"
+  },
+  "k1": {
+   "about": "cell",
+   "by": "m1"
+  },
+  "k2": {
+   "about": "cell",
+   "by": "m2"
+  },
+  "k3": {
+   "about": "cell",
+   "by": "m3"
+  },
+  "k4": {
+   "about": "tissue",
+   "by": "m2"
+  },
+  "m1": {
+   "on": "cell"
+  },
+  "m2": {
+   "on": "organ"
+  },
+  "m3": {
+   "on": "rock"
+  },
+  "organ": {},
+  "rock": {},
+  "tissue": {
+   "in": "organ"
+  }
+ },
+ "title": "A value is right but about the wrong object"
+}

@@ -1,0 +1,32 @@
+{
+ "ask": "Conditions e1..e4 each `fixes` one unknown. A condition that `follows_from` another is not independent and fixes nothing. For each unknown U of u1..u4 set `free_U` when no independent condition fixes it. (The algebra that shows a condition follows from another is the host's; here it is given.)",
+ "atoms": [],
+ "expected": {
+  "free_u1": false,
+  "free_u2": false,
+  "free_u3": true,
+  "free_u4": true
+ },
+ "id": "T56",
+ "issue": 56,
+ "nodes": {
+  "e1": {
+   "fixes": "u1"
+  },
+  "e2": {
+   "fixes": "u2"
+  },
+  "e3": {
+   "fixes": "u3",
+   "follows_from": "e1"
+  },
+  "e4": {
+   "fixes": "u2"
+  },
+  "u1": {},
+  "u2": {},
+  "u3": {},
+  "u4": {}
+ },
+ "title": "Pages of mathematics, a small structural statement: which unknowns are left free"
+}

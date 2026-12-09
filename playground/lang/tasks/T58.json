@@ -1,0 +1,67 @@
+{
+ "ask": "A scope has a database `db`, an inclusion `rule` and a `date` (atoms). A null result has the `scope` it was searched in and may be `designed` to detect the effect (the atom YES). A reading takes a `null` result and the scope it is `asked` about. Set `R_holds` when the scope of the reading's null result and the asked scope have the same db, the same rule and the same date (two scope nodes may be different nodes with equal parts). Set `N_shown_absent` when the null result N is designed.",
+ "atoms": [
+  "MEDLINE",
+  "EMBASE",
+  "RCT",
+  "Y2024",
+  "Y2020",
+  "YES"
+ ],
+ "expected": {
+  "n1_shown_absent": false,
+  "n2_shown_absent": true,
+  "r1_holds": true,
+  "r2_holds": false,
+  "r3_holds": false,
+  "r4_holds": true
+ },
+ "id": "T58",
+ "issue": 58,
+ "nodes": {
+  "n1": {
+   "scope": "sA"
+  },
+  "n2": {
+   "designed": "YES",
+   "scope": "sA"
+  },
+  "r1": {
+   "asked": "sB",
+   "null": "n1"
+  },
+  "r2": {
+   "asked": "sC",
+   "null": "n1"
+  },
+  "r3": {
+   "asked": "sD",
+   "null": "n1"
+  },
+  "r4": {
+   "asked": "sB",
+   "null": "n2"
+  },
+  "sA": {
+   "date": "Y2024",
+   "db": "MEDLINE",
+   "rule": "RCT"
+  },
+  "sB": {
+   "date": "Y2024",
+   "db": "MEDLINE",
+   "rule": "RCT"
+  },
+  "sC": {
+   "date": "Y2024",
+   "db": "EMBASE",
+   "rule": "RCT"
+  },
+  "sD": {
+   "date": "Y2020",
+   "db": "MEDLINE",
+   "rule": "RCT"
+  }
+ },
+ "title": "No evidence of effect reported as evidence of no effect"
+}

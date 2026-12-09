@@ -1,0 +1,33 @@
+{
+ "ask": "Claims assume other claims (fields d0, d1, d2). A pair EVIDENCE>SUPPORTED is offered as 'EVIDENCE confirms SUPPORTED'. For each pair listed in the outputs as `refuse_EVIDENCE_SUPPORTED`, set the flag when SUPPORTED is reachable from EVIDENCE by one or more steps along d0, d1, d2 (the evidence already assumed what it is said to confirm).",
+ "atoms": [],
+ "expected": {
+  "refuse_a_c": true,
+  "refuse_e_a": false,
+  "refuse_e_f": true,
+  "refuse_f_e": false,
+  "refuse_g_a": true
+ },
+ "id": "T48",
+ "issue": 48,
+ "nodes": {
+  "a": {
+   "d0": "b"
+  },
+  "b": {
+   "d0": "c"
+  },
+  "c": {
+   "d0": "a"
+  },
+  "e": {
+   "d0": "f"
+  },
+  "f": {},
+  "g": {
+   "d0": "e",
+   "d1": "b"
+  }
+ },
+ "title": "Circular evidence: a result offered as confirmation of a premise it assumed"
+}

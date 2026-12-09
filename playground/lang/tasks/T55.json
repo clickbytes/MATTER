@@ -1,0 +1,52 @@
+{
+ "ask": "A claim uses a `term` in a `sense` (atoms) and may be inferred `from` one premise. For each claim C of c2..c6 set `switch_C` when C and its premise use the same term in different senses. A change of term is not a switch.",
+ "atoms": [
+  "EMPTY",
+  "MASS",
+  "LITERAL",
+  "BYMETER",
+  "POLE",
+  "RUNNING"
+ ],
+ "expected": {
+  "switch_c2": false,
+  "switch_c3": true,
+  "switch_c4": false,
+  "switch_c5": true,
+  "switch_c6": false
+ },
+ "id": "T55",
+ "issue": 55,
+ "nodes": {
+  "c1": {
+   "sense": "LITERAL",
+   "term": "EMPTY"
+  },
+  "c2": {
+   "from": "c1",
+   "sense": "LITERAL",
+   "term": "EMPTY"
+  },
+  "c3": {
+   "from": "c2",
+   "sense": "BYMETER",
+   "term": "EMPTY"
+  },
+  "c4": {
+   "from": "c3",
+   "sense": "POLE",
+   "term": "MASS"
+  },
+  "c5": {
+   "from": "c4",
+   "sense": "RUNNING",
+   "term": "MASS"
+  },
+  "c6": {
+   "from": "c5",
+   "sense": "RUNNING",
+   "term": "MASS"
+  }
+ },
+ "title": "One word, two senses: a conclusion switches meaning between premise and result"
+}
