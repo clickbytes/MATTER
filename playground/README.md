@@ -22,3 +22,7 @@ Running a program or the tree needs Linux x86-64 and gcc; on Windows the scripts
 
 **Order of work for a new node:** write its expected outcome in a new predictions file and lock it, then write the node, then run it.
 A wrong prediction stays in the file and is reported in `TREE.md`.
+
+## The language tournament
+
+`lang/` holds a comparison of five ways to write programs for the core (hand-written assembly as the control, and four languages that compile to it), on sixteen tasks taken from the open issues, by a rule locked before any candidate existed. Start with [`lang/REPORT.md`](lang/REPORT.md) and [`lang/REVIEW.md`](lang/REVIEW.md); the rule is [`lang/RULE.md`](lang/RULE.md). `python playground/lang/harness.py` then `python playground/lang/score.py` reproduce the numbers; `tests/test_lang.py` checks them. Tooling: no claim rests on it.
