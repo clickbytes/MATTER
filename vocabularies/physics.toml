@@ -1,0 +1,7 @@
+# Draft vocabulary for physics (D-0009). Not used by any analysis yet.
+[conventions]
+end_scale = ["M_Pl", "M_Pl/sqrt(2)", "M_Pl/sqrt(8 pi)"]
+top_mass_scheme = ["Monte Carlo (direct)", "pole", "MS-bar"]
+renormalisation_prescription = ["I: mu = phi", "II: mu = phi / Omega"]
+[units]
+energy = "GeV"

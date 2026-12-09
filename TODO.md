@@ -6,9 +6,7 @@ Generated from the task records in `tasks/`. A task is made with `python researc
 
 ## Needs a decision
 
-- [T-0004](tasks/T-0004.md) · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend · needs author · raised in 0.3.0
 - [T-0005](tasks/T-0005.md) · Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project · needs author · raised in 0.3.0
-- [T-0008](tasks/T-0008.md) · Decide what follows from the second branch of criterion 4 being met on the three baselined cases: baseline the rest, narrow the parts, or stop · needs author · raised in 0.27.0
 
 ## Work the project can do unaided
 
@@ -24,4 +22,4 @@ Nothing.
 
 ## Closed
 
-4 done.
+6 done.

@@ -1,0 +1,5 @@
+# Draft vocabulary for astrophysics (D-0009). Not used by any analysis yet.
+[novelty]
+values = ["known", "reformulation", "new (not found in a search the record describes)", "unknown (no search yet)"]
+[surveys]
+fields = ["scope", "depth", "date"]

@@ -2,19 +2,19 @@
 
 # Brief
 
-**Version 0.27.0** · a research programme, not peer reviewed
+**Version 0.28.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
 | | |
 | --- | --- |
 | Claims | 69: 2 assumed, 14 reported, 45 checked, 6 derived, 1 refuted, 1 withdrawn |
-| Questions | 5 open or proposed, of 25 |
-| Decisions | 6 in force, 0 superseded |
-| Iterations | 27: 27 closed |
+| Questions | 10 open or proposed, of 31 |
+| Decisions | 9 in force, 0 superseded |
+| Iterations | 28: 28 closed |
 | Sources | 30: 6 fulltext, 24 secondary |
-| Open tasks | 4, of which 4 wait for a decision or for someone outside |
-| Changes, by the way each cut | 9 against, 4 for, 18 neutral |
+| Open tasks | 2, of which 2 wait for a decision or for someone outside |
+| Changes, by the way each cut | 9 against, 4 for, 19 neutral |
 
 ## What has been overturned
 
@@ -100,6 +100,11 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0010](../questions/Q-0010.md) | Can the atom and the molecule be connected by a reduction that states its loss? | proposed | data | An exact diagonalisation in a fixed basis as the reference, compared with Hartree-Fock and a density functional by independent solvers, at declared tolerances written first. It is answered *yes* if the reduction reports… |
 | [Q-0011](../questions/Q-0011.md) | Is the form worth carrying below the atom, to the nucleus and the hadron? | proposed | author | A decision by the author, made on the results of Q-0009 and Q-0010, to carry the form to the nucleus, to stop at the molecule, or to change the form. If it goes on, the first step is the deuteron with an effective inter… |
 | [Q-0013](../questions/Q-0013.md) | Which established methods already give reductions that keep chosen observables, and what do they leave for part 3 to add? | open | data | A search recorded as source records, each with its reading level, and a table of those methods against four things, filled only from what was read: an exact condition for keeping an observable; a proved bound when it is… |
+| [Q-0027](../questions/Q-0027.md) | Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? | proposed | data | Six situations of one field (a known value; searched within a scope and not found; not searched; a measured negative; inapplicable; absent), four methods (an SQL record with NULL, a Python dict with None, SQL with a sep… |
+| [Q-0028](../questions/Q-0028.md) | Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? | proposed | data | The two cases written as records with their dependencies; baselines: a table with a convention column and a recursive query, and a TOML file with a short script; measured by whether each method marks the dependent value… |
+| [Q-0029](../questions/Q-0029.md) | Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? | proposed | data | A lineage of sources and claims from NICEIL written as records; baselines: a recursive query and a Datalog program over the same edges; measured by the double counts found and the conventions added. Rule of I-0027. |
+| [Q-0030](../questions/Q-0030.md) | Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object? | proposed | data | The case written as records; baseline: a table with a foreign key to the object and a flag for "measured on a containing object"; measured by whether the mismatch is caught without a convention the core does not also ne… |
+| [Q-0031](../questions/Q-0031.md) | Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted? | proposed | data | A catalogue frozen before any comparison: each problem, its full conventional package, and what "smaller" means. The measure is the full package on both sides, the host's work included, and the same answer to the same q… |
 
 ## Iterations under way
 
@@ -107,13 +112,11 @@ None.
 
 ## What waits for a decision or for someone outside
 
-- [T-0004](../tasks/T-0004.md) · decide · needs author · Decide what the one small core is for once numbers do not fit on it: a calculator, a ledger with counted modules, or a larger backend
 - [T-0005](../tasks/T-0005.md) · decide · needs author · Carry out the split: what bears on the three parts stays in MATTER, the rest of the NOVA handoff becomes a separate project
 - [T-0006](../tasks/T-0006.md) · work · needs access · Read the full texts of Belnap 1977, Codd 1986, Reiter 1978 and Imielinski and Lipski 1984, and set the reading level and the statement check of C-0019 to C-0021
-- [T-0008](../tasks/T-0008.md) · decide · needs author · Decide what follows from the second branch of criterion 4 being met on the three baselined cases: baseline the rest, narrow the parts, or stop
 
 ## Latest released changes
 
-**0.27.0 (2026-12-07)**
+**0.28.0 (2026-12-09)**
 
-- [against] **The cases done on the core were done again by methods that exist, and on three of them nothing is gained** (Q-0024, Q-0023 answered, C-0066 to C-0069, T-0008). An SQL record with NULLs and a Python dict with None collapse the unknown, the contradiction and the inapplicable (3 of 10 pairs); a table or a list of the 18 worlds collapses none; a minimal units layer matches 14 of 21 quantity outcomes and reaches 21 with the three rules the core's program also needed from the host; the standard check of a partition gives the verdicts of the automaton case and the shortest distinguishing word that the core did not compute. By the rule written before the run, the second branch of criterion 4 is met on the three baselined cases. **What it overturned:** the working assumption of 0.2 to 0.26 that the cases done on the core showed something that plain methods do not; on these three they do not. **What it does not do:** it does not cover the order of observations, the step against the observation, the tuples and the null, or the two spins, which were not baselined, and the units layer is mine and not a library. The direction is not judged empty by the project: the choice between baselining the rest, narrowing the parts, stopping, and continuing on part 2 alone is the author's (T-0008). No change of the formulation.
+- [neutral] **The author's decisions of 2026-12-09 set the track: the core is a ledger, the rest is baselined first, and one core serves every domain** (Q-0026 answered by I-0028; D-0007, D-0008, D-0009; T-0004 and T-0008 done). Part 2 is restated: the core stores and does not compute; numerical work is done by declared modules outside it, each call recorded and counted; a concept enters the core only when two independent domains need it, and a domain that needs a new core operation counts against part 2. A review of the other clickbytes labs (`reviews/2026-12-09-lab-cases.md`) lists 12 kinds of knowledge problem from real work; five questions are queued, Q-0027 (absent within a search scope) first. **What it overturned:** the calculator reading of part 2, and the priority of the hydrogen atom (Q-0009) over the baselines. **What it does not do:** it computes nothing and records no claim; the drafts in `docs/SEMANTICS.md`, `docs/ARCHITECTURE.md`, `docs/MODULE_CALL.md` and `vocabularies/` are not adopted. The formulation changed (D-0007, D-0009).
