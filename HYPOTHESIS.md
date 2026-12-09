@@ -1,6 +1,6 @@
 # MATTER: the hypothesis
 
-**Version:** 0.30.0
+**Version:** 0.31.0
 
 **Status:** a research programme, not a confirmed theory. Unpublished and not peer reviewed.
 

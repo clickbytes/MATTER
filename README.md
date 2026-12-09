@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.30.0**, released 2026-12-09.
+**Version 0.31.0**, in progress, draft: this is not a release. The last released version is 0.30.0, on 2026-12-09.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0028](questions/Q-0028.md) Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column?
   - Decision: **A second tie on the cases of D-0008, and again in the direction of criterion 4**: nothing is gained on this case by the rule written before the run.
   - Direction of its changes: neutral
+- Under way: [I-0031](iterations/I-0031.md) Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? · running · on the branch `version/0.31`
 - Recommended next: [Q-0029](questions/Q-0029.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
   - Needs: data
-  - To be worked on the branch `version/0.31`
+  - To be worked on the branch `version/0.32`
 
 ## What has been overturned
 
