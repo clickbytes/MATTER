@@ -68,7 +68,10 @@ class PredictionTest(unittest.TestCase):
             self.assertTrue(v["why"], k)
 
     def test_the_predictions_are_unchanged_since_the_lock(self):
-        self.assertTrue(predict.status().startswith("unchanged"), predict.status())
+        status = predict.status()
+        self.assertNotIn("CHANGED", status)
+        self.assertNotIn("not locked", status)
+        self.assertEqual(status.count("unchanged since"), len(predict.files()))
 
 
 if __name__ == "__main__":
