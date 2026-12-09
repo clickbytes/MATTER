@@ -1,0 +1,708 @@
+{
+ "all_as_predicted": true,
+ "case": "CTX-G, a value depends on a convention and what is derived from it inherits the dependence",
+ "checks": [
+  {
+   "check": "SQL-column: the conventions each value depends on",
+   "expected": {
+    "P1": [
+     "C1",
+     "C2"
+    ],
+    "P2": [],
+    "P3": [],
+    "P4": [],
+    "P5": [],
+    "P6": [
+     "C3"
+    ],
+    "P7": [],
+    "P8": [
+     "C2"
+    ],
+    "R1": [
+     "C4",
+     "C5"
+    ],
+    "R2": []
+   },
+   "observed": {
+    "P1": [
+     "C1",
+     "C2"
+    ],
+    "P2": [],
+    "P3": [],
+    "P4": [],
+    "P5": [],
+    "P6": [
+     "C3"
+    ],
+    "P7": [],
+    "P8": [
+     "C2"
+    ],
+    "R1": [
+     "C4",
+     "C5"
+    ],
+    "R2": []
+   },
+   "ok": true
+  },
+  {
+   "check": "SQL-column: values answered right",
+   "expected": 5,
+   "observed": 5,
+   "ok": true
+  },
+  {
+   "check": "SQL-column: the value four steps above a convention",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive: the conventions each value depends on",
+   "expected": {
+    "P1": [
+     "C1",
+     "C2"
+    ],
+    "P2": [
+     "C1",
+     "C2"
+    ],
+    "P3": [
+     "C1",
+     "C2"
+    ],
+    "P4": [
+     "C1",
+     "C2"
+    ],
+    "P5": [],
+    "P6": [
+     "C3"
+    ],
+    "P7": [
+     "C3"
+    ],
+    "P8": [
+     "C2"
+    ],
+    "R1": [
+     "C4",
+     "C5"
+    ],
+    "R2": [
+     "C4",
+     "C5"
+    ]
+   },
+   "observed": {
+    "P1": [
+     "C1",
+     "C2"
+    ],
+    "P2": [
+     "C1",
+     "C2"
+    ],
+    "P3": [
+     "C1",
+     "C2"
+    ],
+    "P4": [
+     "C1",
+     "C2"
+    ],
+    "P5": [],
+    "P6": [
+     "C3"
+    ],
+    "P7": [
+     "C3"
+    ],
+    "P8": [
+     "C2"
+    ],
+    "R1": [
+     "C4",
+     "C5"
+    ],
+    "R2": [
+     "C4",
+     "C5"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive: values answered right",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "check": "SQL-recursive: the value four steps above a convention",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "TOML-script: the conventions each value depends on",
+   "expected": {
+    "P1": [
+     "C1",
+     "C2"
+    ],
+    "P2": [
+     "C1",
+     "C2"
+    ],
+    "P3": [
+     "C1",
+     "C2"
+    ],
+    "P4": [
+     "C1",
+     "C2"
+    ],
+    "P5": [],
+    "P6": [
+     "C3"
+    ],
+    "P7": [
+     "C3"
+    ],
+    "P8": [
+     "C2"
+    ],
+    "R1": [
+     "C4",
+     "C5"
+    ],
+    "R2": [
+     "C4",
+     "C5"
+    ]
+   },
+   "observed": {
+    "P1": [
+     "C1",
+     "C2"
+    ],
+    "P2": [
+     "C1",
+     "C2"
+    ],
+    "P3": [
+     "C1",
+     "C2"
+    ],
+    "P4": [
+     "C1",
+     "C2"
+    ],
+    "P5": [],
+    "P6": [
+     "C3"
+    ],
+    "P7": [
+     "C3"
+    ],
+    "P8": [
+     "C2"
+    ],
+    "R1": [
+     "C4",
+     "C5"
+    ],
+    "R2": [
+     "C4",
+     "C5"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "check": "TOML-script: values answered right",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "check": "TOML-script: the value four steps above a convention",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "CORE: the conventions each value depends on",
+   "expected": {
+    "P1": [
+     "C1",
+     "C2"
+    ],
+    "P2": [
+     "C1",
+     "C2"
+    ],
+    "P3": [
+     "C1",
+     "C2"
+    ],
+    "P4": [
+     "C1",
+     "C2"
+    ],
+    "P5": [],
+    "P6": [
+     "C3"
+    ],
+    "P7": [
+     "C3"
+    ],
+    "P8": [
+     "C2"
+    ],
+    "R1": [
+     "C4",
+     "C5"
+    ],
+    "R2": [
+     "C4",
+     "C5"
+    ]
+   },
+   "observed": {
+    "P1": [
+     "C1",
+     "C2"
+    ],
+    "P2": [
+     "C1",
+     "C2"
+    ],
+    "P3": [
+     "C1",
+     "C2"
+    ],
+    "P4": [
+     "C1",
+     "C2"
+    ],
+    "P5": [],
+    "P6": [
+     "C3"
+    ],
+    "P7": [
+     "C3"
+    ],
+    "P8": [
+     "C2"
+    ],
+    "R1": [
+     "C4",
+     "C5"
+    ],
+    "R2": [
+     "C4",
+     "C5"
+    ]
+   },
+   "ok": true
+  },
+  {
+   "check": "CORE: values answered right",
+   "expected": 10,
+   "observed": 10,
+   "ok": true
+  },
+  {
+   "check": "CORE: the value four steps above a convention",
+   "expected": false,
+   "observed": false,
+   "ok": true
+  },
+  {
+   "check": "the values the plain column answers wrong",
+   "expected": [
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "R2"
+   ],
+   "observed": [
+    "P2",
+    "P3",
+    "P4",
+    "P7",
+    "R2"
+   ],
+   "ok": true
+  },
+  {
+   "check": "the values invariant under C1",
+   "expected": [
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "R1",
+    "R2"
+   ],
+   "observed": [
+    "P5",
+    "P6",
+    "P7",
+    "P8",
+    "R1",
+    "R2"
+   ],
+   "ok": true
+  },
+  {
+   "check": "core: runs that halt (ten values and the deep one)",
+   "expected": 11,
+   "observed": 11,
+   "ok": true
+  },
+  {
+   "check": "core: backend divergences",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "core: the same reader text for every value",
+   "expected": true,
+   "observed": true,
+   "ok": true
+  },
+  {
+   "check": "core: opcodes beyond the six",
+   "expected": 0,
+   "observed": 0,
+   "ok": true
+  },
+  {
+   "check": "core: the deep value reaches",
+   "expected": [],
+   "observed": [],
+   "ok": true
+  }
+ ],
+ "core": {
+  "opcodes_beyond_the_six": 0,
+  "reached": {
+   "P1": [
+    "C1",
+    "C2"
+   ],
+   "P2": [
+    "C1",
+    "C2"
+   ],
+   "P3": [
+    "C1",
+    "C2"
+   ],
+   "P4": [
+    "C1",
+    "C2"
+   ],
+   "P5": [],
+   "P6": [
+    "C3"
+   ],
+   "P7": [
+    "C3"
+   ],
+   "P8": [
+    "C2"
+   ],
+   "R1": [
+    "C4",
+    "C5"
+   ],
+   "R2": [
+    "C4",
+    "C5"
+   ],
+   "X1": []
+  },
+  "runs": {
+   "v/P1": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/P2": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/P3": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/P4": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/P5": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/P6": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/P7": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/P8": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/R1": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/R2": {
+    "backends_equal": true,
+    "entities": 18,
+    "executed": 460,
+    "instructions": 655,
+    "status": "HALTED"
+   },
+   "v/X1": {
+    "backends_equal": true,
+    "entities": 19,
+    "executed": 462,
+    "instructions": 657,
+    "status": "HALTED"
+   }
+  },
+  "same_reader_text_for_every_value": true
+ },
+ "core_revision": "5e6eeb9bd3b2f26028be299f1eb59fb1355a8975",
+ "deep_value_right": {
+  "CORE": false,
+  "SQL-column": false,
+  "SQL-recursive": true,
+  "TOML-script": true
+ },
+ "host_work": {
+  "CORE": {
+   "compare": 0,
+   "decode": 11,
+   "encode": 9352,
+   "law": 0,
+   "search": 0,
+   "total": 9363
+  },
+  "SQL-column": {
+   "compare": 0,
+   "decode": 0,
+   "encode": 11,
+   "law": 0,
+   "search": 11,
+   "total": 22
+  },
+  "SQL-recursive": {
+   "compare": 0,
+   "decode": 0,
+   "encode": 29,
+   "law": 0,
+   "search": 11,
+   "total": 40
+  },
+  "TOML-script": {
+   "compare": 0,
+   "decode": 11,
+   "encode": 11,
+   "law": 0,
+   "search": 11,
+   "total": 33
+  }
+ },
+ "question": "Q-0028",
+ "reached": {
+  "CORE": {
+   "P1": [
+    "C1",
+    "C2"
+   ],
+   "P2": [
+    "C1",
+    "C2"
+   ],
+   "P3": [
+    "C1",
+    "C2"
+   ],
+   "P4": [
+    "C1",
+    "C2"
+   ],
+   "P5": [],
+   "P6": [
+    "C3"
+   ],
+   "P7": [
+    "C3"
+   ],
+   "P8": [
+    "C2"
+   ],
+   "R1": [
+    "C4",
+    "C5"
+   ],
+   "R2": [
+    "C4",
+    "C5"
+   ],
+   "X1": []
+  },
+  "SQL-column": {
+   "P1": [
+    "C1",
+    "C2"
+   ],
+   "P2": [],
+   "P3": [],
+   "P4": [],
+   "P5": [],
+   "P6": [
+    "C3"
+   ],
+   "P7": [],
+   "P8": [
+    "C2"
+   ],
+   "R1": [
+    "C4",
+    "C5"
+   ],
+   "R2": [],
+   "X1": []
+  },
+  "SQL-recursive": {
+   "P1": [
+    "C1",
+    "C2"
+   ],
+   "P2": [
+    "C1",
+    "C2"
+   ],
+   "P3": [
+    "C1",
+    "C2"
+   ],
+   "P4": [
+    "C1",
+    "C2"
+   ],
+   "P5": [],
+   "P6": [
+    "C3"
+   ],
+   "P7": [
+    "C3"
+   ],
+   "P8": [
+    "C2"
+   ],
+   "R1": [
+    "C4",
+    "C5"
+   ],
+   "R2": [
+    "C4",
+    "C5"
+   ],
+   "X1": [
+    "C1",
+    "C2"
+   ]
+  },
+  "TOML-script": {
+   "P1": [
+    "C1",
+    "C2"
+   ],
+   "P2": [
+    "C1",
+    "C2"
+   ],
+   "P3": [
+    "C1",
+    "C2"
+   ],
+   "P4": [
+    "C1",
+    "C2"
+   ],
+   "P5": [],
+   "P6": [
+    "C3"
+   ],
+   "P7": [
+    "C3"
+   ],
+   "P8": [
+    "C2"
+   ],
+   "R1": [
+    "C4",
+    "C5"
+   ],
+   "R2": [
+    "C4",
+    "C5"
+   ],
+   "X1": [
+    "C1",
+    "C2"
+   ]
+  }
+ },
+ "values_answered_right": {
+  "CORE": 10,
+  "SQL-column": 5,
+  "SQL-recursive": 10,
+  "TOML-script": 10
+ }
+}
