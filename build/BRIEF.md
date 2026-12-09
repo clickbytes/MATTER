@@ -2,7 +2,7 @@
 
 # Brief
 
-**Version 0.32.0** · a research programme, not peer reviewed
+**Version 0.33.0** · a research programme, not peer reviewed
 
 The state of the project in computed numbers, for a reviewer or an agent that starts cold. Nothing here is typed by hand.
 
@@ -11,7 +11,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | Claims | 84: 2 assumed, 14 reported, 57 checked, 9 derived, 1 refuted, 1 withdrawn |
 | Questions | 9 open or proposed, of 33 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 32: 32 closed |
+| Iterations | 33: 1 running, 32 closed |
 | Sources | 32: 6 fulltext, 26 secondary |
 | Open tasks | 2, of which 2 wait for a decision or for someone outside |
 | Changes, by the way each cut | 9 against, 4 for, 23 neutral |
@@ -122,7 +122,7 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Iterations under way
 
-None.
+- [I-0033](../iterations/I-0033.md) · running · Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? · on Q-0029
 
 ## What waits for a decision or for someone outside
 

@@ -17,7 +17,7 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
 
 ## State
 
-**Version 0.32.0**, released 2026-12-09.
+**Version 0.33.0**, in progress, draft: this is not a release. The last released version is 0.32.0, on 2026-12-09.
 
 ## What is happening now
 
@@ -25,9 +25,10 @@ The full formulation, with what is assumed and what would refute it, is in [`HYP
   - Question: [Q-0033](questions/Q-0033.md) The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames?
   - Decision: **A third tie on the project's own cases, and a real gain in the core's own reader.** No change of the formulation.
   - Direction of its changes: neutral
-- Recommended next: [Q-0029](questions/Q-0029.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query?
+- Under way: [I-0033](iterations/I-0033.md) Does the form detect evidence counted twice through a shared lineage of sources (mass models trained on one edition of the atomic-mass evaluation) better than a recursive query? · running · on the branch `version/0.33`
+- Recommended next: [Q-0030](questions/Q-0030.md) Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object?
   - Needs: data
-  - To be worked on the branch `version/0.33`
+  - To be worked on the branch `version/0.34`
 
 ## What has been overturned
 
