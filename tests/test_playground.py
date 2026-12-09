@@ -62,13 +62,16 @@ class GeneratorTest(unittest.TestCase):
 
 class PredictionTest(unittest.TestCase):
     def test_every_prediction_has_a_known_outcome_and_a_reason(self):
-        nodes = json.load(open(predict.PRED, encoding="utf-8"))["nodes"]
+        nodes = predict.all_nodes()
         for k, v in nodes.items():
             self.assertIn(v["expect"], ("core_better", "tie", "baseline_better", "differ"), k)
             self.assertTrue(v["why"], k)
 
     def test_the_predictions_are_unchanged_since_the_lock(self):
-        self.assertTrue(predict.status().startswith("unchanged"), predict.status())
+        status = predict.status()
+        self.assertNotIn("CHANGED", status)
+        self.assertNotIn("not locked", status)
+        self.assertEqual(status.count("unchanged since"), len(predict.files()))
 
 
 if __name__ == "__main__":

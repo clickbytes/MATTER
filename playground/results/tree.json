@@ -1,5 +1,5 @@
 {
- "core_seconds": 0.01136890300011828,
+ "core_seconds": 0.010664582999986294,
  "nodes": {
   "0.1": {
    "agree": true,
@@ -842,7 +842,86 @@
    "outcome": "info",
    "rule": "no score; the sum of the ledgers of the nodes run before this one",
    "title": "what stays with the host, and how much"
+  },
+  "8.1": {
+   "agree": true,
+   "baseline": {
+    "conventions_with_the_right_stale_set": 5,
+    "of": 5
+   },
+   "core": {
+    "conventions_with_the_right_stale_set": 5,
+    "missed": {},
+    "of": 5
+   },
+   "host": {
+    "compare": 15,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 10,
+    "total": 25
+   },
+   "notes": "after switching a convention the values to mark are the ones that rest on it, directly or through what they are derived from",
+   "outcome": "tie",
+   "rule": "score = conventions (of 5) for which the stale set equals the reference (higher is better); the baseline is the recursive query",
+   "title": "a convention is switched: the values that rest on it are marked stale (five conventions, ten values)"
+  },
+  "8.2": {
+   "agree": true,
+   "baseline": {
+    "of": 45,
+    "pairs_right": 45
+   },
+   "core": {
+    "joint_safe": 17,
+    "of": 45,
+    "pairs_right": 45
+   },
+   "host": {
+    "compare": 135,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 0,
+    "total": 135
+   },
+   "notes": "the rule is the one of the review of 2026-12-09 that two instruments are never in one table, read as: the values rest on the same conventions, or one rests on none",
+   "outcome": "tie",
+   "rule": "score = pairs (of 45) for which the verdict equals the reference (higher is better); the pair rule is the host's in every method",
+   "title": "which pairs of values may be put in one table: equal conventions, or one rests on none (45 pairs)"
+  },
+  "8.3": {
+   "agree": true,
+   "baseline": {
+    "conventions_with_the_right_stale_set": 5,
+    "of": 5
+   },
+   "core": {
+    "conventions_with_the_right_stale_set": 3,
+    "missed": {
+     "C1": [
+      "X1"
+     ],
+     "C2": [
+      "X1"
+     ]
+    },
+    "of": 5
+   },
+   "host": {
+    "compare": 15,
+    "decode": 0,
+    "encode": 0,
+    "law": 0,
+    "search": 11,
+    "total": 26
+   },
+   "notes": "after switching a convention the values to mark are the ones that rest on it, directly or through what they are derived from",
+   "outcome": "baseline_better",
+   "rule": "score = conventions (of 5) for which the stale set, X1 included, equals the reference (higher is better)",
+   "title": "the same with a value four steps above a convention (X1): is it marked stale?"
   }
  },
- "predictions": "unchanged since 2026-12-09"
+ "predictions": "predictions-2.json unchanged since 2026-12-09; predictions.json unchanged since 2026-12-09"
 }
