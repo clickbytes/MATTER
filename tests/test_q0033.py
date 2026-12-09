@@ -106,5 +106,85 @@ class Reader(unittest.TestCase):
             reach.reach_program({"V0": ["FS", "FS1", "FS2", "FS3"]}, CONVS, "V0")
 
 
+    def test_a_loop_that_ignores_the_visited_mark_never_ends_on_the_pair_that_rest_on_each_other(self):
+        graph = {"w1": ["w2", "FS"], "w2": ["w1", "FS1"]}
+        text, _ = reach.reach_program(graph, CONVS, "w1")
+        broken = text.replace("JEQ r10 r0 down", "JMP down")
+        st = self.ch.run(asm.to_bytes(asm.assemble(broken)))
+        self.assertNotEqual(st["status"], "HALTED")                                           # the budget ends it
+        self.assertEqual(self.run_reader(graph, "w1")[0], {"FS", "FS1"})
+
+    def test_a_program_is_far_shorter_than_the_unrolled_reader_of_q0028(self):
+        graph = {"u1": ["FS1", "U"], "u2": ["u1", "FS3"], "u3": ["u2", "U"], "u4": ["u3", "FS2"], "u5": ["u4"]}
+        loop = len(asm.assemble(reach.reach_program(graph, CONVS, "u5")[0]))
+        unrolled = len(asm.assemble(reach.unrolled_program(graph, CONVS, "u5", 3)[0]))
+        self.assertLess(loop * 5, unrolled)
+
+
+def load(path, name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+RUN = os.path.join(ROOT, "analysis", "q0033", "run.py")
+PREDICT = os.path.join(ROOT, "analysis", "q0033", "predict.py")
+SAVED = os.path.join(ROOT, "analysis", "results", "q0033.json")
+MANIFEST = os.path.join(ROOT, "analysis", "q0033", "manifest.json")
+CAN_RUN = (sys.platform.startswith("linux") and shutil.which("gcc") is not None and os.path.isfile(os.path.join(ROOT, "vendor", "NOVA", "native", "rel_vm.S")))
+
+
+class Result(unittest.TestCase):
+    def test_the_manifest_is_what_the_prediction_script_writes(self):
+        import io, contextlib, json, tempfile
+        mod = load(PREDICT, "predict_q0033")
+        with tempfile.TemporaryDirectory() as tmp:
+            mod.HERE = tmp
+            with contextlib.redirect_stdout(io.StringIO()):
+                mod.main()
+            self.assertEqual(open(os.path.join(tmp, "manifest.json"), encoding="utf-8").read(), open(MANIFEST, encoding="utf-8").read())
+
+    def test_the_baselines_answer_all_121_items_and_match_the_saved_result(self):
+        import json
+        run = load(RUN, "run_q0033_base")
+        res = run.run(with_core=False)
+        saved = json.load(open(SAVED, encoding="utf-8"))
+        for m in ("SQL-recursive", "script"):
+            self.assertEqual(res["right"][m], saved["right"][m])
+            self.assertEqual(sum(res["right"][m].values()), 121)
+
+    def test_a_query_that_does_not_recurse_answers_like_a_column_of_direct_dependences(self):
+        run = load(RUN, "run_q0033_ctl")
+        run.RECURSIVE = ("SELECT e.dst FROM edge e JOIN node ON node.id = e.dst WHERE e.src = ? AND node.kind = 'convention'")
+        res = run.run(with_core=False)
+        self.assertEqual(res["right"]["SQL-recursive"]["Q5"], 6)
+        self.assertEqual(res["right"]["SQL-recursive"]["Q6"], 0)
+        self.assertEqual(res["right"]["SQL-recursive"]["Q3"], 22)
+
+    def test_the_saved_result_is_as_predicted_but_for_the_one_recorded_miss(self):
+        import json
+        saved = json.load(open(SAVED, encoding="utf-8"))
+        missed = [c["check"] for c in saved["comparison_with_the_prediction"] if not c["ok"]]
+        self.assertEqual(missed, ["instructions per program within"])
+        self.assertEqual(saved["right"]["core-dfs"], saved["right"]["script"])
+        self.assertEqual(sum(saved["right"]["core-depth3"].values()), 111)
+        self.assertEqual(sum(saved["right"]["direct-only"].values()), 90)
+
+
+@unittest.skipUnless(CAN_RUN, "needs Linux x86-64, gcc and the submodule vendor/NOVA")
+class Core(unittest.TestCase):
+    def test_the_core_answers_121_of_121_on_both_backends_and_the_saved_facts_hold(self):
+        import json
+        res = load(RUN, "run_q0033_core").run(with_core=True)
+        saved = json.load(open(SAVED, encoding="utf-8"))
+        self.assertEqual(res["right"], saved["right"])
+        self.assertEqual(res["core"], saved["core"])
+        self.assertEqual(res["host_work"], saved["host_work"])
+        self.assertEqual(sum(res["right"]["core-dfs"].values()), 121)
+        self.assertEqual(res["core"]["core-dfs"]["opcodes_beyond_the_six"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
