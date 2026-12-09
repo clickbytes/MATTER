@@ -8,13 +8,13 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 | | |
 | --- | --- |
-| Claims | 80: 2 assumed, 14 reported, 54 checked, 8 derived, 1 refuted, 1 withdrawn |
-| Questions | 10 open or proposed, of 33 |
+| Claims | 84: 2 assumed, 14 reported, 57 checked, 9 derived, 1 refuted, 1 withdrawn |
+| Questions | 9 open or proposed, of 33 |
 | Decisions | 9 in force, 0 superseded |
-| Iterations | 32: 1 running, 31 closed |
+| Iterations | 32: 32 closed |
 | Sources | 32: 6 fulltext, 26 secondary |
 | Open tasks | 2, of which 2 wait for a decision or for someone outside |
-| Changes, by the way each cut | 9 against, 4 for, 22 neutral |
+| Changes, by the way each cut | 9 against, 4 for, 23 neutral |
 
 ## What has been overturned
 
@@ -101,6 +101,10 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 - [C-0078](../claims/C-0078.md) · theorem, derived · For every finite directed graph of values and conventions in which a convention has no dependency, the column of conventions named directly (the baseline `sql_column` of `analysis/q0028/run.py`) is right for a value v if and only if every value among the depe…
 - [C-0079](../claims/C-0079.md) · theorem, derived · The reader of the core of C-0075 marks, for a value, exactly the conventions that end a path of at most three edges from it, provided no node has more than three dependencies; a convention at four edges is never marked, whatever the rest of the graph. So the…
 - [C-0080](../claims/C-0080.md) · observation, checked · Of the five cases baselined under the rule of I-0027 (C-0069 for the three of 0.27, C-0073 for the meaning of absence, C-0077 for the dependence on a convention) the best baseline gains nothing against the core in all five, and every case, every baseline and…
+- [C-0081](../claims/C-0081.md) · computation, checked · On 2026-12-09, on a twin journey through the frames S, S1 (v = 3/5), S2 (v = -3/5) and S3 (v = 5/13) with exact integer values (proper times 8 out, 8 back, 16 in all against 20 on the Earth), 121 items in six questions: Q1 the 55 pairs of event coordinates (c…
+- [C-0082](../claims/C-0082.md) · theorem, derived · The reader of `playground/reach.py` (a loop with a backward jump, label 3 as the parent and the visited mark, a backward step by comparing the returning child with labels 0 and 1) marks exactly the conventions that end a path of at least one edge from the roo…
+- [C-0083](../claims/C-0083.md) · computation, checked · On the same 52 values of the twin journey, the loop with a visited mark is 56 to 94 instructions for one value, where the reader of three levels of Q-0028 is 753 to 791 on the same graphs; and the loop finds the conventions of a chain of five edges (u5 rests…
+- [C-0084](../claims/C-0084.md) · computation, checked · By the rule written in I-0027 and fixed in `analysis/q0033/manifest.json` before any run, nothing is gained over the best baseline on any of the six questions of the twin journey: the baselines answer every item with three conventions (the layout of the nodes…
 
 ## Open questions
 
@@ -115,11 +119,10 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 | [Q-0030](../questions/Q-0030.md) | Does the form keep apart what a measured value is about (a soil crust measured, the structure in it not) better than a foreign key to the measured object? | proposed | data | The case written as records; baseline: a table with a foreign key to the object and a flag for "measured on a containing object"; measured by whether the mismatch is caught without a convention the core does not also ne… |
 | [Q-0031](../questions/Q-0031.md) | Which problems that take pages of mathematics reduce, on the core, to a small structural statement (unknowns against independent conditions, a convention switch, a replaced assumption), with the host's work counted? | proposed | data | A catalogue frozen before any comparison: each problem, its full conventional package, and what "smaller" means. The measure is the full package on both sides, the host's work included, and the same answer to the same q… |
 | [Q-0032](../questions/Q-0032.md) | Consolidation after 0.28 to 0.30: which results of the cases taken have a general proof, which have a known precedent, and do the ties on cases the project wrote itself support the second branch of criterion 4? | proposed | data | Proofs in `proofs/` with tests, for each fact that has one, and the list of what has none; a search for the precedents, recorded as source records with their reading levels, and the novelty of the claims changed only wh… |
-| [Q-0033](../questions/Q-0033.md) | The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? | proposed | data | A prediction frozen before any run (analysis/q0033/predict.py), then a run of two baselines (SQLite, a script with exact fractions) and of generated programs on the pinned core, compared by the rule of I-0027: nothing i… |
 
 ## Iterations under way
 
-- [I-0032](../iterations/I-0032.md) · running · The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? · on Q-0033
+None.
 
 ## What waits for a decision or for someone outside
 
@@ -128,6 +131,6 @@ The state of the project in computed numbers, for a reviewer or an agent that st
 
 ## Latest released changes
 
-**0.31.0 (2026-12-09)**
+**0.32.0 (2026-12-09)**
 
-- [neutral] **The consolidation after 0.28 to 0.30** (Q-0032 answered by I-0031, C-0078 to C-0080, S-0031, S-0032). Two facts have a general proof: a column of directly named conventions is right for a value exactly when what it is derived from rests on no convention it omits (C-0078), and the core's reader marks exactly the conventions within three edges, so the miss of 0.30 is the bound of that reader and not a limit of the core (C-0079, checked also on the core on random graphs). The two results of 0.29 and 0.30 have precedents (assumption-based truth maintenance, locally closed world), read as summaries only, so their novelty is now `reformulation`. The tally: five of five baselined cases tie or are lost, 27 playground nodes with none better for the core, all written by the project (C-0080). **What it overturned:** nothing; it narrowed the wording of C-0076. **What it does not do:** it does not give the verdict of criterion 4, which is the author's. No change of the formulation.
+- [neutral] **The twin journey through frames: a third tie on the project's own cases, and a core reader with no depth bound** (Q-0033 answered by I-0032, C-0081 to C-0084). On 121 items in six questions (frames a value is stated in, invariants, which quantities may be added, "depends on the frame", what each of 26 values rests on through a chain of five edges and a cycle, what to recompute when a convention is switched) an SQL recursive query and a script answer all 121 with three conventions, and the core answers all 121 with five, on both backends, with no operation beyond the six. **What it overturned:** the miss of a deep value in 0.30 was the bound of that reader and not of the core: a reader with a loop and a visited mark (proved, C-0082) is 56 to 94 instructions where the unrolled reader is 753 to 791 (C-0083). **What it does not do:** it does not give the verdict of criterion 4, and the case, the baselines and the encoding are the project's; a case from outside and a baseline that is a reasoning system are still untested. New tooling: `playground/reach.py`, `frames.py`, `chunks.py`, `relc.py`. No change of the formulation.

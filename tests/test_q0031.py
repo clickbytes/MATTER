@@ -108,9 +108,11 @@ class Tally(unittest.TestCase):
         with open(os.path.join(ROOT, "playground", "results", "tree.json"), encoding="utf-8") as f:
             nodes = json.load(f)["nodes"]
         counts = {}
-        for n in nodes.values():
+        # C-0080 counts the nodes of levels 0 to 8, as they stood in 0.31; the nodes of level 9 (0.32) are in C-0084
+        for n in (v for k, v in nodes.items() if not k.startswith("9.")):
             counts[n["outcome"]] = counts.get(n["outcome"], 0) + 1
         self.assertEqual(counts.get("core_better", 0), 0)
+        self.assertEqual(sum(1 for n in nodes.values() if n["outcome"] == "core_better"), 0)   # nor in level 9
         self.assertEqual((counts["tie"], counts["baseline_better"], counts["info"]), (15, 12, 2))
         self.assertEqual(sum(v for k, v in counts.items() if k != "info"), 27)
 

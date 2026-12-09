@@ -68,12 +68,6 @@ Generated from the question records in `questions/`: where the thinking forks, w
 
 **What would close it.** Proofs in `proofs/` with tests, for each fact that has one, and the list of what has none; a search for the precedents, recorded as source records with their reading levels, and the novelty of the claims changed only where a source supports it; a tally of the cases of criterion 4 with who wrote each case and each baseline. It is answered when each of the three has an outcome written down; the verdict of criterion 4 stays the author's.
 
-## Q-0033 · The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames?
-
-**Status:** proposed · **Needs:** data · [record](questions/Q-0033.md)
-
-**What would close it.** A prediction frozen before any run (analysis/q0033/predict.py), then a run of two baselines (SQLite, a script with exact fractions) and of generated programs on the pinned core, compared by the rule of I-0027: nothing is gained if a baseline answers every question the core answers with no more conventions than the core needed. It is decided either way by the eight questions of the case; a question on which the baselines need a convention the core does not is a gain on that question, and says nothing of the other cases.
-
 ## Settled
 
 - [Q-0001](questions/Q-0001.md) · What is the hypothesis, stated so that an observation could refute it? · answered by D-0002
@@ -99,3 +93,4 @@ Generated from the question records in `questions/`: where the thinking forks, w
 - [Q-0026](questions/Q-0026.md) · What is the one small core for, and which cases does the programme take next (the author's T-0004 and T-0008)? · answered by I-0028
 - [Q-0027](questions/Q-0027.md) · Does the form keep 'searched within a stated scope and not found' apart from unknown, absent and a measured negative, where existing methods collapse them, without a new core operation? · answered by I-0029, C-0073
 - [Q-0028](questions/Q-0028.md) · Does the form carry a value's dependence on a convention, and pass it to what depends on that value, in two independent domains (an end scale in physics, a reservoir offset in radiocarbon dating), better than a table with a convention column? · answered by I-0030, C-0077
+- [Q-0033](questions/Q-0033.md) · The twin journey through frames: does the form keep which frame a value is stated in, the invariants, and the answer 'depends on the frame' with no more conventions than the best baseline, on a case that chains more than three frames? · answered by I-0032, C-0084

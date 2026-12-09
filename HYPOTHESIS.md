@@ -48,8 +48,8 @@ Working meanings. The candidate definitions are drafted in [docs/SEMANTICS.md](d
 ## What remains
 
 The queue of the programme: the open questions in the order they should be taken, each with the first step that would decide it. The full list is generated in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md); this section holds only the order and the reason for it.
-1. **Q-0029**, evidence counted twice through a shared lineage of sources, with the rule changed in one way after the consolidation of I-0031: the baselines include a system the project did not write, and the case adds a convention switched and the dependents recomputed (the harder form of Q-0028). Then **Q-0030**, what a measured value is about. The catalogue is `reviews/2026-12-09-lab-cases.md`.
-2. **For the author:** the verdict of criterion 4 after five ties on cases the project wrote (C-0080), and whether a case written by someone else can be had.
+1. **A case from outside**, with a baseline that is an existing reasoning system (I-0032 item 1): Q-0029, evidence counted twice through a shared lineage, is the natural carrier; ask the author which lab has one with its own baseline. Then **Q-0030**, what a measured value is about. The catalogue is `reviews/2026-12-09-lab-cases.md`.
+2. **For the author:** the verdict of criterion 4 after six ties on cases the project wrote (C-0080, C-0084), and whether a case written by someone else can be had.
 3. The two cases T-0008 named: the order of observations (C-0016) and the step against the observation (C-0017, C-0018).
 4. **Q-0031**, problems with pages of mathematics and a small structural statement, starting from AVED's closure count; its catalogue is frozen before any comparison, with the measure shared with NOVA.
 5. **Q-0009**, the hydrogen atom, then **Q-0010**, the molecule: lower priority under D-0007, which takes numerical work off the core. **Q-0011**, whether to go below the atom, stays the author's.
