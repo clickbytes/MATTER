@@ -11,3 +11,4 @@ build/*.pdf
 build/hello.md
 playground/results/legacy_*.json
 playground/results/last_run.txt
+playground/build/
