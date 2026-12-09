@@ -8,6 +8,7 @@ until a record says so. The assembler and the generators are host work and are n
 | --- | --- |
 | `asm.py` | assembler and validator: `NEW GET SET COPY JEQ HALT`, labels, comments, macros `CHAIN` and `JMP`; errors with the line |
 | `rel.py` | `python playground/rel.py FILE.rel [--check] [--tree] [--mermaid] [--bench N]` |
+| `relc.py` | `python playground/relc.py FILE.rel [-o OUT] [--measure N]` or `--all DIR`: compiles a .rel to a stand-alone executable (.exe on Windows) that holds the bytecode and the core's C backend and runs natively, with no WSL; `OUT --json`, `OUT --bench N`. Needs gcc or clang. The assembly backend is Linux only and is not in it |
 | `core.py`, `view.py`, `host.py` | the driver of the pinned core, a tree drawing of the final table, the host-work ledger |
 | `gen.py` | programs too long to write by hand: closed-world step, parity of three bits, GHZ pair |
 | `predict.py` | `lock` writes the date and hash of `predictions.json`; the runner says whether it changed after |
