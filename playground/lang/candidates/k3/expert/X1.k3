@@ -1,0 +1,10 @@
+node a0 next=a1
+node a1 next=a2
+node a2 next=a3
+node a3 next=a4
+node a4 next=a5
+node a5 next=a6
+node a6
+node z
+for N in a3 a6 z : flag on_$N = reach0(a0, $N, via next)
+for N in a5 a6 : flag last_$N = null($N.next)

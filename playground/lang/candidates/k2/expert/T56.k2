@@ -1,0 +1,6 @@
+node u1 { }  node u2 { }  node u3 { }  node u4 { }
+node e1 { fixes: u1 }  node e2 { fixes: u2 }  node e3 { fixes: u3, follows_from: e1 }  node e4 { fixes: u2 }
+flag free_u1, free_u2, free_u3, free_u4
+macro chk(e, u, x) { if e.fixes == u and e.follows_from == null { x = u } }
+macro free(u, f) { fixed = null  chk(e1, u, fixed) chk(e2, u, fixed) chk(e3, u, fixed) chk(e4, u, fixed)  if fixed == null { raise f } }
+free(u1, free_u1) free(u2, free_u2) free(u3, free_u3) free(u4, free_u4)

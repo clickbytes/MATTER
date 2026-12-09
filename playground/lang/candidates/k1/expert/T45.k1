@@ -1,0 +1,74 @@
+schema n { d0, d1, d2, s }
+atom F, G
+out stale_s1, stale_s2, stale_s3, stale_s4, stale_s5
+let s1 = new
+let s2 = new
+let s3 = new
+let s4 = new
+let s5 = new
+s1.d0 = F
+s2.d0 = s1
+s4.d0 = s2
+s4.d1 = G
+s5.d0 = G
+let l4 = new
+l4.d0 = s5
+let l3 = new
+l3.d0 = s4
+l3.d1 = l4
+let l2 = new
+l2.d0 = s3
+l2.d1 = l3
+let l1 = new
+l1.d0 = s2
+l1.d1 = l2
+let l0 = new
+l0.d0 = s1
+l0.d1 = l1
+F.s = F
+top:
+let c = null
+let p = l0
+next:
+if p == null goto done
+let x = p.d0
+let y = x.s
+if y == F goto skip
+y = x.d0
+y = y.s
+if y == F goto mark
+y = x.d1
+y = y.s
+if y == F goto mark
+y = x.d2
+y = y.s
+if y == F goto mark
+skip:
+p = p.d1
+goto next
+mark:
+x.s = F
+c = F
+goto skip
+done:
+if c == F goto top
+y = s1.s
+if y == null goto q0
+raise stale_s1
+q0:
+y = s2.s
+if y == null goto q1
+raise stale_s2
+q1:
+y = s3.s
+if y == null goto q2
+raise stale_s3
+q2:
+y = s4.s
+if y == null goto q3
+raise stale_s4
+q3:
+y = s5.s
+if y == null goto q4
+raise stale_s5
+q4:

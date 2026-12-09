@@ -1,0 +1,12 @@
+atom L2, L3, aMS, defA, defB, m172, u1, v7
+node p0 { value: m172, next: p1 }  node p1 { value: aMS, next: p2 }  node p2 { value: L2, next: p3 }
+node p3 { value: v7, next: p4 }  node p4 { value: defA, next: p5 }  node p5 { value: u1 }
+node q0 { value: m172, next: q1 }  node q1 { value: aMS, next: q2 }  node q2 { value: L3, next: q3 }
+node q3 { value: v7, next: q4 }  node q4 { value: defB, next: q5 }  node q5 { value: u1 }
+flag differ_0, differ_1, differ_2, differ_3, differ_4, differ_5, first_0, first_1, first_2, first_3, first_4, first_5
+d = null
+macro st(df, ff) {
+  if p0.value != q0.value { raise df  if d == null { raise ff  d = p0 } }
+  p0 = p0.next  q0 = q0.next
+}
+st(differ_0, first_0) st(differ_1, first_1) st(differ_2, first_2) st(differ_3, first_3) st(differ_4, first_4) st(differ_5, first_5)

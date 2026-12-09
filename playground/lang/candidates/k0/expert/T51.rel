@@ -1,0 +1,74 @@
+; T51: walk both lists together; flags on the p cells: label 2 differ, label 3 first
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  NEW r4
+  SET r3 0 r4
+  SET r1 1 r3
+  NEW r5
+  NEW r6
+  SET r5 0 r6
+  SET r3 1 r5
+  NEW r6
+  NEW r7
+  SET r6 0 r7
+  SET r5 1 r6
+  NEW r8
+  NEW r9
+  SET r8 0 r9
+  SET r6 1 r8
+  NEW r9
+  NEW r10
+  SET r9 0 r10
+  SET r8 1 r9
+  NEW r11
+  SET r11 0 r2
+  NEW r2
+  SET r2 0 r4
+  SET r11 1 r2
+  NEW r4
+  NEW r12
+  SET r4 0 r12
+  SET r2 1 r4
+  NEW r2
+  SET r2 0 r7
+  SET r4 1 r2
+  NEW r4
+  NEW r7
+  SET r4 0 r7
+  SET r2 1 r4
+  NEW r2
+  SET r2 0 r10
+  SET r4 1 r2
+  COPY r2 r1
+  COPY r4 r0
+loop:
+  GET r7 r2 0
+  GET r10 r11 0
+  JEQ r7 r10 adv
+  SET r2 2 r2
+  JEQ r4 r0 first
+adv:
+  GET r2 r2 1
+  GET r11 r11 1
+  JEQ r2 r0 end
+  JMP loop
+end:
+  HALT
+first:
+  SET r2 3 r2
+  COPY r4 r2
+  JMP adv
+;! out differ_0 r1 2
+;! out differ_1 r3 2
+;! out differ_2 r5 2
+;! out differ_3 r6 2
+;! out differ_4 r8 2
+;! out differ_5 r9 2
+;! out first_0 r1 3
+;! out first_1 r3 3
+;! out first_2 r5 3
+;! out first_3 r6 3
+;! out first_4 r8 3
+;! out first_5 r9 3

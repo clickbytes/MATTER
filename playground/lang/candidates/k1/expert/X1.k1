@@ -1,0 +1,48 @@
+schema n { next, m }
+out on_a3, on_a6, on_z, last_a5, last_a6
+let z = new
+let a6 = new
+let a5 = new
+a5.next = a6
+let a4 = new
+a4.next = a5
+let a3 = new
+a3.next = a4
+let a2 = new
+a2.next = a3
+let a1 = new
+a1.next = a2
+let a0 = new
+a0.next = a1
+let c = a0
+w:
+if c == null goto d
+c.m = c
+c = c.next
+goto w
+d:
+let y = a3.m
+if y == null goto q0
+raise on_a3
+q0:
+y = a6.m
+if y == null goto q1
+raise on_a6
+q1:
+y = z.m
+if y == null goto q2
+raise on_z
+q2:
+y = a5.next
+if y == null goto r0
+b0:
+y = a6.next
+if y == null goto r1
+b1:
+halt
+r0:
+raise last_a5
+goto b0
+r1:
+raise last_a6
+goto b1

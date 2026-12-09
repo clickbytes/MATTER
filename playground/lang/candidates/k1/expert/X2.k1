@@ -1,0 +1,135 @@
+schema n { d0, d1, d2, s }
+atom FS, FS1, FS2, FS3, U
+out u5_on_FS, u5_on_FS1, u5_on_FS2, u5_on_FS3, u5_on_U, w1_on_FS, w1_on_FS1, w1_on_FS2, w1_on_FS3, w1_on_U
+let u1 = new
+u1.d0 = FS1
+u1.d1 = U
+let l6 = new
+l6.d0 = u1
+let u2 = new
+u2.d0 = u1
+u2.d1 = FS3
+let l5 = new
+l5.d0 = u2
+l5.d1 = l6
+let u3 = new
+u3.d0 = u2
+u3.d1 = U
+let l4 = new
+l4.d0 = u3
+l4.d1 = l5
+let u4 = new
+u4.d0 = u3
+u4.d1 = FS2
+let l3 = new
+l3.d0 = u4
+l3.d1 = l4
+let w1 = new
+let w2 = new
+w1.d0 = w2
+w1.d1 = FS
+w2.d0 = w1
+w2.d1 = FS1
+let l2 = new
+l2.d0 = w2
+l2.d1 = l3
+let l1 = new
+l1.d0 = w1
+l1.d1 = l2
+let u5 = new
+u5.d0 = u4
+let l0 = new
+l0.d0 = u5
+l0.d1 = l1
+let S = u5
+start:
+S.s = S
+top:
+let ch = null
+let p = l0
+next:
+if p == null goto done
+let x = p.d0
+let y = x.s
+if y == S goto expand
+skip:
+p = p.d1
+goto next
+expand:
+y = x.d0
+if y == null goto k0
+let z = y.s
+if z == S goto k0
+y.s = S
+ch = S
+k0:
+y = x.d1
+if y == null goto k1
+z = y.s
+if z == S goto k1
+y.s = S
+ch = S
+k1:
+y = x.d2
+if y == null goto k2
+z = y.s
+if z == S goto k2
+y.s = S
+ch = S
+k2:
+goto skip
+done:
+if ch == S goto top
+y = l0.d2
+if y == null goto first
+y = FS.s
+if y == null goto b1
+raise w1_on_FS
+b1:
+y = FS1.s
+if y == null goto b2
+raise w1_on_FS1
+b2:
+y = FS2.s
+if y == null goto b3
+raise w1_on_FS2
+b3:
+y = FS3.s
+if y == null goto b4
+raise w1_on_FS3
+b4:
+y = U.s
+if y == null goto b5
+raise w1_on_U
+b5:
+halt
+first:
+y = FS.s
+if y == null goto b6
+raise u5_on_FS
+b6:
+FS.s = null
+y = FS1.s
+if y == null goto b7
+raise u5_on_FS1
+b7:
+FS1.s = null
+y = FS2.s
+if y == null goto b8
+raise u5_on_FS2
+b8:
+FS2.s = null
+y = FS3.s
+if y == null goto b9
+raise u5_on_FS3
+b9:
+FS3.s = null
+y = U.s
+if y == null goto b10
+raise u5_on_U
+b10:
+U.s = null
+l0.d2 = l0
+y = l0.d1
+S = y.d0
+goto start

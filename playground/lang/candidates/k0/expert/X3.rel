@@ -1,0 +1,77 @@
+; X3: loop over the pairs; one result cell per pair, labels 0 depends, 1 same, 2 one_frame
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r2
+  SET r1 1 r2
+  NEW r3
+  NEW r4
+  SET r3 0 r4
+  SET r3 1 r4
+  SET r3 2 r4
+  NEW r5
+  SET r5 0 r4
+  NEW r4
+  SET r4 1 r2
+  SET r4 2 r2
+  SET r1 3 r3
+  SET r3 3 r5
+  SET r5 3 r4
+  NEW r2
+  NEW r3
+  SET r2 3 r3
+  NEW r4
+  SET r3 3 r4
+  NEW r5
+  SET r4 3 r5
+  COPY r6 r2
+loop:
+  GET r7 r1 0
+  GET r8 r1 1
+  GET r9 r1 2
+  JEQ r7 r0 A0
+  JEQ r8 r0 A1B0
+  JEQ r7 r8 AB
+D:
+  SET r6 0 r6
+nx:
+  GET r1 r1 3
+  GET r6 r6 3
+  JEQ r1 r0 end
+  JMP loop
+end:
+  HALT
+AB:
+  JEQ r9 r0 S
+  JEQ r7 r9 S
+  JMP D
+A1B0:
+  JEQ r9 r0 O
+  JEQ r7 r9 S
+  JMP D
+A0:
+  JEQ r8 r0 A0B0
+  JEQ r9 r0 O
+  JEQ r8 r9 S
+  JMP D
+A0B0:
+  JEQ r9 r0 nx
+  JMP O
+S:
+  SET r6 1 r6
+  JMP nx
+O:
+  SET r6 2 r6
+  JMP nx
+;! out p1_depends r2 0
+;! out p1_same r2 1
+;! out p1_one_frame r2 2
+;! out p2_depends r3 0
+;! out p2_same r3 1
+;! out p2_one_frame r3 2
+;! out p3_depends r4 0
+;! out p3_same r4 1
+;! out p3_one_frame r4 2
+;! out p4_depends r5 0
+;! out p4_same r5 1
+;! out p4_one_frame r5 2

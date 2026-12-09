@@ -1,0 +1,137 @@
+; T50: loop over every node W (linked through label 2); backward sweep marks what reaches W; a pair is raised when both are marked
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  SET r3 0 r1
+  NEW r4
+  NEW r5
+  SET r4 0 r5
+  NEW r6
+  NEW r7
+  SET r6 0 r7
+  SET r6 1 r5
+  SET r1 2 r3
+  SET r3 2 r4
+  SET r4 2 r6
+  NEW r8
+  SET r6 2 r8
+  SET r8 2 r2
+  SET r2 2 r5
+  SET r5 2 r7
+  NEW r2
+  NEW r5
+  COPY r7 r1
+loop:
+  SET r7 3 r7
+top:
+  GET r9 r1 3
+  JEQ r9 r7 top_s0_0
+  GET r10 r1 0
+  GET r9 r10 3
+  JEQ r9 r7 top_h0_0
+top_s0_0:
+  GET r9 r3 3
+  JEQ r9 r7 top_s1_0
+  GET r10 r3 0
+  GET r9 r10 3
+  JEQ r9 r7 top_h1_0
+top_s1_0:
+  GET r9 r4 3
+  JEQ r9 r7 top_s2_0
+  GET r10 r4 0
+  GET r9 r10 3
+  JEQ r9 r7 top_h2_0
+top_s2_0:
+  GET r9 r6 3
+  JEQ r9 r7 top_s3_0
+  GET r10 r6 0
+  GET r9 r10 3
+  JEQ r9 r7 top_h3_0
+  GET r10 r6 1
+  GET r9 r10 3
+  JEQ r9 r7 top_h3_0
+top_s3_0:
+  GET r9 r1 3
+  JEQ r9 r7 y0
+n0:
+  GET r9 r1 3
+  JEQ r9 r7 y1
+n1:
+  GET r9 r4 3
+  JEQ r9 r7 y2
+n2:
+  GET r9 r3 3
+  JEQ r9 r7 y3
+n3:
+  GET r9 r1 3
+  JEQ r9 r7 y4
+n4:
+  GET r9 r6 3
+  JEQ r9 r7 y5
+n5:
+  GET r7 r7 2
+  JEQ r7 r0 end
+  JMP loop
+end:
+  HALT
+y0:
+  GET r9 r3 3
+  JEQ r9 r7 s0
+  JMP n0
+s0:
+  SET r2 0 r2
+  JMP n0
+y1:
+  GET r9 r4 3
+  JEQ r9 r7 s1
+  JMP n1
+s1:
+  SET r2 1 r2
+  JMP n1
+y2:
+  GET r9 r6 3
+  JEQ r9 r7 s2
+  JMP n2
+s2:
+  SET r2 2 r2
+  JMP n2
+y3:
+  GET r9 r6 3
+  JEQ r9 r7 s3
+  JMP n3
+s3:
+  SET r2 3 r2
+  JMP n3
+y4:
+  GET r9 r8 3
+  JEQ r9 r7 s4
+  JMP n4
+s4:
+  SET r5 0 r5
+  JMP n4
+y5:
+  GET r9 r8 3
+  JEQ r9 r7 s5
+  JMP n5
+s5:
+  SET r5 1 r5
+  JMP n5
+top_h0_0:
+  SET r1 3 r7
+  JMP top
+top_h1_0:
+  SET r3 3 r7
+  JMP top
+top_h2_0:
+  SET r4 3 r7
+  JMP top
+top_h3_0:
+  SET r6 3 r7
+  JMP top
+;! out shared_A_B r2 0
+;! out shared_A_C r2 1
+;! out shared_C_D r2 2
+;! out shared_B_D r2 3
+;! out shared_A_E r5 0
+;! out shared_D_E r5 1

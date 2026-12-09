@@ -1,0 +1,60 @@
+; T45: backward sweep from F
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  SET r3 0 r1
+  NEW r4
+  SET r4 0 r3
+  NEW r5
+  SET r4 1 r5
+  NEW r6
+  SET r6 0 r5
+  SET r2 3 r2
+  NEW r5
+top:
+  GET r7 r1 3
+  JEQ r7 r2 top_s0_0
+  GET r8 r1 0
+  GET r7 r8 3
+  JEQ r7 r2 top_h0_0
+top_s0_0:
+  GET r7 r3 3
+  JEQ r7 r2 top_s1_0
+  GET r8 r3 0
+  GET r7 r8 3
+  JEQ r7 r2 top_h1_0
+top_s1_0:
+  GET r7 r4 3
+  JEQ r7 r2 top_s2_0
+  GET r8 r4 0
+  GET r7 r8 3
+  JEQ r7 r2 top_h2_0
+  GET r8 r4 1
+  GET r7 r8 3
+  JEQ r7 r2 top_h2_0
+top_s2_0:
+  GET r7 r6 3
+  JEQ r7 r2 top_s3_0
+  GET r8 r6 0
+  GET r7 r8 3
+  JEQ r7 r2 top_h3_0
+top_s3_0:
+  HALT
+top_h0_0:
+  SET r1 3 r2
+  JMP top
+top_h1_0:
+  SET r3 3 r2
+  JMP top
+top_h2_0:
+  SET r4 3 r2
+  JMP top
+top_h3_0:
+  SET r6 3 r2
+  JMP top
+;! out stale_s1 r1 3
+;! out stale_s2 r3 3
+;! out stale_s3 r5 3
+;! out stale_s4 r4 3
+;! out stale_s5 r6 3

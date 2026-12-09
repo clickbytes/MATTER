@@ -1,0 +1,14 @@
+node A d0=X
+node B d0=A
+node C d0=Y
+node D d0=Z d1=Y
+node E
+node X
+node Y
+node Z
+flag shared_A_B = meet(A, B, via d0 d1 d2)
+flag shared_A_C = meet(A, C, via d0 d1 d2)
+flag shared_C_D = meet(C, D, via d0 d1 d2)
+flag shared_B_D = meet(B, D, via d0 d1 d2)
+flag shared_A_E = meet(A, E, via d0 d1 d2)
+flag shared_D_E = meet(D, E, via d0 d1 d2)

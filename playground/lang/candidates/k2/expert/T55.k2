@@ -1,0 +1,7 @@
+atom EMPTY, MASS, LITERAL, BYMETER, POLE, RUNNING
+node c1 { term: EMPTY, sense: LITERAL }
+node c2 { term: EMPTY, sense: LITERAL, from: c1 }  node c3 { term: EMPTY, sense: BYMETER, from: c2 }
+node c4 { term: MASS, sense: POLE, from: c3 }  node c5 { term: MASS, sense: RUNNING, from: c4 }  node c6 { term: MASS, sense: RUNNING, from: c5 }
+flag switch_c2, switch_c3, switch_c4, switch_c5, switch_c6
+macro sw(c, f) { if c.term == c.from.term and c.sense != c.from.sense { raise f } }
+sw(c2, switch_c2) sw(c3, switch_c3) sw(c4, switch_c4) sw(c5, switch_c5) sw(c6, switch_c6)

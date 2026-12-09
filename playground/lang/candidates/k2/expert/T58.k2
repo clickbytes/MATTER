@@ -1,0 +1,10 @@
+# scope: d0 db, d1 rule, d2 date; null result: d0 scope, d1 designed; reading: d0 the null result, d1 asked scope (the page's seven names exceed four labels)
+atom MEDLINE, EMBASE, RCT, Y2024, Y2020, YES
+node sA { d0: MEDLINE, d1: RCT, d2: Y2024 }  node sB { d0: MEDLINE, d1: RCT, d2: Y2024 }
+node sC { d0: EMBASE, d1: RCT, d2: Y2024 }  node sD { d0: MEDLINE, d1: RCT, d2: Y2020 }
+node n1 { d0: sA }  node n2 { d0: sA, d1: YES }
+node r1 { d0: n1, d1: sB }  node r2 { d0: n1, d1: sC }  node r3 { d0: n1, d1: sD }  node r4 { d0: n2, d1: sB }
+flag r1_holds, r2_holds, r3_holds, r4_holds, n1_shown_absent, n2_shown_absent
+macro h(r, f) { s = r.d0.d0  t = r.d1  if s.d0 == t.d0 and s.d1 == t.d1 and s.d2 == t.d2 { raise f } }
+macro a(n, f) { if n.d1 != null { raise f } }
+h(r1, r1_holds) h(r2, r2_holds) h(r3, r3_holds) h(r4, r4_holds) a(n1, n1_shown_absent) a(n2, n2_shown_absent)

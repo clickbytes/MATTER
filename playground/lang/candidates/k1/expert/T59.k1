@@ -1,0 +1,85 @@
+schema n { d0, d1, d2, s }
+atom STD1, STD2
+out review_r1, review_r2, review_r3, review_r4, review_r5, review_r6
+let r1 = new
+let r2 = new
+let r3 = new
+let r4 = new
+let r5 = new
+let r6 = new
+r1.d0 = STD1
+r2.d0 = STD2
+r3.d0 = r1
+r3.d1 = STD2
+r4.d0 = r3
+r5.d0 = r2
+r6.d0 = r4
+r6.d1 = r5
+let l5 = new
+l5.d0 = r6
+let l4 = new
+l4.d0 = r5
+l4.d1 = l5
+let l3 = new
+l3.d0 = r4
+l3.d1 = l4
+let l2 = new
+l2.d0 = r3
+l2.d1 = l3
+let l1 = new
+l1.d0 = r2
+l1.d1 = l2
+let l0 = new
+l0.d0 = r1
+l0.d1 = l1
+STD1.s = STD1
+top:
+let c = null
+let p = l0
+next:
+if p == null goto done
+let x = p.d0
+let y = x.s
+if y == STD1 goto skip
+y = x.d0
+y = y.s
+if y == STD1 goto mark
+y = x.d1
+y = y.s
+if y == STD1 goto mark
+y = x.d2
+y = y.s
+if y == STD1 goto mark
+skip:
+p = p.d1
+goto next
+mark:
+x.s = STD1
+c = STD1
+goto skip
+done:
+if c == STD1 goto top
+y = r1.s
+if y == null goto q0
+raise review_r1
+q0:
+y = r2.s
+if y == null goto q1
+raise review_r2
+q1:
+y = r3.s
+if y == null goto q2
+raise review_r3
+q2:
+y = r4.s
+if y == null goto q3
+raise review_r4
+q3:
+y = r5.s
+if y == null goto q4
+raise review_r5
+q4:
+y = r6.s
+if y == null goto q5
+raise review_r6
+q5:

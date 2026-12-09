@@ -1,0 +1,11 @@
+atom C1, C2
+node v1 { d0: C1, d1: C2 }  node v2 { d0: v1 }  node v3 { d0: v2, d1: v4 }
+node v4 { }  node v5 { d0: C2 }
+flag v2_on_C1, v2_on_C2, v3_on_C1, v3_on_C2, v4_on_C1, v4_on_C2, v5_on_C1, v5_on_C2
+macro on(v, a, b) {
+  mark_reach3(v, d0, d1, d2, d3)
+  if C1.d3 != null { raise a }
+  if C2.d3 != null { raise b }
+  clear_reach3(v, d0, d1, d2, d3)
+}
+on(v2, v2_on_C1, v2_on_C2) on(v3, v3_on_C1, v3_on_C2) on(v4, v4_on_C1, v4_on_C2) on(v5, v5_on_C1, v5_on_C2)

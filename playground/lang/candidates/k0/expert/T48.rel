@@ -1,0 +1,110 @@
+; T48: loop over (target, query) pairs; a backward sweep per pair; the flag on the pair cell, label 2
+  NEW r1
+  NEW r2
+  SET r1 0 r2
+  NEW r3
+  SET r2 0 r3
+  SET r3 0 r1
+  NEW r4
+  NEW r5
+  SET r4 0 r5
+  NEW r6
+  SET r6 0 r4
+  SET r6 1 r2
+  NEW r7
+  SET r7 0 r3
+  SET r7 1 r1
+  NEW r8
+  SET r7 3 r8
+  SET r8 0 r5
+  SET r8 1 r4
+  NEW r9
+  SET r8 3 r9
+  SET r9 0 r4
+  SET r9 1 r5
+  NEW r5
+  SET r9 3 r5
+  SET r5 0 r1
+  SET r5 1 r6
+  NEW r8
+  SET r5 3 r8
+  SET r8 0 r1
+  SET r8 1 r4
+  COPY r5 r7
+loop:
+  GET r12 r5 0
+  SET r12 3 r12
+top:
+  GET r13 r2 3
+  JEQ r13 r12 top_s0_0
+  GET r15 r2 0
+  GET r13 r15 3
+  JEQ r13 r12 top_h0_0
+top_s0_0:
+  GET r13 r6 3
+  JEQ r13 r12 top_s1_0
+  GET r15 r6 0
+  GET r13 r15 3
+  JEQ r13 r12 top_h1_0
+  GET r15 r6 1
+  GET r13 r15 3
+  JEQ r13 r12 top_h1_0
+top_s1_0:
+  GET r13 r1 3
+  JEQ r13 r12 top_s2_0
+  GET r15 r1 0
+  GET r13 r15 3
+  JEQ r13 r12 top_h2_0
+top_s2_0:
+  GET r13 r3 3
+  JEQ r13 r12 top_s3_0
+  GET r15 r3 0
+  GET r13 r15 3
+  JEQ r13 r12 top_h3_0
+top_s3_0:
+  GET r13 r4 3
+  JEQ r13 r12 top_s4_0
+  GET r15 r4 0
+  GET r13 r15 3
+  JEQ r13 r12 top_h4_0
+top_s4_0:
+  GET r14 r5 1
+  GET r13 r14 3
+  JEQ r13 r12 yes
+nx:
+  GET r5 r5 3
+  JEQ r5 r0 end
+  JMP loop
+end:
+  GET r8 r7 3
+  GET r9 r8 3
+  GET r10 r9 3
+  GET r11 r10 3
+  HALT
+yes:
+  SET r5 2 r5
+  JMP nx
+top_h0_0:
+  SET r2 3 r12
+  JMP top
+top_h1_0:
+  SET r6 3 r12
+  JMP top
+top_h2_0:
+  SET r1 3 r12
+  JMP top
+top_h3_0:
+  SET r3 3 r12
+  JMP top
+top_h4_0:
+  SET r4 3 r12
+  JMP top
+  NEW r8
+  NEW r9
+  NEW r10
+  NEW r11
+;! out refuse_a_c r7 2
+;! out refuse_e_f r8 2
+;! out refuse_f_e r9 2
+;! out refuse_g_a r10 2
+;! out refuse_e_a r11 2

@@ -1,0 +1,109 @@
+schema n { d0, d1, d2, s }
+atom C1, C2
+out v2_on_C1, v3_on_C1, v4_on_C1, v5_on_C1, v2_on_C2, v3_on_C2, v4_on_C2, v5_on_C2
+let v1 = new
+let v2 = new
+let v3 = new
+let v4 = new
+let v5 = new
+v1.d0 = C1
+v1.d1 = C2
+v2.d0 = v1
+v3.d0 = v2
+v3.d1 = v4
+v5.d0 = C2
+let l4 = new
+l4.d0 = v5
+let l3 = new
+l3.d0 = v3
+l3.d1 = l4
+let l2 = new
+l2.d0 = v2
+l2.d1 = l3
+let l1 = new
+l1.d0 = v4
+l1.d1 = l2
+let l0 = new
+l0.d0 = v1
+l0.d1 = l1
+let T = C1
+start:
+T.s = T
+top:
+let ch = null
+let p = l0
+next:
+if p == null goto done
+let x = p.d0
+let y = x.s
+if y == T goto skip
+y = x.d0
+y = y.s
+if y == T goto mark
+y = x.d1
+y = y.s
+if y == T goto mark
+y = x.d2
+y = y.s
+if y == T goto mark
+skip:
+p = p.d1
+goto next
+mark:
+x.s = T
+ch = T
+goto skip
+done:
+if ch == T goto top
+if T == C2 goto P1
+y = v2.s
+if y == C1 goto r1
+goto b1
+r1:
+raise v2_on_C1
+b1:
+y = v3.s
+if y == C1 goto r2
+goto b2
+r2:
+raise v3_on_C1
+b2:
+y = v4.s
+if y == C1 goto r3
+goto b3
+r3:
+raise v4_on_C1
+b3:
+y = v5.s
+if y == C1 goto r4
+goto b4
+r4:
+raise v5_on_C1
+b4:
+T = C2
+goto start
+P1:
+y = v2.s
+if y == C2 goto r5
+goto b5
+r5:
+raise v2_on_C2
+b5:
+y = v3.s
+if y == C2 goto r6
+goto b6
+r6:
+raise v3_on_C2
+b6:
+y = v4.s
+if y == C2 goto r7
+goto b7
+r7:
+raise v4_on_C2
+b7:
+y = v5.s
+if y == C2 goto r8
+goto b8
+r8:
+raise v5_on_C2
+b8:
