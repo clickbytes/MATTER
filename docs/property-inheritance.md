@@ -7,3 +7,23 @@ Represent a domain state S, map M:S→observable and target Y. Classify conserve
 ## Integration gate
 
 Preserve original findings, nulls and evidence lineage. Imported IDs refer to the dated handoff, not this repo's registry. Native tests/build, allocation of IDs and fresh frozen protocol are pending; do not promote or change existing status until those gates and review pass. No code, generated registers, pins, or release versions changed by this intake.
+
+## Which relations must a composite retain?
+
+15 December 2026 · External exploratory follow-up · [Physical property inheritance and emergence](https://github.com/clickbytes/HARMONY/tree/b26041f075ef99eaebfa29c7800c3da161c0b605/research/experiments/R-PROPERTY-INHERITANCE). The linked HARMONY archive contains the cited paths, assumptions, proofs, numerical controls and negative results.
+
+Treat each property as a typed query with ordered arguments, units, admissible domain, context, evidence, uncertainty and permitted future operations. Distinguish an additive conserved charge, a transported quantity, an observable defined by relations, an unresolved value after reduction and a context-dependent reading. Presence and numerical zero are independent.
+
+### Exact regression fixture
+
+Take c = 1, signature (−+++), four free spinless bodies of mass 4. At lab time zero use positions (0,1), (b,0), (2,0), (0,2) and momenta (0,0), (0,0), (3,0), (0,3). Set b = ±1. With total P and J about a common origin, write S = −P² and F = W² for the Pauli–Lubański vector W. Every nonempty proper subset has equal S,F across the preparations. Only w₁₃ = 12 and w₂₄ = −12b contribute. The full S is 306. F is 0 or 576.
+
+The reduced record should return UNKNOWN for F and KNOWN for its support {0,576} in this fixture. A midpoint of 288 minimizes worst absolute error and is unattainable. Preserve the relative sign to recover a definite value. Reject an empty admissible set as contradictory.
+
+### Generalization
+
+For these subset outputs order four suffices and can be necessary. For richer invariant scalars on labelled unmarked massive lines, keep pᵢ·pⱼ, bᵢⱼ² and bᵢⱼ·pₖ, with bᵢⱼ the projection of xᵢ−xⱼ orthogonal to the span of both momenta. The third-line projection d₂₄;₃ = 3b resolves this example. This changes the information available. It gives no universal bit minimum.
+
+Use relativity/four.csv, scalar.py and core/aggregate.py to design a blinded native question. Test reordered inputs and incompatible frames. No NOVA instruction or REL inference rule changes.
+
+**Evidence status.** Imported reference only. Reproduction in the source package does not confer native validation, independent peer review or release status. No accepted claim, version or runtime behaviour changes.
